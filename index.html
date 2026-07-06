@@ -1,0 +1,780 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title data-i18n="meta.title">Byteraft Limited — Software the real world runs on</title>
+<meta name="description" data-i18n="meta.description" content="Byteraft Limited is a UK software studio building dependable, offline-first systems — from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms. Makers of the Alpha AIR bus-announcement system for IT9, and of FWMH, a scripture-aware notebook." />
+<meta name="keywords" content="software studio, embedded systems, Raspberry Pi, Go, Golang, Python, React Native, mobile app development, IoT, fleet management, bus announcement system, offline-first, UK software company, Byteraft" />
+<meta name="author" content="Byteraft Limited" />
+<meta name="theme-color" content="#0e1116" />
+<meta name="robots" content="index, follow" />
+<meta name="color-scheme" content="light dark" />
+
+<link rel="canonical" href="https://www.byteraft.io/" />
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/" />
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/?lang=zh-Hant" />
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/?lang=zh-Hans" />
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/" />
+
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.byteraft.io/" />
+<meta property="og:title" content="Byteraft Limited — Software the real world runs on" />
+<meta property="og:description" content="A UK software studio building dependable, offline-first systems from the edge to the app store." />
+<meta property="og:site_name" content="Byteraft Limited" />
+<meta property="og:image" content="https://www.byteraft.io/assets/og.svg" />
+<meta property="og:locale" content="en" />
+<meta property="og:locale:alternate" content="zh_Hant" />
+<meta property="og:locale:alternate" content="zh_Hans" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Byteraft Limited — Software the real world runs on" />
+<meta name="twitter:description" content="Dependable, offline-first software from Raspberry-Pi edge devices to mobile apps and cloud platforms." />
+<meta name="twitter:image" content="https://www.byteraft.io/assets/og.svg" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1116'/%3E%3Cpath d='M9 11l-3.5 5L9 21M23 11l3.5 5L23 21M18.5 8l-5 16' stroke='%23ffb03c' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Byteraft Limited",
+  "url": "https://www.byteraft.io/",
+  "logo": "https://www.byteraft.io/assets/og.svg",
+  "description": "A UK software studio building dependable, offline-first systems from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms.",
+  "email": "hello@byteraft.io",
+  "areaServed": "GB",
+  "knowsAbout": ["Embedded systems", "Raspberry Pi", "Go", "Python", "React Native", "Fleet management", "Offline-first software"],
+  "makesOffer": [
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Embedded & edge systems" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile app development" } },
+    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud & fleet platforms" } }
+  ],
+  "contactPoint": { "@type": "ContactPoint", "email": "hello@byteraft.io", "contactType": "sales" }
+}
+</script>
+
+<style>
+/* ============================================================
+   BYTERAFT LIMITED — software studio
+   Self-contained. No external requests. Light/dark aware.
+   Identity: cool slate/ink + the shared amber accent (#ffb03c),
+   a deliberate family resemblance to the FWMH product brand.
+   ============================================================ */
+:root {
+  --amber: #ffb03c; --amber-deep: #b45309; --on-amber: #241500;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria, 'Times New Roman', serif;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'PingFang TC', 'Microsoft JhengHei', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
+  --maxw: 1140px; --radius: 16px; --ease: cubic-bezier(.22, 1, .36, 1);
+  --bg: #f6f7f9; --bg-deep: #eceef2; --surface: #ffffff; --surface-alt: #f1f3f7; --surface-sunken: #eef0f4;
+  --ink: #131720; --ink-2: #47505f; --ink-3: #78818f; --accent-text: #a35a00;
+  --border: #e4e7ec; --border-strong: #cfd4dc; --code-bg: #0e1116; --code-ink: #d6dae2;
+  --shadow-sm: 0 1px 2px rgba(16,22,30,.06), 0 2px 8px rgba(16,22,30,.05);
+  --shadow-md: 0 4px 14px rgba(16,22,30,.08), 0 16px 40px rgba(16,22,30,.08);
+  --shadow-lg: 0 10px 30px rgba(16,22,30,.10), 0 30px 70px rgba(16,22,30,.14);
+}
+:root[data-theme="dark"] {
+  --bg: #0e1116; --bg-deep: #0a0d11; --surface: #161b22; --surface-alt: #1c222b; --surface-sunken: #10151b;
+  --ink: #eef1f5; --ink-2: #aab3c0; --ink-3: #6e7784; --accent-text: #ffc879;
+  --border: #232a33; --border-strong: #323b46; --code-bg: #0a0d11; --code-ink: #cfd6df;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.5); --shadow-md: 0 6px 22px rgba(0,0,0,.5); --shadow-lg: 0 20px 60px rgba(0,0,0,.6);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --bg: #0e1116; --bg-deep: #0a0d11; --surface: #161b22; --surface-alt: #1c222b; --surface-sunken: #10151b;
+    --ink: #eef1f5; --ink-2: #aab3c0; --ink-3: #6e7784; --accent-text: #ffc879;
+    --border: #232a33; --border-strong: #323b46; --code-bg: #0a0d11; --code-ink: #cfd6df;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,.5); --shadow-md: 0 6px 22px rgba(0,0,0,.5); --shadow-lg: 0 20px 60px rgba(0,0,0,.6);
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; transition: background .4s var(--ease), color .4s var(--ease); }
+body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(1000px 560px at 82% -6%, rgba(255,176,60,.16), transparent 58%), radial-gradient(760px 520px at 6% 4%, rgba(255,176,60,.06), transparent 55%); }
+img, svg { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+::selection { background: rgba(255,176,60,.32); color: var(--ink); }
+
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+.section-pad { padding: clamp(64px, 9vw, 128px) 0; }
+section { position: relative; }
+.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
+.eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--amber); }
+h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; letter-spacing: -.012em; color: var(--ink); }
+h2.section-title { font-size: clamp(30px, 4.4vw, 46px); margin: 18px 0 16px; }
+.lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--ink-2); max-width: 62ch; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-family: var(--font-sans); font-weight: 620; font-size: 15.5px; padding: 13px 22px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, color .25s, border-color .25s; white-space: nowrap; }
+.btn-primary { background: var(--amber); color: var(--on-amber); box-shadow: 0 2px 0 rgba(180,83,9,.35), var(--shadow-md); }
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(180,83,9,.35), var(--shadow-lg); }
+.btn-ghost { background: transparent; color: var(--ink); border-color: var(--border-strong); }
+.btn-ghost:hover { border-color: var(--amber); color: var(--accent-text); transform: translateY(-2px); }
+.btn svg { width: 17px; height: 17px; }
+
+header.nav { position: sticky; top: 0; z-index: 100; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
+header.nav.scrolled { border-bottom-color: var(--border); }
+.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
+.brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; flex: none; }
+.brand .mark { width: 34px; height: 34px; border-radius: 9px; flex: none; background: var(--code-bg); display: grid; place-items: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
+.brand .mark svg { width: 21px; height: 21px; }
+.brand .word { display: flex; flex-direction: column; line-height: 1; }
+.brand .word b { font-size: 17px; letter-spacing: .01em; color: var(--ink); font-weight: 720; }
+.brand .word small { font-size: 11px; color: var(--ink-3); letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
+.nav-links { display: flex; align-items: center; gap: 2px; }
+.nav-links a.navlink { padding: 8px 13px; border-radius: 8px; font-size: 15px; font-weight: 550; color: var(--ink-2); transition: color .2s, background .2s; }
+.nav-links a.navlink:hover { color: var(--ink); background: var(--surface-alt); }
+.nav-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: transparent; border: 1px solid var(--border); color: var(--ink-2); cursor: pointer; transition: color .2s, border-color .2s, background .2s; flex: none; }
+.icon-btn:hover { color: var(--accent-text); border-color: var(--border-strong); background: var(--surface-alt); }
+.icon-btn svg { width: 19px; height: 19px; }
+.theme-toggle .moon { display: none; }
+:root[data-theme="dark"] .theme-toggle .sun { display: none; }
+:root[data-theme="dark"] .theme-toggle .moon { display: block; }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .theme-toggle .sun { display: none; } :root[data-theme="auto"] .theme-toggle .moon { display: block; } }
+.lang { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
+.lang-btn { border: 0; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-weight: 620; font-size: 13px; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; line-height: 1; }
+.lang-btn:hover { color: var(--ink); }
+.lang-btn.active { background: var(--amber); color: var(--on-amber); }
+.nav-links .lang { display: none; }
+.nav-toggle { display: none; }
+
+/* Hero */
+.hero { padding-top: clamp(48px, 7vw, 92px); padding-bottom: clamp(48px, 8vw, 88px); }
+.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 5vw, 68px); align-items: center; }
+.hero h1 { font-size: clamp(40px, 6.2vw, 74px); margin: 20px 0; }
+.hero h1 .accent { color: var(--accent-text); font-style: italic; }
+.hero .lede { font-size: clamp(18px, 2.3vw, 21px); }
+.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
+.hero-meta { display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 30px; color: var(--ink-2); font-size: 14.5px; }
+.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
+.hero-meta svg { width: 16px; height: 16px; color: var(--accent-text); flex: none; }
+.pill-badge { display: inline-flex; align-items: center; gap: 9px; background: var(--surface-alt); border: 1px solid var(--border-strong); color: var(--accent-text); font-weight: 600; font-size: 13px; letter-spacing: .04em; padding: 7px 14px; border-radius: 999px; }
+.pill-badge svg { width: 14px; height: 14px; }
+.term { background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; font-family: var(--font-mono); }
+.term-bar { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
+.term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
+.term-bar i:nth-child(1){ background:#ff5f57; } .term-bar i:nth-child(2){ background:#febc2e; } .term-bar i:nth-child(3){ background:#28c840; }
+.term-bar span { margin-left: 8px; color: #8b96a5; font-size: 12.5px; }
+.term-body { padding: 20px 20px 24px; font-size: 13.5px; line-height: 1.85; color: var(--code-ink); }
+.term-body .c { color: #6e7a8a; } .term-body .p { color: var(--amber); } .term-body .g { color: #56d364; } .term-body .k { color: #79c0ff; } .term-body .s { color: #e3b341; }
+.term-body .row { white-space: pre-wrap; word-break: break-word; }
+.term-body .bar { display:inline-block; height:7px; border-radius:4px; background: var(--amber); vertical-align: middle; }
+
+/* Stack strip */
+.stack { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 55%, transparent); }
+.stack-inner { display: flex; align-items: center; justify-content: center; gap: 14px 30px; flex-wrap: wrap; padding: 22px 0; }
+.stack-inner .lab { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
+.stack-inner .t { font-weight: 640; color: var(--ink-2); font-size: 15px; font-family: var(--font-mono); }
+
+/* Services */
+.svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
+.svc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
+.svc:hover { transform: translateY(-4px); border-color: var(--amber); box-shadow: var(--shadow-md); }
+.svc .fic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-alt); color: var(--accent-text); margin-bottom: 20px; border: 1px solid var(--border-strong); }
+.svc .fic svg { width: 24px; height: 24px; }
+.svc h3 { font-family: var(--font-sans); font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.svc p { font-size: 15.5px; color: var(--ink-2); }
+.svc ul { list-style: none; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
+.svc ul li { font-size: 12.5px; font-family: var(--font-mono); color: var(--ink-2); background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
+
+/* Work / case study */
+.work { background: var(--bg-deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.case { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-lg); margin-top: 44px; }
+.case-top { display: grid; grid-template-columns: 1.15fr .85fr; }
+.case-copy { padding: clamp(28px, 4vw, 48px); }
+.case-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
+.case h3 { font-size: clamp(26px, 3.4vw, 38px); margin: 14px 0 8px; }
+.case .client { color: var(--ink-3); font-size: 15px; margin-bottom: 18px; }
+.case .client a { color: var(--accent-text); font-weight: 620; }
+.case p { color: var(--ink-2); font-size: 15.5px; margin-bottom: 14px; }
+.case .did { list-style: none; margin: 18px 0 6px; display: grid; gap: 10px; }
+.case .did li { display: flex; gap: 11px; font-size: 15px; color: var(--ink); }
+.case .did li svg { width: 19px; height: 19px; color: var(--accent-text); flex: none; margin-top: 2px; }
+.case-visual { background: var(--code-bg); padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; border-left: 1px solid var(--border-strong); }
+.ec-node { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); border-radius: 12px; padding: 14px 16px; color: #cfd6df; font-family: var(--font-mono); font-size: 13px; }
+.ec-node .h { display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 600; margin-bottom: 7px; font-family: var(--font-sans); font-size: 14px; }
+.ec-node .h .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
+.ec-node small { color: #8b96a5; display: block; line-height: 1.6; }
+.ec-arrow { text-align: center; color: var(--amber); } .ec-arrow svg { width: 20px; height: 20px; margin: 0 auto; }
+.case-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
+.case-stats .st { padding: 24px 22px; border-left: 1px solid var(--border); }
+.case-stats .st:first-child { border-left: 0; }
+.case-stats .st b { display: block; font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); color: var(--ink); line-height: 1.1; }
+.case-stats .st span { font-size: 13px; color: var(--ink-3); margin-top: 6px; display: block; }
+
+/* Case study photo gallery */
+.casegallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+.casegallery figure { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s; }
+.casegallery figure:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.casegallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #0e1116; }
+.casegallery figcaption { padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
+.casegallery figcaption b { color: var(--ink); font-weight: 650; }
+@media (max-width: 820px) { .casegallery { grid-template-columns: 1fr; } }
+
+/* B2B2C chain */
+.b2b2c { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; position: relative; }
+.b2node { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 18px; position: relative; }
+.b2node .role { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
+.b2node b { display: block; font-size: 16px; margin: 8px 0 6px; font-weight: 700; }
+.b2node p { font-size: 13.5px; color: var(--ink-2); }
+.b2node::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); color: var(--amber); font-weight: 800; z-index: 2; }
+.b2node:last-child::after { display: none; }
+
+/* Tech-stack grid */
+.tstack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
+.tcol { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
+.tcol h4 { font-family: var(--font-sans); font-size: 13px; font-weight: 720; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 9px; }
+.tcol h4 svg { width: 17px; height: 17px; color: var(--accent-text); flex: none; }
+.tcol .sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: 14px; }
+.tcol .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.tcol .chips span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 9px; border-radius: 7px; }
+
+/* Product */
+.product-card { display: grid; grid-template-columns: 1fr .9fr; gap: clamp(28px, 4vw, 56px); align-items: center; background: linear-gradient(150deg, #fff6e8, #fff 60%); border: 1px solid var(--border-strong); border-radius: 24px; padding: clamp(30px, 4vw, 52px); box-shadow: var(--shadow-md); }
+:root[data-theme="dark"] .product-card { background: linear-gradient(150deg, #241c0f, var(--surface) 62%); }
+@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .product-card { background: linear-gradient(150deg, #241c0f, var(--surface) 62%); } }
+.product-card .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--amber); color: var(--on-amber); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
+.product-card h3 { font-size: clamp(28px, 4vw, 44px); margin: 16px 0 10px; }
+.product-card h3 em { font-style: italic; color: var(--accent-text); }
+.product-card p { color: var(--ink-2); font-size: 16px; margin-bottom: 20px; max-width: 46ch; }
+.fwmh-visual { display: grid; place-items: center; }
+.fwmh-glyph { width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 26px; background: radial-gradient(120% 120% at 30% 20%, #ffd08a, #ffb03c 55%, #e0902a); display: grid; place-items: center; box-shadow: var(--shadow-lg); }
+.fwmh-glyph svg { width: 46%; }
+
+/* Process */
+.process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 44px; }
+.pstep { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; }
+.pstep .pn { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-text); }
+.pstep h4 { font-family: var(--font-sans); font-size: 16px; font-weight: 680; margin: 10px 0 6px; }
+.pstep p { font-size: 13.5px; color: var(--ink-2); }
+
+/* Approach */
+.appr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; margin-top: 44px; }
+.appr { display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid var(--border); }
+.appr .n { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-text); flex: none; padding-top: 3px; }
+.appr h4 { font-family: var(--font-sans); font-size: 18px; font-weight: 680; margin-bottom: 6px; }
+.appr p { color: var(--ink-2); font-size: 15px; }
+
+/* About */
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
+.about-card .kv { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--border); font-size: 15px; }
+.about-card .kv:first-child { border-top: 0; }
+.about-card .kv .k { color: var(--ink-3); }
+.about-card .kv .v { color: var(--ink); font-weight: 600; text-align: right; }
+.about-card .kv .v a { color: var(--accent-text); }
+.wordmark-explain { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 20px; }
+.wordmark-explain b { color: var(--accent-text); }
+
+/* FAQ */
+.faq { max-width: 820px; margin: 44px auto 0; }
+.faq details { border-bottom: 1px solid var(--border); }
+.faq summary { list-style: none; cursor: pointer; padding: 22px 4px; font-size: 18px; font-weight: 640; font-family: var(--font-sans); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary .plus { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border-strong); display: grid; place-items: center; color: var(--accent-text); transition: transform .3s var(--ease), background .3s; font-size: 18px; line-height: 1; }
+.faq details[open] summary .plus { transform: rotate(45deg); background: var(--surface-alt); }
+.faq .fa-body { padding: 0 4px 22px; color: var(--ink-2); font-size: 15.5px; max-width: 74ch; }
+
+/* Contact */
+.contact { text-align: center; }
+.contact-card { max-width: 760px; margin: 0 auto; background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: 24px; padding: clamp(36px, 5vw, 64px); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
+.contact-card::before { content:""; position:absolute; inset:0; z-index:0; background: radial-gradient(560px 220px at 50% -20%, rgba(255,176,60,.28), transparent 70%); }
+.contact-card > * { position: relative; z-index: 1; }
+.contact-card .eyebrow { color: var(--amber); justify-content: center; }
+.contact-card h2 { color: #fff; font-size: clamp(28px, 4vw, 44px); margin: 14px 0 12px; }
+.contact-card p { color: #b8c1cd; max-width: 52ch; margin: 0 auto 26px; font-size: 16.5px; }
+.contact-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.contact-actions .btn-ghost { color: #e7ebf0; border-color: rgba(255,255,255,.24); }
+.contact-actions .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+/* Footer */
+footer { border-top: 1px solid var(--border); background: var(--surface-sunken); }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding: 60px 0 40px; }
+.foot-about { max-width: 38ch; }
+.foot-about p { color: var(--ink-2); font-size: 14.5px; margin-top: 16px; }
+.foot-col h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 14px; font-weight: 700; }
+.foot-col a { display: block; color: var(--ink-2); font-size: 15px; padding: 6px 0; transition: color .2s; }
+.foot-col a:hover { color: var(--accent-text); }
+.foot-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 22px 0; border-top: 1px solid var(--border); color: var(--ink-3); font-size: 13.5px; }
+
+.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
+
+@media (max-width: 980px) {
+  .nav-links { display: none; }
+  .nav-toggle { display: grid; }
+  .lang-desktop { display: none; }
+  .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: 68px; left: 0; right: 0; padding: 12px; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
+  .nav-links.open a.navlink { padding: 12px 14px; font-size: 16px; }
+  .nav-links.open .lang { display: inline-flex; align-self: flex-start; margin-top: 8px; }
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-visual { order: -1; }
+  .svc-grid, .appr-grid, .about-grid { grid-template-columns: 1fr; }
+  .case-top, .product-card { grid-template-columns: 1fr; }
+  .case-visual { border-left: 0; border-top: 1px solid var(--border-strong); }
+  .fwmh-visual { order: -1; }
+  .case-stats { grid-template-columns: repeat(2, 1fr); }
+  .case-stats .st:nth-child(3) { border-left: 0; }
+  .b2b2c { grid-template-columns: 1fr; }
+  .b2node::after { content: "↓"; right: 50%; top: auto; bottom: -12px; transform: translateX(50%); }
+  .tstack { grid-template-columns: 1fr; }
+  .process-grid { grid-template-columns: repeat(2, 1fr); }
+  .foot-grid { grid-template-columns: 1fr 1fr; }
+  .foot-about { grid-column: 1 / -1; }
+}
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .case-stats { grid-template-columns: 1fr 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .hero-cta .btn { flex: 1 1 100%; }
+  .brand .word small { display: none; }
+  .lang-btn { padding: 6px 9px; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="brand" aria-label="Byteraft Limited, home">
+      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-3.5 4L7 16M17 8l3.5 4L17 16M14 5l-4 14"/></svg></span>
+      <span class="word"><b>Byteraft</b><small>Limited</small></span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Primary">
+      <a class="navlink" href="#services" data-i18n="nav.services">Services</a>
+      <a class="navlink" href="#work" data-i18n="nav.work">Work</a>
+      <a class="navlink" href="#product" data-i18n="nav.product">Product</a>
+      <a class="navlink" href="#process" data-i18n="nav.process">Process</a>
+      <a class="navlink" href="#about" data-i18n="nav.about">About</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁</button>
+        <button class="lang-btn" data-lang="zh-Hans">简</button>
+      </div>
+    </nav>
+    <div class="nav-actions">
+      <div class="lang lang-desktop" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="zh-Hant">繁</button>
+        <button class="lang-btn" data-lang="zh-Hans">简</button>
+      </div>
+      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle light / dark">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a.9.9 0 0 0-1.2-1.1A9.5 9.5 0 1 0 21.1 15.7.9.9 0 0 0 20 14.5z"/></svg>
+      </button>
+      <a href="#contact" class="btn btn-primary" style="padding:10px 18px;" data-i18n="nav.cta">Start a project</a>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<a id="top"></a>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy reveal">
+      <span class="pill-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l7 4v6c0 4.5-3 7.6-7 10-4-2.4-7-5.5-7-10V6z"/></svg> <span data-i18n="hero.badge">Software studio · United Kingdom</span></span>
+      <h1><span data-i18n="hero.h1a">We build the software the</span> <span class="accent" data-i18n="hero.h1b">real&nbsp;world</span> <span data-i18n="hero.h1c">runs on.</span></h1>
+      <p class="lede" data-i18n="hero.lede">Byteraft Limited is a small, senior software studio. We design and ship dependable, offline-first systems end-to-end — from Raspberry-Pi devices on a moving bus, to consumer apps in the store, to the cloud that keeps a fleet in sync.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary"><span data-i18n="hero.cta1">See our work</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Start a project</a>
+      </div>
+      <div class="hero-meta">
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> <span data-i18n="hero.m1">Embedded &amp; edge</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg> <span data-i18n="hero.m2">Mobile apps</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 16a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 17.7 8.4 3.8 3.8 0 0 1 18 16z"/></svg> <span data-i18n="hero.m3">Cloud platforms</span></span>
+        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg> <span data-i18n="hero.m4">Offline-first by default</span></span>
+      </div>
+    </div>
+    <div class="hero-visual reveal">
+      <div class="term" role="img" aria-label="A terminal showing Byteraft's build and deploy pipeline: cross-compiling a Go service for Raspberry Pi ARM64, running tests, and rolling out to an offline fleet with automatic rollback.">
+        <div class="term-bar"><i></i><i></i><i></i><span>byteraft — deploy</span></div>
+        <div class="term-body">
+          <div class="row"><span class="c"># cross-compile the edge service for the bus</span></div>
+          <div class="row"><span class="p">›</span> GOOS=linux GOARCH=<span class="s">arm64</span> go build ./cmd/nextstop</div>
+          <div class="row"><span class="g">✓</span> built <span class="k">nextstop</span> · offline-first · systemd</div>
+          <div class="row">&nbsp;</div>
+          <div class="row"><span class="c"># verify before it ever reaches a vehicle</span></div>
+          <div class="row"><span class="p">›</span> go test ./...  <span class="g">ok</span>   127 passed</div>
+          <div class="row"><span class="p">›</span> package --encrypt --ab-slots  <span class="g">ok</span></div>
+          <div class="row">&nbsp;</div>
+          <div class="row"><span class="c"># roll out with automatic rollback</span></div>
+          <div class="row"><span class="p">›</span> rollout fleet <span class="bar" style="width:58%"></span> <span class="s">58%</span></div>
+          <div class="row"><span class="g">✓</span> health checks green · watchdog armed</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STACK -->
+<div class="stack">
+  <div class="wrap stack-inner">
+    <span class="lab" data-i18n="stack.lab">We work in</span>
+    <span class="t">Go</span><span class="t">Python</span><span class="t">React&nbsp;Native</span><span class="t">React</span><span class="t">TypeScript</span><span class="t">PostgreSQL</span><span class="t">SQLite</span><span class="t">Linux</span><span class="t">Raspberry&nbsp;Pi</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="section-pad" id="services">
+  <div class="wrap">
+    <div class="reveal" style="max-width:62ch">
+      <span class="eyebrow" data-i18n="svc.eyebrow">What we build</span>
+      <h2 class="section-title" data-i18n="svc.title">One team, the whole stack.</h2>
+      <p class="lede" data-i18n="svc.lede">Most problems worth solving cross a boundary — a device, an app, and a server that has to agree with both. We build all three, so nothing gets lost in the handoff.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8M12 18v3M8 9h.01M12 9h4M8 13h8"/></svg></div><h3 data-i18n="svc.s1.h">Embedded &amp; edge systems</h3><p data-i18n="svc.s1.p">Real hardware in the real world. We build offline-first Linux devices — GPS, audio, sensors, screens — that keep working when the network doesn’t, and update safely in the field.</p><ul><li>Raspberry&nbsp;Pi / ARM64</li><li>Go + Python</li><li>GPIO · USB-serial</li><li>secure OTA</li></ul></div>
+      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div><h3 data-i18n="svc.s2.h">Mobile apps</h3><p data-i18n="svc.s2.p">iOS and Android from one codebase, built to feel native. Local-first data, real offline support, encrypted on-device storage, and a product sense that goes past the spec.</p><ul><li>React&nbsp;Native</li><li>iOS + Android</li><li>local-first SQLite</li><li>SQLCipher</li></ul></div>
+      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 16a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 17.7 8.4 3.8 3.8 0 0 1 18 16z"/><path d="M12 12v5M9.5 14.5L12 12l2.5 2.5"/></svg></div><h3 data-i18n="svc.s3.h">Cloud &amp; fleet platforms</h3><p data-i18n="svc.s3.p">The backend that ties it together: multi-tenant APIs, admin portals, live maps, and safe rollout to hundreds of devices — with per-customer isolation baked in from day one.</p><ul><li>Go + PostgreSQL</li><li>multi-tenant</li><li>admin dashboards</li><li>CI/CD</li></ul></div>
+      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3.4"/></svg></div><h3 data-i18n="svc.s4.h">End-to-end product</h3><p data-i18n="svc.s4.p">From the first discovery conversation to a shipped, compliant product in the field or the store. We own the whole arc — design, engineering, release, and the boring parts that make it last.</p><ul><li>discovery</li><li>architecture</li><li>compliance</li><li>launch</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- WORK / ALPHA AIR CASE STUDY -->
+<section class="work section-pad" id="work">
+  <div class="wrap">
+    <div class="reveal" style="max-width:64ch">
+      <span class="eyebrow" data-i18n="work.eyebrow">Selected work · Case study</span>
+      <h2 class="section-title" data-i18n="work.title">Alpha AIR — a bus that speaks for itself.</h2>
+      <p class="lede" data-i18n="work.lede">We designed and built the Alpha AIR on-board passenger-information and announcement platform for <strong>IT9 Ltd</strong> — an end-to-end product that runs on the vehicle, survives the field, and is managed from the cloud.</p>
+    </div>
+
+    <div class="case reveal">
+      <div class="case-top">
+        <div class="case-copy">
+          <span class="case-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10M4 16h13M4 16v2a1 1 0 0 0 1 1h1M17 16h3v-4l-2-3h-1M6 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM16 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"/></svg> <span data-i18n="work.tag">On-board transit · Embedded + Cloud</span></span>
+          <h3 data-i18n="work.h3">The system that announces every stop.</h3>
+          <p class="client"><span data-i18n="work.clientlab">Client:</span> <a href="https://it9.uk" target="_blank" rel="noopener">IT9&nbsp;Ltd — it9.uk</a> · <span data-i18n="work.clientdesc">UK bus &amp; coach operators</span></p>
+          <p data-i18n="work.body1">UK operators face the Public Service Vehicles (Accessible Information) Regulations 2023: every bus must announce and display the next stop. Alpha AIR delivers exactly that — GPS-triggered audio and visual next-stop announcements — but keeps the driver in control, so diversions and cancellations are handled by a person, not fought with an algorithm.</p>
+          <ul class="did">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d1">GPS next-stop detection with synchronized audio and on-board display</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d2">A driver touch-console for live override during diversions</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d3">Route ingestion from UK open data (TransXChange&nbsp;/&nbsp;BODS)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d4">A rail-replacement mode preloaded with GB station data</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d5">A cloud portal to manage a whole fleet, machine by machine</span></li>
+          </ul>
+        </div>
+        <div class="case-visual" aria-hidden="true">
+          <div class="ec-node"><div class="h"><span class="dot"></span> <span data-i18n="work.arch.edge.h">On the vehicle</span></div><small data-i18n="work.arch.edge.p">Raspberry Pi · offline-first · Go + Python<br/>GPS → next-stop → audio + passenger screen<br/>driver console, no signal required</small></div>
+          <div class="ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+          <div class="ec-node"><div class="h"><span class="dot"></span> <span data-i18n="work.arch.update.h">Updates, safely</span></div><small data-i18n="work.arch.update.p">encrypted USB packages · A/B slots<br/>systemd watchdog auto-rollback on failure</small></div>
+          <div class="ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
+          <div class="ec-node"><div class="h"><span class="dot"></span> <span data-i18n="work.arch.cloud.h">In the cloud</span></div><small data-i18n="work.arch.cloud.p">Go + PostgreSQL · multi-tenant fleet portal<br/>routes, announcements &amp; live maps</small></div>
+        </div>
+      </div>
+      <div class="case-stats">
+        <div class="st"><b data-i18n="work.st1.b">Edge → cloud</b><span data-i18n="work.st1.s">One system, on the vehicle and in the depot</span></div>
+        <div class="st"><b data-i18n="work.st2.b">Offline-first</b><span data-i18n="work.st2.s">Announces with zero signal on board</span></div>
+        <div class="st"><b data-i18n="work.st3.b">PSVAIR 2023</b><span data-i18n="work.st3.s">Built for UK accessibility rules</span></div>
+        <div class="st"><b data-i18n="work.st4.b">Fleet-scale</b><span data-i18n="work.st4.s">Provision many vehicles per operator</span></div>
+      </div>
+    </div>
+
+    <!-- In-service photo gallery -->
+    <div class="reveal" style="margin-top:40px">
+      <div class="casegallery">
+        <figure><img src="assets/alpha-air-onboard-bus.jpg" alt="The Alpha AIR passenger display mounted on a bus, showing the next stop &quot;The Mill&quot; on route 94." loading="lazy" width="1600" height="1200" /><figcaption data-i18n-html="gal.1"><b>On the bus.</b> The onboard passenger display, live in service — “Next stop: The Mill”.</figcaption></figure>
+        <figure><img src="assets/alpha-air-driver-console.jpg" alt="The Alpha AIR driver touch-console showing a route stop list and announcement control buttons." loading="lazy" width="1536" height="1024" /><figcaption data-i18n-html="gal.2"><b>In the cab.</b> The driver console — the route’s stop list and one-tap announcement controls.</figcaption></figure>
+        <figure><img src="assets/alpha-air-rail-replacement.jpg" alt="The Alpha AIR display running in rail-replacement mode, showing Birmingham New Street and a RAIL-VT badge." loading="lazy" width="1600" height="1200" /><figcaption data-i18n-html="gal.3"><b>Rail replacement.</b> The same unit running RAIL-VT services into Birmingham New Street.</figcaption></figure>
+      </div>
+    </div>
+
+    <!-- Business model -->
+    <div class="reveal" style="margin-top:64px;max-width:60ch">
+      <span class="eyebrow" data-i18n="biz.eyebrow">The business model</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3.4vw,34px)" data-i18n="biz.title">A bespoke B2B2C platform.</h2>
+      <p class="lede" data-i18n="biz.lede">Alpha AIR isn’t off-the-shelf. We designed a custom, multi-tenant platform that lets IT9 sell a branded product to operators, who serve it to passengers — value passed along a chain, with each link isolated and in control.</p>
+    </div>
+    <div class="b2b2c reveal">
+      <div class="b2node"><span class="role" data-i18n="biz.n1.role">We build (B)</span><b>Byteraft</b><p data-i18n="biz.n1.p">Designs &amp; engineers the whole platform — edge, cloud, and delivery.</p></div>
+      <div class="b2node"><span class="role" data-i18n="biz.n2.role">Our client (B)</span><b>IT9 Ltd</b><p data-i18n="biz.n2.p">Owns and sells Alpha AIR as their product, managing a multi-tenant fleet.</p></div>
+      <div class="b2node"><span class="role" data-i18n="biz.n3.role">Their customers (B)</span><b data-i18n="biz.n3.b">Bus &amp; coach operators</b><p data-i18n="biz.n3.p">Deploy the units on their vehicles to meet accessibility rules.</p></div>
+      <div class="b2node"><span class="role" data-i18n="biz.n4.role">End users (C)</span><b data-i18n="biz.n4.b">Passengers</b><p data-i18n="biz.n4.p">Hear and see the next stop on every journey — that’s the point of it all.</p></div>
+    </div>
+
+    <!-- Tech stack -->
+    <div class="reveal" style="margin-top:64px;max-width:60ch">
+      <span class="eyebrow" data-i18n="tech.eyebrow">The technology</span>
+      <h2 class="section-title" style="font-size:clamp(24px,3.4vw,34px)" data-i18n="tech.title">What Alpha AIR is built from.</h2>
+      <p class="lede" data-i18n="tech.lede">A pragmatic, boring-on-purpose stack chosen for reliability in a vehicle: compiled services, real Linux, and delivery that assumes the network — and sometimes the power — will drop.</p>
+    </div>
+    <div class="tstack reveal">
+      <div class="tcol">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg> <span data-i18n="tech.c1.h">Languages</span></h4>
+        <p class="sub" data-i18n="tech.c1.sub">Compiled where it counts, scripted where it’s handy</p>
+        <div class="chips"><span>Go (Gin)</span><span>Python (Flask)</span><span>TypeScript</span><span>SQL</span><span>Bash</span></div>
+      </div>
+      <div class="tcol">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h5M4 15h5M15 9h5M15 15h5"/></svg> <span data-i18n="tech.c2.h">Edge &amp; hardware</span></h4>
+        <p class="sub" data-i18n="tech.c2.sub">The computer that rides on the bus</p>
+        <div class="chips"><span>Raspberry Pi 4</span><span>Pi Zero 2 W</span><span>ARM64 Linux</span><span>GPIO</span><span>USB-serial GPS</span><span>PipeWire audio</span><span>dual-screen HDMI</span><span>touch console</span></div>
+      </div>
+      <div class="tcol">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> <span data-i18n="tech.c3.h">Web &amp; apps</span></h4>
+        <p class="sub" data-i18n="tech.c3.sub">Driver console, passenger screen &amp; fleet portal</p>
+        <div class="chips"><span>React</span><span>React 19 + Vite</span><span>Mantine UI</span><span>Leaflet maps</span><span>WebSocket screen</span></div>
+      </div>
+      <div class="tcol">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg> <span data-i18n="tech.c4.h">Cloud &amp; data</span></h4>
+        <p class="sub" data-i18n="tech.c4.sub">The multi-tenant fleet plane</p>
+        <div class="chips"><span>PostgreSQL</span><span>SQLite (SQLC)</span><span>Go APIs</span><span>DigitalOcean</span><span>S3-compatible storage</span></div>
+      </div>
+      <div class="tcol">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="tech.c5.h">Delivery &amp; ops</span></h4>
+        <p class="sub" data-i18n="tech.c5.sub">Safe updates to devices you can’t always reach</p>
+        <div class="chips"><span>systemd</span><span>Tailscale</span><span>encrypted USB (AES-256-GCM)</span><span>A/B slots</span><span>watchdog rollback</span><span>GitHub Actions</span></div>
+      </div>
+      <div class="tcol">
+        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg> <span data-i18n="tech.c6.h">Data &amp; content</span></h4>
+        <p class="sub" data-i18n="tech.c6.sub">Where routes and voices come from</p>
+        <div class="chips"><span>TransXChange / BODS</span><span>GB rail dataset (~4,700 stops)</span><span>TTS pipeline</span><span>en-GB voices</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT (FWMH) -->
+<section class="section-pad" id="product">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch;margin-bottom:36px">
+      <span class="eyebrow" data-i18n="prod.eyebrow">Our own product</span>
+      <h2 class="section-title" data-i18n="prod.title">We build for clients. We also build for ourselves.</h2>
+    </div>
+    <div class="product-card reveal">
+      <div>
+        <span class="badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg> <span data-i18n="prod.badge">Coming soon</span></span>
+        <h3>FWMH — <em data-i18n="prod.h.em">Flow with milk and honey.</em></h3>
+        <p data-i18n="prod.p">A scripture-aware notebook for people who study the Bible and write about it. Type a reference and it becomes a living verse — then every note you ever wrote finds its way back to the passage it touches. The same offline-first, local-first craft we bring to clients, aimed at a notebook we wanted to exist.</p>
+        <div class="hero-cta" style="margin-top:4px">
+          <a href="https://fwmh.byteraft.io/" class="btn btn-primary"><span data-i18n="prod.cta1">Visit FWMH</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <a href="https://fwmh.byteraft.io/#waitlist" class="btn btn-ghost" data-i18n="prod.cta2">Join the waitlist</a>
+        </div>
+      </div>
+      <div class="fwmh-visual"><div class="fwmh-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C8.6 7.6 6.5 10.8 6.5 14a5.5 5.5 0 0 0 11 0C17.5 10.8 15.4 7.6 12 3z" fill="#3d2600"/><circle cx="12" cy="14.5" r="2.2" fill="#fff2d9"/></svg></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section-pad work" id="process">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch">
+      <span class="eyebrow" data-i18n="proc.eyebrow">How we work</span>
+      <h2 class="section-title" data-i18n="proc.title">From a conversation to the field.</h2>
+      <p class="lede" data-i18n="proc.lede">A small team means a short line between the person who understands your problem and the person writing the code. Here’s the path from “we have an idea” to “it’s running on real hardware.”</p>
+    </div>
+    <div class="process-grid">
+      <div class="pstep reveal"><span class="pn">01</span><h4 data-i18n="proc.1.h">Discovery</h4><p data-i18n="proc.1.p">We learn your domain, constraints, and what “done” really means — before writing a line.</p></div>
+      <div class="pstep reveal"><span class="pn">02</span><h4 data-i18n="proc.2.h">Architecture</h4><p data-i18n="proc.2.p">We design for failure first: offline paths, data model, security, and how it updates.</p></div>
+      <div class="pstep reveal"><span class="pn">03</span><h4 data-i18n="proc.3.h">Build</h4><p data-i18n="proc.3.p">Tight iterations you can see, with tests and CI so nothing regresses on the way.</p></div>
+      <div class="pstep reveal"><span class="pn">04</span><h4 data-i18n="proc.4.h">Field &amp; launch</h4><p data-i18n="proc.4.p">Staged rollout with health checks and rollback — to the store, or onto real devices.</p></div>
+      <div class="pstep reveal"><span class="pn">05</span><h4 data-i18n="proc.5.h">Support</h4><p data-i18n="proc.5.p">We stay for the unglamorous part: monitoring, fixes, and the next iteration.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH / WHY -->
+<section class="section-pad" id="why" style="padding-top:0">
+  <div class="wrap" style="padding-top:clamp(64px,9vw,128px)">
+    <div class="reveal" style="max-width:60ch">
+      <span class="eyebrow" data-i18n="appr.eyebrow">Why Byteraft</span>
+      <h2 class="section-title" data-i18n="appr.title">Craft is a set of defaults.</h2>
+      <p class="lede" data-i18n="appr.lede">“Byteraft” is byte plus craft. It shows up less in what we say and more in the decisions we make before anyone asks.</p>
+    </div>
+    <div class="appr-grid">
+      <div class="appr reveal"><span class="n">01</span><div><h4 data-i18n="appr.1.h">Offline-first by default</h4><p data-i18n="appr.1.p">We assume the network will fail, because in the field it does. Systems we build keep working with no signal and reconcile cleanly when it returns.</p></div></div>
+      <div class="appr reveal"><span class="n">02</span><div><h4 data-i18n="appr.2.h">Own the whole stack</h4><p data-i18n="appr.2.p">Device, app, and server built by one team that understands all three. Fewer seams, fewer surprises, and no “that’s the other vendor’s problem.”</p></div></div>
+      <div class="appr reveal"><span class="n">03</span><div><h4 data-i18n="appr.3.h">Ship to the field, safely</h4><p data-i18n="appr.3.p">Real releases with real safety nets — encrypted updates, staged rollout, health checks, and automatic rollback — so a bad deploy never becomes a bad day.</p></div></div>
+      <div class="appr reveal"><span class="n">04</span><div><h4 data-i18n="appr.4.h">Your data &amp; IP are yours</h4><p data-i18n="appr.4.p">No lock-in, no hostage data. We build on open standards, hand over what we make, and design for portability from the start.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section-pad" id="about" style="padding-top:0">
+  <div class="wrap about-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="about.eyebrow">About Byteraft</span>
+      <h2 class="section-title" data-i18n="about.title">A small studio that ships real things.</h2>
+      <p class="lede" style="margin-bottom:16px" data-i18n="about.p">Byteraft Limited is a United Kingdom software company. We’re deliberately small and senior — the people you meet are the people who build it. We take on a few problems at a time and give them the attention they deserve, whether that’s an audio-visual system on a moving bus or a notebook for people who study Scripture.</p>
+      <div class="wordmark-explain"><b>byte</b> · <span data-i18n="about.wm1">the smallest unit we work in</span> &nbsp;+&nbsp; <b>craft</b> · <span data-i18n="about.wm2">the way we work in it</span> &nbsp;=&nbsp; <b>Byteraft</b></div>
+    </div>
+    <div class="about-card reveal">
+      <div class="kv"><span class="k" data-i18n="about.k1">Company</span><span class="v">Byteraft Limited</span></div>
+      <div class="kv"><span class="k" data-i18n="about.k2">Based in</span><span class="v" data-i18n="about.v2">United Kingdom</span></div>
+      <div class="kv"><span class="k" data-i18n="about.k3">Focus</span><span class="v" data-i18n="about.v3">Embedded · Mobile · Cloud</span></div>
+      <div class="kv"><span class="k" data-i18n="about.k4">Client work</span><span class="v"><a href="https://it9.uk" target="_blank" rel="noopener">Alpha AIR · IT9</a></span></div>
+      <div class="kv"><span class="k" data-i18n="about.k5">Our product</span><span class="v"><a href="https://fwmh.byteraft.io/" data-i18n="about.v5">FWMH (coming soon)</a></span></div>
+      <div class="kv"><span class="k" data-i18n="about.k6">Get in touch</span><span class="v"><a href="mailto:hello@byteraft.io">hello@byteraft.io</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section-pad" id="faq" style="padding-top:0">
+  <div class="wrap">
+    <div class="reveal" style="max-width:60ch">
+      <span class="eyebrow" data-i18n="faq.eyebrow">Questions</span>
+      <h2 class="section-title" data-i18n="faq.title">Working with us.</h2>
+    </div>
+    <div class="faq reveal">
+      <details><summary><span data-i18n="faq.q1">What kind of projects do you take on?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a1">Systems that have to work in the real world: embedded and edge devices, mobile apps, and the cloud platforms behind them. We’re at our best when a project crosses those boundaries — hardware that talks to an app that talks to a server — and reliability actually matters.</div></details>
+      <details><summary><span data-i18n="faq.q2">How big is the team?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a2">Deliberately small and senior. You work directly with the people building your product, not a layer of account managers. We take on a few things at a time so each gets real attention.</div></details>
+      <details><summary><span data-i18n="faq.q3">Do we own the code and data?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a3">Yes. We build on open standards, hand over the source, and design for portability. No lock-in, no hostage data — your IP is yours.</div></details>
+      <details><summary><span data-i18n="faq.q4">Can you work with our existing team or hardware?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a4">Often, yes. We can own a whole product end-to-end or slot in on the part where you need depth — embedded Linux, an offline-first mobile layer, or the cloud platform. Tell us where the gap is.</div></details>
+      <details><summary><span data-i18n="faq.q5">Where are you based?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a5">Byteraft Limited is a United Kingdom company and works with clients remotely. The fastest way to start is an email describing what you’re trying to build.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section-pad contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card reveal">
+      <span class="eyebrow" data-i18n="contact.eyebrow">Start a project</span>
+      <h2 data-i18n="contact.title">Have something that has to work in the real world?</h2>
+      <p data-i18n="contact.p">Whether it’s hardware in the field, an app your users live in, or the platform behind both — tell us what you’re trying to build. We’ll tell you honestly whether we’re the right team for it.</p>
+      <div class="contact-actions">
+        <a href="mailto:hello@byteraft.io?subject=Project%20enquiry" class="btn btn-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
+          hello@byteraft.io
+        </a>
+        <a href="#work" class="btn btn-ghost" data-i18n="contact.cta2">See our work first</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a href="#top" class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-3.5 4L7 16M17 8l3.5 4L17 16M14 5l-4 14"/></svg></span><span class="word"><b>Byteraft</b><small>Limited</small></span></a>
+      <p data-i18n="foot.about">A UK software studio building dependable, offline-first systems — from the edge to the app store.</p>
+    </div>
+    <div class="foot-col"><h5 data-i18n="foot.studio">Studio</h5>
+      <a href="#services" data-i18n="nav.services">Services</a>
+      <a href="#work" data-i18n="foot.work">Selected work</a>
+      <a href="#process" data-i18n="nav.process">Process</a>
+      <a href="#about" data-i18n="nav.about">About</a>
+    </div>
+    <div class="foot-col"><h5 data-i18n="foot.wp">Work &amp; product</h5>
+      <a href="https://it9.uk" target="_blank" rel="noopener">Alpha AIR · IT9</a>
+      <a href="https://fwmh.byteraft.io/">FWMH</a>
+      <a href="https://fwmh.byteraft.io/#waitlist" data-i18n="foot.wl">FWMH waitlist</a>
+    </div>
+    <div class="foot-col"><h5 data-i18n="foot.contact">Contact</h5>
+      <a href="mailto:hello@byteraft.io">hello@byteraft.io</a>
+      <a href="#contact" data-i18n="nav.cta">Start a project</a>
+    </div>
+  </div>
+  <div class="wrap foot-bottom">
+    <!-- TODO: add Byteraft Limited company registration number when available -->
+    <span>© <span id="year">2026</span> Byteraft Limited. <span data-i18n="foot.reg">Registered in the United Kingdom.</span></span>
+    <span data-i18n="foot.tagline">Built in-house. Offline-first, always.</span>
+  </div>
+</footer>
+
+<script>
+window.I18N = {"zh-Hant": {"nav.services": "服務", "nav.work": "案例", "nav.product": "產品", "nav.process": "流程", "nav.about": "關於", "nav.cta": "展開專案", "hero.badge": "軟件工作室 · 英國", "hero.h1a": "我們打造支撐", "hero.h1b": "真實 世界", "hero.h1c": "運轉的軟件。", "hero.lede": "Byteraft Limited 是一間精悍而資深的軟件工作室。我們端到端設計並交付可靠、離線優先的系統——由行駛中巴士上的 Raspberry Pi 裝置，到上架的消費者應用，再到讓整支車隊保持同步的雲端。", "hero.cta1": "看看我們的案例", "hero.cta2": "展開專案", "hero.m1": "嵌入式 & 邊緣運算", "hero.m2": "流動應用", "hero.m3": "雲端平台", "hero.m4": "預設離線優先", "stack.lab": "我們的技術棧", "svc.eyebrow": "我們建構什麼", "svc.title": "一個團隊，包辦整個技術棧。", "svc.lede": "值得解決的問題，大多都跨越邊界——一台裝置、一個應用，加上一台必須與兩者一致的伺服器。三者我們一手包辦，交接之間不會遺漏任何東西。", "svc.s1.h": "嵌入式 & 邊緣系統", "svc.s1.p": "真實環境中的真實硬件。我們打造離線優先的 Linux 裝置——GPS、音訊、感測器、螢幕——在網絡斷線時照樣運作，並能在現場安全更新。", "svc.s2.h": "流動應用", "svc.s2.p": "一套程式碼同時涵蓋 iOS 與 Android，體驗如原生一般。本地優先的資料、真正的離線支援、裝置端加密儲存，還有超越規格書的產品觸覺。", "svc.s3.h": "雲端 & 車隊平台", "svc.s3.p": "把一切串連起來的後端：多租戶 API、管理後台、即時地圖，以及向數以百計裝置安全推送——從第一天起就內建逐客戶隔離。", "svc.s4.h": "端到端產品", "svc.s4.p": "由最初的探索對談，到交付一個在現場落地、或在商店上架的合規產品。整段旅程我們一手包辦——設計、工程、發佈，連同那些讓成品經久耐用的枯燥細節。", "work.eyebrow": "精選案例 · 個案研究", "work.title": "Alpha AIR——一輛會自己開口的巴士。", "work.lede": "我們為 <strong>IT9 Ltd</strong> 設計並打造 Alpha AIR 車載乘客資訊與報站平台——一個端到端產品，在車上運行、在現場耐用、由雲端管理。", "work.tag": "車載交通 · 嵌入式 + 雲端", "work.h3": "逐站報站的系統。", "work.clientlab": "客戶：", "work.clientdesc": "英國巴士 & 長途客運營運商", "work.body1": "英國營運商須遵守《2023 年公共服務車輛（無障礙資訊）條例》：每輛巴士都必須報出並顯示下一站。Alpha AIR 正正做到這一點——由 GPS 觸發的下一站語音與畫面報站——同時把主導權交回司機，讓改道與取消由人來處理，而非跟演算法角力。", "work.d1": "GPS 下一站偵測，語音與車載顯示同步", "work.d2": "司機觸控主控台，改道時可即時人手覆寫", "work.d3": "由英國開放資料匯入路線（TransXChange / BODS）", "work.d4": "預載英國車站資料的鐵路接駁模式", "work.d5": "雲端後台，逐機管理整支車隊", "work.arch.edge.h": "在車上", "work.arch.edge.p": "Raspberry Pi · 離線優先 · Go + Python<br/>GPS → 下一站 → 音訊 + 乘客螢幕<br/>司機主控台，無需訊號", "work.arch.update.h": "安全更新", "work.arch.update.p": "加密 USB 更新包 · A/B 分區<br/>systemd watchdog 故障時自動回滾", "work.arch.cloud.h": "在雲端", "work.arch.cloud.p": "Go + PostgreSQL · 多租戶車隊後台<br/>路線、報站 & 即時地圖", "work.st1.b": "由邊緣到雲端", "work.st1.s": "一套系統，車上車廠共通", "work.st2.b": "離線優先", "work.st2.s": "車上零訊號照樣報站", "work.st3.b": "PSVAIR 2023", "work.st3.s": "為英國無障礙規例而建", "work.st4.b": "車隊規模", "work.st4.s": "每家營運商可佈署多台車輛", "gal.1": "<b>在巴士上。</b>車載乘客顯示屏，服務中實況——「下一站：The Mill」。", "gal.2": "<b>在駕駛室內。</b>司機主控台——路線的站點清單，一按即報站。", "gal.3": "<b>鐵路接駁。</b>同一台裝置行走 RAIL-VT 服務，駛入 Birmingham New Street。", "biz.eyebrow": "商業模式", "biz.title": "一個度身訂造的 B2B2C 平台。", "biz.lede": "Alpha AIR 並非現成貨。我們設計了一個訂造的多租戶平台，讓 IT9 以品牌產品賣給營運商，再由營運商服務乘客——價值沿著一條鏈傳遞，每一環各自隔離、各自掌控。", "biz.n1.role": "我們負責建構（B）", "biz.n1.p": "設計 & 開發整個平台——邊緣、雲端與交付。", "biz.n2.role": "我們的客戶（B）", "biz.n2.p": "以自家產品擁有並銷售 Alpha AIR，管理一支多租戶車隊。", "biz.n3.role": "他們的客戶（B）", "biz.n3.b": "巴士 & 長途客運營運商", "biz.n3.p": "在車輛上佈署裝置，以符合無障礙規例。", "biz.n4.role": "終端用戶（C）", "biz.n4.b": "乘客", "biz.n4.p": "每程旅途都聽到、看到下一站——這正是一切的意義所在。", "tech.eyebrow": "技術", "tech.title": "Alpha AIR 由什麼構成。", "tech.lede": "一套務實、刻意「乏味」的技術棧，專為車輛環境的可靠性而選：編譯型服務、真正的 Linux，以及預設網絡——有時連電源——都會斷掉的交付方式。", "tech.c1.h": "語言", "tech.c1.sub": "該編譯的地方編譯，順手的地方就寫腳本", "tech.c2.h": "邊緣 & 硬件", "tech.c2.sub": "隨巴士上路的那台電腦", "tech.c3.h": "網頁 & 應用", "tech.c3.sub": "司機主控台、乘客螢幕 & 車隊後台", "tech.c4.h": "雲端 & 資料", "tech.c4.sub": "多租戶車隊控制層", "tech.c5.h": "交付 & 運維", "tech.c5.sub": "向未必觸及得到的裝置安全更新", "tech.c6.h": "資料 & 內容", "tech.c6.sub": "路線與語音的來源", "prod.eyebrow": "我們自己的產品", "prod.title": "我們為客戶而建，也為自己而建。", "prod.badge": "即將推出", "prod.h.em": "流奶與蜜之地。", "prod.p": "一本為研讀聖經並書寫的人而設、懂得經文的筆記本。輸入一個經文出處，它便化作一節活的經文——然後你寫過的每一則筆記，都會自行連回它所觸及的段落。這正是我們帶給客戶的離線優先、本地優先的匠心，投注在一本我們一直希望存在的筆記本上。", "prod.cta1": "造訪 FWMH", "prod.cta2": "加入輪候名單", "proc.eyebrow": "我們如何工作", "proc.title": "由一場對談，到落地現場。", "proc.lede": "團隊小，代表由懂你問題的人到寫程式的人之間，只隔一條短短的線。以下就是由「我們有個構思」到「它正在真實硬件上運行」的路徑。", "proc.1.h": "探索", "proc.1.p": "在寫下第一行程式之前，我們先摸清你的領域、限制，以及「完成」真正的意思。", "proc.2.h": "架構", "proc.2.p": "我們先為失敗而設計：離線路徑、資料模型、安全，以及更新的方式。", "proc.3.h": "開發", "proc.3.p": "看得見的緊湊迭代，配上測試與 CI，過程中不會出現退步。", "proc.4.h": "現場 & 上線", "proc.4.p": "分階段推送，附健康檢查與回滾——上架，或佈署到真實裝置。", "proc.5.h": "支援", "proc.5.p": "我們會留下來做不起眼的部分：監測、修復，以及下一輪迭代。", "appr.eyebrow": "為何選 Byteraft", "appr.title": "匠心，是一組預設值。", "appr.lede": "「Byteraft」是 byte 加 craft。它較少見於我們口中，更多見於我們在別人開口之前所做的決定。", "appr.1.h": "預設離線優先", "appr.1.p": "我們假設網絡終會失效，因為在現場它確實如此。我們打造的系統在零訊號下照樣運作，訊號回來時又能乾淨俐落地同步。", "appr.2.h": "包辦整個技術棧", "appr.2.p": "裝置、應用與伺服器，由一個同時通曉三者的團隊打造。接縫更少、意外更少，也不會有「那是另一家供應商的問題」。", "appr.3.h": "安全地交付到現場", "appr.3.p": "真正的發佈配上真正的安全網——加密更新、分階段推送、健康檢查與自動回滾——讓一次失敗的佈署，永遠不會演變成糟糕的一天。", "appr.4.h": "你的資料 & 智慧財產屬於你", "appr.4.p": "不綁定、不扣押資料。我們建基於開放標準，交還我們所做的一切，並從一開始就為可攜性而設計。", "about.eyebrow": "關於 Byteraft", "about.title": "一間交付真實成品的小型工作室。", "about.p": "Byteraft Limited 是一間英國軟件公司。我們刻意維持小巧而資深——你遇到的人，就是動手打造的人。我們一次只接手幾個問題，給予它們應得的專注，無論那是行駛中巴士上的視聽系統，還是為研讀聖經的人而設的筆記本。", "about.wm1": "我們工作的最小單位", "about.wm2": "我們在其中工作的方式", "about.k1": "公司", "about.k2": "據點", "about.v2": "英國", "about.k3": "專注領域", "about.v3": "嵌入式 · 流動 · 雲端", "about.k4": "客戶專案", "about.k5": "我們的產品", "about.v5": "FWMH（即將推出）", "about.k6": "聯絡我們", "faq.eyebrow": "問題", "faq.title": "與我們合作。", "faq.q1": "你們會接手哪類專案？", "faq.a1": "那些必須在真實世界運作的系統：嵌入式與邊緣裝置、流動應用，以及背後的雲端平台。當一個專案跨越這些邊界——硬件對話應用、應用對話伺服器——而可靠性又真正重要時，我們最能發揮所長。", "faq.q2": "團隊有多大？", "faq.a2": "刻意維持小巧而資深。你直接與打造你產品的人合作，中間沒有一層客戶經理。我們一次只接手幾件事，好讓每件都得到真正的專注。", "faq.q3": "程式碼與資料歸我們所有嗎？", "faq.a3": "是的。我們建基於開放標準、交還原始碼，並為可攜性而設計。不綁定、不扣押資料——你的智慧財產屬於你。", "faq.q4": "你們能與我們現有的團隊或硬件合作嗎？", "faq.a4": "通常可以。我們既能端到端包辦整個產品，也能切入你需要深度的那一環——嵌入式 Linux、離線優先的流動層，或雲端平台。告訴我們缺口在哪裏。", "faq.q5": "你們的據點在哪裏？", "faq.a5": "Byteraft Limited 是一間英國公司，以遠端方式與客戶合作。最快的起步方式，是一封電郵，說明你想打造什麼。", "contact.eyebrow": "展開專案", "contact.title": "有一件必須在真實世界運作的事？", "contact.p": "無論是現場的硬件、用戶日夜依賴的應用，還是兩者背後的平台——告訴我們你想打造什麼。我們會坦白告訴你，我們是不是那個對的團隊。", "contact.cta2": "先看看我們的案例", "foot.about": "一間英國軟件工作室，打造可靠、離線優先的系統——由邊緣一路到應用商店。", "foot.studio": "工作室", "foot.work": "精選案例", "foot.wp": "案例 & 產品", "foot.wl": "FWMH 輪候名單", "foot.contact": "聯絡", "foot.reg": "於英國註冊。", "foot.tagline": "自家打造。離線優先，始終如一。"}, "zh-Hans": {"nav.services": "服务", "nav.work": "案例", "nav.product": "产品", "nav.process": "流程", "nav.about": "关于", "nav.cta": "启动项目", "hero.badge": "软件工作室 · 英国", "hero.h1a": "我们打造支撑", "hero.h1b": "真实 世界", "hero.h1c": "运转的软件。", "hero.lede": "Byteraft Limited 是一家精悍、资深的软件工作室。我们端到端地设计并交付可靠、离线优先的系统——从行驶公交车上的 Raspberry Pi 设备，到应用商店里的消费级应用，再到让整个车队保持同步的云端。", "hero.cta1": "查看案例", "hero.cta2": "启动项目", "hero.m1": "嵌入式&边缘", "hero.m2": "移动应用", "hero.m3": "云平台", "hero.m4": "默认离线优先", "stack.lab": "我们的技术栈", "svc.eyebrow": "我们能做什么", "svc.title": "一支团队，通吃全栈。", "svc.lede": "真正值得解决的问题，往往横跨多个边界——一台设备、一个应用，以及必须与两者达成一致的服务器。这三层我们全包，绝不让任何东西在交接中丢失。", "svc.s1.h": "嵌入式&边缘系统", "svc.s1.p": "真实世界里的真实硬件。我们打造离线优先的 Linux 设备——GPS、音频、传感器、屏幕——在断网时照常工作，并能在现场安全更新。", "svc.s2.h": "移动应用", "svc.s2.p": "一套代码库同时支撑 iOS 与 Android，体验如原生般顺滑。本地优先的数据、真正的离线支持、设备端加密存储，以及超越需求文档的产品直觉。", "svc.s3.h": "云&车队平台", "svc.s3.p": "把一切串起来的后端：多租户 API、管理后台、实时地图，以及面向数百台设备的安全灰度发布——从第一天起就内建按客户隔离。", "svc.s4.h": "端到端产品", "svc.s4.p": "从第一次需求沟通，到一款合规、可上路或上架的成品。我们负责全过程——设计、工程、发布，以及那些让产品经得起时间的枯燥环节。", "work.eyebrow": "精选案例 · 案例研究", "work.title": "Alpha AIR——一辆会自己开口的公交车。", "work.lede": "我们为 <strong>IT9 Ltd</strong> 设计并打造了 Alpha AIR 车载乘客信息与报站平台——一款端到端产品，在车上运行、经得起现场考验，并由云端统一管理。", "work.tag": "车载交通 · 嵌入式 + 云", "work.h3": "逐站报站的系统。", "work.clientlab": "客户：", "work.clientdesc": "英国公交&客运运营商", "work.body1": "英国运营商须遵守《2023 年公共服务车辆（无障碍信息）条例》：每辆公交车都必须播报并显示下一站。Alpha AIR 正是为此而生——由 GPS 触发的下一站语音与视觉报站——同时把控制权交还司机，让改道与停运由人来处理，而不是跟算法较劲。", "work.d1": "GPS 下一站检测，音频与车载显示同步呈现", "work.d2": "司机触控台，改道时可实时手动接管", "work.d3": "从英国开放数据（TransXChange / BODS）导入线路", "work.d4": "预装英国车站数据的铁路接驳模式", "work.d5": "云端门户，逐台管理整个车队", "work.arch.edge.h": "在车上", "work.arch.edge.p": "Raspberry Pi · 离线优先 · Go + Python<br/>GPS → 下一站 → 音频 + 乘客屏<br/>司机控制台，无需信号", "work.arch.update.h": "安全更新", "work.arch.update.p": "加密 USB 更新包 · A/B 双分区<br/>systemd 看门狗，故障时自动回滚", "work.arch.cloud.h": "在云端", "work.arch.cloud.p": "Go + PostgreSQL · 多租户车队门户<br/>线路、报站&实时地图", "work.st1.b": "边缘 → 云", "work.st1.s": "一套系统，贯通车上与车库", "work.st2.b": "离线优先", "work.st2.s": "车上零信号也能报站", "work.st3.b": "PSVAIR 2023", "work.st3.s": "为英国无障碍法规而生", "work.st4.b": "车队规模", "work.st4.s": "每家运营商可批量部署多辆车", "gal.1": "<b>在车上。</b>车载乘客显示屏运营实拍——“下一站：The Mill”。", "gal.2": "<b>在驾驶室。</b>司机控制台——线路站点列表与一键报站控制。", "gal.3": "<b>铁路接驳。</b>同一台设备运行开往伯明翰 New Street 的 RAIL-VT 接驳服务。", "biz.eyebrow": "商业模式", "biz.title": "一套定制的 B2B2C 平台。", "biz.lede": "Alpha AIR 并非现成产品。我们设计了一套定制的多租户平台，让 IT9 能把一款贴牌产品卖给运营商，运营商再服务于乘客——价值沿链条层层传递，每一环都彼此隔离、各自掌控。", "biz.n1.role": "我们负责打造（B）", "biz.n1.p": "设计&开发整个平台——边缘、云端与交付。", "biz.n2.role": "我们的客户（B）", "biz.n2.p": "将 Alpha AIR 作为自有产品拥有并销售，管理多租户车队。", "biz.n3.role": "他们的客户（B）", "biz.n3.b": "公交&客运运营商", "biz.n3.p": "在旗下车辆上部署这些设备，以满足无障碍法规要求。", "biz.n4.role": "终端用户（C）", "biz.n4.b": "乘客", "biz.n4.p": "每一程都能听到、看到下一站——这才是这一切的意义所在。", "tech.eyebrow": "技术方案", "tech.title": "Alpha AIR 由什么构建而成。", "tech.lede": "一套务实、刻意求稳的技术栈，专为车载可靠性而选：编译型服务、真正的 Linux，以及从一开始就假定网络——有时连电源——都会掉线的交付方式。", "tech.c1.h": "编程语言", "tech.c1.sub": "关键处用编译，顺手处用脚本", "tech.c2.h": "边缘&硬件", "tech.c2.sub": "随车运行的那台计算机", "tech.c3.h": "网页&应用", "tech.c3.sub": "司机控制台、乘客屏&车队门户", "tech.c4.h": "云&数据", "tech.c4.sub": "多租户车队管理平面", "tech.c5.h": "交付&运维", "tech.c5.sub": "向你未必够得着的设备安全推送更新", "tech.c6.h": "数据&内容", "tech.c6.sub": "线路与语音的来源", "prod.eyebrow": "我们自己的产品", "prod.title": "我们为客户打造，也为自己打造。", "prod.badge": "即将上线", "prod.h.em": "流奶与蜜之地。", "prod.p": "一款懂经文的笔记本，为研读圣经并勤于书写的人而生。输入一处引用，它便化为一节活的经文——而后你写过的每一条笔记，都会自动回溯到它所触及的那段经文。我们为客户倾注的离线优先、本地优先的匠心，如今都注入这本我们一直期盼存在的笔记本。", "prod.cta1": "访问 FWMH", "prod.cta2": "加入等候名单", "proc.eyebrow": "我们如何工作", "proc.title": "从一次对话到落地现场。", "proc.lede": "团队精悍，意味着理解你问题的人与写代码的人之间只隔一步之遥。这就是从“我们有个想法”到“它已在真实硬件上运行”的完整路径。", "proc.1.h": "需求探索", "proc.1.p": "动笔写第一行代码之前，我们先弄懂你的领域、约束，以及“完成”究竟意味着什么。", "proc.2.h": "架构设计", "proc.2.p": "我们先为失败而设计：离线路径、数据模型、安全性，以及更新方式。", "proc.3.h": "开发构建", "proc.3.p": "看得见的紧凑迭代，配以测试与 CI，确保过程中绝不回退。", "proc.4.h": "现场&发布", "proc.4.p": "带健康检查与回滚的分阶段发布——上架应用商店，或部署到真实设备。", "proc.5.h": "持续支持", "proc.5.p": "我们也守着那些不起眼的环节：监控、修复，以及下一轮迭代。", "appr.eyebrow": "为何选择 Byteraft", "appr.title": "匠心，是一套默认值。", "appr.lede": "“Byteraft”即 byte 加 craft。它更少体现在我们说了什么，而更多体现在无人过问时我们所做的每一个决定里。", "appr.1.h": "默认离线优先", "appr.1.p": "我们假定网络终将失效，因为在现场它确实如此。我们构建的系统在零信号下照常运行，并在网络恢复时干净利落地对账同步。", "appr.2.h": "掌控整个技术栈", "appr.2.p": "设备、应用与服务器，由同一支通晓三者的团队打造。更少接缝、更少意外，也绝无“那是另一家供应商的问题”。", "appr.3.h": "安全地交付到现场", "appr.3.p": "真正的发布配以真正的安全网——加密更新、分阶段灰度、健康检查与自动回滚——让一次糟糕的部署永远不会变成糟糕的一天。", "appr.4.h": "你的数据&知识产权归你所有", "appr.4.p": "不绑定、不扣押数据。我们基于开放标准构建，交付我们所做的一切，并从一开始就为可迁移性而设计。", "about.eyebrow": "关于 Byteraft", "about.title": "一家交付真材实料的小工作室。", "about.p": "Byteraft Limited 是一家英国软件公司。我们刻意保持精悍而资深——你见到的人，就是亲手构建产品的人。我们一次只承接少数几个问题，并给予它们应得的专注，无论那是行驶公交车上的视听系统，还是为研读圣经之人准备的一本笔记本。", "about.wm1": "我们工作的最小单元", "about.wm2": "我们在其中的工作方式", "about.k1": "公司", "about.k2": "所在地", "about.v2": "英国", "about.k3": "专注领域", "about.v3": "嵌入式 · 移动 · 云", "about.k4": "客户项目", "about.k5": "我们的产品", "about.v5": "FWMH（即将上线）", "about.k6": "联系我们", "faq.eyebrow": "常见问题", "faq.title": "与我们合作。", "faq.q1": "你们承接哪类项目？", "faq.a1": "那些必须在真实世界里运转的系统：嵌入式与边缘设备、移动应用，以及支撑它们的云平台。当一个项目横跨这些边界——硬件对话应用、应用对话服务器——且可靠性真正关键时，我们最能大展身手。", "faq.q2": "团队规模有多大？", "faq.a2": "刻意保持精悍而资深。你直接与构建产品的人协作，而非隔着一层客户经理。我们一次只做几件事，让每一件都得到真正的专注。", "faq.q3": "代码和数据归我们所有吗？", "faq.a3": "是的。我们基于开放标准构建，交付源代码，并为可迁移性而设计。不绑定、不扣押数据——你的知识产权归你所有。", "faq.q4": "你们能与我们现有的团队或硬件协作吗？", "faq.a4": "通常可以。我们既能端到端地负责整个产品，也能只切入你需要深度的那一部分——嵌入式 Linux、离线优先的移动层，或云平台。告诉我们缺口在哪儿。", "faq.q5": "你们在哪里？", "faq.a5": "Byteraft Limited 是一家英国公司，以远程方式与客户合作。最快的开始方式，是发一封邮件，描述你想构建什么。", "contact.eyebrow": "启动项目", "contact.title": "有什么东西非得在真实世界里跑通吗？", "contact.p": "无论是现场的硬件、用户天天离不开的应用，还是支撑两者的平台——告诉我们你想构建什么。我们会坦诚相告，我们是否是最合适的团队。", "contact.cta2": "先看看我们的案例", "foot.about": "一家英国软件工作室，打造可靠、离线优先的系统——从边缘到应用商店。", "foot.studio": "工作室", "foot.work": "精选案例", "foot.wp": "案例&产品", "foot.wl": "FWMH 等候名单", "foot.contact": "联系", "foot.reg": "于英国注册。", "foot.tagline": "自研自建。始终离线优先。"}};
+</script>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var I18N = window.I18N || { "zh-Hant": {}, "zh-Hans": {} };
+  var SUPPORTED = { "en": 1, "zh-Hant": 1, "zh-Hans": 1 };
+  var STORE_KEY = "byteraft-lang";
+  var EN = {};
+  function cap(sel, prop, ds) {
+    document.querySelectorAll(sel).forEach(function (el) {
+      var key = el.getAttribute(ds);
+      if (key && !(key in EN)) EN[key] = prop === "html" ? el.innerHTML : el.textContent;
+    });
+  }
+  cap("[data-i18n]", "html", "data-i18n");
+  cap("[data-i18n-html]", "html", "data-i18n-html");
+  EN["meta.title"] = document.title;
+  var metaDesc = document.querySelector('meta[name="description"]');
+  EN["meta.description"] = metaDesc ? metaDesc.getAttribute("content") : "";
+
+  function mapLang(l) {
+    l = (l || "").toLowerCase();
+    if (l.indexOf("zh") === 0) {
+      if (/hant|tw|hk|mo/.test(l)) return "zh-Hant";
+      if (/hans|cn|sg|my/.test(l)) return "zh-Hans";
+      return "zh-Hant";
+    }
+    return "en";
+  }
+  function detect() {
+    try { var q = new URLSearchParams(window.location.search).get("lang"); if (q && SUPPORTED[q]) return q; } catch (e) {}
+    try { var s = localStorage.getItem(STORE_KEY); if (s && SUPPORTED[s]) return s; } catch (e) {}
+    var langs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < langs.length; i++) { var m = mapLang(langs[i]); if (m !== "en") return m; if (langs[i] && langs[i].toLowerCase().indexOf("en") === 0) return "en"; }
+    return "en";
+  }
+  function t(lang, key) {
+    if (lang === "en") return EN[key];
+    var d = I18N[lang] || {};
+    return (key in d && d[key] != null && d[key] !== "") ? d[key] : EN[key];
+  }
+  function apply(lang) {
+    if (!SUPPORTED[lang]) lang = "en";
+    root.setAttribute("lang", lang === "en" ? "en" : lang);
+    document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = t(lang, el.getAttribute("data-i18n")); if (v != null) el.innerHTML = v; });
+    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { var v = t(lang, el.getAttribute("data-i18n-html")); if (v != null) el.innerHTML = v; });
+    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
+      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) { var kv = pair.split(":"); if (kv.length === 2) { var v = t(lang, kv[1].trim()); if (v != null) el.setAttribute(kv[0].trim(), v); } });
+    });
+    var title = t(lang, "meta.title"); if (title) document.title = title;
+    var desc = t(lang, "meta.description"); if (metaDesc && desc) metaDesc.setAttribute("content", desc);
+    document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
+    try { var url = new URL(window.location.href); if (lang === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang); window.history.replaceState(null, "", url.toString()); } catch (e) {}
+  }
+  apply(detect());
+  document.querySelectorAll(".lang-btn").forEach(function (b) {
+    b.addEventListener("click", function () { var lang = b.getAttribute("data-lang"); try { localStorage.setItem(STORE_KEY, lang); } catch (e) {} apply(lang); });
+  });
+
+  try { var saved = localStorage.getItem("byteraft-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
+  var toggle = document.getElementById("themeToggle");
+  if (toggle) toggle.addEventListener("click", function () {
+    var mqDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var cur = root.getAttribute("data-theme"); var eff = cur === "auto" ? (mqDark ? "dark" : "light") : cur;
+    var next = eff === "dark" ? "light" : "dark"; root.setAttribute("data-theme", next);
+    try { localStorage.setItem("byteraft-theme", next); } catch (e) {}
+  });
+
+  var nav = document.getElementById("nav");
+  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
+  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
+
+  var navToggle = document.getElementById("navToggle"), navLinks = document.getElementById("navLinks");
+  if (navToggle && navLinks) {
+    navToggle.addEventListener("click", function () { var open = navLinks.classList.toggle("open"); navToggle.setAttribute("aria-expanded", open ? "true" : "false"); });
+    navLinks.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); }); });
+  }
+
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = document.querySelectorAll(".reveal");
+  if (reduce || !("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); }
+  else { var io = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: 0.1, rootMargin: "0px 0px -8% 0px" }); items.forEach(function (el) { io.observe(el); }); }
+
+  var y = document.getElementById("year");
+  if (y) { var d = new Date(); if (!isNaN(d.getFullYear())) y.textContent = d.getFullYear(); }
+})();
+</script>
+</body>
+</html>
