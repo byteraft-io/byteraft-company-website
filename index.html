@@ -162,7 +162,7 @@ header.nav.scrolled { border-bottom-color: var(--border); }
 
 /* Stack strip */
 .stack { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 55%, transparent); }
-.stack-inner { display: flex; align-items: center; justify-content: center; gap: 14px 30px; flex-wrap: wrap; padding: 22px 0; }
+.stack-inner { display: flex; align-items: center; justify-content: center; gap: 14px 30px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
 .stack-inner .lab { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
 .stack-inner .t { font-weight: 640; color: var(--ink-2); font-size: 15px; font-family: var(--font-mono); }
 
@@ -295,13 +295,13 @@ header.nav.scrolled { border-bottom-color: var(--border); }
 
 /* Footer */
 footer { border-top: 1px solid var(--border); background: var(--surface-sunken); }
-.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding: 60px 0 40px; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding-top: 60px; padding-bottom: 40px; }
 .foot-about { max-width: 38ch; }
 .foot-about p { color: var(--ink-2); font-size: 14.5px; margin-top: 16px; }
 .foot-col h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 14px; font-weight: 700; }
 .foot-col a { display: block; color: var(--ink-2); font-size: 15px; padding: 6px 0; transition: color .2s; }
 .foot-col a:hover { color: var(--accent-text); }
-.foot-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding: 22px 0; border-top: 1px solid var(--border); color: var(--ink-3); font-size: 13.5px; }
+.foot-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-top: 22px; padding-bottom: 22px; border-top: 1px solid var(--border); color: var(--ink-3); font-size: 13.5px; }
 
 .reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
 .reveal.in { opacity: 1; transform: none; }
