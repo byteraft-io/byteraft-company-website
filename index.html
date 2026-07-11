@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title data-i18n="meta.title">Byteraft Limited — Software the real world runs on</title>
-<meta name="description" data-i18n="meta.description" content="Byteraft Limited is a UK software studio building dependable, offline-first systems — from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms. Makers of the Alpha AIR bus-announcement system for IT9, and of FWMH, a scripture-aware notebook." />
-<meta name="keywords" content="software studio, embedded systems, Raspberry Pi, Go, Golang, Python, React Native, mobile app development, IoT, fleet management, bus announcement system, offline-first, UK software company, Byteraft" />
+<meta name="description" data-i18n="meta.description" content="Byteraft Limited is a software studio building dependable, offline-first systems — from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms. Makers of the Alpha AIR bus-announcement system for IT9, and of FWMH, a scripture-aware notebook." />
+<meta name="keywords" content="software studio, embedded systems, Raspberry Pi, Go, Golang, Python, React Native, mobile app development, IoT, fleet management, bus announcement system, offline-first, Byteraft" />
 <meta name="author" content="Byteraft Limited" />
 <meta name="theme-color" content="#0e1116" />
 <meta name="robots" content="index, follow" />
@@ -20,7 +20,7 @@
 <meta property="og:type" content="website" />
 <meta property="og:url" content="https://www.byteraft.io/" />
 <meta property="og:title" content="Byteraft Limited — Software the real world runs on" />
-<meta property="og:description" content="A UK software studio building dependable, offline-first systems from the edge to the app store." />
+<meta property="og:description" content="A software studio building dependable, offline-first systems from the edge to the app store." />
 <meta property="og:site_name" content="Byteraft Limited" />
 <meta property="og:image" content="https://www.byteraft.io/assets/og.svg" />
 <meta property="og:locale" content="en" />
@@ -40,9 +40,8 @@
   "name": "Byteraft Limited",
   "url": "https://www.byteraft.io/",
   "logo": "https://www.byteraft.io/assets/og.svg",
-  "description": "A UK software studio building dependable, offline-first systems from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms.",
+  "description": "A software studio building dependable, offline-first systems from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms.",
   "email": "hello@byteraft.io",
-  "areaServed": "GB",
   "knowsAbout": ["Embedded systems", "Raspberry Pi", "Go", "Python", "React Native", "Fleet management", "Offline-first software"],
   "makesOffer": [
     { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Embedded & edge systems" } },
@@ -207,9 +206,15 @@ header.nav.scrolled { border-bottom-color: var(--border); }
 .casegallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
 .casegallery figure { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s; }
 .casegallery figure:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.casegallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; background: #0e1116; }
+.casegallery a.shot { display: block; position: relative; aspect-ratio: 4 / 3; background: var(--surface-sunken); }
+.casegallery img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
+.casegallery a.shot::after { content: "↗ it9.uk"; position: absolute; right: 10px; bottom: 10px; background: rgba(14,17,22,.82); color: #fff; font-size: 11.5px; font-weight: 650; padding: 5px 9px; border-radius: 999px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
+.casegallery a.shot:hover::after { opacity: 1; transform: none; }
 .casegallery figcaption { padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
 .casegallery figcaption b { color: var(--ink); font-weight: 650; }
+.gallery-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 620; font-size: 14.5px; color: var(--accent-text); }
+.gallery-cta svg { width: 15px; height: 15px; }
+.gallery-cta:hover { text-decoration: underline; }
 @media (max-width: 820px) { .casegallery { grid-template-columns: 1fr; } }
 
 /* B2B2C chain */
@@ -239,8 +244,8 @@ header.nav.scrolled { border-bottom-color: var(--border); }
 .product-card h3 em { font-style: italic; color: var(--accent-text); }
 .product-card p { color: var(--ink-2); font-size: 16px; margin-bottom: 20px; max-width: 46ch; }
 .fwmh-visual { display: grid; place-items: center; }
-.fwmh-glyph { width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 26px; background: radial-gradient(120% 120% at 30% 20%, #ffd08a, #ffb03c 55%, #e0902a); display: grid; place-items: center; box-shadow: var(--shadow-lg); }
-.fwmh-glyph svg { width: 46%; }
+.fwmh-glyph { width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 26px; background: #fff; display: grid; place-items: center; box-shadow: var(--shadow-lg); overflow: hidden; }
+.fwmh-glyph img { width: 100%; height: 100%; object-fit: cover; }
 
 /* Process */
 .process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 44px; }
@@ -379,7 +384,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
 <section class="hero">
   <div class="wrap hero-grid">
     <div class="hero-copy reveal">
-      <span class="pill-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l7 4v6c0 4.5-3 7.6-7 10-4-2.4-7-5.5-7-10V6z"/></svg> <span data-i18n="hero.badge">Software studio · United Kingdom</span></span>
+      <span class="pill-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l7 4v6c0 4.5-3 7.6-7 10-4-2.4-7-5.5-7-10V6z"/></svg> <span data-i18n="hero.badge">Software studio</span></span>
       <h1><span data-i18n="hero.h1a">We build the software the</span> <span class="accent" data-i18n="hero.h1b">real&nbsp;world</span> <span data-i18n="hero.h1c">runs on.</span></h1>
       <p class="lede" data-i18n="hero.lede">Byteraft Limited is a small, senior software studio. We design and ship dependable, offline-first systems end-to-end — from Raspberry-Pi devices on a moving bus, to consumer apps in the store, to the cloud that keeps a fleet in sync.</p>
       <div class="hero-cta">
@@ -446,7 +451,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
     <div class="reveal" style="max-width:64ch">
       <span class="eyebrow" data-i18n="work.eyebrow">Selected work · Case study</span>
       <h2 class="section-title" data-i18n="work.title">Alpha AIR — a bus that speaks for itself.</h2>
-      <p class="lede" data-i18n="work.lede">We designed and built the Alpha AIR on-board passenger-information and announcement platform for <strong>IT9 Ltd</strong> — an end-to-end product that runs on the vehicle, survives the field, and is managed from the cloud.</p>
+      <p class="lede" data-i18n="work.lede">We designed and built Alpha AIR, the on-board passenger-information and announcement platform, for <strong>IT9 Ltd</strong>. IT9 owns the system and was the first to put it to work on their own services — and now sells it on to other bus and coach operators.</p>
     </div>
 
     <div class="case reveal">
@@ -454,12 +459,12 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
         <div class="case-copy">
           <span class="case-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10M4 16h13M4 16v2a1 1 0 0 0 1 1h1M17 16h3v-4l-2-3h-1M6 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM16 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"/></svg> <span data-i18n="work.tag">On-board transit · Embedded + Cloud</span></span>
           <h3 data-i18n="work.h3">The system that announces every stop.</h3>
-          <p class="client"><span data-i18n="work.clientlab">Client:</span> <a href="https://it9.uk" target="_blank" rel="noopener">IT9&nbsp;Ltd — it9.uk</a> · <span data-i18n="work.clientdesc">UK bus &amp; coach operators</span></p>
+          <p class="client"><span data-i18n="work.clientlab">Client:</span> <a href="https://it9.uk" target="_blank" rel="noopener">IT9&nbsp;Ltd — it9.uk</a> · <span data-i18n="work.clientdesc">system owner, first user &amp; reseller</span></p>
           <p data-i18n="work.body1">UK operators face the Public Service Vehicles (Accessible Information) Regulations 2023: every bus must announce and display the next stop. Alpha AIR delivers exactly that — GPS-triggered audio and visual next-stop announcements — but keeps the driver in control, so diversions and cancellations are handled by a person, not fought with an algorithm.</p>
           <ul class="did">
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d1">GPS next-stop detection with synchronized audio and on-board display</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d2">A driver touch-console for live override during diversions</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d3">Route ingestion from UK open data (TransXChange&nbsp;/&nbsp;BODS)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d3">Routes pulled automatically from the UK’s official bus open-data feeds</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d4">A rail-replacement mode preloaded with GB station data</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d5">A cloud portal to manage a whole fleet, machine by machine</span></li>
           </ul>
@@ -483,28 +488,46 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
     <!-- In-service photo gallery -->
     <div class="reveal" style="margin-top:40px">
       <div class="casegallery">
-        <figure><img src="assets/alpha-air-onboard-bus.jpg" alt="The Alpha AIR passenger display mounted on a bus, showing the next stop &quot;The Mill&quot; on route 94." loading="lazy" width="1600" height="1200" /><figcaption data-i18n-html="gal.1"><b>On the bus.</b> The onboard passenger display, live in service — “Next stop: The Mill”.</figcaption></figure>
-        <figure><img src="assets/alpha-air-driver-console.jpg" alt="The Alpha AIR driver touch-console showing a route stop list and announcement control buttons." loading="lazy" width="1536" height="1024" /><figcaption data-i18n-html="gal.2"><b>In the cab.</b> The driver console — the route’s stop list and one-tap announcement controls.</figcaption></figure>
-        <figure><img src="assets/alpha-air-rail-replacement.jpg" alt="The Alpha AIR display running in rail-replacement mode, showing Birmingham New Street and a RAIL-VT badge." loading="lazy" width="1600" height="1200" /><figcaption data-i18n-html="gal.3"><b>Rail replacement.</b> The same unit running RAIL-VT services into Birmingham New Street.</figcaption></figure>
+        <figure>
+          <a class="shot" href="https://it9.uk" target="_blank" rel="noopener" aria-label="See Alpha AIR live at it9.uk">
+            <img src="assets/alpha-air-coach-interior.jpg" alt="Inside an Alpha AIR-equipped coach: rows of passenger seats and the next-stop screen reading Next stop Coventry." loading="lazy" width="1600" height="1200" />
+          </a>
+          <figcaption data-i18n-html="gal.1"><b>On the vehicle.</b> The passenger screen, live in service — always a step ahead of the next stop.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="https://it9.uk" target="_blank" rel="noopener" aria-label="See Alpha AIR live at it9.uk">
+            <img src="assets/alpha-air-driver-console.jpg" alt="The Alpha AIR driver touch-console showing a route stop list and announcement control buttons." loading="lazy" width="1536" height="1024" />
+          </a>
+          <figcaption data-i18n-html="gal.2"><b>In the cab.</b> The driver console — the route’s stop list and one-tap announcement controls.</figcaption>
+        </figure>
+        <figure>
+          <a class="shot" href="https://it9.uk" target="_blank" rel="noopener" aria-label="See Alpha AIR live at it9.uk">
+            <img src="assets/alpha-air-onboard-branded.jpg" alt="The Alpha AIR screen branded for IT9, running rail-replacement mode into Birmingham New Street with a RAIL-VT badge." loading="lazy" width="1080" height="840" />
+          </a>
+          <figcaption data-i18n-html="gal.3"><b>Ready for anything.</b> The same system, branded for IT9’s AlphaAIR, running rail-replacement coach services into Birmingham New Street.</figcaption>
+        </figure>
       </div>
+      <a class="gallery-cta" href="https://it9.uk" target="_blank" rel="noopener" data-i18n="work.gallerycta">See Alpha AIR live at it9.uk
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
+      </a>
     </div>
 
     <!-- Business model -->
     <div class="reveal" style="margin-top:64px;max-width:60ch">
       <span class="eyebrow" data-i18n="biz.eyebrow">The business model</span>
       <h2 class="section-title" style="font-size:clamp(24px,3.4vw,34px)" data-i18n="biz.title">A bespoke B2B2C platform.</h2>
-      <p class="lede" data-i18n="biz.lede">Alpha AIR isn’t off-the-shelf. We designed a custom, multi-tenant platform that lets IT9 sell a branded product to operators, who serve it to passengers — value passed along a chain, with each link isolated and in control.</p>
+      <p class="lede" data-i18n="biz.lede">Alpha AIR isn’t off-the-shelf. We built IT9 a platform they use themselves first, then sell on as their own branded product — value passed along a chain, from IT9 to the operators who run it, to the passengers who benefit, with each link isolated and in control.</p>
     </div>
     <div class="b2b2c reveal">
       <div class="b2node"><span class="role" data-i18n="biz.n1.role">We build (B)</span><b>Byteraft</b><p data-i18n="biz.n1.p">Designs &amp; engineers the whole platform — edge, cloud, and delivery.</p></div>
-      <div class="b2node"><span class="role" data-i18n="biz.n2.role">Our client (B)</span><b>IT9 Ltd</b><p data-i18n="biz.n2.p">Owns and sells Alpha AIR as their product, managing a multi-tenant fleet.</p></div>
+      <div class="b2node"><span class="role" data-i18n="biz.n2.role">Owner &amp; first user (B)</span><b>IT9 Ltd</b><p data-i18n="biz.n2.p">Runs Alpha AIR on its own services first, then sells it on to other operators as their own product.</p></div>
       <div class="b2node"><span class="role" data-i18n="biz.n3.role">Their customers (B)</span><b data-i18n="biz.n3.b">Bus &amp; coach operators</b><p data-i18n="biz.n3.p">Deploy the units on their vehicles to meet accessibility rules.</p></div>
       <div class="b2node"><span class="role" data-i18n="biz.n4.role">End users (C)</span><b data-i18n="biz.n4.b">Passengers</b><p data-i18n="biz.n4.p">Hear and see the next stop on every journey — that’s the point of it all.</p></div>
     </div>
 
     <!-- Tech stack -->
     <div class="reveal" style="margin-top:64px;max-width:60ch">
-      <span class="eyebrow" data-i18n="tech.eyebrow">The technology</span>
+      <span class="eyebrow" data-i18n="tech.eyebrow">The technology · for the curious</span>
       <h2 class="section-title" style="font-size:clamp(24px,3.4vw,34px)" data-i18n="tech.title">What Alpha AIR is built from.</h2>
       <p class="lede" data-i18n="tech.lede">A pragmatic, boring-on-purpose stack chosen for reliability in a vehicle: compiled services, real Linux, and delivery that assumes the network — and sometimes the power — will drop.</p>
     </div>
@@ -561,7 +584,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
           <a href="https://fwmh.byteraft.io/#waitlist" class="btn btn-ghost" data-i18n="prod.cta2">Join the waitlist</a>
         </div>
       </div>
-      <div class="fwmh-visual"><div class="fwmh-glyph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3C8.6 7.6 6.5 10.8 6.5 14a5.5 5.5 0 0 0 11 0C17.5 10.8 15.4 7.6 12 3z" fill="#3d2600"/><circle cx="12" cy="14.5" r="2.2" fill="#fff2d9"/></svg></div></div>
+      <div class="fwmh-visual"><div class="fwmh-glyph" aria-hidden="true"><img src="assets/fwmh-app-icon.png" alt="" width="512" height="512" loading="lazy" /></div></div>
     </div>
   </div>
 </section>
@@ -590,7 +613,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
     <div class="reveal" style="max-width:60ch">
       <span class="eyebrow" data-i18n="appr.eyebrow">Why Byteraft</span>
       <h2 class="section-title" data-i18n="appr.title">Craft is a set of defaults.</h2>
-      <p class="lede" data-i18n="appr.lede">“Byteraft” is byte plus craft. It shows up less in what we say and more in the decisions we make before anyone asks.</p>
+      <p class="lede" data-i18n="appr.lede">“Byteraft” is byte plus raft — software built from many small, dependable parts that hold together and get you safely across, even if one gives way. It shows up less in what we say and more in the decisions we make before anyone asks.</p>
     </div>
     <div class="appr-grid">
       <div class="appr reveal"><span class="n">01</span><div><h4 data-i18n="appr.1.h">Offline-first by default</h4><p data-i18n="appr.1.p">We assume the network will fail, because in the field it does. Systems we build keep working with no signal and reconcile cleanly when it returns.</p></div></div>
@@ -607,12 +630,12 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
     <div class="reveal">
       <span class="eyebrow" data-i18n="about.eyebrow">About Byteraft</span>
       <h2 class="section-title" data-i18n="about.title">A small studio that ships real things.</h2>
-      <p class="lede" style="margin-bottom:16px" data-i18n="about.p">Byteraft Limited is a United Kingdom software company. We’re deliberately small and senior — the people you meet are the people who build it. We take on a few problems at a time and give them the attention they deserve, whether that’s an audio-visual system on a moving bus or a notebook for people who study Scripture.</p>
-      <div class="wordmark-explain"><b>byte</b> · <span data-i18n="about.wm1">the smallest unit we work in</span> &nbsp;+&nbsp; <b>craft</b> · <span data-i18n="about.wm2">the way we work in it</span> &nbsp;=&nbsp; <b>Byteraft</b></div>
+      <p class="lede" style="margin-bottom:16px" data-i18n="about.p">We’re deliberately small and senior — the people you meet are the people who build it. We take on a few problems at a time and give them the attention they deserve, whether that’s an audio-visual system on a moving bus or a notebook for people who study Scripture.</p>
+      <div class="wordmark-explain"><b>byte</b> · <span data-i18n="about.wm1">the smallest unit we work in</span> &nbsp;+&nbsp; <b>raft</b> · <span data-i18n="about.wm2">what holds many small parts together and gets everyone safely across</span> &nbsp;=&nbsp; <b>Byteraft</b></div>
     </div>
     <div class="about-card reveal">
       <div class="kv"><span class="k" data-i18n="about.k1">Company</span><span class="v">Byteraft Limited</span></div>
-      <div class="kv"><span class="k" data-i18n="about.k2">Based in</span><span class="v" data-i18n="about.v2">United Kingdom</span></div>
+      <div class="kv"><span class="k" data-i18n="about.k2">Based in</span><span class="v" data-i18n="about.v2">Hong Kong</span></div>
       <div class="kv"><span class="k" data-i18n="about.k3">Focus</span><span class="v" data-i18n="about.v3">Embedded · Mobile · Cloud</span></div>
       <div class="kv"><span class="k" data-i18n="about.k4">Client work</span><span class="v"><a href="https://it9.uk" target="_blank" rel="noopener">Alpha AIR · IT9</a></span></div>
       <div class="kv"><span class="k" data-i18n="about.k5">Our product</span><span class="v"><a href="https://fwmh.byteraft.io/" data-i18n="about.v5">FWMH (coming soon)</a></span></div>
@@ -633,7 +656,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
       <details><summary><span data-i18n="faq.q2">How big is the team?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a2">Deliberately small and senior. You work directly with the people building your product, not a layer of account managers. We take on a few things at a time so each gets real attention.</div></details>
       <details><summary><span data-i18n="faq.q3">Do we own the code and data?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a3">Yes. We build on open standards, hand over the source, and design for portability. No lock-in, no hostage data — your IP is yours.</div></details>
       <details><summary><span data-i18n="faq.q4">Can you work with our existing team or hardware?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a4">Often, yes. We can own a whole product end-to-end or slot in on the part where you need depth — embedded Linux, an offline-first mobile layer, or the cloud platform. Tell us where the gap is.</div></details>
-      <details><summary><span data-i18n="faq.q5">Where are you based?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a5">Byteraft Limited is a United Kingdom company and works with clients remotely. The fastest way to start is an email describing what you’re trying to build.</div></details>
+      <details><summary><span data-i18n="faq.q5">Where are you based?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a5">We work with clients remotely, wherever they’re building. The fastest way to start is an email describing what you’re trying to build.</div></details>
     </div>
   </div>
 </section>
@@ -661,7 +684,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
   <div class="wrap foot-grid">
     <div class="foot-about">
       <a href="#top" class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-3.5 4L7 16M17 8l3.5 4L17 16M14 5l-4 14"/></svg></span><span class="word"><b>Byteraft</b><small>Limited</small></span></a>
-      <p data-i18n="foot.about">A UK software studio building dependable, offline-first systems — from the edge to the app store.</p>
+      <p data-i18n="foot.about">A software studio building dependable, offline-first systems — from the edge to the app store.</p>
     </div>
     <div class="foot-col"><h5 data-i18n="foot.studio">Studio</h5>
       <a href="#services" data-i18n="nav.services">Services</a>
@@ -681,7 +704,7 @@ footer { border-top: 1px solid var(--border); background: var(--surface-sunken);
   </div>
   <div class="wrap foot-bottom">
     <!-- TODO: add Byteraft Limited company registration number when available -->
-    <span>© <span id="year">2026</span> Byteraft Limited. <span data-i18n="foot.reg">Registered in the United Kingdom.</span></span>
+    <span>© <span id="year">2026</span> Byteraft Limited.</span>
     <span data-i18n="foot.tagline">Built in-house. Offline-first, always.</span>
   </div>
 </footer>
