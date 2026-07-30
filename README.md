@@ -1,7 +1,8 @@
 # Byteraft Limited — company website
 
-The marketing site for **Byteraft Limited**, a UK software studio. Single self-contained
-`index.html` (no build step, no dependencies, no external requests) designed for **GitHub Pages**.
+The marketing site for **Byteraft Limited**, a software studio based in Hong Kong. Single
+self-contained `index.html` (no build step, no dependencies, no external requests) designed
+for **GitHub Pages**, plus a static `privacy.html`.
 
 **Live domain:** https://www.byteraft.io
 
