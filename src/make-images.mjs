@@ -20,6 +20,7 @@ const fontFace = (name, file) => `@font-face{font-family:"${name}";src:url("${pa
 const share = {
   'og-zh-hant.png': { lang: 'zh-Hant', cjk: 'display-hant.woff2', h: '公司沒有 IT 部？<br>由我們做你的 IT 團隊。', p: '網頁設計 · App 及系統開發 · AI 方案及培訓 · IT 支援' },
   'og-zh-hans.png': { lang: 'zh-Hans', cjk: 'display-hans.woff2', h: '公司没有 IT 部？<br>由我们做你的 IT 团队。', p: '网页设计 · App 及系统开发 · AI 方案及培训 · IT 支持' },
+  'og-zh-tw.png': { lang: 'zh-Hant-TW', cjk: 'display-tw.woff2', pfont: '"Noto Sans CJK TC"', h: '公司沒有 IT 部？<br>由我們做你的 IT 團隊。', p: '網頁設計 · APP 與系統開發 · AI 導入與課程 · IT 維護' },
   'og-en.png': { lang: 'en', cjk: 'display-hant.woff2', h: 'No IT department?<br>We can be your IT team.', p: 'Web design · Apps and systems · AI solutions and training · IT support' },
 };
 
@@ -43,7 +44,7 @@ try {
       .brand{display:flex;align-items:center;gap:16px;font-size:34px;font-weight:800}
       .m{width:68px;height:68px;border-radius:18px;background:#164e45;display:grid;place-items:center}
       h1{font-size:76px;line-height:1.18;margin-top:70px;font-weight:700}
-      p{margin-top:30px;font-size:30px;color:#b7d0c5;font-family:D,"Noto Sans CJK HK","Noto Sans CJK SC",sans-serif;font-weight:400}
+      p{margin-top:30px;font-size:30px;color:#b7d0c5;font-family:D,${s.pfont || '"Noto Sans CJK HK"'},"Noto Sans CJK SC",sans-serif;font-weight:400}
       .url{position:absolute;right:80px;top:84px;font-size:24px;color:#ffb03c;font-weight:700}`));
     await p.screenshot({ path: join(ROOT, 'assets', file) });
   }
