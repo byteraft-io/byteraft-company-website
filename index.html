@@ -1,873 +1,202 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="auto">
+<html lang="zh-Hant-HK">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title data-i18n="meta.title">Byteraft Limited — Software the real world runs on</title>
-<meta name="description" data-i18n="meta.description" content="Byteraft Limited is a software studio building dependable, offline-first systems — from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms. Makers of the Alpha AIR bus-announcement system for IT9, and of FWMH, a scripture-aware notebook." />
-<meta name="keywords" content="software studio, embedded systems, Raspberry Pi, Go, Golang, Python, React Native, mobile app development, IoT, fleet management, bus announcement system, offline-first, Byteraft" />
-<meta name="author" content="Byteraft Limited" />
-<meta name="theme-color" content="#0e1116" />
-<meta name="robots" content="index, follow" />
-<meta name="color-scheme" content="light dark" />
-
-<link rel="canonical" href="https://www.byteraft.io/" />
-<link rel="alternate" hreflang="en" href="https://www.byteraft.io/" />
-<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/?lang=zh-Hant" />
-<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/?lang=zh-Hans" />
-<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/" />
-
-<meta property="og:type" content="website" />
-<meta property="og:url" content="https://www.byteraft.io/" />
-<meta property="og:title" content="Byteraft Limited — Software the real world runs on" />
-<meta property="og:description" content="A software studio building dependable, offline-first systems from the edge to the app store." />
-<meta property="og:site_name" content="Byteraft Limited" />
-<meta property="og:image" content="https://www.byteraft.io/assets/og.svg" />
-<meta property="og:locale" content="en" />
-<meta property="og:locale:alternate" content="zh_Hant" />
-<meta property="og:locale:alternate" content="zh_Hans" />
-<meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:title" content="Byteraft Limited — Software the real world runs on" />
-<meta name="twitter:description" content="Dependable, offline-first software from Raspberry-Pi edge devices to mobile apps and cloud platforms." />
-<meta name="twitter:image" content="https://www.byteraft.io/assets/og.svg" />
-
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230e1116'/%3E%3Cpath d='M9 11l-3.5 5L9 21M23 11l3.5 5L23 21M18.5 8l-5 16' stroke='%23ffb03c' stroke-width='2.2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "Byteraft Limited",
-  "url": "https://www.byteraft.io/",
-  "logo": "https://www.byteraft.io/assets/og.svg",
-  "description": "A software studio building dependable, offline-first systems from Raspberry-Pi edge devices to mobile apps and cloud fleet platforms.",
-  "email": "hello@byteraft.io",
-  "knowsAbout": ["Embedded systems", "Raspberry Pi", "Go", "Python", "React Native", "Fleet management", "Offline-first software"],
-  "makesOffer": [
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Embedded & edge systems" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Mobile app development" } },
-    { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Cloud & fleet platforms" } }
-  ],
-  "contactPoint": { "@type": "ContactPoint", "email": "hello@byteraft.io", "contactType": "sales" }
-}
-</script>
-
-<style>
-/* ============================================================
-   BYTERAFT LIMITED — software studio
-   Self-contained. No external requests. Light/dark aware.
-   Identity: cool slate/ink + the shared amber accent (#ffb03c),
-   a deliberate family resemblance to the FWMH product brand.
-   ============================================================ */
-:root {
-  --amber: #ffb03c; --amber-deep: #b45309; --on-amber: #241500;
-  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, Cambria, 'Times New Roman', serif;
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'PingFang TC', 'Microsoft JhengHei', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: ui-monospace, 'SF Mono', 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono', monospace;
-  --maxw: 1140px; --radius: 16px; --ease: cubic-bezier(.22, 1, .36, 1);
-  --bg: #f6f7f9; --bg-deep: #eceef2; --surface: #ffffff; --surface-alt: #f1f3f7; --surface-sunken: #eef0f4;
-  --ink: #131720; --ink-2: #47505f; --ink-3: #78818f; --accent-text: #a35a00;
-  --border: #e4e7ec; --border-strong: #cfd4dc; --code-bg: #0e1116; --code-ink: #d6dae2;
-  --shadow-sm: 0 1px 2px rgba(16,22,30,.06), 0 2px 8px rgba(16,22,30,.05);
-  --shadow-md: 0 4px 14px rgba(16,22,30,.08), 0 16px 40px rgba(16,22,30,.08);
-  --shadow-lg: 0 10px 30px rgba(16,22,30,.10), 0 30px 70px rgba(16,22,30,.14);
-}
-:root[data-theme="dark"] {
-  --bg: #0e1116; --bg-deep: #0a0d11; --surface: #161b22; --surface-alt: #1c222b; --surface-sunken: #10151b;
-  --ink: #eef1f5; --ink-2: #aab3c0; --ink-3: #6e7784; --accent-text: #ffc879;
-  --border: #232a33; --border-strong: #323b46; --code-bg: #0a0d11; --code-ink: #cfd6df;
-  --shadow-sm: 0 1px 2px rgba(0,0,0,.5); --shadow-md: 0 6px 22px rgba(0,0,0,.5); --shadow-lg: 0 20px 60px rgba(0,0,0,.6);
-}
-@media (prefers-color-scheme: dark) {
-  :root[data-theme="auto"] {
-    --bg: #0e1116; --bg-deep: #0a0d11; --surface: #161b22; --surface-alt: #1c222b; --surface-sunken: #10151b;
-    --ink: #eef1f5; --ink-2: #aab3c0; --ink-3: #6e7784; --accent-text: #ffc879;
-    --border: #232a33; --border-strong: #323b46; --code-bg: #0a0d11; --code-ink: #cfd6df;
-    --shadow-sm: 0 1px 2px rgba(0,0,0,.5); --shadow-md: 0 6px 22px rgba(0,0,0,.5); --shadow-lg: 0 20px 60px rgba(0,0,0,.6);
-  }
-}
-* { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-body { font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.6; font-size: 17px; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; transition: background .4s var(--ease), color .4s var(--ease); }
-body::before { content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none; background: radial-gradient(1000px 560px at 82% -6%, rgba(255,176,60,.16), transparent 58%), radial-gradient(760px 520px at 6% 4%, rgba(255,176,60,.06), transparent 55%); }
-img, svg { max-width: 100%; display: block; }
-a { color: inherit; text-decoration: none; }
-::selection { background: rgba(255,176,60,.32); color: var(--ink); }
-
-.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-.section-pad { padding: clamp(64px, 9vw, 128px) 0; }
-section { position: relative; }
-.eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; font-weight: 650; letter-spacing: .14em; text-transform: uppercase; color: var(--accent-text); }
-.eyebrow::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--amber); }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 600; line-height: 1.08; letter-spacing: -.012em; color: var(--ink); }
-h2.section-title { font-size: clamp(30px, 4.4vw, 46px); margin: 18px 0 16px; }
-.lede { font-size: clamp(17px, 2.1vw, 20px); color: var(--ink-2); max-width: 62ch; }
-
-.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-family: var(--font-sans); font-weight: 620; font-size: 15.5px; padding: 13px 22px; border-radius: 12px; border: 1px solid transparent; cursor: pointer; transition: transform .25s var(--ease), box-shadow .25s var(--ease), background .25s, color .25s, border-color .25s; white-space: nowrap; }
-.btn-primary { background: var(--amber); color: var(--on-amber); box-shadow: 0 2px 0 rgba(180,83,9,.35), var(--shadow-md); }
-.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 4px 0 rgba(180,83,9,.35), var(--shadow-lg); }
-.btn-ghost { background: transparent; color: var(--ink); border-color: var(--border-strong); }
-.btn-ghost:hover { border-color: var(--amber); color: var(--accent-text); transform: translateY(-2px); }
-.btn svg { width: 17px; height: 17px; }
-
-header.nav { position: sticky; top: 0; z-index: 100; backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid transparent; transition: border-color .3s, background .3s; }
-header.nav.scrolled { border-bottom-color: var(--border); }
-.nav-inner { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 12px; }
-.brand { display: inline-flex; align-items: center; gap: 11px; font-weight: 700; flex: none; }
-.brand .mark { width: 34px; height: 34px; border-radius: 9px; flex: none; background: var(--code-bg); display: grid; place-items: center; box-shadow: var(--shadow-sm); border: 1px solid var(--border); }
-.brand .mark svg { width: 21px; height: 21px; }
-.brand .word { display: flex; flex-direction: column; line-height: 1; }
-.brand .word b { font-size: 17px; letter-spacing: .01em; color: var(--ink); font-weight: 720; }
-.brand .word small { font-size: 11px; color: var(--ink-3); letter-spacing: .12em; text-transform: uppercase; margin-top: 3px; }
-.nav-links { display: flex; align-items: center; gap: 2px; }
-.nav-links a.navlink { padding: 8px 13px; border-radius: 8px; font-size: 15px; font-weight: 550; color: var(--ink-2); transition: color .2s, background .2s; }
-.nav-links a.navlink:hover { color: var(--ink); background: var(--surface-alt); }
-.nav-actions { display: flex; align-items: center; gap: 8px; }
-.icon-btn { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: transparent; border: 1px solid var(--border); color: var(--ink-2); cursor: pointer; transition: color .2s, border-color .2s, background .2s; flex: none; }
-.icon-btn:hover { color: var(--accent-text); border-color: var(--border-strong); background: var(--surface-alt); }
-.icon-btn svg { width: 19px; height: 19px; }
-.theme-toggle .moon { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .moon { display: block; }
-@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .theme-toggle .sun { display: none; } :root[data-theme="auto"] .theme-toggle .moon { display: block; } }
-.lang { display: inline-flex; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 999px; padding: 3px; gap: 2px; }
-.lang-btn { border: 0; background: transparent; color: var(--ink-2); font-family: var(--font-sans); font-weight: 620; font-size: 13px; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background .2s, color .2s; line-height: 1; }
-.lang-btn:hover { color: var(--ink); }
-.lang-btn.active { background: var(--amber); color: var(--on-amber); }
-.nav-links .lang { display: none; }
-.nav-toggle { display: none; }
-
-/* Hero */
-.hero { padding-top: clamp(48px, 7vw, 92px); padding-bottom: clamp(48px, 8vw, 88px); }
-.hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; gap: clamp(32px, 5vw, 68px); align-items: center; }
-.hero h1 { font-size: clamp(40px, 6.2vw, 74px); margin: 20px 0; }
-.hero h1 { font-size: clamp(40px, 5vw, 62px); }
-.hero h1 .accent { color: var(--accent-text); font-style: italic; }
-.hero .lede { font-size: clamp(18px, 2.3vw, 21px); }
-.hero-cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 30px; }
-.hero-meta { display: flex; flex-wrap: wrap; gap: 18px 26px; margin-top: 30px; color: var(--ink-2); font-size: 14.5px; }
-.hero-meta span { display: inline-flex; align-items: center; gap: 8px; }
-.hero-meta svg { width: 16px; height: 16px; color: var(--accent-text); flex: none; }
-.system-map { position: relative; padding: 28px; border: 1px solid var(--border); border-radius: 22px; background: var(--surface); box-shadow: var(--shadow-lg); overflow: hidden; }
-.system-map::before { content: ""; position: absolute; width: 220px; height: 220px; right: -90px; top: -110px; border-radius: 50%; background: rgba(255,176,60,.12); }
-.system-map-head { display: flex; align-items: center; justify-content: space-between; color: var(--ink-3); font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 20px; }
-.system-map-head i { width: 8px; height: 8px; border-radius: 50%; background: #42b883; box-shadow: 0 0 0 5px rgba(66,184,131,.12); }
-.system-node { position: relative; display: flex; align-items: center; gap: 14px; padding: 17px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-alt); }
-.system-node .node-icon { width: 40px; height: 40px; display: grid; place-items: center; flex: none; border-radius: 11px; background: var(--surface); border: 1px solid var(--border); color: var(--accent-text); }
-.system-node svg { width: 20px; height: 20px; }
-.system-node b { display: block; font-size: 15px; color: var(--ink); }
-.system-node small { color: var(--ink-3); font-size: 12px; }
-.system-node .ok { margin-left: auto; color: #22845b; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: rgba(66,184,131,.12); }
-.system-line { width: 2px; height: 18px; background: var(--border-strong); margin: 0 0 0 36px; }
-.system-caption { margin-top: 18px; color: var(--ink-2); font-size: 13px; }
-:root[data-theme="dark"] .system-node .ok { color: #79d7aa; }
-.plain-section { padding: clamp(64px, 8vw, 104px) 0; background: var(--surface); border-block: 1px solid var(--border); }
-.stack { display: none; }
-.plain-head { max-width: 760px; margin-bottom: 38px; }
-.plain-head h2 { font-size: clamp(32px, 4.6vw, 50px); margin: 16px 0; }
-.plain-head p { color: var(--ink-2); font-size: clamp(17px, 2vw, 20px); }
-.plain-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-.plain-card { position: relative; padding: 28px; border: 1px solid var(--border); border-radius: 18px; background: var(--bg); transition: transform .25s var(--ease), border-color .25s, box-shadow .25s; }
-.plain-card:hover { transform: translateY(-4px); border-color: var(--border-strong); box-shadow: var(--shadow-md); }
-.plain-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 13px; color: var(--accent-text); background: rgba(255,176,60,.13); margin-bottom: 22px; }
-.plain-icon svg { width: 23px; height: 23px; }
-.plain-card .example-label { display: block; margin-bottom: 7px; color: var(--accent-text); font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; }
-.plain-card h3 { font-family: var(--font-sans); font-size: 20px; margin-bottom: 9px; }
-.plain-card p { color: var(--ink-2); font-size: 15px; }
-.plain-flow { display: flex; align-items: stretch; margin-top: 28px; border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--bg); }
-.plain-flow div { flex: 1; padding: 18px 20px; }
-.plain-flow div + div { border-left: 1px solid var(--border); }
-.plain-flow b { display: block; color: var(--ink); font-size: 14px; margin-bottom: 3px; }
-.plain-flow span { color: var(--ink-3); font-size: 12px; }
-.plain-flow .arrow { flex: none; width: 44px; display: grid; place-items: center; padding: 0; color: var(--accent-text); font-size: 20px; border-left: 1px solid var(--border); }
-@media (max-width: 760px) {
-  .hero h1 { font-size: 36px; line-height: 1.12; }
-  .plain-grid { grid-template-columns: 1fr; }
-  .plain-flow { display: grid; }
-  .plain-flow div + div, .plain-flow .arrow { border-left: 0; border-top: 1px solid var(--border); }
-  .plain-flow .arrow { width: auto; height: 34px; transform: rotate(90deg); }
-}
-.pill-badge { display: inline-flex; align-items: center; gap: 9px; background: var(--surface-alt); border: 1px solid var(--border-strong); color: var(--accent-text); font-weight: 600; font-size: 13px; letter-spacing: .04em; padding: 7px 14px; border-radius: 999px; }
-.pill-badge svg { width: 14px; height: 14px; }
-.term { background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: 16px; box-shadow: var(--shadow-lg); overflow: hidden; font-family: var(--font-mono); }
-.term-bar { display: flex; align-items: center; gap: 8px; padding: 13px 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
-.term-bar i { width: 11px; height: 11px; border-radius: 50%; display: block; }
-.term-bar i:nth-child(1){ background:#ff5f57; } .term-bar i:nth-child(2){ background:#febc2e; } .term-bar i:nth-child(3){ background:#28c840; }
-.term-bar span { margin-left: 8px; color: #8b96a5; font-size: 12.5px; }
-.term-body { padding: 20px 20px 24px; font-size: 13.5px; line-height: 1.85; color: var(--code-ink); }
-.term-body .c { color: #6e7a8a; } .term-body .p { color: var(--amber); } .term-body .g { color: #56d364; } .term-body .k { color: #79c0ff; } .term-body .s { color: #e3b341; }
-.term-body .row { white-space: pre-wrap; word-break: break-word; }
-.term-body .bar { display:inline-block; height:7px; border-radius:4px; background: var(--amber); vertical-align: middle; }
-
-/* Stack strip */
-.stack { border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); background: color-mix(in srgb, var(--surface) 55%, transparent); }
-.stack-inner { display: flex; align-items: center; justify-content: center; gap: 14px 30px; flex-wrap: wrap; padding-top: 22px; padding-bottom: 22px; }
-.stack-inner .lab { font-size: 12px; font-weight: 650; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
-.stack-inner .t { font-weight: 640; color: var(--ink-2); font-size: 15px; font-family: var(--font-mono); }
-
-/* Services */
-.svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 48px; }
-.svc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; transition: transform .3s var(--ease), border-color .3s, box-shadow .3s; }
-.svc:hover { transform: translateY(-4px); border-color: var(--amber); box-shadow: var(--shadow-md); }
-.svc .fic { width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-alt); color: var(--accent-text); margin-bottom: 20px; border: 1px solid var(--border-strong); }
-.svc .fic svg { width: 24px; height: 24px; }
-.svc h3 { font-family: var(--font-sans); font-size: 20px; font-weight: 700; margin-bottom: 10px; }
-.svc p { font-size: 15.5px; color: var(--ink-2); }
-.svc ul { list-style: none; margin-top: 16px; display: flex; flex-wrap: wrap; gap: 8px; }
-.svc ul li { font-size: 12.5px; font-family: var(--font-mono); color: var(--ink-2); background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 10px; border-radius: 999px; }
-
-/* Work / case study */
-.work { background: var(--bg-deep); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-.case { background: var(--surface); border: 1px solid var(--border); border-radius: 22px; overflow: hidden; box-shadow: var(--shadow-lg); margin-top: 44px; }
-.case-top { display: grid; grid-template-columns: 1.15fr .85fr; }
-.case-copy { padding: clamp(28px, 4vw, 48px); }
-.case-tag { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 650; letter-spacing: .06em; text-transform: uppercase; color: var(--accent-text); }
-.case h3 { font-size: clamp(26px, 3.4vw, 38px); margin: 14px 0 8px; }
-.case .client { color: var(--ink-3); font-size: 15px; margin-bottom: 18px; }
-.case .client a { color: var(--accent-text); font-weight: 620; }
-.case p { color: var(--ink-2); font-size: 15.5px; margin-bottom: 14px; }
-.case .did { list-style: none; margin: 18px 0 6px; display: grid; gap: 10px; }
-.case .did li { display: flex; gap: 11px; font-size: 15px; color: var(--ink); }
-.case .did li svg { width: 19px; height: 19px; color: var(--accent-text); flex: none; margin-top: 2px; }
-.case-visual { background: var(--code-bg); padding: clamp(24px, 3.5vw, 40px); display: flex; flex-direction: column; justify-content: center; gap: 14px; border-left: 1px solid var(--border-strong); }
-.ec-node { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.10); border-radius: 12px; padding: 14px 16px; color: #cfd6df; font-family: var(--font-mono); font-size: 13px; }
-.ec-node .h { display: flex; align-items: center; gap: 9px; color: #fff; font-weight: 600; margin-bottom: 7px; font-family: var(--font-sans); font-size: 14px; }
-.ec-node .h .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--amber); flex: none; }
-.ec-node small { color: #8b96a5; display: block; line-height: 1.6; }
-.ec-arrow { text-align: center; color: var(--amber); } .ec-arrow svg { width: 20px; height: 20px; margin: 0 auto; }
-.case-stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); }
-.case-stats .st { padding: 24px 22px; border-left: 1px solid var(--border); }
-.case-stats .st:first-child { border-left: 0; }
-.case-stats .st b { display: block; font-family: var(--font-display); font-size: clamp(22px, 3vw, 30px); color: var(--ink); line-height: 1.1; }
-.case-stats .st span { font-size: 13px; color: var(--ink-3); margin-top: 6px; display: block; }
-
-/* Case study photo gallery */
-.casegallery { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
-.casegallery figure { border: 1px solid var(--border); border-radius: 16px; overflow: hidden; background: var(--surface); box-shadow: var(--shadow-sm); transition: transform .3s var(--ease), box-shadow .3s; }
-.casegallery figure:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
-.casegallery a.shot { display: block; position: relative; aspect-ratio: 4 / 3; background: var(--surface-sunken); }
-.casegallery img { width: 100%; height: 100%; object-fit: contain; display: block; padding: 10px; }
-.casegallery a.shot::after { content: "↗ it9.uk"; position: absolute; right: 10px; bottom: 10px; background: rgba(14,17,22,.82); color: #fff; font-size: 11.5px; font-weight: 650; padding: 5px 9px; border-radius: 999px; opacity: 0; transform: translateY(4px); transition: opacity .2s, transform .2s; }
-.casegallery a.shot:hover::after { opacity: 1; transform: none; }
-.casegallery figcaption { padding: 14px 16px; font-size: 13.5px; color: var(--ink-2); }
-.casegallery figcaption b { color: var(--ink); font-weight: 650; }
-.gallery-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; font-weight: 620; font-size: 14.5px; color: var(--accent-text); }
-.gallery-cta svg { width: 15px; height: 15px; }
-.gallery-cta:hover { text-decoration: underline; }
-@media (max-width: 820px) { .casegallery { grid-template-columns: 1fr; } }
-
-/* B2B2C chain */
-.b2b2c { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 34px; position: relative; }
-.b2node { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 18px; position: relative; }
-.b2node .role { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-text); }
-.b2node b { display: block; font-size: 16px; margin: 8px 0 6px; font-weight: 700; }
-.b2node p { font-size: 13.5px; color: var(--ink-2); }
-.b2node::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translateY(-50%); color: var(--amber); font-weight: 800; z-index: 2; }
-.b2node:last-child::after { display: none; }
-
-/* Tech-stack grid */
-.tstack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 34px; }
-.tcol { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px; }
-.tcol h4 { font-family: var(--font-sans); font-size: 13px; font-weight: 720; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); margin-bottom: 6px; display: flex; align-items: center; gap: 9px; }
-.tcol h4 svg { width: 17px; height: 17px; color: var(--accent-text); flex: none; }
-.tcol .sub { font-size: 12.5px; color: var(--ink-3); margin-bottom: 14px; }
-.tcol .chips { display: flex; flex-wrap: wrap; gap: 7px; }
-.tcol .chips span { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); background: var(--surface-alt); border: 1px solid var(--border); padding: 4px 9px; border-radius: 7px; }
-
-/* Product */
-.product-card { display: grid; grid-template-columns: 1fr .9fr; gap: clamp(28px, 4vw, 56px); align-items: center; background: linear-gradient(150deg, #fff6e8, #fff 60%); border: 1px solid var(--border-strong); border-radius: 24px; padding: clamp(30px, 4vw, 52px); box-shadow: var(--shadow-md); }
-:root[data-theme="dark"] .product-card { background: linear-gradient(150deg, #241c0f, var(--surface) 62%); }
-@media (prefers-color-scheme: dark) { :root[data-theme="auto"] .product-card { background: linear-gradient(150deg, #241c0f, var(--surface) 62%); } }
-.product-card .badge { display: inline-flex; align-items: center; gap: 8px; background: var(--amber); color: var(--on-amber); font-weight: 700; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; }
-.product-card h3 { font-size: clamp(28px, 4vw, 44px); margin: 16px 0 10px; }
-.product-card h3 em { font-style: italic; color: var(--accent-text); }
-.product-card p { color: var(--ink-2); font-size: 16px; margin-bottom: 20px; max-width: 46ch; }
-.fwmh-visual { display: grid; place-items: center; }
-.fwmh-glyph { width: 100%; max-width: 300px; aspect-ratio: 1; border-radius: 26px; background: #fff; display: grid; place-items: center; box-shadow: var(--shadow-lg); overflow: hidden; }
-.fwmh-glyph img { width: 100%; height: 100%; object-fit: cover; }
-
-/* Process */
-.process-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 44px; }
-.pstep { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 18px; }
-.pstep .pn { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-text); }
-.pstep h4 { font-family: var(--font-sans); font-size: 16px; font-weight: 680; margin: 10px 0 6px; }
-.pstep p { font-size: 13.5px; color: var(--ink-2); }
-
-/* Approach */
-.appr-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px 40px; margin-top: 44px; }
-.appr { display: flex; gap: 18px; padding: 22px 0; border-top: 1px solid var(--border); }
-.appr .n { font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--accent-text); flex: none; padding-top: 3px; }
-.appr h4 { font-family: var(--font-sans); font-size: 18px; font-weight: 680; margin-bottom: 6px; }
-.appr p { color: var(--ink-2); font-size: 15px; }
-
-/* About */
-.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 4vw, 64px); align-items: center; }
-.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 30px; }
-.about-card .kv { display: flex; justify-content: space-between; gap: 16px; padding: 13px 0; border-top: 1px solid var(--border); font-size: 15px; }
-.about-card .kv:first-child { border-top: 0; }
-.about-card .kv .k { color: var(--ink-3); }
-.about-card .kv .v { color: var(--ink); font-weight: 600; text-align: right; }
-.about-card .kv .v a { color: var(--accent-text); }
-.wordmark-explain { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); background: var(--surface-alt); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; margin-top: 20px; }
-.wordmark-explain b { color: var(--accent-text); }
-
-/* FAQ */
-.faq { max-width: 820px; margin: 44px auto 0; }
-.faq details { border-bottom: 1px solid var(--border); }
-.faq summary { list-style: none; cursor: pointer; padding: 22px 4px; font-size: 18px; font-weight: 640; font-family: var(--font-sans); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.faq summary::-webkit-details-marker { display: none; }
-.faq summary .plus { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1px solid var(--border-strong); display: grid; place-items: center; color: var(--accent-text); transition: transform .3s var(--ease), background .3s; font-size: 18px; line-height: 1; }
-.faq details[open] summary .plus { transform: rotate(45deg); background: var(--surface-alt); }
-.faq .fa-body { padding: 0 4px 22px; color: var(--ink-2); font-size: 15.5px; max-width: 74ch; }
-
-/* Contact */
-.contact { text-align: center; }
-.contact-card { max-width: 760px; margin: 0 auto; background: var(--code-bg); border: 1px solid var(--border-strong); border-radius: 24px; padding: clamp(36px, 5vw, 64px); box-shadow: var(--shadow-lg); position: relative; overflow: hidden; }
-.contact-card::before { content:""; position:absolute; inset:0; z-index:0; background: radial-gradient(560px 220px at 50% -20%, rgba(255,176,60,.28), transparent 70%); }
-.contact-card > * { position: relative; z-index: 1; }
-.contact-card .eyebrow { color: var(--amber); justify-content: center; }
-.contact-card h2 { color: #fff; font-size: clamp(28px, 4vw, 44px); margin: 14px 0 12px; }
-.contact-card p { color: #b8c1cd; max-width: 52ch; margin: 0 auto 26px; font-size: 16.5px; }
-.contact-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-.contact-actions .btn-ghost { color: #e7ebf0; border-color: rgba(255,255,255,.24); }
-.contact-actions .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
-
-/* Footer */
-footer { border-top: 1px solid var(--border); background: var(--surface-sunken); }
-.foot-grid { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 36px; padding-top: 60px; padding-bottom: 40px; }
-.foot-about { max-width: 38ch; }
-.foot-about p { color: var(--ink-2); font-size: 14.5px; margin-top: 16px; }
-.foot-col h5 { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--ink-3); margin-bottom: 14px; font-weight: 700; }
-.foot-col a { display: block; color: var(--ink-2); font-size: 15px; padding: 6px 0; transition: color .2s; }
-.foot-col a:hover { color: var(--accent-text); }
-.foot-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; padding-top: 22px; padding-bottom: 22px; border-top: 1px solid var(--border); color: var(--ink-3); font-size: 13.5px; }
-
-.reveal { opacity: 0; transform: translateY(22px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
-.reveal.in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } }
-
-@media (max-width: 980px) {
-  .nav-links { display: none; }
-  .nav-toggle { display: grid; }
-  .lang-desktop { display: none; }
-  .nav-links.open { display: flex; flex-direction: column; align-items: stretch; gap: 2px; position: absolute; top: 68px; left: 0; right: 0; padding: 12px; background: var(--surface); border-bottom: 1px solid var(--border); box-shadow: var(--shadow-md); }
-  .nav-links.open a.navlink { padding: 12px 14px; font-size: 16px; }
-  .nav-links.open .lang { display: inline-flex; align-self: flex-start; margin-top: 8px; }
-  .hero-grid { grid-template-columns: 1fr; }
-  .svc-grid, .appr-grid, .about-grid { grid-template-columns: 1fr; }
-  .case-top, .product-card { grid-template-columns: 1fr; }
-  .case-visual { border-left: 0; border-top: 1px solid var(--border-strong); }
-  .case-stats { grid-template-columns: repeat(2, 1fr); }
-  .case-stats .st:nth-child(3) { border-left: 0; }
-  .b2b2c { grid-template-columns: 1fr; }
-  .b2node::after { content: "↓"; right: 50%; top: auto; bottom: -12px; transform: translateX(50%); }
-  .tstack { grid-template-columns: 1fr; }
-  .process-grid { grid-template-columns: repeat(2, 1fr); }
-  .foot-grid { grid-template-columns: 1fr 1fr; }
-  .foot-about { grid-column: 1 / -1; }
-  .foot-bottom { flex-direction: column; align-items: flex-start; }
-}
-@media (max-width: 560px) {
-  body { font-size: 16px; }
-  .case-stats { grid-template-columns: 1fr 1fr; }
-  .process-grid { grid-template-columns: 1fr; }
-  .foot-grid { grid-template-columns: 1fr; }
-  .hero-cta .btn { flex: 1 1 100%; }
-  .brand .word small { display: none; }
-  .lang-btn { padding: 6px 9px; }
-}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>香港網頁設計、App 及系統開發公司｜中小企 AI 方案及 IT 支援｜Byteraft</title>
+<meta name="description" content="Byteraft 為香港中小企及社企提供網頁設計、App 及系統開發、AI 方案、AI 培訓和 IT 支援。由需求分析、設計、開發到上線後的保養，由同一團隊負責。首次諮詢免費。">
+<link rel="canonical" href="https://www.byteraft.io/">
+<link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/">
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/">
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/">
+<meta name="theme-color" content="#0d3b34">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="https://www.byteraft.io/">
+<meta property="og:title" content="香港網頁設計、App 及系統開發公司｜中小企 AI 方案及 IT 支援｜Byteraft">
+<meta property="og:description" content="Byteraft 為香港中小企及社企提供網頁設計、App 及系統開發、AI 方案、AI 培訓和 IT 支援。由需求分析、設計、開發到上線後的保養，由同一團隊負責。首次諮詢免費。">
+<meta property="og:image" content="https://www.byteraft.io/assets/og-zh-hant.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_HK">
+<meta property="og:locale:alternate" content="en_GB">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=37ce1d1b47">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.byteraft.io/#org","name":"Byteraft Limited","alternateName":"Byteraft","url":"https://www.byteraft.io/","logo":"https://www.byteraft.io/assets/logo.png","image":"https://www.byteraft.io/assets/og-zh-hant.png","email":"hello@byteraft.io","description":"Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構提供網頁設計、App 及系統開發、AI 方案、AI 培訓和 IT 支援。","address":{"@type":"PostalAddress","addressRegion":"Hong Kong","addressCountry":"HK"},"areaServed":{"@type":"Country","name":"Hong Kong"},"knowsLanguage":["zh-Hant","en","zh-Hans"],"contactPoint":{"@type":"ContactPoint","email":"hello@byteraft.io","contactType":"customer service","availableLanguage":["Chinese","English"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"網頁設計","url":"https://www.byteraft.io/web-design/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 開發","url":"https://www.byteraft.io/app-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"系統開發","url":"https://www.byteraft.io/custom-systems/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 方案","url":"https://www.byteraft.io/ai-solutions/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 培訓","url":"https://www.byteraft.io/ai-training/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"IT 支援及保養","url":"https://www.byteraft.io/it-support/"}}]},{"@type":"WebSite","@id":"https://www.byteraft.io/#website","url":"https://www.byteraft.io/","name":"Byteraft","publisher":{"@id":"https://www.byteraft.io/#org"},"inLanguage":"zh-Hant-HK"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"做一個網站或系統要多少錢？","acceptedAnswer":{"@type":"Answer","text":"視乎功能和規模。我們會在免費諮詢後提供書面報價，列明每一項功能、時間和費用。如預算有限，我們會建議先完成最重要的部分，之後再逐步加入其他功能。"}},{"@type":"Question","name":"我們完全不懂技術，可以合作嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。我們會用日常用語解釋，你只需要告訴我們工作怎樣進行、哪裡最花時間。"}},{"@type":"Question","name":"上線之後有問題怎麼辦？","acceptedAnswer":{"@type":"Answer","text":"我們提供保養及支援服務，包括寄存、備份、安全更新和問題處理。具體範圍會寫在保養協議內。"}},{"@type":"Question","name":"可以只做其中一部分嗎？","acceptedAnswer":{"@type":"Answer","text":"可以。例如只做網站、只做 AI 培訓，或只接手保養現有系統。"}},{"@type":"Question","name":"程式碼和資料歸誰？","acceptedAnswer":{"@type":"Answer","text":"歸你。項目完成後，我們會交付原始碼和文件，帳戶以你公司名義開設，資料可以隨時匯出。"}},{"@type":"Question","name":"你們在哪裡？可以見面嗎？","acceptedAnswer":{"@type":"Answer","text":"我們在香港，日常以視像會議和電郵溝通，需要時可以安排面談。"}}]}]}</script>
+<script>(function(){var m=/[?&]lang=([^&]+)/.exec(location.search);if(!m)return;var v=decodeURIComponent(m[1]).toLowerCase();if(v==='en')location.replace('/en/'+location.hash);else if(v==='zh-hans')location.replace('/zh-hans/'+location.hash);})();</script>
 </head>
 <body>
-
-<!-- NAV -->
-<header class="nav" id="nav">
-  <div class="wrap nav-inner">
-    <a href="#top" class="brand" aria-label="Byteraft Limited, home">
-      <span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-3.5 4L7 16M17 8l3.5 4L17 16M14 5l-4 14"/></svg></span>
-      <span class="word"><b>Byteraft</b><small>Limited</small></span>
-    </a>
-    <nav class="nav-links" id="navLinks" aria-label="Primary">
-      <a class="navlink" href="#services" data-i18n="nav.services">Services</a>
-      <a class="navlink" href="#work" data-i18n="nav.work">Work</a>
-      <a class="navlink" href="#product" data-i18n="nav.product">Product</a>
-      <a class="navlink" href="#process" data-i18n="nav.process">Process</a>
-      <a class="navlink" href="#about" data-i18n="nav.about">About</a>
-      <div class="lang" role="group" aria-label="Language">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="zh-Hant">繁</button>
-        <button class="lang-btn" data-lang="zh-Hans">简</button>
-      </div>
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="/" aria-label="Byteraft 首頁"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+    <nav class="nav" aria-label="主選單">
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">服務<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel" id="dd-services"><a href="/web-design/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span><b>網頁設計</b><span>公司網站、網上預約、中英文版本</span></span></a><a href="/app-development/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span><b>App 開發</b><span>iOS 及 Android App，連同後台</span></span></a><a href="/custom-systems/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></span><span><b>系統開發</b><span>預約、庫存、CRM 及管理後台</span></span></a><a href="/ai-solutions/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>AI 方案</b><span>AI 客服、文件自動化、AI 功能</span></span></a><a href="/ai-training/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.4 2.2 3 5 3s5-1.6 5-3v-5M21 8v6"/></svg></span><span><b>AI 培訓</b><span>為中小企、社企及非牟利機構而設</span></span></a><a href="/it-support/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><span><b>IT 支援及保養</b><span>寄存、備份、更新、監察</span></span></a></div></div>
+      <a href="/work/">案例</a>
+      <a href="/ai-training/">AI 培訓</a>
+      <a href="/about/">關於我們</a>
     </nav>
-    <div class="nav-actions">
-      <div class="lang lang-desktop" role="group" aria-label="Language">
-        <button class="lang-btn" data-lang="en">EN</button>
-        <button class="lang-btn" data-lang="zh-Hant">繁</button>
-        <button class="lang-btn" data-lang="zh-Hans">简</button>
-      </div>
-      <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle light or dark theme" title="Toggle light / dark">
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.5M12 19v2.5M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M2.5 12H5M19 12h2.5M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
-        <svg class="moon" viewBox="0 0 24 24" fill="currentColor"><path d="M20 14.5A8 8 0 0 1 9.5 4a.9.9 0 0 0-1.2-1.1A9.5 9.5 0 1 0 21.1 15.7.9.9 0 0 0 20 14.5z"/></svg>
-      </button>
-      <a href="#contact" class="btn btn-primary" style="padding:10px 18px;" data-i18n="nav.cta">Start a project</a>
-      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-      </button>
+    <div class="head-tools">
+      <nav class="lang" aria-label="語言"><a href="/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" aria-current="true" title="繁體中文">繁</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav>
+      <a class="btn btn-primary btn-sm" href="/contact/">免費諮詢</a>
     </div>
+    <details class="mnav">
+      <summary aria-label="選單"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg>選單</summary>
+      <div class="mnav-panel">
+        <h2>服務</h2>
+        <a href="/web-design/">網頁設計<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/app-development/">App 開發<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/custom-systems/">系統開發<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/ai-solutions/">AI 方案<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/ai-training/">AI 培訓<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/it-support/">IT 支援及保養<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h2>Byteraft</h2>
+        <a href="/work/">案例<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/about/">關於我們<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/contact/">聯絡我們<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="/contact/">免費諮詢</a>
+        <nav class="lang" aria-label="語言"><a href="/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" aria-current="true" title="繁體中文">繁</a><a href="/en/" hreflang="en" lang="en" title="English">EN</a><a href="/zh-hans/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav>
+      </div>
+    </details>
   </div>
 </header>
-<a id="top"></a>
+<main id="main">
 
-<!-- HERO -->
 <section class="hero">
   <div class="wrap hero-grid">
-    <div class="hero-copy reveal">
-      <span class="pill-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l7 4v6c0 4.5-3 7.6-7 10-4-2.4-7-5.5-7-10V6z"/></svg> <span data-i18n="hero.badge">Software studio</span></span>
-      <h1><span data-i18n="hero.h1a">Devices, apps and dashboards.</span> <span class="accent" data-i18n="hero.h1b">One team</span> <span data-i18n="hero.h1c">builds it all.</span></h1>
-      <p class="lede" data-i18n="hero.lede">Tell us what makes work slow or difficult. We turn it into one clear system — the tools used on site, the app used by staff, and the dashboard used in the office.</p>
-      <div class="hero-cta">
-        <a href="#work" class="btn btn-primary"><span data-i18n="hero.cta1">See our work</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#contact" class="btn btn-ghost" data-i18n="hero.cta2">Start a project</a>
+    <div>
+      <h1>公司沒有 IT 部？<br><span class="nw">由我們做你的 <em>IT 團隊</em>。</span></h1>
+      <p class="lede">Byteraft 為香港中小企和社企提供網頁設計、App 及系統開發、AI 方案和 IT 支援。由了解需要、設計、開發到上線後的保養，都由同一個團隊負責。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="/contact/">免費諮詢<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="textlink" href="#work">看我們的案例<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
-      <div class="hero-meta">
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> <span data-i18n="hero.m1">Devices &amp; sensors</span></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg> <span data-i18n="hero.m2">Staff &amp; customer apps</span></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 16a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 17.7 8.4 3.8 3.8 0 0 1 18 16z"/></svg> <span data-i18n="hero.m3">Office dashboard</span></span>
-        <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5 12l5 5L20 6"/></svg> <span data-i18n="hero.m4">Works without internet</span></span>
-      </div>
+      <ul class="hero-note"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>首次諮詢免費</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>書面報價，列明每一項</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>程式碼和資料歸你所有</li></ul>
     </div>
-    <div class="hero-visual reveal">
-      <div class="system-map" role="img" aria-label="One connected system from embedded device to mobile app and cloud platform">
-        <div class="system-map-head"><span>BYTERAFT · END TO END</span><i></i></div>
-        <div class="system-node"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h6v6H9z"/></svg></span><div><b data-i18n="hero.m1">Devices &amp; sensors</b><small data-i18n="plain.map1s">GPS, sensors and screens</small></div><span class="ok" data-i18n="plain.map1b">Works offline</span></div>
-        <div class="system-line"></div>
-        <div class="system-node"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></svg></span><div><b data-i18n="hero.m2">Staff &amp; customer apps</b><small data-i18n="plain.map2s">Phone, tablet and driver controls</small></div><span class="ok" data-i18n="plain.map2b">Auto sync</span></div>
-        <div class="system-line"></div>
-        <div class="system-node"><span class="node-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 17a4 4 0 0 1 .7-7.9A5.5 5.5 0 0 1 17.5 9 4 4 0 0 1 18 17z"/></svg></span><div><b data-i18n="hero.m3">Office dashboard</b><small data-i18n="plain.map3s">Live data, reports and alerts</small></div><span class="ok" data-i18n="plain.map3b">Connected</span></div>
-        <p class="system-caption" data-i18n="plain.systemCaption">One team connects every part, so you do not need to manage several suppliers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- STACK -->
-<div class="stack">
-  <div class="wrap stack-inner">
-    <span class="lab" data-i18n="stack.lab">We work in</span>
-    <span class="t">Go</span><span class="t">Python</span><span class="t">React&nbsp;Native</span><span class="t">React</span><span class="t">TypeScript</span><span class="t">PostgreSQL</span><span class="t">SQLite</span><span class="t">Linux</span><span class="t">Raspberry&nbsp;Pi</span>
-  </div>
+    <div class="bench" data-bench>
+  <div class="bench-tabs" role="tablist" aria-label="服務示意畫面"><button type="button" role="tab" id="tab-web" aria-controls="pane-web" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg>網站</button><button type="button" role="tab" id="tab-sys" aria-controls="pane-sys" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg>系統</button><button type="button" role="tab" id="tab-ai" aria-controls="pane-ai" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 3.5V17h0A2.5 2.5 0 014 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg>AI 客服</button><button type="button" role="tab" id="tab-ops" aria-controls="pane-ops" aria-selected="false" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg>IT 保養</button></div>
+  <div class="bench-stage"><div class="bench-pane" role="tabpanel" id="pane-web" aria-labelledby="tab-web"><div class="scr"><div class="scr-bar"><i></i><i></i><i></i><span>www.你的公司.hk</span></div>
+<div class="s-web"><div class="s-web-nav"><span>你的公司</span><em><span>服務</span><span>收費</span><span>聯絡</span></em></div>
+<div class="s-web-body"><div><p class="s-h">網上預約，一分鐘完成</p><p>選擇服務和時間，即時收到確認。</p><span class="s-pill">立即預約</span></div><div class="s-slots"><p class="s-slots-h">選擇時間：星期六</p><div><span class="">10:00</span><span class="full">11:30<small>已滿</small></span><span class="on">14:00</span><span class="">15:30</span></div></div></div></div></div></div><div class="bench-pane" role="tabpanel" id="pane-sys" aria-labelledby="tab-sys" hidden><div class="scr"><div class="scr-bar"><i></i><i></i><i></i><span>admin.你的公司.hk</span></div>
+<div class="s-sys"><div class="s-side"><b>你的公司</b><span class="on">訂單</span><span>庫存</span><span>客戶</span><span>報表</span></div>
+<div class="s-main"><div class="s-kpis"><div><small>今日訂單</small><b>18</b></div><div><small>待出貨</small><b>6</b></div><div><small>庫存不足</small><b>3</b></div></div>
+<table class="s-table"><thead><tr><th>單號</th><th>客戶</th><th>金額</th><th>狀態</th></tr></thead><tbody><tr><td>#1042</td><td>陳先生</td><td>HK$1,280</td><td><span class="st st-ok">已付款</span></td></tr><tr><td>#1041</td><td>好生活有限公司</td><td>HK$6,450</td><td><span class="st st-wait">待出貨</span></td></tr><tr><td>#1040</td><td>李小姐</td><td>HK$860</td><td><span class="st st-new">新訂單</span></td></tr></tbody></table></div></div></div></div><div class="bench-pane" role="tabpanel" id="pane-ai" aria-labelledby="tab-ai" hidden><div class="scr"><div class="scr-bar"><i></i><i></i><i></i><span>客戶查詢</span></div>
+<div class="s-chat"><div class="s-chat-log"><div class="bub in">請問星期六有營業嗎？</div><div class="bub out">星期六上午 10 時至下午 4 時營業。需要為你預約嗎？<small>AI 助手 · 參考：營業時間</small></div><div class="bub in">好，下午兩點。</div><div class="bub out">已為你預留星期六下午 2 時，稍後會收到確認短訊。<small>AI 助手</small></div></div>
+<div class="s-chat-side"><p class="s-h5">AI 參考的資料</p><div class="s-doc"><i></i>價目表.pdf</div><div class="s-doc"><i></i>營業時間.docx</div><div class="s-doc"><i></i>常見問題.xlsx</div><span class="s-pill">轉交同事跟進</span></div></div></div></div><div class="bench-pane" role="tabpanel" id="pane-ops" aria-labelledby="tab-ops" hidden><div class="scr"><div class="scr-bar"><i></i><i></i><i></i><span>系統狀態</span></div>
+<div class="s-ops"><div class="card"><small>網站</small><b><span class="dot"></span>正常運作</b></div><div class="card"><small>最近備份</small><b>今日 03:00</b></div><div class="card"><small>SSL 證書</small><b>尚餘 74 日</b></div><div class="card"><small>安全更新</small><b><span class="dot"></span>已完成</b></div>
+<div class="card wide"><small>最近處理</small><div class="s-log"><span>資料庫備份完成<em>今日 03:00</em></span><span>SSL 證書已續期<em>12 月 8 日</em></span><span>系統更新至最新版本<em>12 月 5 日</em></span></div></div></div></div></div></div>
+  <div class="bench-cap" aria-live="polite"><span data-bench-cap><b>網站</b>：客人在手機上看服務、直接預約。</span><span class="tag-demo">示意畫面</span></div>
+  <script type="application/json" data-bench-caps>{"web":"<b>網站</b>：客人在手機上看服務、直接預約。","sys":"<b>系統</b>：訂單和庫存集中在一個畫面。","ai":"<b>AI 客服</b>：按你的資料回覆，複雜問題轉交同事。","ops":"<b>IT 保養</b>：備份、更新和監察，有人負責。"}</script>
 </div>
+  </div>
+</section>
 
-<!-- PLAIN-LANGUAGE EXPLAINER -->
-<section class="plain-section" id="examples">
+<section class="sec band-white" aria-labelledby="fixes-h">
   <div class="wrap">
-    <div class="plain-head reveal">
-      <span class="eyebrow" data-i18n="plain.eyebrow">In plain language</span>
-      <h2 data-i18n="plain.title">We turn complicated daily work into one simple tool.</h2>
-      <p data-i18n="plain.lede">You do not need to know which technology to buy. Tell us what your staff do every day, what often goes wrong, and what you wish you could see. We design the right system around that.</p>
-    </div>
-    <div class="plain-grid">
-      <article class="plain-card reveal">
-        <div class="plain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 16V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v10M4 16h14M7 19h2M15 19h2"/><circle cx="8" cy="19" r="2"/><circle cx="16" cy="19" r="2"/></svg></div>
-        <span class="example-label" data-i18n="plain.c1.label">Example 1 · A bus company</span>
-        <h3 data-i18n="plain.c1.title">The bus announces the next stop by itself</h3>
-        <p data-i18n="plain.c1.body">The system reads GPS, plays the right announcement and updates the passenger screen. It keeps working even when the bus has no signal.</p>
-      </article>
-      <article class="plain-card reveal">
-        <div class="plain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M10 8h4M10 12h4M11 18h2"/></svg></div>
-        <span class="example-label" data-i18n="plain.c2.label">Example 2 · Field staff</span>
-        <h3 data-i18n="plain.c2.title">Staff finish the job with one app</h3>
-        <p data-i18n="plain.c2.body">Photos, forms and job updates go into one place. No more copying messages into spreadsheets after work.</p>
-      </article>
-      <article class="plain-card reveal">
-        <div class="plain-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 19V9M10 19V5M16 19v-7M3 19h18"/></svg></div>
-        <span class="example-label" data-i18n="plain.c3.label">Example 3 · The office</span>
-        <h3 data-i18n="plain.c3.title">Managers can see what is happening now</h3>
-        <p data-i18n="plain.c3.body">Vehicles, jobs and alerts appear in one dashboard, so the office does not need to call everyone for an update.</p>
-      </article>
-    </div>
-    <div class="plain-flow reveal" aria-label="How a Byteraft system works">
-      <div><b data-i18n="plain.f1">Something happens on site</b><span data-i18n="plain.f1s">A bus moves, a sensor changes, or staff complete a job</span></div>
-      <div class="arrow">→</div>
-      <div><b data-i18n="plain.f2">The app records it</b><span data-i18n="plain.f2s">It still works when the network is unavailable</span></div>
-      <div class="arrow">→</div>
-      <div><b data-i18n="plain.f3">The office sees the result</b><span data-i18n="plain.f3s">Everything syncs when the connection returns</span></div>
-    </div>
+    <div class="sec-head"><h2 id="fixes-h">這些情況，很多中小企每天都會遇到</h2><p class="lede">你不需要懂技術。告訴我們工作怎樣進行、哪裡最花時間，我們會建議合適的做法。</p></div>
+    <div class="fixes"><div class="fix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M4 9h16M4 15h16M10 3v18"/></svg></span><div><h3>訂單和庫存記在幾個 Excel，數字經常對不上</h3><p class="fix-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>一個系統記錄訂單、庫存和客戶</span></p><p>同事在同一個地方輸入，數字自動更新，月底不用人手對數。</p></div></div><div class="fix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 6.5A2.5 2.5 0 016.5 4h11A2.5 2.5 0 0120 6.5v8a2.5 2.5 0 01-2.5 2.5H10l-4.5 3.5V17h0A2.5 2.5 0 014 14.5z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span><div><h3>客人在 WhatsApp 和電話不斷問相同的問題</h3><p class="fix-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>AI 客服先回答常見問題</span></p><p>根據你提供的價目表和資料回覆，複雜的查詢轉交同事。</p></div></div><div class="fix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><div><h3>公司網站多年沒有更新，在手機上很難看</h3><p class="fix-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>一個在手機上清楚易用的網站</span></p><p>客人找得到你，看得明白你做甚麼，也可以直接查詢或預約。</p></div></div><div class="fix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><div><h3>同事花大量時間抄單、整理文件</h3><p class="fix-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>把重複的文書工作自動化</span></p><p>例如自動讀取單據內容、整理成報表、發出提醒。</p></div></div><div class="fix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><div><h3>電腦和網站出問題，不知道可以找誰</h3><p class="fix-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>有固定的團隊替你處理</span></p><p>我們負責寄存、備份、更新和監察，有問題直接找我們。</p></div></div><div class="fix"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.4 2.2 3 5 3s5-1.6 5-3v-5M21 8v6"/></svg></span><div><h3>想用 AI，但同事不知道從哪裡開始</h3><p class="fix-a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg><span>到你的機構教同事用 AI</span></p><p>用你們自己的工作例子練習，學完就能用在日常工作。</p></div></div></div>
   </div>
 </section>
 
-<!-- SERVICES -->
-<section class="section-pad" id="services">
+<section class="sec" id="services" aria-labelledby="svc-h">
   <div class="wrap">
-    <div class="reveal" style="max-width:62ch">
-      <span class="eyebrow" data-i18n="svc.eyebrow">What we build</span>
-      <h2 class="section-title" data-i18n="svc.title">One team, the whole stack.</h2>
-      <p class="lede" data-i18n="svc.lede">Most problems worth solving cross a boundary — a device, an app, and a server that has to agree with both. We build all three, so nothing gets lost in the handoff.</p>
-    </div>
-    <div class="svc-grid">
-      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8M12 18v3M8 9h.01M12 9h4M8 13h8"/></svg></div><h3 data-i18n="svc.s1.h">Embedded &amp; edge systems</h3><p data-i18n="svc.s1.p">Real hardware in the real world. We build offline-first Linux devices — GPS, audio, sensors, screens — that keep working when the network doesn’t, and update safely in the field.</p><ul><li>Raspberry&nbsp;Pi / ARM64</li><li>Go + Python</li><li>GPIO · USB-serial</li><li>secure OTA</li></ul></div>
-      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="6" y="3" width="12" height="18" rx="2.5"/><path d="M11 18h2"/></svg></div><h3 data-i18n="svc.s2.h">Mobile apps</h3><p data-i18n="svc.s2.p">iOS and Android from one codebase, built to feel native. Local-first data, real offline support, encrypted on-device storage, and a product sense that goes past the spec.</p><ul><li>React&nbsp;Native</li><li>iOS + Android</li><li>local-first SQLite</li><li>SQLCipher</li></ul></div>
-      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6 16a4 4 0 0 1 .6-7.96A5.5 5.5 0 0 1 17.7 8.4 3.8 3.8 0 0 1 18 16z"/><path d="M12 12v5M9.5 14.5L12 12l2.5 2.5"/></svg></div><h3 data-i18n="svc.s3.h">Cloud &amp; fleet platforms</h3><p data-i18n="svc.s3.p">The backend that ties it together: multi-tenant APIs, admin portals, live maps, and safe rollout to hundreds of devices — with per-customer isolation baked in from day one.</p><ul><li>Go + PostgreSQL</li><li>multi-tenant</li><li>admin dashboards</li><li>CI/CD</li></ul></div>
-      <div class="svc reveal"><div class="fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l3 3M16 16l3 3M19 5l-3 3M8 16l-3 3"/><circle cx="12" cy="12" r="3.4"/></svg></div><h3 data-i18n="svc.s4.h">End-to-end product</h3><p data-i18n="svc.s4.p">From the first discovery conversation to a shipped, compliant product in the field or the store. We own the whole arc — design, engineering, release, and the boring parts that make it last.</p><ul><li>discovery</li><li>architecture</li><li>compliance</li><li>launch</li></ul></div>
-    </div>
+    <div class="sec-head"><h2 id="svc-h">我們提供的服務</h2><p class="lede">可以只做其中一項，也可以由網站、系統到日後的保養，全部交給同一個團隊。</p></div>
+    <div class="bento"><a class="tile t-web" href="/web-design/"><div class="art art-mint art-book"><div class="mini-phone-ui"><b>你的公司</b><p>網上預約，一分鐘完成</p><div class="mini-slots"><p class="s-slots-h">選擇時間：星期六</p><div><span class="">10:00</span><span class="full">11:30<small>已滿</small></span><span class="on">14:00</span><span class="">15:30</span></div></div><span class="s-pill">立即預約</span></div><div class="mini-note"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><div><b>預約已確認</b><span>星期六 14:00，已發送確認短訊</span></div></div></div><h3>網頁設計</h3><p>公司網站在手機上清楚易用，客人看得明白你做甚麼，也可以直接查詢或預約。我們同時做好 Google 搜尋需要的基本設定。</p><ul class="ticks"><li>公司網站及網站改版</li><li>網上預約及查詢表格</li><li>中英文版本</li><li>基本 SEO 設定</li></ul><span class="textlink">了解網頁設計<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="tile t-systems" href="/custom-systems/"><div class="art art-mint"><div class="mini-dash"><div class="k"><span><small>今日訂單</small><b>18</b></span><span><small>待出貨</small><b>6</b></span><span><small>庫存不足</small><b>3</b></span></div><div class="r"><span>#1042 陳先生</span><span class="st st-ok">已付款</span></div><div class="r"><span>#1041 好生活有限公司</span><span class="st st-wait">待出貨</span></div><div class="r"><span>#1040 李小姐</span><span class="st st-new">新訂單</span></div></div></div><h3>度身訂造的業務系統</h3><p>按你現在的工作流程開發預約系統、庫存及訂單管理、客戶管理和內部後台，取代分散的 Excel 和人手記錄。</p><ul class="ticks"><li>網上預約系統</li><li>庫存及訂單管理</li><li>CRM 客戶管理</li><li>連接現有軟件和 Excel 資料</li></ul><span class="textlink">了解系統開發<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="tile t-apps" href="/app-development/"><div class="art art-peach art-app"><div class="mini-phone-ui app-ui"><b>你的公司</b><p>你好，陳小姐</p><div class="app-card"><small>會員積分</small><b>1,280</b></div><div class="app-next"><small>下次預約</small><b>星期六 14:00</b></div><div class="app-acts"><span>預約</span><span>訂單</span><span>優惠</span></div></div></div><h3>App 開發</h3><p>iOS 及 Android App，連同管理後台、伺服器和上架一併處理。</p><span class="textlink">了解 App 開發<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="tile t-ai" href="/ai-solutions/"><div class="art art-butter"><div class="mini-chat"><span>請問星期六有營業嗎？</span><span class="me">星期六上午 10 時至下午 4 時營業。需要為你預約嗎？</span></div></div><h3>AI 方案</h3><p>AI 客服、單據和文件自動處理，或在現有系統加入 AI 功能。先找出值得自動化的工作，再動手。</p><span class="textlink">了解 AI 方案<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="tile t-training" href="/ai-training/"><div class="art art-peach"><div class="mini-slide"><b>工作坊：用 AI 處理文書工作</b><ol><li>AI 的能力和限制</li><li>用機構文件練習</li><li>私隱及資料安全</li><li>整理團隊範本</li></ol></div></div><h3>AI 培訓及工作坊</h3><p>為中小企、社企和非牟利機構設計的工作坊，用你們自己的工作例子，教同事安全、有效地使用 AI。</p><span class="textlink">了解 AI 培訓<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><a class="tile t-support" href="/it-support/"><div class="art art-green"><div class="mini-status"><span>網站狀態<em>正常運作</em></span><span>最近備份<em>今日 03:00</em></span><span>SSL 證書<em>尚餘 74 日</em></span><span>安全更新<em>已完成</em></span></div></div><h3>IT 支援及保養</h3><p>網站和系統上線之後，我們繼續負責寄存、備份、安全更新和監察。出了問題，你知道找誰。</p><ul class="ticks"><li>網站及系統寄存</li><li>定期備份</li><li>安全更新及監察</li><li>接手現有系統</li></ul><span class="textlink">了解 IT 支援<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div>
   </div>
 </section>
 
-<!-- WORK / ALPHA AIR CASE STUDY -->
-<section class="work section-pad" id="work">
+<section class="sec band-white" aria-labelledby="train-h">
+  <div class="wrap train">
+    <div>
+      <h2 id="train-h">社企和非牟利機構：我們也教同事用 AI</h2>
+      <p class="lede">很多機構想用 AI，但同事沒有時間研究。我們會先了解你們的工作，再設計合適的工作坊。</p>
+      <p><a class="btn btn-ghost" href="/ai-training/">了解 AI 培訓<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+    </div>
+    <ul class="train-list"><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg></span><div><b>從日常工作開始</b><span>用機構自己的文件、表格和個案練習，練習前先去除個人資料。</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg></span><div><b>安全使用</b><span>哪些資料可以輸入 AI 工具、哪些不可以，以及如何核對 AI 的答案。</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span><div><b>留下可重用的範本</b><span>每個團隊帶走一套適合自己工作的提示範本和使用指引。</span></div></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.5 6.5a4 4 0 00-5.3 5.3L4 17l3 3 5.2-5.2a4 4 0 005.3-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><div><b>之後有人跟進</b><span>如果某些工作適合做成系統或自動化，可以由同一個團隊接手。</span></div></li></ul>
+  </div>
+</section>
+
+<section class="sec band-green" id="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="reveal" style="max-width:64ch">
-      <span class="eyebrow" data-i18n="work.eyebrow">Selected work · Case study</span>
-      <h2 class="section-title" data-i18n="work.title">Alpha AIR — a bus that speaks for itself.</h2>
-      <p class="lede" data-i18n="work.lede">We designed and built Alpha AIR, the on-board passenger-information and announcement platform, for <strong>IT9 Ltd</strong>. IT9 owns the system and was the first to put it to work on their own services — and now sells it on to other bus and coach operators.</p>
-    </div>
-
-    <div class="case reveal">
-      <div class="case-top">
-        <div class="case-copy">
-          <span class="case-tag"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 16V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v10M4 16h13M4 16v2a1 1 0 0 0 1 1h1M17 16h3v-4l-2-3h-1M6 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0zM16 19a1.5 1.5 0 1 0 3 0 1.5 1.5 0 0 0-3 0z"/></svg> <span data-i18n="work.tag">On-board transit · Embedded + Cloud</span></span>
-          <h3 data-i18n="work.h3">The system that announces every stop.</h3>
-          <p class="client"><span data-i18n="work.clientlab">Client:</span> <a href="https://it9.uk" target="_blank" rel="noopener">IT9&nbsp;Ltd — it9.uk</a> · <span data-i18n="work.clientdesc">system owner, first user &amp; reseller</span></p>
-          <p data-i18n="work.body1">UK operators face the Public Service Vehicles (Accessible Information) Regulations 2023: every bus must announce and display the next stop. Alpha AIR delivers exactly that — GPS-triggered audio and visual next-stop announcements — but keeps the driver in control, so diversions and cancellations are handled by a person, not fought with an algorithm.</p>
-          <ul class="did">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d1">GPS next-stop detection with synchronized audio and on-board display</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d2">A driver touch-console for live override during diversions</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d3">Routes pulled automatically from the UK’s official bus open-data feeds</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d4">A rail-replacement mode preloaded with GB station data</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M20 6L9 17l-5-5"/></svg> <span data-i18n="work.d5">A cloud portal to manage a whole fleet, machine by machine</span></li>
-          </ul>
-        </div>
-        <div class="case-visual" aria-hidden="true">
-          <div class="ec-node"><div class="h"><span class="dot"></span> <span data-i18n="work.arch.edge.h">On the vehicle</span></div><small data-i18n="work.arch.edge.p">Raspberry Pi · offline-first · Go + Python<br/>GPS → next-stop → audio + passenger screen<br/>driver console, no signal required</small></div>
-          <div class="ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
-          <div class="ec-node"><div class="h"><span class="dot"></span> <span data-i18n="work.arch.update.h">Updates, safely</span></div><small data-i18n="work.arch.update.p">encrypted USB packages · A/B slots<br/>systemd watchdog auto-rollback on failure</small></div>
-          <div class="ec-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v16M6 14l6 6 6-6"/></svg></div>
-          <div class="ec-node"><div class="h"><span class="dot"></span> <span data-i18n="work.arch.cloud.h">In the cloud</span></div><small data-i18n="work.arch.cloud.p">Go + PostgreSQL · multi-tenant fleet portal<br/>routes, announcements &amp; live maps</small></div>
-        </div>
-      </div>
-      <div class="case-stats">
-        <div class="st"><b data-i18n="work.st1.b">Edge → cloud</b><span data-i18n="work.st1.s">One system, on the vehicle and in the depot</span></div>
-        <div class="st"><b data-i18n="work.st2.b">Offline-first</b><span data-i18n="work.st2.s">Announces with zero signal on board</span></div>
-        <div class="st"><b data-i18n="work.st3.b">PSVAIR 2023</b><span data-i18n="work.st3.s">Built for UK accessibility rules</span></div>
-        <div class="st"><b data-i18n="work.st4.b">Fleet-scale</b><span data-i18n="work.st4.s">Provision many vehicles per operator</span></div>
-      </div>
-    </div>
-
-    <!-- In-service photo gallery -->
-    <div class="reveal" style="margin-top:40px">
-      <div class="casegallery">
-        <figure>
-          <a class="shot" href="https://it9.uk" target="_blank" rel="noopener" aria-label="See Alpha AIR live at it9.uk">
-            <img src="assets/alpha-air-coach-interior.jpg" alt="Inside an Alpha AIR-equipped coach: rows of passenger seats and the next-stop screen reading Next stop Coventry." loading="lazy" width="1600" height="1200" />
-          </a>
-          <figcaption data-i18n-html="gal.1"><b>On the vehicle.</b> The passenger screen, live in service — always a step ahead of the next stop.</figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="https://it9.uk" target="_blank" rel="noopener" aria-label="See Alpha AIR live at it9.uk">
-            <img src="assets/alpha-air-driver-console.jpg" alt="The Alpha AIR driver touch-console showing a route stop list and announcement control buttons." loading="lazy" width="1536" height="1024" />
-          </a>
-          <figcaption data-i18n-html="gal.2"><b>In the cab.</b> The driver console — the route’s stop list and one-tap announcement controls.</figcaption>
-        </figure>
-        <figure>
-          <a class="shot" href="https://it9.uk" target="_blank" rel="noopener" aria-label="See Alpha AIR live at it9.uk">
-            <img src="assets/alpha-air-onboard-branded.jpg" alt="The Alpha AIR screen branded for IT9, running rail-replacement mode into Birmingham New Street with a RAIL-VT badge." loading="lazy" width="1080" height="840" />
-          </a>
-          <figcaption data-i18n-html="gal.3"><b>Ready for anything.</b> The same system, branded for IT9’s AlphaAIR, running rail-replacement coach services into Birmingham New Street.</figcaption>
-        </figure>
-      </div>
-      <a class="gallery-cta" href="https://it9.uk" target="_blank" rel="noopener" data-i18n="work.gallerycta">See Alpha AIR live at it9.uk
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M17 7H8M17 7v9"/></svg>
-      </a>
-    </div>
-
-    <!-- Business model -->
-    <div class="reveal" style="margin-top:64px;max-width:60ch">
-      <span class="eyebrow" data-i18n="biz.eyebrow">The business model</span>
-      <h2 class="section-title" style="font-size:clamp(24px,3.4vw,34px)" data-i18n="biz.title">A bespoke B2B2C platform.</h2>
-      <p class="lede" data-i18n="biz.lede">Alpha AIR isn’t off-the-shelf. We built IT9 a platform they use themselves first, then sell on as their own branded product — value passed along a chain, from IT9 to the operators who run it, to the passengers who benefit, with each link isolated and in control.</p>
-    </div>
-    <div class="b2b2c reveal">
-      <div class="b2node"><span class="role" data-i18n="biz.n1.role">We build (B)</span><b>Byteraft</b><p data-i18n="biz.n1.p">Designs &amp; engineers the whole platform — edge, cloud, and delivery.</p></div>
-      <div class="b2node"><span class="role" data-i18n="biz.n2.role">Owner &amp; first user (B)</span><b>IT9 Ltd</b><p data-i18n="biz.n2.p">Runs Alpha AIR on its own services first, then sells it on to other operators as their own product.</p></div>
-      <div class="b2node"><span class="role" data-i18n="biz.n3.role">Their customers (B)</span><b data-i18n="biz.n3.b">Bus &amp; coach operators</b><p data-i18n="biz.n3.p">Deploy the units on their vehicles to meet accessibility rules.</p></div>
-      <div class="b2node"><span class="role" data-i18n="biz.n4.role">End users (C)</span><b data-i18n="biz.n4.b">Passengers</b><p data-i18n="biz.n4.p">Hear and see the next stop on every journey — that’s the point of it all.</p></div>
-    </div>
-
-    <!-- Tech stack -->
-    <div class="reveal" style="margin-top:64px;max-width:60ch">
-      <span class="eyebrow" data-i18n="tech.eyebrow">The technology · for the curious</span>
-      <h2 class="section-title" style="font-size:clamp(24px,3.4vw,34px)" data-i18n="tech.title">What Alpha AIR is built from.</h2>
-      <p class="lede" data-i18n="tech.lede">A pragmatic, boring-on-purpose stack chosen for reliability in a vehicle: compiled services, real Linux, and delivery that assumes the network — and sometimes the power — will drop.</p>
-    </div>
-    <div class="tstack reveal">
-      <div class="tcol">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M8 9l-3 3 3 3M16 9l3 3-3 3M13 6l-2 12"/></svg> <span data-i18n="tech.c1.h">Languages</span></h4>
-        <p class="sub" data-i18n="tech.c1.sub">Compiled where it counts, scripted where it’s handy</p>
-        <div class="chips"><span>Go (Gin)</span><span>Python (Flask)</span><span>TypeScript</span><span>SQL</span><span>Bash</span></div>
-      </div>
-      <div class="tcol">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 4v16M15 4v16M4 9h5M4 15h5M15 9h5M15 15h5"/></svg> <span data-i18n="tech.c2.h">Edge &amp; hardware</span></h4>
-        <p class="sub" data-i18n="tech.c2.sub">The computer that rides on the bus</p>
-        <div class="chips"><span>Raspberry Pi 4</span><span>Pi Zero 2 W</span><span>ARM64 Linux</span><span>GPIO</span><span>USB-serial GPS</span><span>PipeWire audio</span><span>dual-screen HDMI</span><span>touch console</span></div>
-      </div>
-      <div class="tcol">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg> <span data-i18n="tech.c3.h">Web &amp; apps</span></h4>
-        <p class="sub" data-i18n="tech.c3.sub">Driver console, passenger screen &amp; fleet portal</p>
-        <div class="chips"><span>React</span><span>React 19 + Vite</span><span>Mantine UI</span><span>Leaflet maps</span><span>WebSocket screen</span></div>
-      </div>
-      <div class="tcol">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg> <span data-i18n="tech.c4.h">Cloud &amp; data</span></h4>
-        <p class="sub" data-i18n="tech.c4.sub">The multi-tenant fleet plane</p>
-        <div class="chips"><span>PostgreSQL</span><span>SQLite (SQLC)</span><span>Go APIs</span><span>DigitalOcean</span><span>S3-compatible storage</span></div>
-      </div>
-      <div class="tcol">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/><circle cx="12" cy="12" r="3"/></svg> <span data-i18n="tech.c5.h">Delivery &amp; ops</span></h4>
-        <p class="sub" data-i18n="tech.c5.sub">Safe updates to devices you can’t always reach</p>
-        <div class="chips"><span>systemd</span><span>Tailscale</span><span>encrypted USB (AES-256-GCM)</span><span>A/B slots</span><span>watchdog rollback</span><span>GitHub Actions</span></div>
-      </div>
-      <div class="tcol">
-        <h4><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h10"/></svg> <span data-i18n="tech.c6.h">Data &amp; content</span></h4>
-        <p class="sub" data-i18n="tech.c6.sub">Where routes and voices come from</p>
-        <div class="chips"><span>TransXChange / BODS</span><span>GB rail dataset (~4,700 stops)</span><span>TTS pipeline</span><span>en-GB voices</span></div>
-      </div>
-    </div>
+    <div class="sec-head"><h2 id="work-h">我們做過的項目</h2><p class="lede">英國巴士公司 IT9 的自動報站系統，由車上設備到雲端後台都由我們開發。</p></div>
+    <div class="cases"><article class="case">
+  <div class="case-media"><img src="/assets/work/alpha-air-coach-interior.webp" alt="旅遊巴車廂內的 Alpha AIR 乘客顯示屏，顯示下一站 Coventry" width="1400" height="1050" loading="lazy" decoding="async"><span class="callout" style="left:50%;top:22%"><i></i>乘客顯示屏</span><span class="callout" style="left:34%;top:78%"><i></i>按 GPS 自動顯示下一站</span></div>
+  <div class="case-copy">
+    <h3>Alpha AIR：巴士自動報站系統</h3>
+    <p>IT9 需要一套系統，讓巴士按 GPS 自動報出下一站，並在車廂屏幕顯示站名，以符合英國 2023 年的巴士無障礙資訊規例。我們設計並開發了車上設備的軟件、司機操作屏、乘客顯示屏和管理整個車隊的雲端後台。</p>
+    <div class="meta"><span class="chip">交通 · 英國</span><span class="chip">車載設備</span><span class="chip">雲端後台</span></div>
+    <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>沒有網絡訊號時，仍然自動報站</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>司機可在觸控屏上處理改道和取消</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>公司在網上後台管理所有車輛和路線</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>IT9 自用之外，亦以自家品牌銷售給其他巴士公司</span></li></ul>
+    <a class="textlink" href="/work/alpha-air/">看完整案例<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</article></div>
   </div>
 </section>
 
-<!-- PRODUCT (FWMH) -->
-<section class="section-pad" id="product">
+<section class="sec" id="process" aria-labelledby="proc-h">
   <div class="wrap">
-    <div class="reveal" style="max-width:60ch;margin-bottom:36px">
-      <span class="eyebrow" data-i18n="prod.eyebrow">Our own product</span>
-      <h2 class="section-title" data-i18n="prod.title">We build for clients. We also build for ourselves.</h2>
-    </div>
-    <div class="product-card reveal">
-      <div>
-        <span class="badge"><svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 6v6l4 2"/><circle cx="12" cy="12" r="9"/></svg> <span data-i18n="prod.badge">Coming soon</span></span>
-        <h3>FWMH — <em data-i18n="prod.h.em">Flow with milk and honey.</em></h3>
-        <p data-i18n="prod.p">A scripture-aware notebook for people who study the Bible and write about it. Type a reference and it becomes a living verse — then every note you ever wrote finds its way back to the passage it touches. The same offline-first, local-first craft we bring to clients, aimed at a notebook we wanted to exist.</p>
-        <div class="hero-cta" style="margin-top:4px">
-          <a href="https://fwmh.byteraft.io/" class="btn btn-primary"><span data-i18n="prod.cta1">Visit FWMH</span>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          <a href="https://fwmh.byteraft.io/#waitlist" class="btn btn-ghost" data-i18n="prod.cta2">Join the waitlist</a>
-        </div>
-      </div>
-      <div class="fwmh-visual"><div class="fwmh-glyph" aria-hidden="true"><img src="assets/fwmh-app-icon.png" alt="" width="512" height="512" loading="lazy" /></div></div>
-    </div>
+    <div class="sec-head"><h2 id="proc-h">合作流程</h2><p class="lede">每一步完成後，你都會先看到成果，確認了才進入下一步。</p></div>
+    <ol class="steps"><li class="step" id="step-1"><h3>免費諮詢</h3><p>了解你的業務和想解決的問題，坦白告訴你是否值得做、應該先做哪部分。</p><div class="get"><b>你會得到：</b>建議方向</div></li><li class="step" id="step-2"><h3>書面報價</h3><p>列出每項功能、時間表和費用，範圍清楚寫明。</p><span class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>你確認後才開始</span><div class="get"><b>你會得到：</b>報價及項目計劃</div></li><li class="step" id="step-3"><h3>設計</h3><p>先做出畫面設計和操作流程，讓你和同事試用、提出意見。</p><span class="sign"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>你確認設計後才開發</span><div class="get"><b>你會得到：</b>可試用的設計稿</div></li><li class="step" id="step-4"><h3>開發及測試</h3><p>分階段開發，定期展示進度。上線前一起測試。</p><div class="get"><b>你會得到：</b>測試版本</div></li><li class="step" id="step-5"><h3>上線及保養</h3><p>正式上線，教同事使用，之後繼續負責更新、備份和支援。</p><div class="get"><b>你會得到：</b>使用說明及支援</div></li></ol>
   </div>
 </section>
 
-<!-- PROCESS -->
-<section class="section-pad work" id="process">
+<section class="sec band-white" aria-labelledby="own-h">
+  <div class="wrap own">
+    <div><h2 id="own-h">完成之後，一切歸你所有</h2><p class="lede">你不會被綁定在我們身上。即使日後轉用其他公司，也可以順利交接。</p></div>
+    <div class="handover"><div class="handover-head"><b>交接清單</b><span>項目完成時，以下各項都會交給你。</span></div>
+    <ul><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>程式碼</b><span>項目完成後，交付全部原始碼。</span></div></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>資料</b><span>客戶和業務資料屬於你，可以隨時匯出。</span></div></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>帳戶</b><span>域名、App Store、Google Play 和雲端帳戶以你公司名義開設。</span></div></li><li><span class="tick"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div><b>文件</b><span>提供使用說明和系統文件，方便日後維護。</span></div></li></ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="faq-h">
   <div class="wrap">
-    <div class="reveal" style="max-width:60ch">
-      <span class="eyebrow" data-i18n="proc.eyebrow">How we work</span>
-      <h2 class="section-title" data-i18n="proc.title">From a conversation to the field.</h2>
-      <p class="lede" data-i18n="proc.lede">A small team means a short line between the person who understands your problem and the person writing the code. Here’s the path from “we have an idea” to “it’s running on real hardware.”</p>
-    </div>
-    <div class="process-grid">
-      <div class="pstep reveal"><span class="pn">01</span><h4 data-i18n="proc.1.h">Discovery</h4><p data-i18n="proc.1.p">We learn your domain, constraints, and what “done” really means — before writing a line.</p></div>
-      <div class="pstep reveal"><span class="pn">02</span><h4 data-i18n="proc.2.h">Architecture</h4><p data-i18n="proc.2.p">We design for failure first: offline paths, data model, security, and how it updates.</p></div>
-      <div class="pstep reveal"><span class="pn">03</span><h4 data-i18n="proc.3.h">Build</h4><p data-i18n="proc.3.p">Tight iterations you can see, with tests and CI so nothing regresses on the way.</p></div>
-      <div class="pstep reveal"><span class="pn">04</span><h4 data-i18n="proc.4.h">Field &amp; launch</h4><p data-i18n="proc.4.p">Staged rollout with health checks and rollback — to the store, or onto real devices.</p></div>
-      <div class="pstep reveal"><span class="pn">05</span><h4 data-i18n="proc.5.h">Support</h4><p data-i18n="proc.5.p">We stay for the unglamorous part: monitoring, fixes, and the next iteration.</p></div>
-    </div>
+    <div class="sec-head"><h2 id="faq-h">常見問題</h2></div>
+    <div class="faq"><details><summary>做一個網站或系統要多少錢？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>視乎功能和規模。我們會在免費諮詢後提供書面報價，列明每一項功能、時間和費用。如預算有限，我們會建議先完成最重要的部分，之後再逐步加入其他功能。</p></div></details><details><summary>我們完全不懂技術，可以合作嗎？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>可以。我們會用日常用語解釋，你只需要告訴我們工作怎樣進行、哪裡最花時間。</p></div></details><details><summary>上線之後有問題怎麼辦？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>我們提供保養及支援服務，包括寄存、備份、安全更新和問題處理。具體範圍會寫在保養協議內。</p></div></details><details><summary>可以只做其中一部分嗎？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>可以。例如只做網站、只做 AI 培訓，或只接手保養現有系統。</p></div></details><details><summary>程式碼和資料歸誰？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>歸你。項目完成後，我們會交付原始碼和文件，帳戶以你公司名義開設，資料可以隨時匯出。</p></div></details><details><summary>你們在哪裡？可以見面嗎？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>我們在香港，日常以視像會議和電郵溝通，需要時可以安排面談。</p></div></details></div>
   </div>
 </section>
 
-<!-- APPROACH / WHY -->
-<section class="section-pad" id="why" style="padding-top:0">
-  <div class="wrap" style="padding-top:clamp(64px,9vw,128px)">
-    <div class="reveal" style="max-width:60ch">
-      <span class="eyebrow" data-i18n="appr.eyebrow">Why Byteraft</span>
-      <h2 class="section-title" data-i18n="appr.title">Craft is a set of defaults.</h2>
-      <p class="lede" data-i18n="appr.lede">“Byteraft” is byte plus raft — software built from many small, dependable parts that hold together and get you safely across, even if one gives way. It shows up less in what we say and more in the decisions we make before anyone asks.</p>
+<section class="sec band-green" id="enquire" aria-labelledby="enquire-h">
+  <div class="wrap enquire">
+    <div class="enquire-copy">
+      <h2 id="enquire-h">告訴我們你想解決甚麼</h2>
+      <p class="lede">不需要準備任何技術文件，用幾句話描述你的情況就可以。我們會以電郵回覆，並安排一次免費諮詢。</p>
+      <ul><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>首次諮詢免費</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>坦白告訴你值不值得做</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>你的資料只會用來回覆查詢</span></li></ul>
+      <a class="mailline" href="mailto:hello@byteraft.io"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7l8 6 8-6"/></svg>hello@byteraft.io</a>
     </div>
-    <div class="appr-grid">
-      <div class="appr reveal"><span class="n">01</span><div><h4 data-i18n="appr.1.h">Offline-first by default</h4><p data-i18n="appr.1.p">We assume the network will fail, because in the field it does. Systems we build keep working with no signal and reconcile cleanly when it returns.</p></div></div>
-      <div class="appr reveal"><span class="n">02</span><div><h4 data-i18n="appr.2.h">Own the whole stack</h4><p data-i18n="appr.2.p">Device, app, and server built by one team that understands all three. Fewer seams, fewer surprises, and no “that’s the other vendor’s problem.”</p></div></div>
-      <div class="appr reveal"><span class="n">03</span><div><h4 data-i18n="appr.3.h">Ship to the field, safely</h4><p data-i18n="appr.3.p">Real releases with real safety nets — encrypted updates, staged rollout, health checks, and automatic rollback — so a bad deploy never becomes a bad day.</p></div></div>
-      <div class="appr reveal"><span class="n">04</span><div><h4 data-i18n="appr.4.h">Your data &amp; IP are yours</h4><p data-i18n="appr.4.p">No lock-in, no hostage data. We build on open standards, hand over what we make, and design for portability from the start.</p></div></div>
-    </div>
+    <form class="form" action="mailto:hello@byteraft.io" method="post" enctype="text/plain" data-enquiry novalidate>
+  <div class="two">
+    <div class="field"><label for="f-name">姓名</label><input id="f-name" name="name" autocomplete="name" required><span class="err">請填寫姓名。</span></div>
+    <div class="field"><label for="f-org">公司或機構名稱 <span class="hint">（選填）</span></label><input id="f-org" name="organisation" autocomplete="organization"></div>
+  </div>
+  <div class="field"><label for="f-email">電郵</label><input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required><span class="err">請填寫有效的電郵地址。</span></div>
+  <fieldset class="field"><legend>你需要哪方面的協助？ <span class="hint">可選多項</span></legend>
+    <div class="chips"><label><input type="checkbox" name="need" value="web"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>網頁設計</span></label><label><input type="checkbox" name="need" value="apps"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>App 開發</span></label><label><input type="checkbox" name="need" value="systems"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>系統開發</span></label><label><input type="checkbox" name="need" value="ai"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AI 方案</span></label><label><input type="checkbox" name="need" value="training"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>AI 培訓</span></label><label><input type="checkbox" name="need" value="support"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>IT 支援及保養</span></label><label><input type="checkbox" name="need" value="unsure"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>未確定</span></label></div>
+  </fieldset>
+  <div class="field"><label for="f-msg">簡單描述你的情況</label><textarea id="f-msg" name="message" placeholder="例如：我們用 Excel 記錄訂單，經常出錯，想改用系統。" required></textarea><span class="err">請簡單描述你的情況。</span></div>
+  <div class="form-foot"><button class="btn btn-primary" type="submit">用電郵發送查詢<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p>按下後會開啟你的電郵程式，內容已預先填好，由你確認後發出。</p></div>
+  <div class="form-done" role="status" tabindex="-1">已開啟你的電郵程式。如果沒有反應，請直接電郵至 <a href="mailto:hello@byteraft.io">hello@byteraft.io</a>。</div>
+  <script type="application/json" data-form-strings>{"subject":"網站查詢","labels":{"name":"姓名","org":"公司或機構","email":"電郵","need":"需要"},"needs":{"web":"網頁設計","apps":"App 開發","systems":"系統開發","ai":"AI 方案","training":"AI 培訓","support":"IT 支援及保養","unsure":"未確定"}}</script>
+</form>
   </div>
 </section>
-
-<!-- ABOUT -->
-<section class="section-pad" id="about" style="padding-top:0">
-  <div class="wrap about-grid">
-    <div class="reveal">
-      <span class="eyebrow" data-i18n="about.eyebrow">About Byteraft</span>
-      <h2 class="section-title" data-i18n="about.title">A small studio that ships real things.</h2>
-      <p class="lede" style="margin-bottom:16px" data-i18n="about.p">We’re deliberately small and senior — the people you meet are the people who build it. We take on a few problems at a time and give them the attention they deserve, whether that’s an audio-visual system on a moving bus or a notebook for people who study Scripture.</p>
-      <div class="wordmark-explain"><b>byte</b> · <span data-i18n="about.wm1">the smallest unit we work in</span> &nbsp;+&nbsp; <b>raft</b> · <span data-i18n="about.wm2">what holds many small parts together and gets everyone safely across</span> &nbsp;=&nbsp; <b>Byteraft</b></div>
-    </div>
-    <div class="about-card reveal">
-      <div class="kv"><span class="k" data-i18n="about.k1">Company</span><span class="v">Byteraft Limited</span></div>
-      <div class="kv"><span class="k" data-i18n="about.k2">Based in</span><span class="v" data-i18n="about.v2">Hong Kong</span></div>
-      <div class="kv"><span class="k" data-i18n="about.k3">Focus</span><span class="v" data-i18n="about.v3">Embedded · Mobile · Cloud</span></div>
-      <div class="kv"><span class="k" data-i18n="about.k4">Client work</span><span class="v"><a href="https://it9.uk" target="_blank" rel="noopener">Alpha AIR · IT9</a></span></div>
-      <div class="kv"><span class="k" data-i18n="about.k5">Our product</span><span class="v"><a href="https://fwmh.byteraft.io/" data-i18n="about.v5">FWMH (coming soon)</a></span></div>
-      <div class="kv"><span class="k" data-i18n="about.k6">Get in touch</span><span class="v"><a href="mailto:hello@byteraft.io">hello@byteraft.io</a></span></div>
-    </div>
-  </div>
-</section>
-
-<!-- FAQ -->
-<section class="section-pad" id="faq" style="padding-top:0">
-  <div class="wrap">
-    <div class="reveal" style="max-width:60ch">
-      <span class="eyebrow" data-i18n="faq.eyebrow">Questions</span>
-      <h2 class="section-title" data-i18n="faq.title">Working with us.</h2>
-    </div>
-    <div class="faq reveal">
-      <details><summary><span data-i18n="faq.q1">What kind of projects do you take on?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a1">Systems that have to work in the real world: embedded and edge devices, mobile apps, and the cloud platforms behind them. We’re at our best when a project crosses those boundaries — hardware that talks to an app that talks to a server — and reliability actually matters.</div></details>
-      <details><summary><span data-i18n="faq.q2">How big is the team?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a2">Deliberately small and senior. You work directly with the people building your product, not a layer of account managers. We take on a few things at a time so each gets real attention.</div></details>
-      <details><summary><span data-i18n="faq.q3">Do we own the code and data?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a3">Yes. We build on open standards, hand over the source, and design for portability. No lock-in, no hostage data — your IP is yours.</div></details>
-      <details><summary><span data-i18n="faq.q4">Can you work with our existing team or hardware?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a4">Often, yes. We can own a whole product end-to-end or slot in on the part where you need depth — embedded Linux, an offline-first mobile layer, or the cloud platform. Tell us where the gap is.</div></details>
-      <details><summary><span data-i18n="faq.q5">Where are you based?</span> <span class="plus" aria-hidden="true">+</span></summary><div class="fa-body" data-i18n="faq.a5">We work with clients remotely, wherever they’re building. The fastest way to start is an email describing what you’re trying to build.</div></details>
-    </div>
-  </div>
-</section>
-
-<!-- CONTACT -->
-<section class="section-pad contact" id="contact">
-  <div class="wrap">
-    <div class="contact-card reveal">
-      <span class="eyebrow" data-i18n="contact.eyebrow">Start a project</span>
-      <h2 data-i18n="contact.title">Have something that has to work in the real world?</h2>
-      <p data-i18n="contact.p">Whether it’s hardware in the field, an app your users live in, or the platform behind both — tell us what you’re trying to build. We’ll tell you honestly whether we’re the right team for it.</p>
-      <div class="contact-actions">
-        <a href="mailto:hello@byteraft.io?subject=Project%20enquiry" class="btn btn-primary">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>
-          hello@byteraft.io
-        </a>
-        <a href="#work" class="btn btn-ghost" data-i18n="contact.cta2">See our work first</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- FOOTER -->
-<footer>
+</main>
+<footer class="site-foot">
   <div class="wrap foot-grid">
     <div class="foot-about">
-      <a href="#top" class="brand"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-3.5 4L7 16M17 8l3.5 4L17 16M14 5l-4 14"/></svg></span><span class="word"><b>Byteraft</b><small>Limited</small></span></a>
-      <p data-i18n="foot.about">A software studio building dependable, offline-first systems — from the edge to the app store.</p>
+      <a class="brand" href="/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+      <p>Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構提供網頁設計、App 及系統開發、AI 方案、AI 培訓和 IT 支援。</p>
+      <p><a href="mailto:hello@byteraft.io">hello@byteraft.io</a></p>
     </div>
-    <div class="foot-col"><h5 data-i18n="foot.studio">Studio</h5>
-      <a href="#services" data-i18n="nav.services">Services</a>
-      <a href="#work" data-i18n="foot.work">Selected work</a>
-      <a href="#process" data-i18n="nav.process">Process</a>
-      <a href="#about" data-i18n="nav.about">About</a>
-    </div>
-    <div class="foot-col"><h5 data-i18n="foot.wp">Work &amp; product</h5>
-      <a href="https://it9.uk" target="_blank" rel="noopener">Alpha AIR · IT9</a>
-      <a href="https://fwmh.byteraft.io/">FWMH</a>
-      <a href="https://fwmh.byteraft.io/#waitlist" data-i18n="foot.wl">FWMH waitlist</a>
-    </div>
-    <div class="foot-col"><h5 data-i18n="foot.contact">Contact</h5>
-      <a href="mailto:hello@byteraft.io">hello@byteraft.io</a>
-      <a href="#contact" data-i18n="nav.cta">Start a project</a>
-    </div>
+    <div><h2>服務</h2><ul><li><a href="/web-design/">網頁設計</a></li><li><a href="/app-development/">App 開發</a></li><li><a href="/custom-systems/">系統開發</a></li><li><a href="/ai-solutions/">AI 方案</a></li><li><a href="/ai-training/">AI 培訓</a></li><li><a href="/it-support/">IT 支援及保養</a></li></ul></div>
+    <div><h2>案例</h2><ul><li><a href="/work/alpha-air/">Alpha AIR</a></li><li><a href="/work/">全部案例</a></li></ul></div>
+    <div><h2>Byteraft</h2><ul><li><a href="/about/">關於我們</a></li><li><a href="/contact/">聯絡我們</a></li><li><a href="/privacy/">私隱政策</a></li></ul></div>
   </div>
   <div class="wrap foot-bottom">
-    <!-- TODO: add Byteraft Limited company registration number when available -->
-    <span>© <span id="year">2026</span> Byteraft Limited.</span>
-    <span data-i18n="foot.tagline">Built in-house. Offline-first, always.</span>
+    <span>© 2026 Byteraft Limited. 香港</span>
+    <span><a href="/" lang="zh-Hant-HK">繁體中文</a> · <a href="/en/" lang="en">English</a> · <a href="/zh-hans/" lang="zh-Hans">简体中文</a></span>
   </div>
 </footer>
-
-<script>
-window.I18N = {"zh-Hant":{"nav.services":"服務","nav.work":"案例","nav.product":"產品","nav.process":"流程","nav.about":"關於","nav.cta":"展開專案","hero.badge":"企業軟體開發公司","hero.h1a":"我們幫企業做","hero.h1b":"App、設備系統","hero.h1c":"和管理後台。","hero.lede":"如果你的員工還在抄資料、傳 Excel、打電話追進度，我們會把流程做成一套好用的系統。從現場設備、手機 App 到辦公室後台，由同一個團隊完成。","hero.cta1":"看實際案例","hero.cta2":"聊聊你的需求","hero.m1":"現場設備整合","hero.m2":"員工與客戶 App","hero.m3":"企業管理後台","hero.m4":"斷網也能繼續使用","stack.lab":"我們的技術棧","svc.eyebrow":"我們提供的服務","svc.title":"從現場設備，到手機 App 和企業後台。","svc.lede":"我們會先了解你的工作流程，再決定需要哪些工具。所有資料可以互相連接，員工不必重複輸入。","svc.s1.h":"設備與系統整合","svc.s1.p":"讓車輛、感應器、GPS、螢幕和音響自己完成工作。即使沒有網路，也不會突然停擺。","svc.s2.h":"手機與平板 App","svc.s2.p":"讓員工和客戶用簡單畫面完成工作。重要資料會留在設備裡，恢復網路後再同步。","svc.s3.h":"企業管理後台","svc.s3.p":"把人員、設備、地圖和工作進度放在同一個畫面，讓主管不用到處問資料。","svc.s4.h":"完整產品開發","svc.s4.p":"從整理需求、畫操作流程，到開發、上線和維護，由同一個團隊負責到底。","work.eyebrow":"精選案例 · 個案研究","work.title":"Alpha AIR——一輛會自己開口的公車。","work.lede":"我們為 <strong>IT9 Ltd</strong> 設計並打造 Alpha AIR 車載乘客資訊與報站平台。IT9 擁有這套系統，並率先在自家服務上採用——如今更將它轉售予其他公車及長途客運營運業者。","work.tag":"車載交通 · 嵌入式 + 雲端","work.h3":"逐站報站的系統。","work.clientlab":"客戶：","work.clientdesc":"系統擁有者、首位使用者 & 合作銷售商","work.body1":"英國營運業者須遵守《2023 年公共服務車輛（無障礙資訊）條例》：每輛公車都必須報出並顯示下一站。Alpha AIR 正是做到這一點——由 GPS 觸發的下一站語音與畫面報站——同時把主導權交回司機，讓改道與取消由人來處理，而非跟演算法角力。","work.d1":"GPS 下一站偵測，語音與車載顯示同步","work.d2":"司機觸控主控台，改道時可即時手動調整","work.d3":"由英國官方公車開放資料源自動匯入路線","work.d4":"預載英國車站資料的鐵路接駁模式","work.d5":"雲端後台，逐機管理整支車隊","work.arch.edge.h":"在車上","work.arch.edge.p":"Raspberry Pi · 離線優先 · Go + Python<br/>GPS → 下一站 → 音訊 + 乘客螢幕<br/>司機主控台，無需訊號","work.arch.update.h":"安全更新","work.arch.update.p":"加密 USB 更新包 · A/B 分區<br/>systemd watchdog 故障時自動回滾","work.arch.cloud.h":"在雲端","work.arch.cloud.p":"Go + PostgreSQL · 多租戶車隊後台<br/>路線、報站 & 即時地圖","work.st1.b":"由邊緣到雲端","work.st1.s":"一套系統，車上調度中心共通","work.st2.b":"離線優先","work.st2.s":"車上零訊號照樣報站","work.st3.b":"PSVAIR 2023","work.st3.s":"為英國無障礙規例而建","work.st4.b":"車隊規模","work.st4.s":"每家營運業者可部署多台車輛","gal.1":"<b>在車上。</b>車載乘客顯示屏，服務中實況——永遠比下一站快一步。","gal.2":"<b>在駕駛室內。</b>司機主控台——路線的站點清單，一按即報站。","gal.3":"<b>隨時待命。</b>同一套系統，掛上 IT9 的 AlphaAIR 品牌，行走駛入 Birmingham New Street 的鐵路接駁客運服務。","biz.eyebrow":"商業模式","biz.title":"一個量身打造的 B2B2C 平台。","biz.lede":"Alpha AIR 並非現成貨。我們為 IT9 打造了一個平台，讓他們先行自用，再以自家品牌產品的身份轉售——價值沿一條鏈傳遞：由 IT9、到營運系統的營運業者、再到從中受惠的乘客，每一環各自隔離、各自掌控。","biz.n1.role":"我們負責建構（B）","biz.n1.p":"設計 & 開發整個平台——邊緣、雲端與交付。","biz.n2.role":"擁有者 & 首位用戶（B）","biz.n2.p":"先在自家服務上運行 Alpha AIR，再將它以自家品牌轉售予其他營運業者。","biz.n3.role":"他們的客戶（B）","biz.n3.b":"公車 & 長途客運營運業者","biz.n3.p":"在車輛上部署設備，以符合無障礙規例。","biz.n4.role":"終端用戶（C）","biz.n4.b":"乘客","biz.n4.p":"每程旅途都聽到、看到下一站——這正是一切的意義所在。","tech.eyebrow":"技術 · 給好奇的你","tech.title":"Alpha AIR 由什麼構成。","tech.lede":"一套務實、刻意「乏味」的技術棧，專為車輛環境的可靠性而選：編譯型服務、真正的 Linux，以及預設網路——有時連電源——都會斷掉的交付方式。","tech.c1.h":"語言","tech.c1.sub":"該編譯的地方編譯，順手的地方就寫腳本","tech.c2.h":"邊緣 & 硬體","tech.c2.sub":"隨公車上路的那台電腦","tech.c3.h":"網頁 & 應用","tech.c3.sub":"司機主控台、乘客螢幕 & 車隊後台","tech.c4.h":"雲端 & 資料","tech.c4.sub":"多租戶車隊控制層","tech.c5.h":"交付 & 運維","tech.c5.sub":"向未必觸及得到的設備安全更新","tech.c6.h":"資料 & 內容","tech.c6.sub":"路線與語音的來源","prod.eyebrow":"我們自己的產品","prod.title":"我們為客戶而建，也為自己而建。","prod.badge":"即將推出","prod.h.em":"流奶與蜜之地。","prod.p":"一本為研讀聖經並書寫的人而設、懂得經文的筆記本。輸入一個經文出處，它便化作一節活的經文——然後你寫過的每一則筆記，都會自行連回它所觸及的段落。這正是我們帶給客戶的離線優先、本地優先的匠心，投注在一本我們一直希望存在的筆記本上。","prod.cta1":"造訪 FWMH","prod.cta2":"加入候補名單","proc.eyebrow":"我們如何工作","proc.title":"由一場對談，到落地現場。","proc.lede":"團隊小，代表由懂你問題的人到寫程式的人之間，只隔一條短短的線。以下就是由「我們有個構思」到「它正在真實硬體上運行」的路徑。","proc.1.h":"探索","proc.1.p":"在寫下第一行程式之前，我們先摸清你的領域、限制，以及「完成」真正的意思。","proc.2.h":"架構","proc.2.p":"我們先為失敗而設計：離線路徑、資料模型、安全，以及更新的方式。","proc.3.h":"開發","proc.3.p":"看得見的緊湊迭代，配上測試與 CI，過程中不會出現退步。","proc.4.h":"現場 & 上線","proc.4.p":"分階段推送，附健康檢查與回滾——上架，或部署到真實設備。","proc.5.h":"支援","proc.5.p":"我們會留下來做不起眼的部分：監測、修復，以及下一輪迭代。","appr.eyebrow":"為何選 Byteraft","appr.title":"匠心，是一組預設值。","appr.lede":"「Byteraft」是 byte 加 raft——由許多細小、可靠的部件構成的軟體，彼此緊扣，即使其中一件失靈，仍能載你安全渡過。它較少見於我們口中，更多見於我們在別人開口之前所做的決定。","appr.1.h":"預設離線優先","appr.1.p":"我們假設網路終會失效，因為在現場它確實如此。我們打造的系統在零訊號下照樣運作，訊號回來時又能乾淨俐落地同步。","appr.2.h":"包辦整個技術棧","appr.2.p":"設備、應用與伺服器，由一個同時通曉三者的團隊打造。接縫更少、意外更少，也不會有「那是另一家供應商的問題」。","appr.3.h":"安全地交付到現場","appr.3.p":"真正的發布配上真正的安全網——加密更新、分階段推送、健康檢查與自動回滾——讓一次失敗的部署，永遠不會演變成糟糕的一天。","appr.4.h":"你的資料 & 智慧財產屬於你","appr.4.p":"不綁定、不扣押資料。我們建基於開放標準，交還我們所做的一切，並從一開始就為可攜性而設計。","about.eyebrow":"關於 Byteraft","about.title":"一家交付真實成品的小型工作室。","about.p":"我們刻意維持精簡而資深——你遇到的人，就是動手打造的人。我們一次只接手幾個問題，給予它們應得的專注，無論那是行駛中公車上的視聽系統，還是為研讀聖經的人而設的筆記本。","about.wm1":"我們工作的最小單位","about.wm2":"把眾多細小部件繫在一起、帶大家安全渡過的憑藉","about.k1":"公司","about.k2":"所在地","about.v2":"香港","about.k3":"專注領域","about.v3":"嵌入式 · 流動 · 雲端","about.k4":"客戶專案","about.k5":"我們的產品","about.v5":"FWMH（即將推出）","about.k6":"聯絡我們","faq.eyebrow":"問題","faq.title":"與我們合作。","faq.q1":"你們會接手哪類專案？","faq.a1":"那些必須在真實世界運作的系統：嵌入式與邊緣設備、行動 App，以及背後的雲端平台。當一個專案跨越這些邊界——硬體對話應用、應用對話伺服器——而可靠性又真正重要時，我們最能發揮所長。","faq.q2":"團隊有多大？","faq.a2":"刻意維持精簡而資深。你直接與打造你產品的人合作，中間沒有一層客戶經理。我們一次只接手幾件事，好讓每件都得到真正的專注。","faq.q3":"程式碼與資料歸我們所有嗎？","faq.a3":"是的。我們建基於開放標準、交還原始碼，並為可攜性而設計。不綁定、不扣押資料——你的智慧財產屬於你。","faq.q4":"你們能與我們現有的團隊或硬體合作嗎？","faq.a4":"通常可以。我們既能端到端包辦整個產品，也能切入你需要深度的那一環——嵌入式 Linux、離線優先的行動應用層，或雲端平台。告訴我們缺口在哪裏。","faq.q5":"你們的所在地在哪裏？","faq.a5":"我們以遠端方式與客戶合作，無論他們身在何處。最快的起步方式，是一封電郵，說明你想打造什麼。","contact.eyebrow":"展開專案","contact.title":"有一件必須在真實世界運作的事？","contact.p":"無論是現場的硬體、用戶日夜依賴的應用，還是兩者背後的平台——告訴我們你想打造什麼。我們會坦白告訴你，我們是不是那個對的團隊。","contact.cta2":"先看看我們的案例","foot.about":"一家軟體工作室，打造可靠、離線優先的系統——由邊緣一路到App 商店。","foot.studio":"工作室","foot.work":"精選案例","foot.wp":"案例 & 產品","foot.wl":"FWMH 候補名單","foot.contact":"聯絡","foot.reg":"於英國註冊。","foot.tagline":"自家打造。離線優先，始終如一。","work.gallerycta":"到 it9.uk 觀看 Alpha AIR 實況運作","plain.eyebrow":"直接看例子","plain.title":"我們把人工處理的工作，變成一套簡單好用的系統。","plain.lede":"你不需要先懂技術。只要告訴我們員工每天怎麼工作、哪裡最花時間、哪些資料常出錯，我們會幫你整理流程並做成系統。","plain.c1.label":"例子一 · 公車與客運公司","plain.c1.title":"車輛自動播報下一站","plain.c1.body":"系統讀取 GPS，自動播報站名並更新乘客螢幕。車輛開到沒有訊號的地方，仍然可以正常運作。","plain.c2.label":"例子二 · 外勤團隊","plain.c2.title":"員工用一個 App 完成回報","plain.c2.body":"照片、表單和工作進度都集中在 App 裡，不用下班後再把 LINE 訊息抄進 Excel。","plain.c3.label":"例子三 · 公司主管","plain.c3.title":"打開後台就能看到現場進度","plain.c3.body":"車輛位置、工作進度和異常通知都集中在同一個畫面，不用逐一打電話詢問。","plain.f1":"現場開始工作","plain.f1s":"車輛移動、設備回傳資料，或員工完成任務","plain.f2":"設備或 App 自動記錄","plain.f2s":"沒有網路時，仍然可以繼續使用","plain.f3":"主管在後台查看","plain.f3s":"網路恢復後，資料會自動同步","plain.map1s":"GPS、感應器、螢幕與音訊","plain.map1b":"離線可用","plain.map2s":"手機、平板與操作介面","plain.map2b":"自動同步","plain.map3s":"即時資料、報表與通知","plain.map3b":"集中管理","plain.systemCaption":"設備、App 和管理後台由同一個團隊整合，你不需要同時協調好幾家廠商。","meta.title":"企業 App、設備系統與管理後台開發｜Byteraft","meta.description":"Byteraft 幫企業開發手機 App、現場設備系統和管理後台，從需求整理、設計、開發到上線維護，由同一個團隊完成。","og.title":"企業 App、設備系統與管理後台開發｜Byteraft","og.description":"把人工、Excel 和分散的工作流程，整合成一套好用的企業系統。"},"zh-Hans":{"nav.services":"服务","nav.work":"案例","nav.product":"产品","nav.process":"流程","nav.about":"关于","nav.cta":"启动项目","hero.badge":"软件工作室","hero.h1a":"设备、App、后台。","hero.h1b":"一个团队","hero.h1c":"全部做好。","hero.lede":"告诉我们工作中哪件事最慢、最麻烦。我们把它做成一套清楚的系统——现场使用的设备、员工使用的 App，以及办公室查看进度的后台。","hero.cta1":"查看案例","hero.cta2":"启动项目","hero.m1":"设备与传感器","hero.m2":"员工与客户 App","hero.m3":"办公室管理后台","hero.m4":"没有网络也能用","stack.lab":"我们的技术栈","svc.eyebrow":"我们能帮你做什么","svc.title":"从现场设备，到手机和办公室。","svc.lede":"设备、App 和管理后台由同一个团队一起设计。数据接得起来，使用者也不用重复输入。","svc.s1.h":"现场设备","svc.s1.p":"让车辆、传感器、GPS、屏幕和音响自动完成工作。即使没有网络，也不会突然停摆。","svc.s2.h":"手机与平板 App","svc.s2.p":"让员工和客户用简单画面完成工作。重要数据会留在设备里，恢复网络后再同步。","svc.s3.h":"办公室管理后台","svc.s3.p":"把人员、设备、地图和工作进度放在同一个画面，主管不用到处询问数据。","svc.s4.h":"整套产品一起完成","svc.s4.p":"从整理需求、画操作流程，到开发、上线和维护，由同一个团队负责到底。","work.eyebrow":"精选案例 · 案例研究","work.title":"Alpha AIR——一辆会自己开口的公交车。","work.lede":"我们为 <strong>IT9 Ltd</strong> 设计并打造了 Alpha AIR 车载乘客信息与报站平台。IT9 拥有这套系统，并率先将其用于自家服务——如今更将其转售给其他公交与客运运营商。","work.tag":"车载交通 · 嵌入式 + 云","work.h3":"逐站报站的系统。","work.clientlab":"客户：","work.clientdesc":"系统所有者、首位用户&经销商","work.body1":"英国运营商须遵守《2023 年公共服务车辆（无障碍信息）条例》：每辆公交车都必须播报并显示下一站。Alpha AIR 正是为此而生——由 GPS 触发的下一站语音与视觉报站——同时把控制权交还司机，让改道与停运由人来处理，而不是跟算法较劲。","work.d1":"GPS 下一站检测，音频与车载显示同步呈现","work.d2":"司机触控台，改道时可实时手动接管","work.d3":"从英国官方公交开放数据接口自动导入线路","work.d4":"预装英国车站数据的铁路接驳模式","work.d5":"云端门户，逐台管理整个车队","work.arch.edge.h":"在车上","work.arch.edge.p":"Raspberry Pi · 离线优先 · Go + Python<br/>GPS → 下一站 → 音频 + 乘客屏<br/>司机控制台，无需信号","work.arch.update.h":"安全更新","work.arch.update.p":"加密 USB 更新包 · A/B 双分区<br/>systemd 看门狗，故障时自动回滚","work.arch.cloud.h":"在云端","work.arch.cloud.p":"Go + PostgreSQL · 多租户车队门户<br/>线路、报站&实时地图","work.st1.b":"边缘 → 云","work.st1.s":"一套系统，贯通车上与车库","work.st2.b":"离线优先","work.st2.s":"车上零信号也能报站","work.st3.b":"PSVAIR 2023","work.st3.s":"为英国无障碍法规而生","work.st4.b":"车队规模","work.st4.s":"每家运营商可批量部署多辆车","gal.1":"<b>在车上。</b> 乘客屏幕，服务运行中——始终领先下一站一步。","gal.2":"<b>在驾驶室。</b>司机控制台——线路站点列表与一键报站控制。","gal.3":"<b>有备无患。</b> 同一套系统，贴上 IT9 旗下 AlphaAIR 的品牌，运行开往伯明翰 New Street 的铁路接驳客运服务。","biz.eyebrow":"商业模式","biz.title":"一套定制的 B2B2C 平台。","biz.lede":"Alpha AIR 并非现成产品。我们为 IT9 打造了一套平台，他们先在自己的服务上使用，再以自有品牌产品对外销售——价值沿着一条链条传递：从 IT9，到运营它的运营商，再到从中受益的乘客，每一环都彼此隔离、各自掌控。","biz.n1.role":"我们负责打造（B）","biz.n1.p":"设计&开发整个平台——边缘、云端与交付。","biz.n2.role":"所有者兼首位用户（B）","biz.n2.p":"先在自家服务上运行 Alpha AIR，再将其作为自有产品转售给其他运营商。","biz.n3.role":"他们的客户（B）","biz.n3.b":"公交&客运运营商","biz.n3.p":"在旗下车辆上部署这些设备，以满足无障碍法规要求。","biz.n4.role":"终端用户（C）","biz.n4.b":"乘客","biz.n4.p":"每一程都能听到、看到下一站——这才是这一切的意义所在。","tech.eyebrow":"技术细节 · 写给好奇的人","tech.title":"Alpha AIR 由什么构建而成。","tech.lede":"一套务实、刻意求稳的技术栈，专为车载可靠性而选：编译型服务、真正的 Linux，以及从一开始就假定网络——有时连电源——都会掉线的交付方式。","tech.c1.h":"编程语言","tech.c1.sub":"关键处用编译，顺手处用脚本","tech.c2.h":"边缘&硬件","tech.c2.sub":"随车运行的那台计算机","tech.c3.h":"网页&应用","tech.c3.sub":"司机控制台、乘客屏&车队门户","tech.c4.h":"云&数据","tech.c4.sub":"多租户车队管理平面","tech.c5.h":"交付&运维","tech.c5.sub":"向你未必够得着的设备安全推送更新","tech.c6.h":"数据&内容","tech.c6.sub":"线路与语音的来源","prod.eyebrow":"我们自己的产品","prod.title":"我们为客户打造，也为自己打造。","prod.badge":"即将上线","prod.h.em":"流奶与蜜之地。","prod.p":"一款懂经文的笔记本，为研读圣经并勤于书写的人而生。输入一处引用，它便化为一节活的经文——而后你写过的每一条笔记，都会自动回溯到它所触及的那段经文。我们为客户倾注的离线优先、本地优先的匠心，如今都注入这本我们一直期盼存在的笔记本。","prod.cta1":"访问 FWMH","prod.cta2":"加入等候名单","proc.eyebrow":"我们如何工作","proc.title":"从一次对话到落地现场。","proc.lede":"团队精悍，意味着理解你问题的人与写代码的人之间只隔一步之遥。这就是从“我们有个想法”到“它已在真实硬件上运行”的完整路径。","proc.1.h":"需求探索","proc.1.p":"动笔写第一行代码之前，我们先弄懂你的领域、约束，以及“完成”究竟意味着什么。","proc.2.h":"架构设计","proc.2.p":"我们先为失败而设计：离线路径、数据模型、安全性，以及更新方式。","proc.3.h":"开发构建","proc.3.p":"看得见的紧凑迭代，配以测试与 CI，确保过程中绝不回退。","proc.4.h":"现场&发布","proc.4.p":"带健康检查与回滚的分阶段发布——上架应用商店，或部署到真实设备。","proc.5.h":"持续支持","proc.5.p":"我们也守着那些不起眼的环节：监控、修复，以及下一轮迭代。","appr.eyebrow":"为何选择 Byteraft","appr.title":"匠心，是一套默认值。","appr.lede":"“Byteraft”即 byte 加 raft——软件由许多细小、可靠的部件构成，彼此紧密维系，即使其中一部分失效，也能护送你安全渡过。它更少体现在我们说了什么，而更多体现在无人过问时我们所做的每一个决定里。","appr.1.h":"默认离线优先","appr.1.p":"我们假定网络终将失效，因为在现场它确实如此。我们构建的系统在零信号下照常运行，并在网络恢复时干净利落地对账同步。","appr.2.h":"掌控整个技术栈","appr.2.p":"设备、应用与服务器，由同一支通晓三者的团队打造。更少接缝、更少意外，也绝无“那是另一家供应商的问题”。","appr.3.h":"安全地交付到现场","appr.3.p":"真正的发布配以真正的安全网——加密更新、分阶段灰度、健康检查与自动回滚——让一次糟糕的部署永远不会变成糟糕的一天。","appr.4.h":"你的数据&知识产权归你所有","appr.4.p":"不绑定、不扣押数据。我们基于开放标准构建，交付我们所做的一切，并从一开始就为可迁移性而设计。","about.eyebrow":"关于 Byteraft","about.title":"一家交付真材实料的小工作室。","about.p":"我们刻意保持精悍而资深——你见到的人，就是亲手构建产品的人。我们一次只承接少数几个问题，并给予它们应得的专注，无论那是行驶公交车上的视听系统，还是为研读圣经之人准备的一本笔记本。","about.wm1":"我们工作的最小单元","about.wm2":"将众多细小部件维系在一起、护送大家安全渡过的纽带","about.k1":"公司","about.k2":"所在地","about.v2":"香港","about.k3":"专注领域","about.v3":"嵌入式 · 移动 · 云","about.k4":"客户项目","about.k5":"我们的产品","about.v5":"FWMH（即将上线）","about.k6":"联系我们","faq.eyebrow":"常见问题","faq.title":"与我们合作。","faq.q1":"你们承接哪类项目？","faq.a1":"那些必须在真实世界里运转的系统：嵌入式与边缘设备、移动应用，以及支撑它们的云平台。当一个项目横跨这些边界——硬件对话应用、应用对话服务器——且可靠性真正关键时，我们最能大展身手。","faq.q2":"团队规模有多大？","faq.a2":"刻意保持精悍而资深。你直接与构建产品的人协作，而非隔着一层客户经理。我们一次只做几件事，让每一件都得到真正的专注。","faq.q3":"代码和数据归我们所有吗？","faq.a3":"是的。我们基于开放标准构建，交付源代码，并为可迁移性而设计。不绑定、不扣押数据——你的知识产权归你所有。","faq.q4":"你们能与我们现有的团队或硬件协作吗？","faq.a4":"通常可以。我们既能端到端地负责整个产品，也能只切入你需要深度的那一部分——嵌入式 Linux、离线优先的移动层，或云平台。告诉我们缺口在哪儿。","faq.q5":"你们在哪里？","faq.a5":"我们以远程方式与客户合作，无论他们身在何处。最快的开始方式，是发一封邮件，描述你想构建什么。","contact.eyebrow":"启动项目","contact.title":"有什么东西非得在真实世界里跑通吗？","contact.p":"无论是现场的硬件、用户天天离不开的应用，还是支撑两者的平台——告诉我们你想构建什么。我们会坦诚相告，我们是否是最合适的团队。","contact.cta2":"先看看我们的案例","foot.about":"一家软件工作室，打造可靠、离线优先的系统——从边缘到应用商店。","foot.studio":"工作室","foot.work":"精选案例","foot.wp":"案例&产品","foot.wl":"FWMH 等候名单","foot.contact":"联系","foot.reg":"于英国注册。","foot.tagline":"自研自建。始终离线优先。","work.gallerycta":"前往 it9.uk 查看 Alpha AIR 实况","plain.eyebrow":"用白话说","plain.title":"我们把每天很麻烦的工作，变成一套简单工具。","plain.lede":"你不用先研究该买什么技术。只要告诉我们员工每天怎么工作、哪里常出错、你希望看到什么。我们会按照真实流程设计。","plain.c1.label":"例子一 · 公交公司","plain.c1.title":"公交车自动播放下一站","plain.c1.body":"系统读取 GPS，自动播报站名并更新乘客屏幕。车辆开到没有信号的地方，也能照常工作。","plain.c2.label":"例子二 · 外勤员工","plain.c2.title":"员工用一个 App 完成工作","plain.c2.body":"照片、表单和工作进度都放在一起。不用下班后再把聊天消息抄进 Excel。","plain.c3.label":"例子三 · 办公室","plain.c3.title":"主管随时看得到现场进度","plain.c3.body":"车辆、工作和异常通知都放在同一个后台，不用逐个打电话问进度。","plain.f1":"现场发生一件事","plain.f1s":"车辆移动、传感器变化，或员工完成工作","plain.f2":"设备或 App 记录下来","plain.f2s":"没有网络时，仍然可以正常使用","plain.f3":"办公室看到结果","plain.f3s":"网络恢复后，数据会自动同步","plain.map1s":"GPS、传感器、屏幕","plain.map1b":"离线可用","plain.map2s":"手机、平板、司机操作台","plain.map2b":"自动同步","plain.map3s":"实时数据、报表、通知","plain.map3b":"保持连接","plain.systemCaption":"所有部分由同一个团队接好，你不用同时管理好几家供应商。"}};
-</script>
-<script>
-(function () {
-  "use strict";
-  var root = document.documentElement;
-  var I18N = window.I18N || { "zh-Hant": {}, "zh-Hans": {} };
-  var SUPPORTED = { "en": 1, "zh-Hant": 1, "zh-Hans": 1 };
-  var STORE_KEY = "byteraft-lang";
-  var EN = {};
-  function cap(sel, prop, ds) {
-    document.querySelectorAll(sel).forEach(function (el) {
-      var key = el.getAttribute(ds);
-      if (key && !(key in EN)) EN[key] = prop === "html" ? el.innerHTML : el.textContent;
-    });
-  }
-  cap("[data-i18n]", "html", "data-i18n");
-  cap("[data-i18n-html]", "html", "data-i18n-html");
-  EN["meta.title"] = document.title;
-  var metaDesc = document.querySelector('meta[name="description"]');
-  EN["meta.description"] = metaDesc ? metaDesc.getAttribute("content") : "";
-
-  function mapLang(l) {
-    l = (l || "").toLowerCase();
-    if (l.indexOf("zh") === 0) {
-      if (/hant|tw|hk|mo/.test(l)) return "zh-Hant";
-      if (/hans|cn|sg|my/.test(l)) return "zh-Hans";
-      return "zh-Hant";
-    }
-    return "en";
-  }
-  function detect() {
-    try { var q = new URLSearchParams(window.location.search).get("lang"); if (q && SUPPORTED[q]) return q; } catch (e) {}
-    try { var s = localStorage.getItem(STORE_KEY); if (s && SUPPORTED[s]) return s; } catch (e) {}
-    var langs = navigator.languages || [navigator.language || "en"];
-    for (var i = 0; i < langs.length; i++) { var m = mapLang(langs[i]); if (m !== "en") return m; if (langs[i] && langs[i].toLowerCase().indexOf("en") === 0) return "en"; }
-    return "en";
-  }
-  function t(lang, key) {
-    if (lang === "en") return EN[key];
-    var d = I18N[lang] || {};
-    return (key in d && d[key] != null && d[key] !== "") ? d[key] : EN[key];
-  }
-  function apply(lang) {
-    if (!SUPPORTED[lang]) lang = "en";
-    root.setAttribute("lang", lang === "en" ? "en" : lang);
-    document.querySelectorAll("[data-i18n]").forEach(function (el) { var v = t(lang, el.getAttribute("data-i18n")); if (v != null) el.innerHTML = v; });
-    document.querySelectorAll("[data-i18n-html]").forEach(function (el) { var v = t(lang, el.getAttribute("data-i18n-html")); if (v != null) el.innerHTML = v; });
-    document.querySelectorAll("[data-i18n-attr]").forEach(function (el) {
-      el.getAttribute("data-i18n-attr").split(";").forEach(function (pair) { var kv = pair.split(":"); if (kv.length === 2) { var v = t(lang, kv[1].trim()); if (v != null) el.setAttribute(kv[0].trim(), v); } });
-    });
-    var title = t(lang, "meta.title"); if (title) document.title = title;
-    var desc = t(lang, "meta.description"); if (metaDesc && desc) metaDesc.setAttribute("content", desc);
-    document.querySelectorAll(".lang-btn").forEach(function (b) { b.classList.toggle("active", b.getAttribute("data-lang") === lang); });
-    try { var url = new URL(window.location.href); if (lang === "en") url.searchParams.delete("lang"); else url.searchParams.set("lang", lang); window.history.replaceState(null, "", url.toString()); } catch (e) {}
-  }
-  apply(detect());
-  document.querySelectorAll(".lang-btn").forEach(function (b) {
-    b.addEventListener("click", function () { var lang = b.getAttribute("data-lang"); try { localStorage.setItem(STORE_KEY, lang); } catch (e) {} apply(lang); });
-  });
-
-  try { var saved = localStorage.getItem("byteraft-theme"); if (saved) root.setAttribute("data-theme", saved); } catch (e) {}
-  var toggle = document.getElementById("themeToggle");
-  if (toggle) toggle.addEventListener("click", function () {
-    var mqDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    var cur = root.getAttribute("data-theme"); var eff = cur === "auto" ? (mqDark ? "dark" : "light") : cur;
-    var next = eff === "dark" ? "light" : "dark"; root.setAttribute("data-theme", next);
-    try { localStorage.setItem("byteraft-theme", next); } catch (e) {}
-  });
-
-  var nav = document.getElementById("nav");
-  var onScroll = function () { nav.classList.toggle("scrolled", window.scrollY > 8); };
-  onScroll(); window.addEventListener("scroll", onScroll, { passive: true });
-
-  var navToggle = document.getElementById("navToggle"), navLinks = document.getElementById("navLinks");
-  if (navToggle && navLinks) {
-    navToggle.addEventListener("click", function () { var open = navLinks.classList.toggle("open"); navToggle.setAttribute("aria-expanded", open ? "true" : "false"); });
-    navLinks.querySelectorAll("a").forEach(function (a) { a.addEventListener("click", function () { navLinks.classList.remove("open"); navToggle.setAttribute("aria-expanded", "false"); }); });
-  }
-
-  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var items = document.querySelectorAll(".reveal");
-  if (reduce || !("IntersectionObserver" in window)) { items.forEach(function (el) { el.classList.add("in"); }); }
-  else { var io = new IntersectionObserver(function (entries) { entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("in"); io.unobserve(en.target); } }); }, { threshold: 0.1, rootMargin: "0px 0px -8% 0px" }); items.forEach(function (el) { io.observe(el); }); }
-
-  var y = document.getElementById("year");
-  if (y) { var d = new Date(); if (!isNaN(d.getFullYear())) y.textContent = d.getFullYear(); }
-})();
-</script>
+<script src="/assets/site.js?v=37ce1d1b47" defer></script>
 </body>
 </html>

@@ -1,0 +1,146 @@
+// Page shell: <head> with SEO metadata, header with navigation, footer.
+import { LANGS, ROUTES, ORIGIN, EMAIL, COMPANY, SERVICES, SERVICE_ICON, href, abs, HIDDEN_CASES } from './config.mjs';
+import { icon, mark } from './icons.mjs';
+
+export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const strip = (s) => String(s).replace(/<[^>]+>/g, '');
+
+const ogImage = { 'zh-Hant': 'og-zh-hant.png', en: 'og-en.png', 'zh-Hans': 'og-zh-hans.png' };
+
+function orgLd(t, lang) {
+  return {
+    '@type': ['Organization', 'ProfessionalService'],
+    '@id': ORIGIN + '/#org',
+    name: COMPANY,
+    alternateName: 'Byteraft',
+    url: ORIGIN + '/',
+    logo: ORIGIN + '/assets/logo.png',
+    image: ORIGIN + '/assets/' + ogImage[lang],
+    email: EMAIL,
+    description: t.org.description,
+    address: { '@type': 'PostalAddress', addressRegion: 'Hong Kong', addressCountry: 'HK' },
+    areaServed: { '@type': 'Country', name: 'Hong Kong' },
+    knowsLanguage: ['zh-Hant', 'en', 'zh-Hans'],
+    contactPoint: { '@type': 'ContactPoint', email: EMAIL, contactType: 'customer service', availableLanguage: ['Chinese', 'English'] },
+    makesOffer: SERVICES.map((id) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.services[id].name, url: abs(lang, id) } })),
+  };
+}
+
+export function head(t, lang, route, page) {
+  const L = LANGS.find((l) => l.key === lang);
+  const canonical = abs(lang, route);
+  const alts = LANGS.flatMap((l) => l.hreflang.map((h) => `<link rel="alternate" hreflang="${h}" href="${abs(l.key, route)}">`));
+  alts.push(`<link rel="alternate" hreflang="x-default" href="${abs('zh-Hant', route)}">`);
+  const graph = [orgLd(t, lang), { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'Byteraft', publisher: { '@id': ORIGIN + '/#org' }, inLanguage: L.htmlLang }];
+  if (page.crumbs) {
+    graph.push({
+      '@type': 'BreadcrumbList',
+      itemListElement: page.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: strip(c.label), item: abs(lang, c.route) })),
+    });
+  }
+  if (page.ld) graph.push(...page.ld);
+  const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }).replace(/</g, '\\u003c');
+  const redirect = route === 'home' && lang === 'zh-Hant'
+    ? `<script>(function(){var m=/[?&]lang=([^&]+)/.exec(location.search);if(!m)return;var v=decodeURIComponent(m[1]).toLowerCase();if(v==='en')location.replace('/en/'+location.hash);else if(v==='zh-hans')location.replace('/zh-hans/'+location.hash);})();</script>`
+    : '';
+  return `<!DOCTYPE html>
+<html lang="${L.htmlLang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.title)}</title>
+<meta name="description" content="${esc(page.description)}">
+<link rel="canonical" href="${canonical}">
+${alts.join('\n')}
+<meta name="theme-color" content="#0d3b34">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="${canonical}">
+<meta property="og:title" content="${esc(page.ogTitle || page.title)}">
+<meta property="og:description" content="${esc(page.description)}">
+<meta property="og:image" content="${ORIGIN}/assets/${ogImage[lang]}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="${L.og}">
+${LANGS.filter((l) => l.key !== lang).map((l) => `<meta property="og:locale:alternate" content="${l.og}">`).join('\n')}
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=${page.version}">
+<script type="application/ld+json">${ld}</script>
+${redirect}
+</head>`;
+}
+
+export function header(t, lang, route) {
+  const cur = (r) => (r === route ? ' aria-current="page"' : '');
+  const svc = SERVICES.map((id) => `<a href="${href(lang, id)}"${cur(id)}><span class="ic">${icon(SERVICE_ICON[id])}</span><span><b>${t.services[id].name}</b><span>${t.services[id].short}</span></span></a>`).join('');
+  const langSwitch = (extra = '') => `<nav class="lang" aria-label="${t.ui.language}"${extra}>${LANGS.map((l) => `<a href="${href(l.key, route)}" hreflang="${l.htmlLang}" lang="${l.htmlLang}"${l.key === lang ? ' aria-current="true"' : ''} title="${l.name}">${l.label}</a>`).join('')}</nav>`;
+  const mItems = SERVICES.map((id) => `<a href="${href(lang, id)}">${t.services[id].name}${icon('arrow')}</a>`).join('');
+  return `<a class="skip" href="#main">${t.ui.skip}</a>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="${href(lang, 'home')}" aria-label="Byteraft ${t.ui.home}"><span class="mark">${mark}</span><span class="word">Byteraft</span></a>
+    <nav class="nav" aria-label="${t.ui.mainNav}">
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">${t.nav.services}${icon('chevron')}</button><div class="dd-panel" id="dd-services">${svc}</div></div>
+      <a href="${href(lang, 'work')}"${route === 'work' || route === 'alpha' || route === 'gtmap' ? ' aria-current="page"' : ''}>${t.nav.work}</a>
+      <a href="${href(lang, 'training')}"${cur('training')}>${t.nav.training}</a>
+      <a href="${href(lang, 'about')}"${cur('about')}>${t.nav.about}</a>
+    </nav>
+    <div class="head-tools">
+      ${langSwitch()}
+      <a class="btn btn-primary btn-sm" href="${href(lang, 'contact')}">${t.ui.cta}</a>
+    </div>
+    <details class="mnav">
+      <summary aria-label="${t.ui.menu}">${icon('menu')}${t.ui.menu}</summary>
+      <div class="mnav-panel">
+        <h2>${t.nav.services}</h2>
+        ${mItems}
+        <h2>Byteraft</h2>
+        <a href="${href(lang, 'work')}">${t.nav.work}${icon('arrow')}</a>
+        <a href="${href(lang, 'about')}">${t.nav.about}${icon('arrow')}</a>
+        <a href="${href(lang, 'contact')}">${t.nav.contact}${icon('arrow')}</a>
+        <a class="btn btn-primary" href="${href(lang, 'contact')}">${t.ui.cta}</a>
+        ${langSwitch()}
+      </div>
+    </details>
+  </div>
+</header>`;
+}
+
+export function footer(t, lang) {
+  const year = 2026;
+  const list = (items) => `<ul>${items.map(([r, label]) => `<li><a href="${href(lang, r)}">${label}</a></li>`).join('')}</ul>`;
+  return `<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="${href(lang, 'home')}"><span class="mark">${mark}</span><span class="word">Byteraft</span></a>
+      <p>${t.footer.about}</p>
+      <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
+    </div>
+    <div><h2>${t.nav.services}</h2>${list(SERVICES.map((id) => [id, t.services[id].name]))}</div>
+    <div><h2>${t.nav.work}</h2>${list([['alpha', 'Alpha AIR'], ['gtmap', t.cases.gtmap.name], ['work', t.footer.allWork]].filter(([r]) => !HIDDEN_CASES.has(r)))}</div>
+    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['contact', t.nav.contact], ['privacy', t.footer.privacy]])}</div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© ${year} ${COMPANY}. ${t.footer.place}</span>
+    <span>${LANGS.map((l) => `<a href="${href(l.key, 'home')}" lang="${l.htmlLang}">${l.name}</a>`).join(' · ')}</span>
+  </div>
+</footer>`;
+}
+
+export function shell(t, lang, route, page, body) {
+  return `${head(t, lang, route, page)}
+<body>
+${header(t, lang, route)}
+<main id="main">
+${body}
+</main>
+${footer(t, lang)}
+<script src="/assets/site.js?v=${page.version}" defer></script>
+</body>
+</html>
+`;
+}

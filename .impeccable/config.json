@@ -1,0 +1,32 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "byteraft display",
+        "createdAt": "2026-12-10T17:08:37.318Z",
+        "reason": "agent triage: @font-face alias for the subset Wix Madefor / Noto Sans CJK files; DESIGN.md typography lists it as 'Byteraft Display (…)' and the parser misses the parenthetical"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "byteraft text",
+        "createdAt": "2026-12-10T17:08:37.323Z",
+        "reason": "agent triage: @font-face alias for the subset Wix Madefor / Noto Sans CJK files; DESIGN.md typography lists it as 'Byteraft Text (…)' and the parser misses the parenthetical"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "byteraft hant",
+        "createdAt": "2026-12-10T17:08:37.327Z",
+        "reason": "agent triage: @font-face alias for the subset Wix Madefor / Noto Sans CJK files; DESIGN.md typography lists it as 'Byteraft Hant (…)' and the parser misses the parenthetical"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "byteraft hans",
+        "createdAt": "2026-12-10T17:08:37.334Z",
+        "reason": "agent triage: @font-face alias for the subset Wix Madefor / Noto Sans CJK files; DESIGN.md typography lists it as 'Byteraft Hans (…)' and the parser misses the parenthetical"
+      }
+    ]
+  }
+}
