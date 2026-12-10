@@ -137,7 +137,7 @@ export default {
       blurb: 'AI 客服、單據和文件自動處理，或在現有系統加入 AI 功能。先找出值得自動化的工作，再動手。',
       more: '了解 AI 方案', serviceType: 'AI consulting and automation',
       page: {
-        title: '中小企 AI 方案｜AI 客服、文件自動化及 AI 系統整合｜Byteraft',
+        title: '香港中小企 AI 方案｜AI 客服、文件自動化及 AI 系統整合｜Byteraft',
         description: '為香港中小企導入實用的 AI：AI 客服及自動回覆、單據和文件自動處理、內部知識搜尋，以及在現有系統加入 AI 功能。先小規模試行，再決定是否全面使用。',
         h1: 'AI 方案：先找出值得自動化的工作',
         lede: 'AI 適合處理重複、耗時、有清楚規則的工作。我們會先了解你的工作流程，再決定用 AI 還是一般的自動化，並說明 AI 在哪些情況可能出錯、如何由同事覆核。',
@@ -182,7 +182,7 @@ export default {
       blurb: '為中小企、社企和非牟利機構設計的工作坊，用你們自己的工作例子，教同事安全、有效地使用 AI。',
       more: '了解 AI 培訓', serviceType: 'AI training',
       page: {
-        title: 'AI 培訓及工作坊｜為中小企、社企及非牟利機構而設｜Byteraft',
+        title: '香港 AI 培訓及工作坊｜為中小企、社企及非牟利機構而設｜Byteraft',
         description: 'Byteraft 為香港中小企、社企及非牟利機構提供 AI 培訓工作坊：用機構自己的工作例子，教同事安全、有效地使用 ChatGPT 等生成式 AI 工具，並留下可重用的提示範本和使用指引。',
         h1: 'AI 培訓：教同事把 AI 用在自己的工作上',
         lede: '網上教學大多是通用例子。我們會先了解你們的工作，再用你們自己的文件和個案練習，讓同事學完就能應用。',
@@ -226,7 +226,7 @@ export default {
       ticks: ['網站及系統寄存', '定期備份', '安全更新及監察', '接手現有系統'],
       more: '了解 IT 支援', serviceType: 'IT support and DevOps',
       page: {
-        title: 'IT 支援及系統保養｜中小企網站寄存、備份及雲端管理｜Byteraft',
+        title: '香港 IT 支援及系統保養｜中小企網站寄存、備份及雲端管理｜Byteraft',
         description: '為沒有 IT 同事的香港中小企提供 IT 支援：網站及系統寄存、定期備份、安全更新、監察、雲端設定及問題處理，亦提供 DevOps 服務。保養範圍清楚寫在協議內。',
         h1: 'IT 支援及保養：上線之後，仍然有人負責',
         lede: '網站和系統需要持續更新和備份，才能安全運作。我們負責日常保養，你有問題可以直接找同一個團隊。',
