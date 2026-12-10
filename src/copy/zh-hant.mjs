@@ -442,6 +442,7 @@ export default {
   footer: {
     about: 'Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構提供網頁設計、App 及系統開發、AI 方案、AI 培訓和 IT 支援。',
     allWork: '全部案例', privacy: '私隱政策', place: '香港',
+    region: '地區', sites: { hk: '香港', tw: '台灣' },
   },
 
   gtmapHidden: {

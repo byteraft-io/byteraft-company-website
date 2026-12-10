@@ -1401,7 +1401,12 @@
   "about": "Byteraft Limited 是香港的软件公司，为中小企业、社会企业及非营利机构提供网页设计、App 及系统开发、AI 方案、AI 培训和 IT 支持。",
   "allWork": "全部案例",
   "privacy": "隐私政策",
-  "place": "香港"
+  "place": "香港",
+  "region": "地区",
+  "sites": {
+   "hk": "香港",
+   "tw": "台湾"
+  }
  },
  "gtmapHidden": {
   "workP": "英国公交车公司 IT9 的自动报站系统，由车上设备到云端后台都由我们开发。",

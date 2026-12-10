@@ -3,6 +3,7 @@
 @font-face { font-family: "Byteraft Display"; src: url("/assets/fonts/display-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
 @font-face { font-family: "Byteraft Text"; src: url("/assets/fonts/text-latin.woff2") format("woff2"); font-weight: 400 800; font-display: swap; unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2190-2193, U+2212; }
 @font-face { font-family: "Byteraft Hant"; src: url("/assets/fonts/display-hant.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF; }
+@font-face { font-family: "Byteraft TW"; src: url("/assets/fonts/display-tw.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF; }
 @font-face { font-family: "Byteraft Hans"; src: url("/assets/fonts/display-hans.woff2") format("woff2"); font-weight: 700; font-display: swap; unicode-range: U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF; }
 
 :root {
@@ -41,6 +42,11 @@
   --ease: cubic-bezier(.16, 1, .3, 1);
   --wrap: 1200px;
   --gutter: clamp(20px, 4vw, 40px);
+}
+:root:lang(zh-Hant-TW) {
+  --cjk-display: "Byteraft TW";
+  --font-display: "Byteraft Display", var(--cjk-display), "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  --font-text: "Byteraft Text", -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans CJK TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", Roboto, sans-serif;
 }
 :root:lang(zh-Hans) {
   --cjk-display: "Byteraft Hans";
@@ -128,13 +134,17 @@ input, textarea, select, button { font: inherit; color: inherit; caret-color: va
 @media (max-width: 1020px) {
   .nav, .head-tools .lang, .head-tools .btn { display: none; }
   .mnav { display: block; margin-left: auto; }
-  .mnav > summary { list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 16px; border-radius: 999px; background: var(--green); color: var(--on-green); font-weight: 700; font-size: 15.5px; }
+  .mnav > summary { list-style: none; cursor: pointer; display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px; border-radius: 12px; color: var(--ink); -webkit-tap-highlight-color: transparent; }
+  .mnav > summary:hover { background: var(--bg-2); }
   .mnav > summary::-webkit-details-marker { display: none; }
-  .mnav > summary svg { width: 18px; height: 18px; }
-  .mnav[open] > summary { background: var(--ink); }
+  .mnav > summary svg { width: 26px; height: 26px; }
+  .mnav .i-close, .mnav[open] .i-open { display: none; }
+  .mnav[open] .i-close { display: block; }
   .mnav-panel { position: fixed; left: 0; right: 0; top: 72px; bottom: 0; background: var(--bg); overflow-y: auto; padding: 12px var(--gutter) 40px; border-top: 1px solid var(--line); }
   .mnav-panel h2 { font-size: 13.5px; font-family: var(--font-text); color: var(--ink-3); margin: 18px 0 6px; letter-spacing: .02em; }
-  .mnav-panel a { display: flex; justify-content: space-between; align-items: center; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 18px; }
+  .mnav-panel a { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; font-weight: 700; font-size: 18px; color: var(--ink); }
+  .mnav-panel a svg { flex: none; width: 18px; height: 18px; color: var(--ink-3); }
+  .mnav-panel .btn svg { color: inherit; }
   .mnav-panel .btn { margin-top: 24px; width: 100%; border-bottom: 0; justify-content: center; }
   .mnav-panel .lang { margin-top: 24px; }
   .mnav-panel .lang a { border-bottom: 0; padding: 0 12px; font-size: 15px; height: 36px; }
@@ -484,6 +494,8 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .site-foot .brand { color: #fff; margin-bottom: 14px; }
 .site-foot .brand .mark { background: var(--green-2); }
 .foot-about p { max-width: 30em; color: #9fb1a9; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot-links a[aria-current] { color: #fff; }
 .foot-bottom { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.1); color: #8fa29a; font-size: 14px; }
 
 /* ---------- responsive ---------- */

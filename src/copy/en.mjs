@@ -442,6 +442,7 @@ export default {
   footer: {
     about: 'Byteraft Limited is a Hong Kong software company providing web design, app and system development, AI solutions, AI training and IT support for SMEs, social enterprises and NGOs.',
     allWork: 'All work', privacy: 'Privacy', place: 'Hong Kong',
+    region: 'Region', sites: { hk: 'Hong Kong', tw: 'Taiwan' },
   },
 
   gtmapHidden: {

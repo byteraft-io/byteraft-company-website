@@ -219,7 +219,7 @@ A warm-neutral green world: sage paper, white cards, a forest-deep green that ow
 
 ## Typography
 
-**Display Font:** Wix Madefor Display, self-hosted as "Byteraft Display" (Latin range), with Noto Sans CJK HK Bold subset ("Byteraft Hant"; "Byteraft Hans" from Noto Sans CJK SC on `/zh-hans/`) for CJK glyphs, then PingFang / Noto Sans HK / Microsoft JhengHei.
+**Display Font:** Wix Madefor Display, self-hosted as "Byteraft Display" (Latin range), with Noto Sans CJK HK Bold subset ("Byteraft Hant"; "Byteraft Hans" from Noto Sans CJK SC on `/zh-hans/`; "Byteraft TW" from Noto Sans CJK TC on the Taiwan site `/tw/`, for Taiwan standard glyph forms) for CJK glyphs, then PingFang / Noto Sans HK / Microsoft JhengHei.
 **Body Font:** Wix Madefor Text, self-hosted as "Byteraft Text" (Latin range), then the platform CJK UI face (PingFang HK/TC, Noto Sans CJK HK, Microsoft JhengHei; SC equivalents on `/zh-hans/`).
 
 **Character:** A friendly, rounded grotesque with real weight for headings, paired with the system's own Chinese UI face for reading. The bold CJK subset is a heading face only; body Chinese is always the platform face.

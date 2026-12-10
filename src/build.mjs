@@ -8,11 +8,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { LANGS, ROUTES, SERVICES, ORIGIN, href, HIDDEN_CASES, CASES } from './config.mjs';
+import { LANGS, ALL_LANGS, ROUTES, SERVICES, ORIGIN, href, HIDDEN_CASES, CASES, isLive } from './config.mjs';
 import { shell, esc } from './layout.mjs';
 import * as P from './pages.mjs';
 import zhHant from './copy/zh-hant.mjs';
 import en from './copy/en.mjs';
+import twOverrides from './copy/zh-tw.mjs';
 
 const SRC = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(SRC, '..');
@@ -44,7 +45,42 @@ function toHans(obj) {
   writeFileSync(cache, JSON.stringify(hans, null, 1) + '\n');
   return hans;
 }
-const COPY = { 'zh-Hant': zhHant, en, 'zh-Hans': toHans(zhHant) };
+/* ---------- Taiwan Traditional Chinese ---------- */
+// OpenCC fixes character variants only (HK -> Taiwan standard forms). Wording is changed by TW_WORDS, in order,
+// and anything that needs rewriting rather than swapping (titles, location, facts) comes from copy/zh-tw.mjs.
+const TW_WORDS = [
+  ['臺', '台'], ['軟件', '軟體'], ['硬件', '硬體'], ['互聯網', '網際網路'], ['網絡', '網路'], ['用戶', '使用者'], ['數據', '資料'],
+  ['信息', '資訊'], ['視頻', '影片'], ['默認', '預設'], ['質量', '品質'], ['打印', '列印'], ['上載', '上傳'], ['甚麼', '什麼'],
+  ['項目', '專案'], ['<h2>寄存</h2>', '<h2>網站主機</h2>'], ['本網站寄存於', '本網站架設於'], ['網站寄存', '網站代管'], ['系統寄存', '系統代管'], ['寄存', '主機代管'], ['保養協議', '維護合約'], ['保養', '維護'],
+  ['監察', '監控'], ['數碼', '數位'], ['視像會議', '視訊會議'], ['視像', '視訊'], ['電郵', '電子郵件'], ['短訊', '簡訊'], ['私隱', '隱私'],
+  ['度身訂造', '客製化'], ['質素', '品質'], ['帳戶', '帳號'], ['觸控屏', '觸控螢幕'], ['操作屏', '操作螢幕'], ['顯示屏', '顯示螢幕'],
+  ['屏幕', '螢幕'], ['非牟利機構', '非營利組織'], ['非牟利', '非營利'], ['中小企', '中小企業'], ['中小企業業', '中小企業'],
+  ['社企', '社會企業'], ['社會企業業', '社會企業'], ['查詢表格', '洽詢表單'], ['諮詢表格', '諮詢表單'], ['查詢', '洽詢'], ['發出洽詢', '送出洽詢'],
+  ['網上', '線上'], ['積分', '點數'], ['證書', '憑證'], ['人手對數', '人工對帳'], ['人手', '人工'], ['抄單', '手動抄寫單據'],
+  ['視乎', '取決於'], ['規例', '法規'], ['相片', '照片'], ['營運商', '業者'], ['旅遊巴', '遊覽車'], ['巴士公司', '客運公司'], ['巴士', '公車'],
+  ['WhatsApp Business 的官方接口', 'LINE 官方帳號的 Messaging API'], ['WhatsApp Business', 'LINE 官方帳號'], ['WhatsApp', 'LINE'],
+  ['HK$', 'NT$'], ['.hk', '.tw'], ['尚餘 74 日', '剩餘 74 天'], ['好生活有限公司', '好生活股份有限公司'], ['同一班人', '同一個團隊'],
+  ['回滾', '還原'], ['開支', '開銷'], ['文書工作', '文書作業'], ['發出提醒', '發送提醒'], ['提示範本', '提示詞範本'], ['先講清楚', '先說清楚'],
+  ['義工', '志工'], ['水平', '水準'], ['接口', '介面'], ['在線', '線上'],
+];
+const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
+const deepMerge = (a, b) => { for (const [k, v] of Object.entries(b)) a[k] = typeof v === 'function' ? v(a[k]) : isObj(v) && isObj(a[k]) ? deepMerge(a[k], v) : v; return a; };
+function toTW(obj) {
+  const cache = join(SRC, 'copy', 'zh-tw.generated.json');
+  let tw;
+  if (!has('opencc')) {
+    console.warn('opencc not found: using committed', cache);
+    tw = JSON.parse(readFileSync(cache, 'utf8'));
+  } else {
+    const t1 = execFileSync('opencc', ['-c', 'hk2t.json'], { input: JSON.stringify(obj, null, 1), maxBuffer: 1 << 26 });
+    let s = execFileSync('opencc', ['-c', 't2tw.json'], { input: t1, maxBuffer: 1 << 26 }).toString();
+    for (const [a, b] of TW_WORDS) s = s.split(a).join(b);
+    tw = JSON.parse(s);
+    writeFileSync(cache, JSON.stringify(tw, null, 1) + '\n');
+  }
+  return deepMerge(tw, twOverrides);
+}
+const COPY = { 'zh-Hant': zhHant, en, 'zh-Hans': toHans(zhHant), 'zh-TW': toTW(zhHant) };
 // While GT Map is hidden, swap in the copy that does not mention it (kept in each copy file under gtmapHidden).
 if (HIDDEN_CASES.has('gtmap')) for (const t of Object.values(COPY)) {
   const o = t.gtmapHidden;
@@ -61,11 +97,11 @@ write('assets/site.css', css);
 write('assets/site.js', js);
 
 /* ---------- pages ---------- */
-const OLD = ['en', 'zh-hans', ...Object.values(ROUTES).filter(Boolean).map((r) => r.split('/')[0])];
+const OLD = ['en', 'zh-hans', 'tw', ...Object.values(ROUTES).filter(Boolean).map((r) => r.split('/')[0])];
 for (const d of new Set(OLD)) rmSync(out(d), { recursive: true, force: true });
 
 const routeHtml = (html, lang) => html.replace(/\{route:([a-z]+)\}/g, (_, r) => href(lang, r));
-const headingText = { 'zh-Hant': new Set(), 'zh-Hans': new Set() };
+const headingText = { 'zh-Hant': new Set(), 'zh-Hans': new Set(), 'zh-TW': new Set() };
 const collect = (lang, html) => {
   if (!headingText[lang]) return;
   const re = /<(h1|h2|h3|h4|summary|b)\b[^>]*>([\s\S]*?)<\/\1>/g;
@@ -74,7 +110,9 @@ const collect = (lang, html) => {
 };
 
 let count = 0;
-for (const L of LANGS) {
+const drafts = [];
+for (const L of ALL_LANGS) {
+  if (!isLive(L.key)) drafts.push('/' + L.prefix);
   const t = COPY[L.key];
   const render = (route, page) => {
     const result = page;
@@ -141,8 +179,9 @@ const fontResults = {
   'display-latin': subset(join(SRC, 'fonts', 'WixMadeforDisplay.ttf'), 'assets/fonts/display-latin.woff2', LATIN),
   'text-latin': subset(join(SRC, 'fonts', 'WixMadeforText.ttf'), 'assets/fonts/text-latin.woff2', LATIN),
   'display-hant': subset(CJK_TTC + '#4', 'assets/fonts/display-hant.woff2', [...new Set([...headingText['zh-Hant'], ...punct])].filter((c) => c.charCodeAt(0) > 0x2000).sort().join('')),
+  'display-tw': subset(CJK_TTC + '#3', 'assets/fonts/display-tw.woff2', [...new Set([...headingText['zh-TW'], ...punct])].filter((c) => c.charCodeAt(0) > 0x2000).sort().join('')),
   'display-hans': subset(CJK_TTC + '#2', 'assets/fonts/display-hans.woff2', [...new Set([...headingText['zh-Hans'], ...punct])].filter((c) => c.charCodeAt(0) > 0x2000).sort().join('')),
 };
 if (existsSync(join(SRC, 'fonts', 'OFL.txt'))) copyFileSync(join(SRC, 'fonts', 'OFL.txt'), out('assets/fonts/OFL.txt'));
 
-console.log(`built ${count} pages (v${version}); fonts: ${Object.entries(fontResults).map(([k, v]) => `${k} ${v}`).join(', ')}`);
+console.log(`built ${count} pages (v${version})${drafts.length ? `, drafts (noindex, not committed): ${drafts.join(' ')}` : ''}; fonts: ${Object.entries(fontResults).map(([k, v]) => `${k} ${v}`).join(', ')}`);
