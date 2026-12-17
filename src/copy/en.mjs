@@ -96,7 +96,7 @@ export default {
       ticks: ['Online booking systems', 'Inventory and order management', 'CRM and customer records', 'Links to your existing software and spreadsheets'],
       more: 'About custom systems', serviceType: 'Custom software development',
       page: {
-        title: 'Custom System Development Hong Kong | Booking, Inventory and CRM Systems | Byteraft',
+        title: 'Custom System Development Hong Kong | CRM and Booking | Byteraft',
         description: 'Custom systems built around how Hong Kong SMEs work: online booking, inventory and order management, CRM, internal approvals and reports, replacing spreadsheets and manual records. Free first consultation.',
         h1: 'Custom systems, built around the way you work',
         lede: 'Off-the-shelf software often makes you change how you work. A custom system follows your current process, so staff pick it up quickly and the data sits in one place.',
@@ -137,7 +137,7 @@ export default {
       blurb: 'AI customer service, automatic handling of invoices and documents, or AI features inside your existing systems. We find the work worth automating before we build anything.',
       more: 'About AI solutions', serviceType: 'AI consulting and automation',
       page: {
-        title: 'AI Solutions for SMEs in Hong Kong | AI Customer Service and Automation | Byteraft',
+        title: 'AI Solutions and Automation for Hong Kong SMEs | Byteraft',
         description: 'Practical AI for Hong Kong SMEs: AI customer service and auto-replies, invoice and document processing, internal knowledge search and AI features in your existing systems. Pilot first, then decide whether to roll out.',
         h1: 'AI solutions: first, find the work worth automating',
         lede: 'AI suits work that is repetitive, time-consuming and follows clear rules. We study your workflow first, decide whether AI or ordinary automation fits better, and explain where AI can go wrong and how your staff will check it.',
@@ -182,7 +182,7 @@ export default {
       blurb: 'Workshops for SMEs, social enterprises and NGOs that use your own work as the examples, so staff learn to use AI safely and well.',
       more: 'About AI training', serviceType: 'AI training',
       page: {
-        title: 'AI Training and Workshops Hong Kong | For SMEs, Social Enterprises and NGOs | Byteraft',
+        title: 'AI Training Hong Kong | Workshops for SMEs and NGOs | Byteraft',
         description: 'AI training workshops for Hong Kong SMEs, social enterprises and NGOs. Staff practise on their own work, learn to use ChatGPT and other generative AI tools safely, and keep reusable prompt templates and guidelines.',
         h1: 'AI training: help your staff use AI in their own work',
         lede: 'Most online courses use generic examples. We learn how your team works first, then practise with your own documents and cases, so staff can apply what they learn the next day.',
@@ -226,7 +226,7 @@ export default {
       ticks: ['Website and system hosting', 'Regular backups', 'Security updates and monitoring', 'Taking over existing systems'],
       more: 'About IT support', serviceType: 'IT support and DevOps',
       page: {
-        title: 'IT Support for SMEs in Hong Kong | Hosting, Backups and Maintenance | Byteraft',
+        title: 'IT Support for Hong Kong SMEs | Hosting and Backups | Byteraft',
         description: 'IT support for Hong Kong SMEs without IT staff: website and system hosting, regular backups, security updates, monitoring, cloud setup and troubleshooting, plus DevOps services. The scope is written into the maintenance agreement.',
         h1: 'IT support and maintenance: someone stays responsible after launch',
         lede: 'Websites and systems need regular updates and backups to stay safe. We handle the routine maintenance, and when you have a problem you contact the same team.',
@@ -272,7 +272,7 @@ export default {
   },
 
   home: {
-    title: 'Web Design, App and System Development Hong Kong | AI and IT Support for SMEs | Byteraft',
+    title: 'Web Design, Apps, AI and IT Support for Hong Kong SMEs | Byteraft',
     description: 'Byteraft provides web design, app and system development, AI solutions, AI training and IT support for Hong Kong SMEs and social enterprises. One team from planning and design to build and ongoing maintenance. Free first consultation.',
     h1: 'No IT department?<br>We can be <span class="nw"><em>your IT team</em>.</span>',
     lede: 'Byteraft designs websites, builds apps and business systems, sets up AI and looks after IT for Hong Kong SMEs and social enterprises. The same team plans it, builds it and keeps it running.',

@@ -33,7 +33,7 @@ Chinese headings use a subset of Noto Sans CJK Bold that contains only the chara
 
 ## SEO
 
-- Every language has its own URL (`/`, `/en/`, `/zh-hans/`) with `canonical`, reciprocal `hreflang` (zh-HK, zh-Hant, en, zh-Hans, x-default) and a sitemap entry for each.
+- Every language has its own URL (`/`, `/en/`, `/zh-hans/`) with `canonical`, reciprocal `hreflang` (zh-HK, zh-Hant, en, zh-Hans, x-default) and a sitemap entry for each. A page's sitemap `lastmod` changes only when its HTML differs from the last commit (the `?v=` asset hash is ignored), so build from a git checkout.
 - Each service has its own page targeting the terms Hong Kong customers search for (網頁設計, App 開發, 系統開發, AI 方案, AI 培訓, IT 支援), with `Service`, `FAQPage` and `BreadcrumbList` structured data.
 - Old `?lang=en` / `?lang=zh-Hans` links redirect to the new language folders; `/privacy.html` redirects to `/privacy/`.
 

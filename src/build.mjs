@@ -119,6 +119,7 @@ const collect = (lang, html) => {
 
 let count = 0;
 const drafts = [];
+const built = {};
 for (const L of ALL_LANGS) {
   if (!isLive(L.key)) drafts.push('/' + L.prefix);
   const t = COPY[L.key];
@@ -126,6 +127,7 @@ for (const L of ALL_LANGS) {
     const result = page;
     const html = routeHtml(shell(t, L.key, route, { ...result, version }, result.body), L.key);
     collect(L.key, html);
+    built[L.prefix + ROUTES[route] + 'index.html'] = html;
     write(L.prefix + ROUTES[route] + 'index.html', html);
     count++;
   };
@@ -154,10 +156,19 @@ write('privacy.html', `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8
 
 /* ---------- sitemap + robots ---------- */
 const today = new Date().toISOString().slice(0, 10);
+/* lastmod moves only when a page's HTML changes (ignoring the asset ?v= hash), so Google can trust it. */
+const committed = (p) => { try { return execFileSync('git', ['show', `HEAD:${p}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; } };
+const unversioned = (s) => s.replace(/\?v=[\w.-]+/g, '');
+const prevLastmod = Object.fromEntries([...(committed('sitemap.xml') || '').matchAll(/<loc>([^<]+)<\/loc>[\s\S]*?<lastmod>([^<]+)<\/lastmod>/g)].map((m) => [m[1], m[2]]));
+const lastmod = (loc, file) => {
+  const old = committed(file);
+  return prevLastmod[loc] && old !== null && unversioned(old) === unversioned(built[file]) ? prevLastmod[loc] : today;
+};
 const urls = Object.keys(ROUTES).filter((route) => !HIDDEN_CASES.has(route)).flatMap((route) => LANGS.map((L) => {
   const alts = LANGS.flatMap((A) => A.hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${href(A.key, route)}"/>`));
   alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${href('zh-Hant', route)}"/>`);
-  return `  <url>\n    <loc>${ORIGIN}${href(L.key, route)}</loc>\n${alts.join('\n')}\n    <lastmod>${today}</lastmod>\n  </url>`;
+  const loc = ORIGIN + href(L.key, route);
+  return `  <url>\n    <loc>${loc}</loc>\n${alts.join('\n')}\n    <lastmod>${lastmod(loc, L.prefix + ROUTES[route] + 'index.html')}</lastmod>\n  </url>`;
 }));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
