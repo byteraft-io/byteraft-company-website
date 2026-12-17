@@ -3,12 +3,23 @@ export const ORIGIN = 'https://www.byteraft.io';
 export const EMAIL = 'hello@byteraft.io';
 export const COMPANY = 'Byteraft Limited';
 
-// One site per market. Hong Kong is the main site at the root (x-default). Taiwan is prepared under /tw/:
-// while `live` is false it is built for local preview only (noindex, gitignored, not in the sitemap or hreflang).
-// To launch it: set live: true, delete the /tw/ line in .gitignore, run the build and commit.
+// Registered details printed on the Taiwan site (footer, about, legal and privacy pages, structured data).
+// Leave a field empty to keep it off the site; fill it in and rebuild to publish it. Copy them exactly as registered.
+export const LEGAL = {
+  twBranchName: '', // 台灣分公司登記名稱, e.g. 香港商○○有限公司台灣分公司
+  twTaxId: '', // 統一編號 (8 digits)
+  twAddress: '', // 分公司登記地址
+};
+// LINE official account link (https://lin.ee/...). Empty: the site offers email and the enquiry form only.
+export const LINE_URL = '';
+
+// One site per market. Hong Kong is the main site at the root (x-default); Taiwan is under /tw/.
+// A site with `live: false` is built for local preview only (noindex, not in the sitemap or hreflang); add its folder
+// to .gitignore while it is a draft. Each site lists the services it sells: Hong Kong sells six kinds of work,
+// Taiwan sells two ways of working (project outsourcing, and a monthly subscription for startups).
 export const SITES = {
-  hk: { live: true, country: 'HK', countryName: 'Hong Kong' },
-  tw: { live: false, country: 'TW', countryName: 'Taiwan' },
+  hk: { live: true, country: 'HK', countryName: 'Hong Kong', services: ['web', 'apps', 'systems', 'ai', 'training', 'support'] },
+  tw: { live: true, country: 'TW', countryName: 'Taiwan', services: ['outsource', 'startup'], extra: ['legal'] },
 };
 
 // Hong Kong Traditional Chinese is the primary language and lives at the root. It also claims the generic
@@ -41,12 +52,23 @@ export const ROUTES = {
   about: 'about/',
   contact: 'contact/',
   privacy: 'privacy/',
+  // Taiwan only
+  outsource: 'software-outsourcing/',
+  startup: 'startup-development/',
+  legal: 'legal/',
 };
 // Case studies kept out of the built site for now (pages, links, sitemap, artwork). Remove an id to publish it again.
 export const HIDDEN_CASES = new Set(['gtmap']);
 export const CASES = ['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id));
-export const SERVICES = ['web', 'apps', 'systems', 'ai', 'training', 'support'];
-export const SERVICE_ICON = { web: 'globe', apps: 'phone', systems: 'layout', ai: 'spark', training: 'teach', support: 'shield' };
+export const SERVICES = [...new Set(Object.values(SITES).flatMap((s) => s.services))];
+export const SERVICE_ICON = { web: 'globe', apps: 'phone', systems: 'layout', ai: 'spark', training: 'teach', support: 'shield', outsource: 'code', startup: 'refresh' };
+// Services sold on a language's site, and the routes that site publishes.
+export const servicesFor = (lang) => SITES[langInfo(lang).site].services;
+const SHARED_ROUTES = ['home', 'work', ...['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id)), 'about', 'contact', 'privacy'];
+export const routesFor = (lang) => { const s = SITES[langInfo(lang).site]; return [...SHARED_ROUTES, ...s.services, ...(s.extra || [])]; };
+export const hasRoute = (lang, route) => routesFor(lang).includes(route);
 
 export const href = (lang, route) => '/' + langInfo(lang).prefix + ROUTES[route];
 export const abs = (lang, route) => ORIGIN + href(lang, route);
+// The same page in another language, or that language's home page when its site does not have the page.
+export const hrefOr = (lang, route) => href(lang, hasRoute(lang, route) ? route : 'home');

@@ -6,8 +6,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/</loc>
@@ -15,6 +16,7 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/"/>
     <lastmod>2026-12-17</lastmod>
   </url>
@@ -24,8 +26,19 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/"/>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/web-design/</loc>
@@ -34,7 +47,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/web-design/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/web-design/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/web-design/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/web-design/</loc>
@@ -43,7 +56,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/web-design/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/web-design/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/web-design/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/web-design/</loc>
@@ -52,7 +65,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/web-design/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/web-design/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/web-design/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/app-development/</loc>
@@ -61,7 +74,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/app-development/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/app-development/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/app-development/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/app-development/</loc>
@@ -70,7 +83,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/app-development/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/app-development/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/app-development/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/app-development/</loc>
@@ -79,7 +92,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/app-development/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/app-development/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/app-development/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/custom-systems/</loc>
@@ -88,7 +101,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/custom-systems/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/custom-systems/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/custom-systems/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/custom-systems/</loc>
@@ -106,7 +119,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/custom-systems/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/custom-systems/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/custom-systems/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/ai-solutions/</loc>
@@ -115,7 +128,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/ai-solutions/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/ai-solutions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/ai-solutions/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/ai-solutions/</loc>
@@ -133,7 +146,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/ai-solutions/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/ai-solutions/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/ai-solutions/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/ai-training/</loc>
@@ -142,7 +155,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/ai-training/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/ai-training/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/ai-training/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/ai-training/</loc>
@@ -160,7 +173,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/ai-training/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/ai-training/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/ai-training/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/it-support/</loc>
@@ -169,7 +182,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/it-support/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/it-support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/it-support/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/it-support/</loc>
@@ -187,7 +200,7 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/it-support/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/it-support/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/it-support/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/work/</loc>
@@ -195,8 +208,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/work/</loc>
@@ -204,8 +218,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/work/</loc>
@@ -213,8 +228,19 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/work/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/"/>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/work/alpha-air/</loc>
@@ -222,8 +248,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/alpha-air/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/work/alpha-air/</loc>
@@ -231,8 +258,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/alpha-air/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/work/alpha-air/</loc>
@@ -240,8 +268,19 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/alpha-air/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/alpha-air/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/work/alpha-air/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/work/alpha-air/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/work/alpha-air/"/>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/about/</loc>
@@ -249,8 +288,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/about/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/about/</loc>
@@ -258,8 +298,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/about/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/about/</loc>
@@ -267,8 +308,19 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/about/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/about/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/about/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/about/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/about/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/about/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/about/"/>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/contact/</loc>
@@ -276,8 +328,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/contact/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/contact/</loc>
@@ -285,8 +338,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/contact/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/contact/</loc>
@@ -294,8 +348,19 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/contact/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/contact/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/contact/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/contact/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/contact/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/contact/"/>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/privacy/</loc>
@@ -303,8 +368,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/privacy/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/en/privacy/</loc>
@@ -312,8 +378,9 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/privacy/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
   </url>
   <url>
     <loc>https://www.byteraft.io/zh-hans/privacy/</loc>
@@ -321,7 +388,30 @@
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/privacy/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/privacy/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/privacy/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/privacy/"/>
-    <lastmod>2026-12-10</lastmod>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="zh-TW" href="https://www.byteraft.io/tw/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/privacy/"/>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/software-outsourcing/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/startup-development/</loc>
+    <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://www.byteraft.io/tw/legal/</loc>
+    <lastmod>2026-12-17</lastmod>
   </url>
 </urlset>

@@ -1,5 +1,5 @@
 // Page shell: <head> with SEO metadata, header with navigation, footer.
-import { LANGS, ALL_LANGS, SITES, ROUTES, ORIGIN, EMAIL, COMPANY, SERVICES, SERVICE_ICON, href, abs, HIDDEN_CASES, isLive, langInfo, siteHome } from './config.mjs';
+import { LANGS, ALL_LANGS, SITES, ORIGIN, EMAIL, COMPANY, LEGAL, SERVICE_ICON, href, hrefOr, abs, HIDDEN_CASES, isLive, langInfo, siteHome, servicesFor, hasRoute } from './config.mjs';
 import { icon, mark } from './icons.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -23,7 +23,13 @@ function orgLd(t, lang) {
     areaServed: liveSites.map((s) => ({ '@type': 'Country', name: s.countryName })),
     knowsLanguage: LANGS.map((l) => l.htmlLang),
     contactPoint: { '@type': 'ContactPoint', email: EMAIL, contactType: 'customer service', availableLanguage: ['Chinese', 'English'] },
-    makesOffer: SERVICES.map((id) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.services[id].name, url: abs(lang, id) } })),
+    makesOffer: servicesFor(lang).map((id) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: t.services[id].name, url: abs(lang, id) } })),
+    // The Taiwan branch, once its registered details are filled in (config.mjs LEGAL).
+    ...(langInfo(lang).site === 'tw' && LEGAL.twBranchName ? { subOrganization: {
+      '@type': 'Organization', name: LEGAL.twBranchName, parentOrganization: { '@id': ORIGIN + '/#org' },
+      ...(LEGAL.twTaxId ? { taxID: LEGAL.twTaxId } : {}),
+      address: { '@type': 'PostalAddress', addressCountry: 'TW', ...(LEGAL.twAddress ? { streetAddress: LEGAL.twAddress } : {}) },
+    } } : {}),
   };
 }
 
@@ -31,9 +37,11 @@ export function head(t, lang, route, page) {
   const L = langInfo(lang);
   const canonical = abs(lang, route);
   // Draft languages (an unlaunched site) are built for preview only: noindex and no hreflang links.
+  // Alternates are the published languages that have this page; a page only one site has gets none.
   const draft = !isLive(lang);
-  const alts = draft ? [] : LANGS.flatMap((l) => l.hreflang.map((h) => `<link rel="alternate" hreflang="${h}" href="${abs(l.key, route)}">`));
-  if (!draft) alts.push(`<link rel="alternate" hreflang="x-default" href="${abs('zh-Hant', route)}">`);
+  const altLangs = draft ? [] : LANGS.filter((l) => hasRoute(l.key, route));
+  const alts = altLangs.length < 2 ? [] : altLangs.flatMap((l) => l.hreflang.map((h) => `<link rel="alternate" hreflang="${h}" href="${abs(l.key, route)}">`));
+  if (alts.length && hasRoute('zh-Hant', route)) alts.push(`<link rel="alternate" hreflang="x-default" href="${abs('zh-Hant', route)}">`);
   const graph = [orgLd(t, lang), { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'Byteraft', publisher: { '@id': ORIGIN + '/#org' }, inLanguage: L.htmlLang }];
   if (page.crumbs) {
     graph.push({
@@ -65,7 +73,7 @@ ${alts.join('\n')}
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:locale" content="${L.og}">
-${(draft ? [] : LANGS.filter((l) => l.key !== lang)).map((l) => `<meta property="og:locale:alternate" content="${l.og}">`).join('\n')}
+${altLangs.filter((l) => l.key !== lang).map((l) => `<meta property="og:locale:alternate" content="${l.og}">`).join('\n')}
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
@@ -79,19 +87,26 @@ ${redirect}
 
 export function header(t, lang, route) {
   const cur = (r) => (r === route ? ' aria-current="page"' : '');
-  const svc = SERVICES.map((id) => `<a href="${href(lang, id)}"${cur(id)}><span class="ic">${icon(SERVICE_ICON[id])}</span><span><b>${t.services[id].name}</b><span>${t.services[id].short}</span></span></a>`).join('');
+  const services = servicesFor(lang);
+  const svc = services.map((id) => `<a href="${href(lang, id)}"${cur(id)}><span class="ic">${icon(SERVICE_ICON[id])}</span><span><b>${t.services[id].name}</b><span>${t.services[id].short}</span></span></a>`).join('');
   const L = langInfo(lang);
   const siteLangs = ALL_LANGS.filter((l) => l.site === L.site && (isLive(l.key) || l.key === lang));
   const langSwitch = (extra = '') => siteLangs.length < 2 ? '' : `<nav class="lang" aria-label="${t.ui.language}"${extra}>${siteLangs.map((l) => `<a href="${href(l.key, route)}" hreflang="${l.htmlLang}" lang="${l.htmlLang}"${l.key === lang ? ' aria-current="true"' : ''} title="${l.name}">${l.label}</a>`).join('')}</nav>`;
-  const mItems = SERVICES.map((id) => `<a href="${href(lang, id)}">${t.services[id].name}${icon('arrow')}</a>`).join('');
+  const mItems = services.map((id) => `<a href="${href(lang, id)}">${t.services[id].name}${icon('arrow')}</a>`).join('');
+  // Two services fit in the bar as plain links; six go in a menu, with AI training also on the bar.
+  const isWork = route === 'work' || route === 'alpha' || route === 'gtmap';
+  const navLinks = services.length <= 2
+    ? `${services.map((id) => `<a href="${href(lang, id)}"${cur(id)}>${t.services[id].navName || t.services[id].name}</a>`).join('')}
+      <a href="${href(lang, 'work')}"${isWork ? ' aria-current="page"' : ''}>${t.nav.work}</a>`
+    : `<div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">${t.nav.services}${icon('chevron')}</button><div class="dd-panel" id="dd-services">${svc}</div></div>
+      <a href="${href(lang, 'work')}"${isWork ? ' aria-current="page"' : ''}>${t.nav.work}</a>
+      <a href="${href(lang, 'training')}"${cur('training')}>${t.nav.training}</a>`;
   return `<a class="skip" href="#main">${t.ui.skip}</a>
 <header class="site-head" id="top">
   <div class="wrap head-in">
     <a class="brand" href="${href(lang, 'home')}" aria-label="Byteraft ${t.ui.home}"><span class="mark">${mark}</span><span class="word">Byteraft</span></a>
     <nav class="nav" aria-label="${t.ui.mainNav}">
-      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">${t.nav.services}${icon('chevron')}</button><div class="dd-panel" id="dd-services">${svc}</div></div>
-      <a href="${href(lang, 'work')}"${route === 'work' || route === 'alpha' || route === 'gtmap' ? ' aria-current="page"' : ''}>${t.nav.work}</a>
-      <a href="${href(lang, 'training')}"${cur('training')}>${t.nav.training}</a>
+      ${navLinks}
       <a href="${href(lang, 'about')}"${cur('about')}>${t.nav.about}</a>
     </nav>
     <div class="head-tools">
@@ -121,7 +136,9 @@ export function footer(t, lang, route) {
   const siteLangs = ALL_LANGS.filter((l) => l.site === L.site && (isLive(l.key) || l.key === lang));
   // Region links: other launched sites (and, on a draft page, the way back to the live site).
   const regions = Object.entries(SITES).filter(([id, s]) => id !== L.site && (s.live || !isLive(lang))).map(([id]) => siteHome(id));
-  const regionLinks = regions.length ? `<span class="region">${t.footer.region}：<a href="${href(L.key, route)}" aria-current="true">${t.footer.sites[L.site]}</a>${regions.map((r) => ` · <a href="${href(r.key, route)}" hreflang="${r.htmlLang}" lang="${r.htmlLang}">${t.footer.sites[r.site]}</a>`).join('')}</span>` : '';
+  const regionLinks = regions.length ? `<span class="region">${t.footer.region}${lang === 'en' ? ': ' : '：'}<a href="${href(L.key, route)}" aria-current="true">${t.footer.sites[L.site]}</a>${regions.map((r) => ` · <a href="${hrefOr(r.key, route)}" hreflang="${r.htmlLang}" lang="${r.htmlLang}">${t.footer.sites[r.site]}</a>`).join('')}</span>` : '';
+  // Taiwan: the branch's registered name, tax ID and address, as far as they are filled in (config.mjs LEGAL).
+  const legalLine = L.site === 'tw' ? [LEGAL.twBranchName, LEGAL.twTaxId && `${t.legal.taxId} ${LEGAL.twTaxId}`, LEGAL.twAddress].filter(Boolean).join(' · ') : '';
   const list = (items) => `<ul>${items.map(([r, label]) => `<li><a href="${href(lang, r)}">${label}</a></li>`).join('')}</ul>`;
   return `<footer class="site-foot">
   <div class="wrap foot-grid">
@@ -130,12 +147,12 @@ export function footer(t, lang, route) {
       <p>${t.footer.about}</p>
       <p><a href="mailto:${EMAIL}">${EMAIL}</a></p>
     </div>
-    <div><h2>${t.nav.services}</h2>${list(SERVICES.map((id) => [id, t.services[id].name]))}</div>
+    <div><h2>${t.nav.services}</h2>${list(servicesFor(lang).map((id) => [id, t.services[id].name]))}</div>
     <div><h2>${t.nav.work}</h2>${list([['alpha', 'Alpha AIR'], ['gtmap', t.cases.gtmap.name], ['work', t.footer.allWork]].filter(([r]) => !HIDDEN_CASES.has(r)))}</div>
-    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['contact', t.nav.contact], ['privacy', t.footer.privacy]])}</div>
+    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['contact', t.nav.contact], ['privacy', t.footer.privacy], ['legal', t.footer.legal]].filter(([r]) => hasRoute(lang, r)))}</div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© ${year} ${COMPANY}. ${t.footer.place}</span>
+    <span>© ${year} ${COMPANY}. ${t.footer.place}${legalLine ? `<br>${legalLine}` : ''}</span>
     <span class="foot-links">${siteLangs.length > 1 ? `<span>${siteLangs.map((l) => `<a href="${href(l.key, route)}" lang="${l.htmlLang}">${l.name}</a>`).join(' · ')}</span>` : ''}${regionLinks}</span>
   </div>
 </footer>`;

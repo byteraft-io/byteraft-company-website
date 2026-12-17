@@ -1,5 +1,5 @@
 // Page bodies. Every string comes from the language copy object `t`; markup is shared.
-import { EMAIL, SERVICES, SERVICE_ICON, href, abs, ORIGIN, HIDDEN_CASES, CASES } from './config.mjs';
+import { EMAIL, LINE_URL, SITES, href, abs, ORIGIN, HIDDEN_CASES, CASES, servicesFor, langInfo } from './config.mjs';
 import { icon } from './icons.mjs';
 import { esc } from './layout.mjs';
 
@@ -84,6 +84,11 @@ function heroArt(id, t) {
     case 'apps': if (HIDDEN_CASES.has('gtmap')) return `<figure class="page-art art-peach art-app">${appPhone(t.art.apps)}<div class="mini-note">${icon('check')}<div><b>${t.art.apps.note[0]}</b><span>${t.art.apps.note[1]}</span></div></div>${tag}</figure>`;
       return `<figure class="page-art art-peach"><div class="phones">${[['gtmap-travel-home.webp', t.cases.gtmap.shots[0]], ['gtmap-selected-route.webp', t.cases.gtmap.shots[1]], ['gtmap-kaohsiung-article.webp', t.cases.gtmap.shots[2]]].map(([f, alt]) => `<div class="phone">${img(f, alt, 540, 1080)}</div>`).join('')}</div><figcaption class="page-art-cap">GT Map</figcaption></figure>`;
     case 'training': return `<figure class="page-art art-peach"><div class="mini-slide big"><b>${t.art.training.title}</b><ol>${t.art.training.items.map((i) => `<li>${i}</li>`).join('')}</ol></div></figure>`;
+    case 'outsource': return `<figure class="page-art art-mint"><div class="page-scr">${paneSys(b.sys)}</div>${tag}</figure>`;
+    case 'startup': {
+      const pl = t.art.plan;
+      return `<figure class="page-art art-butter"><div class="plan"><div class="plan-head"><b>${pl.title}</b><span>${icon('clock')}${pl.meeting}</span></div><ul>${pl.items.map(([n, st, c]) => `<li><span>${n}</span><em class="st st-${c}">${st}</em></li>`).join('')}</ul><p class="plan-next">${icon('refresh')}${pl.next}</p></div>${tag}</figure>`;
+    }
     default: return '';
   }
 }
@@ -100,7 +105,7 @@ const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) =
 
 function form(t, lang, preselect = []) {
   const f = t.form;
-  const opts = [...SERVICES, 'unsure'];
+  const opts = [...servicesFor(lang), 'unsure'];
   return `<form class="form" action="mailto:${EMAIL}" method="post" enctype="text/plain" data-enquiry novalidate>
   <div class="two">
     <div class="field"><label for="f-name">${f.name}</label><input id="f-name" name="name" autocomplete="name" required><span class="err">${f.errName}</span></div>
@@ -126,14 +131,14 @@ function enquiryBand(t, lang, preselect = [], id = 'enquire') {
       <p class="lede">${e.p}</p>
       <ul>${e.points.map((p) => `<li>${icon('check')}<span>${p}</span></li>`).join('')}</ul>
       <a class="mailline" href="mailto:${EMAIL}">${icon('mail')}${EMAIL}</a>
+      ${LINE_URL && langInfo(lang).site === 'tw' ? `<br><a class="mailline" href="${LINE_URL}" rel="noopener">${icon('chat')}${t.enquiry.line}</a>` : ''}
     </div>
     ${form(t, lang, preselect)}
   </div>
 </section>`;
 }
 
-function processBlock(t) {
-  const p = t.process;
+function processBlock(t, p = t.process) {
   return `<ol class="steps">${p.steps.map((s) => `<li class="step" id="${s.id}"><h3>${s.h}</h3><p>${s.p}</p>${s.sign ? `<span class="sign">${icon('check')}${s.sign}</span>` : ''}<div class="get"><b>${p.get}</b>${s.get}</div></li>`).join('')}</ol>`;
 }
 
@@ -158,13 +163,97 @@ function related(t, lang, ids) {
   return `<div class="related">${ids.map((id) => `<a href="${href(lang, id)}"><b>${t.services[id] ? t.services[id].name : t.pages[id].navLabel}</b><span>${t.services[id] ? t.services[id].short : t.pages[id].short}</span></a>`).join('')}</div>`;
 }
 
+// Side-by-side comparison; the last column is ours. On phones each row becomes a card (labels from data-label).
+function compareTable(c) {
+  const [, theirs, ours] = c.cols;
+  return `<div class="compare-wrap"><table class="compare">
+  <caption class="sr-only">${c.caption}</caption>
+  <thead><tr><td></td><th scope="col">${theirs}</th><th scope="col" class="ours">${ours}</th></tr></thead>
+  <tbody>${c.rows.map(([k, a, b]) => `<tr><th scope="row">${k}</th><td data-label="${esc(theirs)}">${a}</td><td class="ours" data-label="${esc(ours)}">${b}</td></tr>`).join('')}</tbody>
+</table></div>`;
+}
+
 function ctaBand(t, lang, preselect) {
   const q = preselect ? `?need=${preselect}` : '';
   return `<section class="sec-tight"><div class="wrap"><div class="cta-band"><div><h2>${t.ctaBand.h}</h2><p>${t.ctaBand.p}</p></div><a class="btn btn-primary" href="${href(lang, 'contact')}${q}">${t.ui.cta}${icon('arrow')}</a></div></div></section>`;
 }
 
 /* ---------------- pages ---------------- */
+// Home page for a site that sells ways of working (Taiwan): the two services side by side, what we build,
+// the Taiwan branch, then the shared case study, ownership, FAQ and enquiry sections.
+function homeOffers(t, lang) {
+  const h = t.home;
+  const body = `
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>${h.h1}</h1>
+      <p class="lede">${h.lede}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="${href(lang, 'contact')}">${t.ui.cta}${icon('arrow')}</a>
+        ${arrowLink('#services', h.seeServices)}
+      </div>
+      <ul class="hero-note">${h.notes.map((n) => `<li>${icon('check')}${n}</li>`).join('')}</ul>
+    </div>
+    ${bench(t)}
+  </div>
+</section>
+
+<section class="sec band-white" id="services" aria-labelledby="svc-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="svc-h">${h.offersH}</h2><p class="lede">${h.offersP}</p></div>
+    <div class="offers">${h.offers.map((o, i) => `<article class="offer${i ? ' offer-dark' : ''}">
+      <p class="offer-k">${o.k}</p>
+      <h3>${t.services[o.id].name}</h3>
+      <p>${o.p}</p>
+      <ul class="offer-terms">${o.terms.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
+      <a class="btn ${i ? 'btn-primary' : 'btn-ghost'}" href="${href(lang, o.id)}">${o.more}${icon('arrow')}</a>
+    </article>`).join('')}</div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="build-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="build-h">${h.buildH}</h2><p class="lede">${h.buildP}</p></div>
+    <ul class="deliver">${h.build.map(([hh, p]) => `<li><h3>${hh}</h3><p>${p}</p></li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec band-white" aria-labelledby="tw-h">
+  <div class="wrap split">
+    <div><h2 id="tw-h">${h.twH}</h2><p class="lede">${h.twP}</p><p>${arrowLink(href(lang, 'legal'), h.twMore)}</p></div>
+    <ul class="facts">${h.twFacts.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
+  </div>
+</section>
+
+<section class="sec band-green" id="work" aria-labelledby="work-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="work-h">${h.workH}</h2><p class="lede">${h.workP}</p></div>
+    <div class="cases">${CASES.map((id, i) => caseCard(t, lang, id, i % 2 === 1)).join('')}</div>
+  </div>
+</section>
+
+<section class="sec band-white" aria-labelledby="own-h">
+  <div class="wrap own">
+    <div><h2 id="own-h">${h.ownH}</h2><p class="lede">${h.ownP}</p></div>
+    <div class="handover"><div class="handover-head"><b>${h.ownDocH}</b><span>${h.ownDocP}</span></div>
+    <ul>${h.own.map(([, b, s]) => `<li><span class="tick">${icon('check')}</span><div><b>${b}</b><span>${s}</span></div></li>`).join('')}</ul></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="faq-h">${h.faqH}</h2></div>
+    ${faqBlock(h.faq)}
+  </div>
+</section>
+
+${enquiryBand(t, lang)}`;
+  return { body, ld: [faqLd(h.faq)] };
+}
+
 export function home(t, lang) {
+  if (servicesFor(lang).length <= 2) return homeOffers(t, lang);
   const h = t.home;
   const body = `
 <section class="hero">
@@ -247,6 +336,14 @@ export function service(t, lang, id) {
   const s = t.services[id];
   const pg = s.page;
   const crumbsList = [{ route: 'home', label: t.ui.home }, { route: id, label: s.name }];
+  // Section backgrounds alternate white / page colour. The optional comparison and steps sections shift the pattern.
+  const off = pg.compare ? 1 : 0;
+  const extras = pg.extra || [];
+  const lastWhite = extras.length ? (extras.length - 1 + off) % 2 === 0 : !!pg.compare;
+  const stepsWhite = !lastWhite;
+  const faqWhite = pg.steps ? !stepsWhite : false;
+  const hasCase = pg.case && !HIDDEN_CASES.has(pg.case);
+  const relatedWhite = !!pg.steps && !hasCase && !faqWhite;
   const body = `
 <section class="page-hero">
   <div class="wrap">
@@ -269,36 +366,50 @@ export function service(t, lang, id) {
   </div>
 </section>
 
-<section class="sec" aria-labelledby="del-h">
+${pg.compare ? `<section class="sec" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="cmp-h">${pg.compare.h}</h2>${pg.compare.p ? `<p class="lede">${pg.compare.p}</p>` : ''}</div>
+    ${compareTable(pg.compare)}
+  </div>
+</section>` : ''}
+
+<section class="sec${pg.compare ? ' band-white' : ''}" aria-labelledby="del-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="del-h">${pg.deliverH}</h2>${pg.deliverP ? `<p class="lede">${pg.deliverP}</p>` : ''}</div>
     <ul class="deliver">${pg.deliver.map(([hh, p]) => `<li><h3>${hh}</h3><p>${p}</p></li>`).join('')}</ul>
   </div>
 </section>
 
-${(pg.extra || []).map((x, i) => `<section class="sec-tight${i % 2 === 0 ? ' band-white' : ''}" aria-labelledby="x${i}-h">
+${extras.map((x, i) => `<section class="sec-tight${(i + off) % 2 === 0 ? ' band-white' : ''}" aria-labelledby="x${i}-h">
   <div class="wrap split">
     <div><h2 id="x${i}-h">${x.h}</h2>${x.p ? `<p class="lede">${x.p}</p>` : ''}</div>
     <div class="prose">${x.list ? `<ul class="facts">${x.list.map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul>` : ''}${x.body || ''}</div>
   </div>
 </section>`).join('\n')}
 
-<section class="sec" aria-labelledby="sfaq-h">
+${pg.steps ? `<section class="sec${stepsWhite ? ' band-white' : ''}" aria-labelledby="steps-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="steps-h">${pg.steps.h}</h2>${pg.steps.p ? `<p class="lede">${pg.steps.p}</p>` : ''}</div>
+    ${processBlock(t, pg.steps)}
+  </div>
+</section>` : ''}
+
+<section class="sec${faqWhite ? ' band-white' : ''}" aria-labelledby="sfaq-h">
   <div class="wrap">
     <div class="sec-head"><h2 id="sfaq-h">${pg.faqH}</h2></div>
     ${faqBlock(pg.faq)}
   </div>
 </section>
 
-${pg.case && !HIDDEN_CASES.has(pg.case) ? `<section class="sec band-green" aria-labelledby="scase-h"><div class="wrap"><div class="sec-head"><h2 id="scase-h">${t.ui.relatedWork}</h2></div><div class="cases">${caseCard(t, lang, pg.case)}</div></div></section>` : ''}
+${hasCase ? `<section class="sec band-green" aria-labelledby="scase-h"><div class="wrap"><div class="sec-head"><h2 id="scase-h">${t.ui.relatedWork}</h2></div><div class="cases">${caseCard(t, lang, pg.case)}</div></div></section>` : ''}
 
-<section class="sec-tight" aria-labelledby="rel-h">
+<section class="sec-tight${relatedWhite ? ' band-white' : ''}" aria-labelledby="rel-h">
   <div class="wrap"><div class="sec-head"><h2 id="rel-h">${t.ui.relatedServices}</h2></div>${related(t, lang, pg.related)}</div>
 </section>
 
 ${ctaBand(t, lang, id)}`;
   const ld = [
-    { '@type': 'Service', name: s.name, serviceType: s.serviceType, description: pg.description, url: abs(lang, id), provider: { '@id': ORIGIN + '/#org' }, areaServed: { '@type': 'Country', name: 'Hong Kong' } },
+    { '@type': 'Service', name: s.name, serviceType: s.serviceType, description: pg.description, url: abs(lang, id), provider: { '@id': ORIGIN + '/#org' }, areaServed: { '@type': 'Country', name: SITES[langInfo(lang).site].countryName } },
     faqLd(pg.faq),
   ];
   return { body, ld, crumbs: crumbsList };
@@ -412,5 +523,22 @@ export function privacy(t, lang) {
   <div class="wrap">${crumbs(t, lang, crumbsList)}<h1>${p.h1}</h1><p class="muted">${p.updated}</p></div>
 </section>
 <section class="sec-tight band-white"><div class="wrap"><div class="prose">${p.body.replace(/\{email\}/g, `<a href="mailto:${EMAIL}">${EMAIL}</a>`)}</div></div></section>`;
+  return { body, crumbs: crumbsList };
+}
+
+export function legal(t, lang) {
+  const p = t.pages.legal;
+  const crumbsList = [{ route: 'home', label: t.ui.home }, { route: 'legal', label: p.navLabel }];
+  const body = `
+<section class="page-hero">
+  <div class="wrap">
+    ${crumbs(t, lang, crumbsList)}
+    <div class="page-hero-grid">
+      <div><h1>${p.h1}</h1><p class="lede">${p.lede}</p><p class="muted">${p.updated}</p></div>
+      <ul class="facts">${p.facts.map(([k, v]) => `<li><span>${k}</span><b>${v.replace('{email}', `<a href="mailto:${EMAIL}">${EMAIL}</a>`)}</b></li>`).join('')}</ul>
+    </div>
+  </div>
+</section>
+<section class="sec-tight band-white"><div class="wrap"><div class="prose">${p.body.replace(/\{email\}/g, `<a href="mailto:${EMAIL}">${EMAIL}</a>`).replace(/\{route:privacy\}/g, href(lang, 'privacy'))}</div></div></section>`;
   return { body, crumbs: crumbsList };
 }

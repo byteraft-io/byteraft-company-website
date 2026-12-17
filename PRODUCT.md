@@ -39,6 +39,13 @@ Visitors arrive from Google searches for services (e.g. website design, app deve
 - The FWMH product is **removed** from this site entirely (no section, links, assets or metadata).
 - Company: Byteraft Limited, based in Hong Kong. Company registration number not yet published.
 
+## Taiwan market (`/tw/`, live 2026-12-17)
+
+- Byteraft Limited has a registered Taiwan branch: Taiwan clients sign with and pay the branch and get 統一發票. The branch's registered name, 統一編號 and address are not published yet (`LEGAL` in `src/config.mjs`).
+- Two services only. **軟體外包開發**: for clients who know what they need; written quote, milestone payments, optional hosting and maintenance after launch. **新創專用外包**: for startups without a spec; monthly subscription, no large deposit, priorities reset monthly, ends at any time on 1 month's notice.
+- Communication promise (both services): weekly stand-up by video, plus Slack, LINE or email answered within 1 business day.
+- Contact: email and the enquiry form; a LINE official account will be added later (`LINE_URL`).
+
 ## Brand Commitments
 
 - Name: Byteraft / Byteraft Limited (domain byteraft.io). Existing mark: a `</>` code glyph in a rounded square.

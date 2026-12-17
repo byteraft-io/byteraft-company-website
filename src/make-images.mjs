@@ -20,7 +20,7 @@ const fontFace = (name, file) => `@font-face{font-family:"${name}";src:url("${pa
 const share = {
   'og-zh-hant.png': { lang: 'zh-Hant', cjk: 'display-hant.woff2', h: '公司沒有 IT 部？<br>由我們做你的 IT 團隊。', p: '網頁設計 · App 及系統開發 · AI 方案及培訓 · IT 支援' },
   'og-zh-hans.png': { lang: 'zh-Hans', cjk: 'display-hans.woff2', h: '公司没有 IT 部？<br>由我们做你的 IT 团队。', p: '网页设计 · App 及系统开发 · AI 方案及培训 · IT 支持' },
-  'og-zh-tw.png': { lang: 'zh-Hant-TW', cjk: 'display-tw.woff2', pfont: '"Noto Sans CJK TC"', h: '公司沒有 IT 部？<br>由我們做你的 IT 團隊。', p: '網頁設計 · APP 與系統開發 · AI 導入與課程 · IT 維護' },
+  'og-zh-tw.png': { lang: 'zh-Hant-TW', cjk: 'display-tw.woff2', pfont: '"Noto Sans CJK TC"', h: '軟體外包開發，<br>也有新創專用的月費方案。', p: '網站 · APP · 客製化系統 · 台灣分公司開立統一發票' },
   'og-en.png': { lang: 'en', cjk: 'display-hant.woff2', h: 'No IT department?<br>We can be your IT team.', p: 'Web design · Apps and systems · AI solutions and training · IT support' },
 };
 

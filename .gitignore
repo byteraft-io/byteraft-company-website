@@ -7,5 +7,3 @@ src/.render.html
 .impeccable/mocks/
 .impeccable/review/
 .impeccable/hook.cache.json
-# Taiwan site: built for local preview until SITES.tw.live is true in src/config.mjs
-/tw/

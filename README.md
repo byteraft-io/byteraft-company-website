@@ -31,9 +31,17 @@ Change the text in `src/copy/zh-hant.mjs` and the same key in `src/copy/en.mjs`,
 
 Chinese headings use a subset of Noto Sans CJK Bold that contains only the characters on the site. The build re-subsets it when heading text changes (needs `uvx` and the system Noto CJK fonts); without those tools new characters fall back to the system font.
 
+## Taiwan site (`/tw/`)
+
+Live since 2026-12-17. It sells two services instead of the Hong Kong six: **軟體外包開發** (`/tw/software-outsourcing/`, fixed-scope projects) and **新創專用外包** (`/tw/startup-development/`, monthly subscription), plus a **法律聲明** page (`/tw/legal/`). `SITES` in `src/config.mjs` lists each site's services; pages a site does not have are not built for it, and get no hreflang to it.
+
+- Taiwan copy is generated from the Hong Kong text, with everything Taiwan-specific (both services, home, legal, privacy notice) written in `src/copy/zh-tw.mjs`. The facts it must keep true are listed at the top of that file.
+- **Branch details:** fill in `LEGAL` in `src/config.mjs` (registered name, 統一編號, address) and rebuild. Empty fields stay off the site; filled ones appear in the footer, about, legal and privacy pages and the structured data.
+- **LINE:** set `LINE_URL` in `src/config.mjs` and rebuild; a LINE link appears beside the email address in the Taiwan enquiry section.
+
 ## SEO
 
-- Every language has its own URL (`/`, `/en/`, `/zh-hans/`) with `canonical`, reciprocal `hreflang` (zh-HK, zh-Hant, en, zh-Hans, x-default) and a sitemap entry for each. A page's sitemap `lastmod` changes only when its HTML differs from the last commit (the `?v=` asset hash is ignored), so build from a git checkout.
+- Every language has its own URL (`/`, `/en/`, `/zh-hans/`, `/tw/`) with `canonical`, reciprocal `hreflang` (zh-HK, zh-Hant, en, zh-Hans, zh-TW, x-default) among the languages that have the page, and a sitemap entry for each. A page's sitemap `lastmod` changes only when its HTML differs from the last commit (the `?v=` asset hash is ignored), so build from a git checkout.
 - Each service has its own page targeting the terms Hong Kong customers search for (網頁設計, App 開發, 系統開發, AI 方案, AI 培訓, IT 支援), with `Service`, `FAQPage` and `BreadcrumbList` structured data.
 - Old `?lang=en` / `?lang=zh-Hans` links redirect to the new language folders; `/privacy.html` redirects to `/privacy/`.
 

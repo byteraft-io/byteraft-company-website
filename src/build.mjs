@@ -8,7 +8,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { LANGS, ALL_LANGS, ROUTES, SERVICES, ORIGIN, href, HIDDEN_CASES, CASES, isLive } from './config.mjs';
+import { LANGS, ALL_LANGS, ROUTES, ORIGIN, href, HIDDEN_CASES, CASES, isLive, servicesFor, hasRoute, routesFor } from './config.mjs';
 import { shell, esc } from './layout.mjs';
 import * as P from './pages.mjs';
 import zhHant from './copy/zh-hant.mjs';
@@ -133,12 +133,13 @@ for (const L of ALL_LANGS) {
   };
   const meta = (title, description) => ({ title, description });
   render('home', { ...meta(t.home.title, t.home.description), ...P.home(t, L.key) });
-  for (const id of SERVICES) render(id, { ...meta(t.services[id].page.title, t.services[id].page.description), ...P.service(t, L.key, id) });
+  for (const id of servicesFor(L.key)) render(id, { ...meta(t.services[id].page.title, t.services[id].page.description), ...P.service(t, L.key, id) });
   render('work', { ...meta(t.pages.work.title, t.pages.work.description), ...P.workIndex(t, L.key) });
   for (const id of CASES) render(id, { ...meta(t.cases[id].detail.title, t.cases[id].detail.description), ...P.caseStudy(t, L.key, id) });
   render('about', { ...meta(t.pages.about.title, t.pages.about.description), ...P.about(t, L.key) });
   render('contact', { ...meta(t.pages.contact.title, t.pages.contact.description), ...P.contact(t, L.key) });
   render('privacy', { ...meta(t.pages.privacy.title, t.pages.privacy.description), ...P.privacy(t, L.key) });
+  if (hasRoute(L.key, 'legal')) render('legal', { ...meta(t.pages.legal.title, t.pages.legal.description), ...P.legal(t, L.key) });
 }
 
 /* ---------- 404, old URLs ---------- */
@@ -164,11 +165,12 @@ const lastmod = (loc, file) => {
   const old = committed(file);
   return prevLastmod[loc] && old !== null && unversioned(old) === unversioned(built[file]) ? prevLastmod[loc] : today;
 };
-const urls = Object.keys(ROUTES).filter((route) => !HIDDEN_CASES.has(route)).flatMap((route) => LANGS.map((L) => {
-  const alts = LANGS.flatMap((A) => A.hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${href(A.key, route)}"/>`));
-  alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${href('zh-Hant', route)}"/>`);
+// Each published page once, with the published languages that have the same page as its alternates (same rule as <head>).
+const urls = Object.keys(ROUTES).flatMap((route) => LANGS.filter((L) => routesFor(L.key).includes(route)).map((L, _, have) => {
+  const alts = have.length < 2 ? [] : have.flatMap((A) => A.hreflang.map((h) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${ORIGIN}${href(A.key, route)}"/>`));
+  if (alts.length && hasRoute('zh-Hant', route)) alts.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${ORIGIN}${href('zh-Hant', route)}"/>`);
   const loc = ORIGIN + href(L.key, route);
-  return `  <url>\n    <loc>${loc}</loc>\n${alts.join('\n')}\n    <lastmod>${lastmod(loc, L.prefix + ROUTES[route] + 'index.html')}</lastmod>\n  </url>`;
+  return `  <url>\n    <loc>${loc}</loc>\n${alts.map((a) => a + '\n').join('')}    <lastmod>${lastmod(loc, L.prefix + ROUTES[route] + 'index.html')}</lastmod>\n  </url>`;
 }));
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 write('robots.txt', `User-agent: *\nAllow: /\nDisallow: /src/\n\nSitemap: ${ORIGIN}/sitemap.xml\n`);
