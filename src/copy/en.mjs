@@ -6,6 +6,7 @@ export default {
   ui: {
     skip: 'Skip to main content', home: 'Home', mainNav: 'Main menu', language: 'Language', cta: 'Free consultation', menu: 'Menu',
     breadcrumb: 'You are here', relatedWork: 'Related work', relatedServices: 'Related services',
+    regions: { hk: 'HK', tw: 'TW' },
   },
   nav: { services: 'Services', work: 'Work', training: 'AI training', about: 'About', contact: 'Contact' },
 

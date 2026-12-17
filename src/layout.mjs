@@ -92,6 +92,17 @@ export function header(t, lang, route) {
   const L = langInfo(lang);
   const siteLangs = ALL_LANGS.filter((l) => l.site === L.site && (isLive(l.key) || l.key === lang));
   const langSwitch = (extra = '') => siteLangs.length < 2 ? '' : `<nav class="lang" aria-label="${t.ui.language}"${extra}>${siteLangs.map((l) => `<a href="${href(l.key, route)}" hreflang="${l.htmlLang}" lang="${l.htmlLang}"${l.key === lang ? ' aria-current="true"' : ''} title="${l.name}">${l.label}</a>`).join('')}</nav>`;
+  // Region switch: every launched site (plus this one, if it is a draft), always in the same order. Links go to the
+  // same page on the other site, or to its home page when that site does not have the page.
+  const sites = Object.entries(SITES).filter(([id, s]) => s.live || id === L.site);
+  const regionSwitch = sites.length < 2 ? '' : `<nav class="lang rsw" aria-label="${t.footer.region}"><span class="rsw-ic" aria-hidden="true">${icon('pin')}</span>${sites.map(([id]) => {
+    const name = t.footer.sites[id];
+    const label = (t.ui.regions && t.ui.regions[id]) || name;
+    const aria = label === name ? '' : ` aria-label="${name}"`;
+    if (id === L.site) return `<a href="${href(lang, route)}" aria-current="true" title="${name}"${aria}>${label}</a>`;
+    const r = siteHome(id);
+    return `<a href="${hrefOr(r.key, route)}" hreflang="${r.htmlLang}" title="${name}"${aria}>${label}</a>`;
+  }).join('')}</nav>`;
   const mItems = services.map((id) => `<a href="${href(lang, id)}">${t.services[id].name}${icon('arrow')}</a>`).join('');
   // Two services fit in the bar as plain links; six go in a menu, with AI training also on the bar.
   const isWork = route === 'work' || route === 'alpha' || route === 'gtmap';
@@ -110,7 +121,7 @@ export function header(t, lang, route) {
       <a href="${href(lang, 'about')}"${cur('about')}>${t.nav.about}</a>
     </nav>
     <div class="head-tools">
-      ${langSwitch()}
+      ${regionSwitch}${langSwitch()}
       <a class="btn btn-primary btn-sm" href="${href(lang, 'contact')}">${t.ui.cta}</a>
     </div>
     <details class="mnav">
@@ -123,7 +134,7 @@ export function header(t, lang, route) {
         <a href="${href(lang, 'about')}">${t.nav.about}${icon('arrow')}</a>
         <a href="${href(lang, 'contact')}">${t.nav.contact}${icon('arrow')}</a>
         <a class="btn btn-primary" href="${href(lang, 'contact')}">${t.ui.cta}</a>
-        ${langSwitch()}
+        ${regionSwitch || siteLangs.length > 1 ? `<div class="mnav-tools">${regionSwitch}${langSwitch()}</div>` : ''}
       </div>
     </details>
   </div>
