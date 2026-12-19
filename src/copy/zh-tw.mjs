@@ -32,7 +32,7 @@ export default {
       name: '軟體外包開發', navName: '軟體外包', short: '網站、APP、客製化系統，依報價與里程碑交付',
       more: '了解軟體外包開發', serviceType: 'Software development outsourcing',
       page: {
-        title: '軟體外包開發｜網站、APP、客製化系統外包，台灣分公司開立發票｜Byteraft',
+        title: '軟體外包開發｜網站、APP 與客製化系統外包｜Byteraft',
         description: '網站、APP 與客製化系統外包開發：先提供列明功能、時程與費用的書面報價，依里程碑設計、開發、測試與上線，上線後可代管維護。台灣分公司簽約並開立統一發票，程式碼歸你所有。',
         h1: '軟體外包開發：網站、APP 與客製化系統',
         lede: '需求已經明確的專案，我們先提供書面報價，列明每項功能、時程和費用，再依里程碑設計、開發、測試和上線。上線後的代管和維護，也可以交給同一個團隊。',
@@ -85,7 +85,7 @@ export default {
       name: '新創專用外包', navName: '新創專用外包', short: '月費制，不用先寫規格書、不用大筆訂金',
       more: '了解新創專用外包', serviceType: 'Monthly software development subscription for startups',
       page: {
-        title: '新創專用外包｜月費制 MVP 與產品開發，不用規格書、不用大筆訂金｜Byteraft',
+        title: '新創專用外包｜月費制 MVP 開發，不用大筆訂金｜Byteraft',
         description: '給新創的月費制軟體外包：不用先寫完整規格書，也不用先付一大筆訂金。每週進度會議與可試用版本，每月一起排定優先順序，1 個月前通知即可終止。台灣分公司開立統一發票。',
         h1: '新創專用外包：月費制，邊做邊調整',
         lede: '一般外包要先有完整規格，簽約付一大筆訂金，產品還沒上線就要付清全部費用。新創的方向每個月都可能改變，所以我們改用月費：你帶著目標來，我們每週交付可試用的版本，每月和你一起決定下一步。',

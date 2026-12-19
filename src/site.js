@@ -67,8 +67,9 @@
   });
 
   // Enquiry form: compose an email in the visitor's own mail app. Nothing is sent to a server.
-  var params = new URLSearchParams(location.search);
-  var need = params.get('need');
+  // Service pages link to /contact/#need=<service> (older links used ?need=); tick that service in the form.
+  var needMatch = /[#?&]need=([a-z]+)/.exec(location.hash + location.search);
+  var need = needMatch && needMatch[1];
   document.querySelectorAll('form[data-enquiry]').forEach(function (form) {
     if (need) {
       var box = form.querySelector('input[name="need"][value="' + need.replace(/[^a-z]/g, '') + '"]');

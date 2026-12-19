@@ -174,7 +174,8 @@ function compareTable(c) {
 }
 
 function ctaBand(t, lang, preselect) {
-  const q = preselect ? `?need=${preselect}` : '';
+  // A fragment, not a query string: Google would crawl /contact/?need=x as a separate (duplicate) URL.
+  const q = preselect ? `#need=${preselect}` : '';
   return `<section class="sec-tight"><div class="wrap"><div class="cta-band"><div><h2>${t.ctaBand.h}</h2><p>${t.ctaBand.p}</p></div><a class="btn btn-primary" href="${href(lang, 'contact')}${q}">${t.ui.cta}${icon('arrow')}</a></div></div></section>`;
 }
 
@@ -352,7 +353,7 @@ export function service(t, lang, id) {
       <div>
         <h1>${splitH1(pg.h1)}</h1>
         <p class="lede">${pg.lede}</p>
-        <div class="hero-actions"><a class="btn btn-primary" href="${href(lang, 'contact')}?need=${id}">${t.ui.cta}${icon('arrow')}</a>${pg.caseLink && !HIDDEN_CASES.has(pg.caseLink[0]) ? arrowLink(href(lang, pg.caseLink[0]), pg.caseLink[1]) : ''}</div>
+        <div class="hero-actions"><a class="btn btn-primary" href="${href(lang, 'contact')}#need=${id}">${t.ui.cta}${icon('arrow')}</a>${pg.caseLink && !HIDDEN_CASES.has(pg.caseLink[0]) ? arrowLink(href(lang, pg.caseLink[0]), pg.caseLink[1]) : ''}</div>
       </div>
       ${heroArt(id, t)}
     </div>
