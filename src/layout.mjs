@@ -13,7 +13,7 @@ function orgLd(t, lang) {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORIGIN + '/#org',
     name: COMPANY,
-    alternateName: langInfo(lang).site === 'tw' ? ['Byteraft', COMPANY_ZH] : 'Byteraft',
+    alternateName: langInfo(lang).site === 'tw' && COMPANY_ZH ? ['Byteraft', COMPANY_ZH] : 'Byteraft',
     url: ORIGIN + '/',
     logo: ORIGIN + '/assets/logo.png',
     image: ORIGIN + '/assets/' + ogImage[lang],

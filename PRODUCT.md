@@ -38,7 +38,7 @@ Visitors arrive from Google searches for services (e.g. website design, app deve
 - Languages: Traditional Chinese (primary, root URL), English, Simplified Chinese.
 - The FWMH product is **removed** from this site entirely (no section, links, assets or metadata).
 - Company: Byteraft Limited, based in Hong Kong. Company registration number not yet published.
-- Chinese name: 拜特羅浮科技有限公司 (`COMPANY_ZH` in `src/config.mjs`), shown on the Taiwan site only (footer, about, legal, privacy, structured data). The Hong Kong pages keep the English name.
+- Chinese name: planned 拜特羅浮科技有限公司, not registered yet (2026-12-20), so not on the site. `COMPANY_ZH` in `src/config.mjs` stays empty until it is; filled, the Taiwan site prints it beside Byteraft Limited (footer, about, legal, privacy, structured data). The Hong Kong pages keep the English name.
 
 ## Taiwan market (`/tw/`, live 2026-12-17)
 

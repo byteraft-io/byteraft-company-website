@@ -36,7 +36,7 @@ Chinese headings use a subset of Noto Sans CJK Bold that contains only the chara
 Live since 2026-12-17. It sells two services instead of the Hong Kong six: **軟體外包開發** (`/tw/software-outsourcing/`, fixed-scope projects) and **新創專用外包** (`/tw/startup-development/`, monthly subscription), plus a **法律聲明** page (`/tw/legal/`). `SITES` in `src/config.mjs` lists each site's services; pages a site does not have are not built for it, and get no hreflang to it.
 
 - Taiwan copy is generated from the Hong Kong text, with everything Taiwan-specific (both services, home, legal, privacy notice) written in `src/copy/zh-tw.mjs`. The facts it must keep true are listed at the top of that file.
-- **Chinese company name:** `COMPANY_ZH` in `src/config.mjs` (拜特羅浮科技有限公司); the Taiwan site prints it beside Byteraft Limited.
+- **Chinese company name:** set `COMPANY_ZH` in `src/config.mjs` once it is registered and rebuild; the Taiwan site then prints it beside Byteraft Limited. Empty (now) keeps it off the site.
 - **Branch details:** fill in `LEGAL` in `src/config.mjs` (registered name, 統一編號, address) and rebuild. Empty fields stay off the site; filled ones appear in the footer, about, legal and privacy pages and the structured data.
 - **LINE:** set `LINE_URL` in `src/config.mjs` and rebuild; a LINE link appears beside the email address in the Taiwan enquiry section.
 

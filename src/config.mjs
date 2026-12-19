@@ -2,8 +2,9 @@
 export const ORIGIN = 'https://www.byteraft.io';
 export const EMAIL = 'hello@byteraft.io';
 export const COMPANY = 'Byteraft Limited';
-// The company's Chinese name, used on the Taiwan site (given by the owner 2026-12-19).
-export const COMPANY_ZH = '拜特羅浮科技有限公司';
+// The company's Chinese name, printed on the Taiwan site beside Byteraft Limited. Empty keeps it off the site:
+// fill it in only once it is registered in Taiwan (planned: 拜特羅浮科技有限公司, not registered as of 2026-12-20).
+export const COMPANY_ZH = '';
 
 // Registered details printed on the Taiwan site (footer, about, legal and privacy pages, structured data).
 // Leave a field empty to keep it off the site; fill it in and rebuild to publish it. Copy them exactly as registered.
