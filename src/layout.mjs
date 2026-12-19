@@ -1,5 +1,5 @@
 // Page shell: <head> with SEO metadata, header with navigation, footer.
-import { LANGS, ALL_LANGS, SITES, ORIGIN, EMAIL, COMPANY, LEGAL, SERVICE_ICON, href, hrefOr, abs, HIDDEN_CASES, isLive, langInfo, siteHome, servicesFor, hasRoute } from './config.mjs';
+import { LANGS, ALL_LANGS, SITES, ORIGIN, EMAIL, COMPANY, COMPANY_ZH, LEGAL, SERVICE_ICON, href, hrefOr, abs, HIDDEN_CASES, isLive, langInfo, siteHome, servicesFor, hasRoute } from './config.mjs';
 import { icon, mark } from './icons.mjs';
 
 export const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -13,7 +13,7 @@ function orgLd(t, lang) {
     '@type': ['Organization', 'ProfessionalService'],
     '@id': ORIGIN + '/#org',
     name: COMPANY,
-    alternateName: 'Byteraft',
+    alternateName: langInfo(lang).site === 'tw' ? ['Byteraft', COMPANY_ZH] : 'Byteraft',
     url: ORIGIN + '/',
     logo: ORIGIN + '/assets/logo.png',
     image: ORIGIN + '/assets/' + ogImage[lang],
@@ -163,7 +163,7 @@ export function footer(t, lang, route) {
     <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['contact', t.nav.contact], ['privacy', t.footer.privacy], ['legal', t.footer.legal]].filter(([r]) => hasRoute(lang, r)))}</div>
   </div>
   <div class="wrap foot-bottom">
-    <span>© ${year} ${COMPANY}. ${t.footer.place}${legalLine ? `<br>${legalLine}` : ''}</span>
+    <span>© ${year} ${t.footer.owner || `${COMPANY}. ${t.footer.place}`}${legalLine ? `<br>${legalLine}` : ''}</span>
     <span class="foot-links">${siteLangs.length > 1 ? `<span>${siteLangs.map((l) => `<a href="${href(l.key, route)}" lang="${l.htmlLang}">${l.name}</a>`).join(' · ')}</span>` : ''}${regionLinks}</span>
   </div>
 </footer>`;

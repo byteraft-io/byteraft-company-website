@@ -471,7 +471,7 @@ fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
 .facts { list-style: none; display: grid; gap: 0; background: var(--surface); border-radius: var(--r-lg); padding: 6px 22px; box-shadow: var(--shadow-sm); }
 .facts li { display: flex; justify-content: space-between; gap: 20px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
 .facts li:last-child { border-bottom: 0; }
-.facts span { color: var(--ink-3); }
+.facts span { color: var(--ink-3); word-break: keep-all; }
 .facts b { text-align: right; }
 .gallery { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .gallery figure { margin: 0; background: var(--surface); border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow-sm); }

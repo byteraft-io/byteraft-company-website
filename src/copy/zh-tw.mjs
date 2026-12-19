@@ -3,7 +3,7 @@
 // Values replace the generated ones; a function receives the generated value and returns the new one.
 //
 // Facts to keep true (2026-12-17):
-// - Byteraft Limited is a Hong Kong company with a registered Taiwan branch. Taiwan clients sign with, pay and get
+// - Byteraft Limited (中文名稱 拜特羅浮科技有限公司, config.mjs COMPANY_ZH) is a Hong Kong company with a registered Taiwan branch. Taiwan clients sign with, pay and get
 //   統一發票 from the branch. Its registered name, 統一編號 and address appear only once filled in config.mjs LEGAL.
 // - Taiwan sells two services: 軟體外包開發 (fixed-scope projects: written quote, milestone payments) and
 //   新創專用外包 (monthly subscription: no spec or large deposit up front, 1 month's notice ends it at any time).
@@ -12,7 +12,7 @@
 // - No prices on the site.
 // The six Hong Kong service pages are not built for Taiwan; their Taiwan titles (keyword research of 2026-12-11)
 // stay below in case they return.
-import { LEGAL } from '../config.mjs';
+import { LEGAL, COMPANY_ZH } from '../config.mjs';
 
 const branch = LEGAL.twBranchName;
 const branchFacts = [
@@ -20,11 +20,12 @@ const branchFacts = [
   ...(LEGAL.twTaxId ? [['統一編號', LEGAL.twTaxId]] : []),
   ...(LEGAL.twAddress ? [['地址', LEGAL.twAddress]] : []),
 ];
+const who = `${COMPANY_ZH}（Byteraft Limited）`;
 const branchRef = branch ? `台灣分公司（${branch}${LEGAL.twTaxId ? `，統一編號 ${LEGAL.twTaxId}` : ''}）` : '台灣分公司';
 
 export default {
   org: {
-    description: 'Byteraft Limited 是香港註冊的軟體公司，在台灣設有分公司，提供軟體外包開發（網站、APP、客製化系統與 AI 導入），以及新創專用的月費制外包。',
+    description: `${who}是香港註冊的軟體公司，在台灣設有分公司，提供軟體外包開發（網站、APP、客製化系統與 AI 導入），以及新創專用的月費制外包。`,
   },
 
   services: {
@@ -215,7 +216,7 @@ export default {
       ['代管與維護', '主機、備份、安全性更新和監控，上線後由同一個團隊負責。'],
     ],
     twH: '在台灣簽約，開立統一發票',
-    twP: 'Byteraft Limited 是香港註冊的軟體公司，並在台灣設立分公司。台灣客戶直接與台灣分公司簽約、付款，取得統一發票，帳務處理和一般台灣廠商一樣。',
+    twP: `${who}是香港註冊的軟體公司，並在台灣設立分公司。台灣客戶直接與台灣分公司簽約、付款，取得統一發票，帳務處理和一般台灣廠商一樣。`,
     twMore: '公司資訊與法律聲明',
     twFacts: [
       ['簽約與收款', branch || '台灣分公司'],
@@ -248,8 +249,9 @@ export default {
   legal: { taxId: '統一編號' },
 
   footer: {
-    about: 'Byteraft Limited 是香港註冊的軟體公司，在台灣設有分公司，為台灣企業與新創提供軟體外包開發，以及新創專用的月費制外包。',
+    about: `${who}是香港註冊的軟體公司，在台灣設有分公司，為台灣企業與新創提供軟體外包開發，以及新創專用的月費制外包。`,
     place: '香港公司・台灣分公司',
+    owner: `${who}・香港公司・台灣分公司`,
     legal: '法律聲明',
   },
 
@@ -263,10 +265,10 @@ export default {
       title: '開發案例｜網頁設計、APP 與客製化系統作品實績｜Byteraft',
     },
     about: {
-      title: '關於我們｜Byteraft Limited 與台灣分公司｜軟體外包開發團隊',
-      description: 'Byteraft Limited 是香港註冊的小型軟體公司，在台灣設有分公司。團隊涵蓋前端、後端、APP 與 DevOps，提供軟體外包開發與新創專用的月費制外包，由台灣分公司簽約並開立統一發票。',
-      lede: 'Byteraft Limited 是香港註冊的小型軟體公司，在台灣設有分公司。我們刻意保持小規模：你接觸到的人，就是實際負責你專案的人。',
-      facts: [['公司', 'Byteraft Limited（香港）'], ...branchFacts, ['服務', '軟體外包開發、新創專用外包'], ['聯絡', '{email}']],
+      title: `關於我們｜${COMPANY_ZH}（Byteraft）與台灣分公司`,
+      description: `${who}是香港註冊的小型軟體公司，在台灣設有分公司。團隊涵蓋前端、後端、APP 與 DevOps，提供軟體外包開發與新創專用的月費制外包，由台灣分公司簽約並開立統一發票。`,
+      lede: `${who}是香港註冊的小型軟體公司，在台灣設有分公司。我們刻意保持小規模：你接觸到的人，就是實際負責你專案的人。`,
+      facts: [['公司', COMPANY_ZH], ['英文名稱', 'Byteraft Limited（香港註冊）'], ...branchFacts, ['服務', '軟體外包開發、新創專用外包'], ['聯絡', '{email}']],
     },
     contact: {
       title: '聯絡我們｜軟體外包與新創月費制開發洽詢｜Byteraft',
@@ -281,25 +283,25 @@ export default {
       title: '隱私政策與個資告知｜Byteraft',
       description: 'Byteraft 網站的隱私政策與個人資料蒐集告知：不使用追蹤工具、分析工具或 Cookie；洽詢表單只會開啟你自己的電子郵件程式。',
       h1: '隱私政策',
-      body: (body) => body.replace(/<h2>洽詢<\/h2>/, `<h2>個人資料蒐集告知</h2><p>依《個人資料保護法》第 8 條，當你來信或透過洽詢表單寫信給我們時，我們告知以下事項：</p><ul><li><b>蒐集者：</b>Byteraft Limited（香港公司）及其${branchRef}。</li><li><b>目的：</b>回覆你的洽詢、提供報價，以及在合作時提供服務、開立發票。</li><li><b>個人資料類別：</b>你在信中提供的姓名、Email、公司或組織名稱，以及需求內容。</li><li><b>利用期間、地區、對象及方式：</b>在回覆洽詢及履行服務所需期間內保存，法令另有保存期間規定者依其規定；資料於台灣及香港處理，並儲存在我們使用的電子郵件服務；只由 Byteraft Limited 及其台灣分公司的團隊以電子方式使用，不會出售或提供給第三方。</li><li><b>你的權利：</b>你可以來信要求查詢、閱覽、製給複製本、補充或更正、停止蒐集處理或利用，以及刪除你的個人資料。</li><li><b>不提供的影響：</b>如果你不提供聯絡方式，我們將無法回覆你的洽詢。</li></ul><h2>洽詢</h2>`),
+      body: (body) => body.replace(/<h2>洽詢<\/h2>/, `<h2>個人資料蒐集告知</h2><p>依《個人資料保護法》第 8 條，當你來信或透過洽詢表單寫信給我們時，我們告知以下事項：</p><ul><li><b>蒐集者：</b>${COMPANY_ZH}（Byteraft Limited，香港公司）及其${branchRef}。</li><li><b>目的：</b>回覆你的洽詢、提供報價，以及在合作時提供服務、開立發票。</li><li><b>個人資料類別：</b>你在信中提供的姓名、Email、公司或組織名稱，以及需求內容。</li><li><b>利用期間、地區、對象及方式：</b>在回覆洽詢及履行服務所需期間內保存，法令另有保存期間規定者依其規定；資料於台灣及香港處理，並儲存在我們使用的電子郵件服務；只由${COMPANY_ZH}及其台灣分公司的團隊以電子方式使用，不會出售或提供給第三方。</li><li><b>你的權利：</b>你可以來信要求查詢、閱覽、製給複製本、補充或更正、停止蒐集處理或利用，以及刪除你的個人資料。</li><li><b>不提供的影響：</b>如果你不提供聯絡方式，我們將無法回覆你的洽詢。</li></ul><h2>洽詢</h2>`),
     },
     legal: {
       title: '公司資訊與法律聲明｜Byteraft',
-      description: 'Byteraft Limited 與台灣分公司的公司資訊、統一發票開立方式、網站使用條款、智慧財產權與準據法。',
+      description: `${who}與台灣分公司的公司資訊、統一發票開立方式、網站使用條款、智慧財產權與準據法。`,
       navLabel: '法律聲明', short: '公司資訊與網站使用條款',
       h1: '公司資訊與法律聲明',
-      lede: 'Byteraft 是 Byteraft Limited 的品牌。Byteraft Limited 是依香港法律設立的公司，並在台灣設有分公司；台灣客戶的合約、收款和統一發票，都由台灣分公司處理。',
+      lede: `Byteraft 是${who}的品牌。本公司依香港法律設立，並在台灣設有分公司；台灣客戶的合約、收款和統一發票，都由台灣分公司處理。`,
       updated: '最後更新：2026 年 12 月',
-      facts: [['公司', 'Byteraft Limited（香港）'], ...branchFacts, ['發票', '統一發票'], ['聯絡', '{email}']],
+      facts: [['公司', COMPANY_ZH], ['英文名稱', 'Byteraft Limited（香港註冊）'], ...branchFacts, ['發票', '統一發票'], ['聯絡', '{email}']],
       body: [
         '<h2>經營者</h2>',
-        `<p>本網站由 Byteraft Limited（以下稱「Byteraft」或「我們」）經營。Byteraft Limited 為依香港法律設立的公司，並依中華民國法令在台灣辦理分公司登記${branch ? `，登記名稱為「${branch}」${LEGAL.twTaxId ? `，統一編號 ${LEGAL.twTaxId}` : ''}${LEGAL.twAddress ? `，地址：${LEGAL.twAddress}` : ''}` : ''}。</p>`,
+        `<p>本網站由${COMPANY_ZH}（英文名稱 Byteraft Limited，以下稱「Byteraft」或「我們」）經營。本公司為依香港法律設立的公司，並依中華民國法令在台灣辦理分公司登記${branch ? `，登記名稱為「${branch}」${LEGAL.twTaxId ? `，統一編號 ${LEGAL.twTaxId}` : ''}${LEGAL.twAddress ? `，地址：${LEGAL.twAddress}` : ''}` : ''}。</p>`,
         '<h2>統一發票與付款</h2>',
         '<p>台灣客戶與台灣分公司簽約並付款，由台灣分公司依法開立統一發票；買受人提供統一編號者，發票上會載明。付款方式、幣別、期程與金額，以雙方簽署的報價單或合約為準。</p>',
         '<h2>服務說明與合約</h2>',
         '<p>本網站對服務內容、流程與合作條件的說明為一般介紹，不構成要約。實際的服務範圍、費用、交付方式、智慧財產權歸屬與終止條件，以雙方簽署的書面合約為準；網站內容與合約不一致時，以合約為準。</p>',
         '<h2>智慧財產權</h2>',
-        '<p>本網站的文字、圖片、版面設計與程式碼，除另有標示外，著作權屬 Byteraft Limited 所有；未經書面同意，請勿重製、改作、公開傳輸或作商業使用。案例中提到的公司名稱、產品名稱與商標，屬各自的權利人所有。本網站使用的 Wix Madefor 與 Noto Sans CJK 字型，依 SIL Open Font License 授權使用。</p>',
+        `<p>本網站的文字、圖片、版面設計與程式碼，除另有標示外，著作權屬${COMPANY_ZH}所有；未經書面同意，請勿重製、改作、公開傳輸或作商業使用。案例中提到的公司名稱、產品名稱與商標，屬各自的權利人所有。本網站使用的 Wix Madefor 與 Noto Sans CJK 字型，依 SIL Open Font License 授權使用。</p>`,
         '<h2>網站內容與外部連結</h2>',
         '<p>我們會盡力維持本網站的資訊正確並適時更新，但不保證內容完整、即時或沒有錯誤。本網站如連結至第三方網站，該網站的內容與隱私做法由第三方負責。</p>',
         '<h2>個人資料</h2>',
