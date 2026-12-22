@@ -1,0 +1,58 @@
+---
+title: AI-built app:|six checks|before launch
+seo: AI-built app: six checks before launch | Byteraft
+description: Six browser-only checks for a booking or customer system built with AI tools. Our demo failed all six and, once fixed, still had two faults no screen shows.
+short: Six faults you can find with only a browser
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>If you built a booking, stock or customer system with Lovable, Bolt, ChatGPT or Cursor and it collects customers' names and phone numbers, run six checks before you make it public. Each needs only a browser: you open an address, fill in a form and read the screen. Run them on your own system and nobody else's.</p>
+<p>We wrote a small booking system and left six faults in it on purpose. Without logging in we could read every customer's name and phone number, and changing the last figure of a confirmation page's address from 5 to 4 showed us another customer's booking.</p>
+<p>Passing all six is the least you should ask of it. After we fixed everything the six checks pointed at, two faults remained that these checks can't find. If your system takes payments, holds identity card numbers or health records, or gives each customer an account, have somebody who reads code look at it as well. A small tool used by two or three colleagues inside the company, with no customer data and an address that isn't public, needs none of the six, and it doesn't need us.</p>
+
+<h2 id="open-door">The login page guards nothing and the list is open</h2>
+<p>Our demo is the booking system of an invented pet groomer, with screens in Chinese. Staff type an account name and password to reach the page that lists every booking, which looks safe enough. The fault is that the staff page itself never asks whether the visitor has logged in. The login page only shows people the way there.</p>
+<p>We copied the staff page's address into a private window, which carries no login from your normal browsing (Chrome calls it Incognito). All four customers appeared, with names, phone numbers and times. Current staff aren't the only people who know that address. It sits in browser histories, forwarded links and the bookmarks of people who have left.</p>
+{{fig:private-window}}
+<p>The second check is between one customer and another. We made a booking as a customer, and the confirmation page's address ended in 5: the fifth booking in the system. We changed the 5 to a 4 and pressed Enter. The screen showed Mr Cheung's name, his phone number 0000 4444 and his nail trim. Anyone who counts up from 1 can copy the whole customer list. After the fix the address ends in 16 random characters, and changing one of them brings up "Booking not found".</p>
+{{fig:changed-number}}
+<p>A fail on either check means the system hasn't worked out who may see what. Ask the AI tool to fix it, and ask a technical person whether the database, where the data is kept, limits who can read and write it. That layer never shows on a browser screen.</p>
+
+<h2 id="input">It books a date already past, and a customer can alter the staff screen</h2>
+<p>A form with all the right boxes doesn't mean the system checks what goes into them. We chose 1 December, a date already past, and the system answered "Booking confirmed". We booked one time slot twice under two names and both went through, so two customers would arrive with their pets at the same hour. Nothing leaks here, but it costs you business. A fixed system refuses and says why: "This slot is taken, please choose another".</p>
+<p>The fourth check looks odd: type <code>&lt;h1&gt;test&lt;/h1&gt;</code> as the name, then find that booking in the staff list. Angle brackets are the marks web pages use for layout. If the system treats what a customer types as part of the page, the brackets vanish and the word turns into a very large heading. Ours did that, with the Chinese word for "test". A customer who can change the size of the type can also put in instructions that run by themselves, on the screen of a logged-in member of staff. A system that passes shows the string exactly as typed.</p>
+{{fig:angle-brackets}}
+
+<h2 id="error-lock">Error screens give the workings away, and passwords can be guessed without end</h2>
+<p>We changed the end of the confirmation address to 999999, a booking that doesn't exist. The demo showed "System error" and six lines of English under it, naming the program file and the line that failed. A customer can't read those lines. An attacker can, and learns from them what the system is written in and which line doesn't cope with the unexpected. A pass is a short plain message such as "Booking not found".</p>
+<p>Leave the sixth check until last, because a system that passes will lock your staff out for a while. We typed a wrong password ten times on the login page. Each time the demo said only "Wrong account or password", and on the eleventh try the right password went straight in. A program could keep guessing for as long as it likes. After the fix, the fifth wrong try brings "Too many wrong attempts, try again in 15 minutes", and even the right password is then refused.</p>
+
+<h2 id="table">The six checks and what you should see</h2>
+<table>
+<thead><tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">Pass</th><th scope="col">Fail</th></tr></thead>
+<tbody>
+<tr><th scope="row">1. Staff page</th><td>Log in, copy the staff page's address and paste it into a private window</td><td>You land on the login page and see no list</td><td>The customer list shows without a login</td></tr>
+<tr><th scope="row">2. Confirmation page</th><td>Make a booking, then lower the number at the end of the confirmation address by one</td><td>The booking isn't found, or the address already ends in a long run of letters and figures with no pattern</td><td>Another customer's details appear</td></tr>
+<tr><th scope="row">3. Data that makes no sense</th><td>Book a date in the past. Book the same slot twice</td><td>The booking is refused and the screen says why</td><td>The past date or the second booking is confirmed</td></tr>
+<tr><th scope="row">4. Angle brackets</th><td>Type <code>&lt;h1&gt;test&lt;/h1&gt;</code> as the name, then look at the staff list</td><td>The list shows the whole string, brackets included</td><td>The brackets vanish and "test" appears in large type</td></tr>
+<tr><th scope="row">5. A booking that doesn't exist</th><td>Change the end of the confirmation address to 999999 or abc</td><td>A plain message says the booking can't be found</td><td>Several lines of English with file names and line numbers</td></tr>
+<tr><th scope="row">6. Wrong passwords</th><td>Type a wrong password ten times, then the right one</td><td>After a few wrong tries the login locks for a time</td><td>The right password still gets in at once</td></tr>
+</tbody>
+</table>
+<p><small>Tested on 23 December 2026 on a system we wrote ourselves. The shop, the customers and the phone numbers are invented, and the screen messages quoted here are translated from Chinese. So that each check was done the same way every time, a program drove the browser for us.</small></p>
+
+<h2 id="fix">Tell the AI tool what you did and what you saw</h2>
+<p>If any check fails, don't give customers the address until it's fixed. You don't need to know code for that. Tell the tool you built it with exactly what you did and what the screen showed. For the first check you could write: "Someone who isn't logged in opens the staff page's address in a private window and still sees every booking. Send anyone not logged in to the login page, and send the data only after the login has been checked."</p>
+<p>Use the tool's own checks first. Lovable's documentation says you run its security checks from More, then Security, in the project toolbar, and that running them is free. Bolt's help pages recommend a check at least once before you publish. Its full audit is under Publish, then Run security audit, on paid plans only, and its check of the database settings is on every plan. If your tool has nothing like this, or you can't find where to switch it on, the six checks above still work.</p>
+<p>Lovable doesn't claim that a checked app is a safe one. The same page says, "You are still responsible for your app's security", and suggests a review by a security professional for apps that handle sensitive data.</p>
+<p>A vulnerability record published on 30 May 2025, CVE-2025-48757, says that sites made with Lovable up to 15 April 2025 let people who weren't logged in read and write their data, because the database's access rules were insufficient. Lovable disputes the record: each customer, it says, accepts responsibility for protecting their own app's data.</p>
+
+<h2 id="limits">All six pass and two faults are still out of sight</h2>
+<p>For the first round of fixes we changed only what the six checks had shown, and left two other faults alone. The staff page fetches its list from a second address that never appears on screen, and that address handed over every booking without a login. It handed over the new 16-character codes too, which reopened the hole the second check had just closed. The other fault was the staff password, admin123, written into the code where anyone who obtains the code can read it. The six checks gave the same results before and after we fixed these two.</p>
+<p>A browser can't show you whether the passwords your system uses for payment or email services are exposed, whether the ready-made code it borrows has known holes, or whether your data is backed up and can be restored. Someone has to read the code and the settings. If a friend or colleague can, that is the cheapest way.</p>
+<p>If not, our <a href="/en/ai-code-review/">AI code review</a> starts from HK$4,800 (about US$615 at US$1 = HK$7.8) for a booking system with a login and one database. An engineer reads the code and settings and writes a report ordered by risk, with a way to fix each item. The fee doesn't cover doing the fixes, hosting (the server the system runs on), or adding or changing the login for you. A review isn't a penetration test, in which someone attacks the system as a hacker would, and it can't promise that nothing is left.</p>
+<p>Whoever does the fixing, run all six again after every change to the system.</p>
+<!-- sources -->
+<li><a href="https://docs.lovable.dev/features/security">Lovable Documentation: Security overview</a>: where the security checks are and that running them is free, the maker stays responsible for the app's security, read 23 December 2026</li>
+<li><a href="https://support.bolt.new/building/security">Bolt Help Center: Check your project's security</a>: check at least once before publishing, which plans have each of the two checks, read 23 December 2026</li>
+<li><a href="https://www.cve.org/CVERecord?id=CVE-2025-48757">CVE-2025-48757</a>: the wording of the record and Lovable's dispute, published 30 May 2025, read 23 December 2026</li>

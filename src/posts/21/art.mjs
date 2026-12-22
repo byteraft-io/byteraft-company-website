@@ -3,7 +3,7 @@ import { D, pen, thin, thick, red, ring, sheet, END } from '../../art/kit.mjs';
 import { br, esc } from '../../lib/html.mjs';
 const C = {
   'zh-Hant': { title: '上線前測驗', sample: '示範系統', q: ['未登入，看到客人名單嗎？', '改一個號碼，看到別人嗎？', '過去的日期可以預約嗎？'], a: ['看到', '看到', '可以'], says: '一張批改過的測驗卷。三條問題：未登入看到客人名單嗎，改一個號碼看到別人嗎，過去的日期可以預約嗎。答案全部打了交叉，得分是六分之零' },
-  en: { title: 'Pre-launch test', sample: 'Demo system', q: ['Guest list open to all?', 'Can you see the next guest?', 'Can you book a past date?'], a: ['yes', 'yes', 'yes'], says: 'A marked exam paper. Three questions: is the guest list open to all, can you see the next guest, can you book a past date. Every answer is crossed out and the mark is nought out of six' },
+  en: { title: 'Pre-launch test', sample: 'Demo system', q: ['Customer list open to all?', 'Next customer’s details?', 'Can you book a past date?'], a: ['yes', 'yes', 'yes'], says: 'A marked exam paper. Three questions: is the customer list open to all, can you see the next customer’s details, can you book a past date. Every answer is crossed out and the mark is nought out of six' },
 };
 const cross = (x, y, s) => red(`M${x} ${y}C${x + s * .3} ${y + s * .34} ${x + s * .7} ${y + s * .7} ${x + s} ${y + s * 1.02}`, 10) + red(`M${x + s * 1.02} ${y - s * .04}C${x + s * .72} ${y + s * .3} ${x + s * .3} ${y + s * .74} ${x - s * .04} ${y + s * .98}`, 10);
 export const cover = (t, k) => { const en = k === 'en';
