@@ -1,89 +1,81 @@
-import { POSTS } from './posts/index.mjs';
-
-// Site-wide constants. Every URL the site publishes is derived from here.
+// Addresses, languages, prices and the owner's own details. Every address the site publishes is made from this file.
 export const ORIGIN = 'https://www.byteraft.io';
 export const EMAIL = 'hello@byteraft.io';
 export const COMPANY = 'Byteraft Limited';
-// The company's Chinese name, printed on the Taiwan site beside Byteraft Limited. Empty keeps it off the site.
-export const COMPANY_ZH = '';
 
-// Registered details printed on the Taiwan site (footer, about, legal and privacy pages, structured data).
-// Leave a field empty to keep it off the site; fill it in and rebuild to publish it. Copy them exactly as registered.
+/* Fill these in when you have them, then run the build. An empty field stays off the site and leaves no gap. */
+export const OWNER = {
+  whatsapp: '', // digits with the country code, e.g. '85291234567': adds the button to the header, contact area and phone bar
+  formUrl: '', // where the enquiry form sends. Empty: the visitor sends the finished enquiry from their own email
+  reply: { 'zh-Hant': '', en: '' }, // a reply time you can promise in Hong Kong, e.g. '一個工作天內回覆' / 'We reply within one working day'
+  phone: '', // e.g. '+852 2123 4567'
+  brNumber: '', // business registration number
+  address: { 'zh-Hant': '', en: '' },
+  people: [], // [{ name: { 'zh-Hant': '', en: '' }, role: { 'zh-Hant': '', en: '' }, photo: 'people/name.jpg' }]
+};
+
+/* Taiwan: registered details, printed on the Taiwan pages only. Copy them exactly as registered. */
+export const COMPANY_ZH = ''; // the company's Chinese name, once it is registered
 export const LEGAL = {
-  twBranchName: '', // 台灣分公司登記名稱, e.g. 香港商○○有限公司台灣分公司
+  twBranchName: '', // 台灣分公司登記名稱
   twTaxId: '', // 統一編號 (8 digits)
   twAddress: '', // 分公司登記地址
 };
-// LINE official account link (https://lin.ee/...). Empty: the site offers email and the enquiry form only.
-export const LINE_URL = '';
+export const LINE_URL = ''; // LINE official account link (https://lin.ee/...)
 
-// One site per market. Hong Kong is the main site at the root (x-default); Taiwan is under /tw/.
-// A site with `live: false` is built for local preview only (noindex, not in the sitemap or hreflang); add its folder
-// to .gitignore while it is a draft. Each site lists the services it sells: Hong Kong sells six kinds of work,
-// Taiwan sells two ways of working (project outsourcing, and a monthly subscription for startups).
-export const SITES = {
-  hk: { live: true, country: 'HK', countryName: 'Hong Kong', services: ['web', 'apps', 'systems', 'ai', 'training', 'support', 'aicode'], extra: ['orders', 'speed', 'pricing', 'partners', 'legal', 'blog', ...POSTS.map((p) => p.id)] },
-  tw: { live: true, country: 'TW', countryName: 'Taiwan', services: ['outsource', 'startup'], extra: ['legal'] },
-};
+/* The three public starting prices, in HK$. They are printed from here everywhere on the site. */
+export const PRICES = { web: 18000, system: 68000, review: 4800 };
+export const money = (n) => n.toLocaleString('en-US');
 
-// Hong Kong Traditional Chinese is the primary language and lives at the root. It also claims the generic
-// zh-Hant code, so Traditional Chinese readers outside Taiwan (e.g. Macau) land on it.
-export const ALL_LANGS = [
-  { key: 'zh-Hant', site: 'hk', prefix: '', htmlLang: 'zh-Hant-HK', hreflang: ['zh-HK', 'zh-Hant'], og: 'zh_HK', label: '繁', name: '繁體中文' },
-  { key: 'en', site: 'hk', prefix: 'en/', htmlLang: 'en-HK', hreflang: ['en'], og: 'en_GB', label: 'EN', name: 'English' },
-  { key: 'zh-Hans', site: 'hk', prefix: 'zh-hans/', htmlLang: 'zh-Hans', hreflang: ['zh-Hans'], og: 'zh_CN', label: '简', name: '简体中文' },
-  { key: 'zh-TW', site: 'tw', prefix: 'tw/', htmlLang: 'zh-Hant-TW', hreflang: ['zh-TW'], og: 'zh_TW', label: '繁', name: '繁體中文（台灣）' },
+// Hong Kong Traditional Chinese is the main language and lives at the root. It also claims the general zh-Hant code,
+// so readers of Traditional Chinese outside Taiwan land on it. Taiwan is a separate site with its own two services.
+export const LANGS = [
+  { key: 'zh-Hant', site: 'hk', prefix: '', html: 'zh-Hant-HK', hreflang: ['zh-HK', 'zh-Hant'], og: 'zh_HK', label: '繁', name: '繁體中文' },
+  { key: 'en', site: 'hk', prefix: 'en/', html: 'en-HK', hreflang: ['en'], og: 'en_GB', label: 'EN', name: 'English' },
+  { key: 'zh-Hans', site: 'hk', prefix: 'zh-hans/', html: 'zh-Hans', hreflang: ['zh-Hans'], og: 'zh_CN', label: '简', name: '简体中文' },
+  { key: 'zh-TW', site: 'tw', prefix: 'tw/', html: 'zh-Hant-TW', hreflang: ['zh-TW'], og: 'zh_TW', label: '繁', name: '繁體中文（台灣）' },
 ];
-// Published languages: the only ones that appear in hreflang, the sitemap, switches and structured data.
-export const LANGS = ALL_LANGS.filter((l) => SITES[l.site].live);
-export const isLive = (lang) => LANGS.some((l) => l.key === lang);
-export const langInfo = (lang) => ALL_LANGS.find((l) => l.key === lang);
-// The same page on each published site, in that site's first language (for the region links).
-export const siteHome = (site) => ALL_LANGS.find((l) => l.site === site);
+export const lang = (key) => LANGS.find((l) => l.key === key);
 
-// Route ids -> slug (same slug in every language; the language is the prefix).
+// Page id -> address. The same in every language; the language is the prefix.
 export const ROUTES = {
   home: '',
+  services: 'services/',
   web: 'web-design/',
-  apps: 'app-development/',
   systems: 'custom-systems/',
+  orders: 'order-management-system/',
+  apps: 'app-development/',
   ai: 'ai-solutions/',
   training: 'ai-training/',
-  support: 'it-support/',
   aicode: 'ai-code-review/',
+  speed: 'app-performance-optimization/',
+  support: 'it-support/',
+  pricing: 'pricing/',
   work: 'work/',
   alpha: 'work/alpha-air/',
-  gtmap: 'work/gt-map/',
   about: 'about/',
+  partners: 'contractor-partners/',
   contact: 'contact/',
+  faq: 'faq/',
+  blog: 'blog/',
   privacy: 'privacy/',
   legal: 'legal/',
-  faq: 'faq/',
-  pricing: 'pricing/',
-  // Hong Kong only: subcontract work for IT contractors
-  partners: 'contractor-partners/',
-  orders: 'order-management-system/',
-  speed: 'app-performance-optimization/',
-  blog: 'blog/',
-  ...Object.fromEntries(POSTS.map((p) => [p.id, `blog/${p.slug}/`])),
   // Taiwan only
   outsource: 'software-outsourcing/',
   startup: 'startup-development/',
 };
-// Case studies kept out of the built site for now (pages, links, sitemap, artwork). Remove an id to publish it again.
-export const HIDDEN_CASES = new Set(['gtmap']);
-export const CASES = ['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id));
-export const SERVICES = [...new Set(Object.values(SITES).flatMap((s) => s.services))];
-export const SERVICE_ICON = { web: 'globe', apps: 'phone', systems: 'layout', ai: 'spark', training: 'teach', support: 'shield', aicode: 'code', outsource: 'code', startup: 'refresh' };
-// Pages about one part of a service: page id -> the service it belongs to (breadcrumb and enquiry form).
-export const SUBPAGES = { orders: 'systems', speed: 'aicode' };
-// Services sold on a language's site, and the routes that site publishes.
-export const servicesFor = (lang) => SITES[langInfo(lang).site].services;
-const SHARED_ROUTES = ['home', 'work', ...['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id)), 'about', 'faq', 'contact', 'privacy'];
-export const routesFor = (lang) => { const s = SITES[langInfo(lang).site]; return [...SHARED_ROUTES, ...s.services, ...(s.extra || [])]; };
-export const hasRoute = (lang, route) => routesFor(lang).includes(route);
+const TW = ['home', 'outsource', 'startup', 'work', 'alpha', 'about', 'faq', 'contact', 'privacy', 'legal'];
+const HK = Object.keys(ROUTES).filter((r) => !['outsource', 'startup'].includes(r));
+export const hasRoute = (key, route) => (route in ROUTES) && (lang(key).site === 'tw' ? TW : HK).includes(route);
+export const href = (key, route) => { const [r, hash] = route.split('#'); return '/' + lang(key).prefix + ROUTES[r] + (hash ? '#' + hash : ''); };
+export const abs = (key, route) => ORIGIN + href(key, route);
 
-export const href = (lang, route) => '/' + langInfo(lang).prefix + ROUTES[route];
-export const abs = (lang, route) => ORIGIN + href(lang, route);
-// The same page in another language, or that language's home page when its site does not have the page.
-export const hrefOr = (lang, route) => href(lang, hasRoute(lang, route) ? route : 'home');
+// The services menu: what the visitor wants, the service, then the special case of that service.
+export const MENU = [
+  { id: 'new', items: [{ id: 'web', price: 'web' }, { id: 'systems', kids: [{ id: 'orders', price: 'system' }] }, { id: 'apps' }] },
+  { id: 'use', items: [{ id: 'ai' }, { id: 'training' }] },
+  { id: 'care', items: [{ id: 'aicode', price: 'review', kids: [{ id: 'hosting', to: 'aicode#hosting' }, { id: 'speed' }] }, { id: 'support' }] },
+];
+export const TW_SERVICES = ['outsource', 'startup'];
+// Services a visitor can tick in the enquiry form.
+export const FORM_SERVICES = ['web', 'systems', 'apps', 'ai', 'training', 'aicode', 'support'];

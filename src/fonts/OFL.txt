@@ -1,9 +1,15 @@
-Copyright 2023 The Wix Madefor Project Authors (https://github.com/wix/wixmadefor)
+The web fonts of www.byteraft.io are cut from the fonts below. Each file holds only the characters a page needs.
+All of them are licensed under the SIL Open Font License, Version 1.1, which is copied below.
 
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-http://scripts.sil.org/OFL
-
+Chiron Sung HK      Copyright 2025 The Chiron Sung HK Project Authors (https://github.com/chiron-fonts/chiron-sung-hk)
+Chiron Hei HK       Copyright 2025 The Chiron Hei HK Project Authors (https://github.com/chiron-fonts/chiron-hei-hk)
+Byteraft Pen        A changed version, under another name, of a font that is Copyright (c) 2022, Wang, Li-Yu & Liu, Wei-Chen,
+                    with Reserved Font Names '辰宇落雁體' and 'Chenyuluoyan' (https://github.com/Chenyu-otf/chenyuluoyan_thin).
+                    The changes: fewer characters, and extra hand-drawn variants of characters that repeat on a page.
+Old Standard TT     Copyright 2011 The Old Standard Project Authors (https://github.com/akryukov/oldstand)
+Courier Prime       Copyright 2015 The Courier Prime Project Authors (https://github.com/quoteunquoteapps/CourierPrime)
+Noto Serif CJK and  Copyright 2014-2024 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+Noto Sans CJK       (https://github.com/notofonts/noto-cjk). Used on the Simplified Chinese and Taiwan pages.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
