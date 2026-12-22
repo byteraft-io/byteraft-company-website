@@ -16,6 +16,7 @@
 .duo{border-top:var(--rule) solid;display:grid;grid-template-columns:1fr 1fr}.duo>div{padding:calc(30*var(--u)) calc(80*var(--u)) calc(36*var(--u)) var(--m)}.duo>div+div{border-left:var(--hair) solid;padding-left:calc(40*var(--u));padding-right:var(--m)}.duo h2{font-size:calc(34*var(--u));line-height:1.3;margin-bottom:calc(8*var(--u))}.duo a{display:inline-block;margin-top:calc(10*var(--u))}
 @media(min-width:861px){.svc h2:lang(en){font-size:calc(32*var(--u))}}
 @media(max-width:1100px) and (min-width:861px){.nono h3{font-size:calc(27*var(--u))}}
+@media(max-width:940px) and (min-width:861px){.svc h2:lang(en){font-size:calc(28*var(--u))}.svc .pen:lang(en){font-size:calc(38*var(--u))}}
 @media(max-width:860px){
 .svc{display:block}.svc h2{font-size:calc(27*var(--u));padding:calc(14*var(--u)) var(--m) calc(7*var(--u))}.svc h2 br{display:none}
 .svc li,.svc li+li{display:block;min-height:0}.svc .say,.svc li+li .say{border:0;padding:calc(11*var(--u)) var(--m) calc(7*var(--u))}.svc li:first-child .say{padding-top:0}.svc .say>span:last-child{display:block;height:calc(29*var(--u));line-height:1}.svc .pen{font-size:calc(28*var(--u));display:block}

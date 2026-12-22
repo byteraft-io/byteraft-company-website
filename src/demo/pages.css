@@ -345,6 +345,7 @@ form .note{margin-top:12px;font-size:16px;line-height:1.5}
 /* a tablet held upright: the drawing is so tall that the button has to stand above it */
 @media (min-width:600px) and (max-width:899.98px){
 .first{display:none}
+.p-home .hero .art.tall{margin-top:calc(11 * var(--p))}
 .p-home .say .lead{display:block;margin:10px 0 14px;font-size:21px}
 .p-home .say .btn{display:inline-block;font-size:26px}
 .p-home .say .tel{display:inline;margin-left:18px;font-size:22px}

@@ -28,7 +28,7 @@ export const copy = {
       ],
     },
     prices: {
-      h: '起步價', p: '其餘服務在免費諮詢後，按範圍書面報價。', eg: '例子', more: '三項價錢各包括甚麼', items: [
+      h: '起步價', p: '其餘服務在免費諮詢後，按範圍書面報價。', eg: '例子', more: '三項價錢各包括甚麼', compare: '現成軟件夠用嗎？Odoo、Zoho 和訂造系統的三年開支', items: [
         { id: 'web', key: 'web', h: '公司網站', p: '一間服務公司的五頁中英文網站，連手機版和查詢表格' },
         { id: 'orders', key: 'system', h: '訂單管理系統', p: '有一個倉庫的批發公司，由 Excel 轉用系統：落單、庫存、送貨單' },
         { id: 'aicode', key: 'review', h: 'AI 程式碼審查', p: '用 AI 寫好的預約系統，有登入功能和一個資料庫' },
@@ -90,7 +90,7 @@ ${t.now.items.map((x, i) => `<div class="way"><h3><a href="${x.to}"><span class=
 
 <section class="prices sec"><h2>${br(t.prices.h)}</h2><ul>
 ${t.prices.items.map((x) => `<li><a href="${href(k, x.id)}"><h3>${x.h}</h3><p><small>${t.prices.eg}</small>${x.p}</p><span class="amt"><small>HK$</small>${money(PRICES[x.key])}<small>${c.ui.from}</small></span><span class="go sys" aria-hidden="true">→</span></a></li>`).join('\n')}
-</ul><p class="rest">${t.prices.p}<a class="tx" href="${href(k, 'pricing')}">${t.prices.more}</a></p></section>
+</ul><p class="rest"><span>${t.prices.p}<a class="tx" href="${href(k, 'pricing')}">${t.prices.more}</a></span><a class="tx" href="${href(k, 'blog')}odoo-zoho-custom-cost/">${t.prices.compare}</a></p></section>
 
 <section class="alpha sec"><picture><source media="(max-width:860px)" srcset="/assets/work/coach-780.webp"><img src="/assets/work/coach-1600.webp" width="1600" height="760" alt="${t.alpha.alt}" loading="lazy"></picture>
 <div class="cap"><h2>${br(t.alpha.h)}</h2><p>${t.alpha.p}</p>${cta(t.alpha.cta, href(k, 'alpha'))}</div></section>

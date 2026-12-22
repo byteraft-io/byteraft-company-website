@@ -5,6 +5,11 @@
 @font-face{font-family:En;font-weight:900;font-display:swap;src:url(round-en-900.woff2?v) format("woff2")}
 @font-face{font-family:En;font-weight:700;font-display:swap;src:url(round-en-700.woff2?v) format("woff2")}
 @font-face{font-family:Num;font-weight:100 900;font-display:swap;src:url(numerals.woff2?v) format("woff2")}
+/* stand-ins from the visitor's own system, stretched to the same measurements: nothing moves when the real fonts arrive */
+@font-face{font-family:Zh0;font-weight:700 900;src:local("Noto Sans HK Bold"),local("NotoSansHK-Bold"),local("Noto Sans CJK HK Bold"),local("NotoSansCJKhk-Bold"),local("PingFangHK-Semibold"),local("PingFangTC-Semibold"),local("Microsoft JhengHei Bold"),local("MicrosoftJhengHeiBold");ascent-override:97%;descent-override:21%;line-gap-override:0%}
+@font-face{font-family:En0;font-weight:900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica-Bold"),local("Liberation Sans Bold"),local("Roboto-Bold");size-adjust:102.9%;ascent-override:94.3%;descent-override:20.4%;line-gap-override:0%}
+@font-face{font-family:En0;font-weight:700;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica-Bold"),local("Liberation Sans Bold"),local("Roboto-Bold");size-adjust:99.4%;ascent-override:97.6%;descent-override:21.1%;line-gap-override:0%}
+@font-face{font-family:Num0;font-weight:100 900;src:local("Arial Bold"),local("Arial-BoldMT"),local("Helvetica-Bold"),local("Liberation Sans Bold"),local("Roboto-Bold");size-adjust:72.7%;ascent-override:133.4%;descent-override:28.9%;line-gap-override:0%}
 
 :root{
 --fire:#ff5a1f;--hot:var(--fire);--ice:#d6f1f7;--ice2:#bde7f0;--ice3:#a2dbe9;--ice4:#86d0e3;--deep:#6cc7de;--ink:#04222f;
@@ -13,8 +18,8 @@
 --m:calc(50vw - 656 * var(--w));--top:clamp(60px,80 * var(--w),100px)
 }
 @media (color-gamut:p3){@supports (color:color(display-p3 1 1 1)){:root{--fire:color(display-p3 1 .38 .13)}}}
-.zh{--round:Zh,var(--text)}
-.en{--round:En,var(--text)}
+.zh{--round:Zh,Zh0,var(--text)}
+.en{--round:En,En0,var(--text)}
 
 *,::before,::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ink);scroll-padding:56px 0 24px}
@@ -23,7 +28,7 @@ h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,legend{margin:0;padding:0}
 h1,h2,h3{line-height:1.12;letter-spacing:-.01em}
 h1,h2,h3,.r9{font-family:var(--round);font-weight:900}
 .r7{font-family:var(--round);font-weight:700}
-.num{font-family:Num,var(--round);font-weight:400;letter-spacing:0}
+.num{font-family:Num,Num0,var(--round);font-weight:400;letter-spacing:0}
 p,li,dd{text-wrap:pretty}
 h2,h3,figcaption,.lead{text-wrap:balance}
 .ln{display:inline-block}
@@ -109,12 +114,15 @@ footer :focus-visible{outline-color:#fff}
 .say .lead{margin:calc(18 * var(--u)) 0 calc(24 * var(--u))}
 .zh .say .ln{display:block}
 .art.wide{position:absolute;bottom:0;right:calc(50% - 720 * var(--w));width:calc(1440 * var(--u));height:auto}
-.p-home{--u:max(min(var(--w),(100svh - 32px - var(--top)) / 700),.7 * var(--w))}
-.p-home .hero{height:calc(700 * var(--u))}
-.p-services .hero{height:calc(610 * var(--u))}
-.p-prices .hero{height:calc(560 * var(--u))}
-.p-about .hero{height:calc(620 * var(--u))}
-.p-contact .hero{height:calc(400 * var(--u))}
+.mark.wide{position:absolute;left:var(--m);bottom:calc(var(--y) * var(--u));height:calc(24 * var(--u))}
+/* in small windows the text stops shrinking before the drawing does: a little more height */
+:root{--more:max(0px,(1180px - 100vw) * .11)}
+.p-home{--u:max(min(var(--w),(100svh - 32px - var(--top) - var(--more)) / 700),.7 * var(--w))}
+.p-home .hero{height:calc(700 * var(--u) + var(--more))}
+.p-services .hero{height:calc(610 * var(--u) + var(--more))}
+.p-prices .hero{height:calc(560 * var(--u) + var(--more))}
+.p-about .hero{height:calc(620 * var(--u) + var(--more))}
+.p-contact .hero{height:calc(400 * var(--u) + var(--more))}
 h1{font-size:calc(150 * var(--u))}
 .p-home h1{font-size:calc(104 * var(--u));line-height:1.1;letter-spacing:-.02em}
 .p-contact h1{font-size:calc(96 * var(--u))}
@@ -123,7 +131,8 @@ h1{font-size:calc(150 * var(--u))}
 .en.p-contact h1{font-size:calc(74 * var(--u))}
 .en.p-contact h1 .ln{display:inline}
 .en .say .lead{max-width:calc(545 * var(--u))}
-.en.p-prices .say .lead{max-width:calc(420 * var(--u))}
+.en.p-prices .say .lead,.en.p-contact .say .lead{max-width:calc(420 * var(--u))}
+.en.p-services .say .lead{margin:calc(8 * var(--u)) 0 calc(20 * var(--u))}
 .p-contact .say .lead{margin-bottom:0}
 .when{font-size:max(16px,18 * var(--u))}
 .say .btn{font-size:max(18px,26 * var(--u))}
@@ -166,6 +175,7 @@ body{font-size:17px}
 .say{padding:0 var(--m)}
 .art.tall{position:relative;width:100%;height:auto}
 .hero .art.tall{margin-top:calc(6 * var(--p))}
+.p-services .hero .tall,.p-prices .hero .tall{margin-top:calc(13 * var(--p))}
 .en.p-prices .hero .tall,.en.p-about .hero .tall{margin-top:calc(16 * var(--p))}
 h1{font-size:calc(66 * var(--p))}
 .zh.p-home h1{font-size:calc(56 * var(--p));line-height:1.08;letter-spacing:-.02em}

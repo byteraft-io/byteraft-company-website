@@ -4,8 +4,8 @@ import { calcHtml } from '../../calc/build.mjs';
 import * as sums from './calc.mjs';
 
 const C = {
-  'zh-Hant': { title: '三年總開支', sample: '樣本', cols: ['', 'Odoo', 'Zoho', '訂造'], rows: ['首次', '月費', '合計'], from: '起', open: '寄存？', ask: '未知', says: '三年總開支比較表樣本：Odoo 首次 28,000，月費 44,000，合計 72,000。Zoho 首次 8,000，月費 42,000，合計 50,000。訂造 68,000 起，寄存未知，合計未知。' },
-  en: { title: 'Three-year cost', sample: 'Sample', cols: ['', 'Odoo', 'Zoho', 'Custom'], rows: ['Set-up', 'Monthly', 'Total'], from: '+', open: 'hosting?', ask: 'ask', says: 'A sample sheet comparing three years of cost. Odoo: set-up 28,000, monthly fees 44,000, total 72,000. Zoho: 8,000, 42,000, total 50,000. Custom: from 68,000, hosting unknown, total unknown.' },
+  'zh-Hant': { title: '三年總開支', sample: '十個用戶', cols: ['', 'Odoo', 'Zoho', '訂造'], rows: ['首次', '月費', '合計'], from: '起', open: '寄存？', ask: '未知', says: '三年總開支比較表，十個用戶：Odoo 首次 28,000，月費 44,000，合計 72,000。Zoho 首次 8,000，月費 42,000，合計 50,000。訂造 68,000 起，寄存未知，合計未知。' },
+  en: { title: 'Three-year cost', sample: 'Ten users', cols: ['', 'Odoo', 'Zoho', 'Custom'], rows: ['Set-up', 'Monthly', 'Total'], from: '+', open: 'hosting?', ask: 'ask', says: 'A sheet comparing three years of cost for ten users. Odoo: set-up 28,000, monthly fees 44,000, total 72,000. Zoho: 8,000, 42,000, total 50,000. Custom: from 68,000, hosting unknown, total unknown.' },
 };
 // thousands of Hong Kong dollars for ten users; the same figures as in the article's second table
 const SUM = [['28,000', '8,000'], ['44,000', '42,000'], ['72,000', '50,000']];

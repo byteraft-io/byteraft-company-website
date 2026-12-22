@@ -82,6 +82,8 @@ a:hover>.box .tick,a:focus-visible>.box .tick,[aria-current]>.box .tick,.on>.box
 .seg a[aria-current]::after,.seg a:hover::after{content:"";position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));top:calc(50% + .72em);height:3px;background:currentColor}
 .stub .go,.stub .wa{border-left:var(--hair) solid var(--ink)}.stub .go{padding:0 var(--m) 0 calc(26*var(--u))}
 .stub .open{display:none}
+.stub:lang(en) nav>a,.stub:lang(en) nav>button{padding:0 calc(18*var(--u))}.stub:lang(en) .name{padding-right:calc(26*var(--u))}.stub:lang(en) .seg>a{padding:0 calc(8*var(--u))}
+@media(max-width:1000px){.stub .blg{display:none}.stub:lang(en) .sp+.seg{display:none}}
 /* once the page's own button has gone, the one in the header turns into the button */
 .js .stub.past .go{background:var(--ink);color:#fff}.js .stub.past .go:hover{background:var(--pen)}.js .stub.past{background:var(--white)}
 
@@ -185,7 +187,7 @@ html:has(.psheet:popover-open){overflow:hidden}
 /* ---------- counterfoil (footer) ---------- */
 .foot{position:relative;border-top:0;display:grid;grid-template-columns:4fr 4.2fr 3fr 2.4fr;background:var(--white);font-size:clamp(15px,calc(17.5*var(--u)),20px);line-height:1.5;padding-top:3px}
 .foot::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:repeating-linear-gradient(90deg,var(--ink) 0 11px,transparent 11px 20px)}
-.foot>div{padding:calc(34*var(--u)) calc(28*var(--u)) calc(40*var(--u));border-left:var(--hair) solid}.foot>div:first-child{border:0;padding-left:var(--m);padding-right:calc(52*var(--u))}.foot>div:last-child{padding-right:var(--m)}
+.foot>div{min-width:0;padding:calc(34*var(--u)) calc(28*var(--u)) calc(40*var(--u));border-left:var(--hair) solid}.foot>div:first-child{border:0;padding-left:var(--m);padding-right:calc(52*var(--u))}.foot>div:last-child{padding-right:var(--m)}
 .foot .ttl{font-size:max(15px,calc(20*var(--u)))}.foot .name{display:inline-block;font-size:calc(84*var(--u));line-height:1.1;letter-spacing:-.03em;margin:calc(14*var(--u)) 0 calc(12*var(--u)) -.04em}
 .foot .mail{margin-top:.8em;font-weight:900}.foot .mail a{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1.5px}
 .foot h2{font-size:clamp(17px,calc(22*var(--u)),25px);letter-spacing:.06em;margin-bottom:.6em}
@@ -195,6 +197,7 @@ html:has(.psheet:popover-open){overflow:hidden}
 .f4{display:flex;flex-direction:column}.f4 .seg a{padding:.4em .5em}.f4 .seg{margin-left:-.5em;flex-wrap:wrap}.f4 .seg a{white-space:nowrap}.f4 .seg a::after{left:.5em!important;right:.5em!important}.f4 p{margin-top:auto;padding-top:calc(20*var(--u))}.f4 ul{display:flex;flex-wrap:wrap;gap:0 1.2em;white-space:nowrap}
 
 @media(max-width:1240px){.strip br{display:none}}
+@media(max-width:1000px){.foot{grid-template-columns:3.4fr 4.2fr 3fr 3fr}}
 @media(min-width:861px){.cta:lang(en){font-size:calc(25*var(--u))}}
 @media(max-width:860px){
 :root{--u:min(calc(100vw/390),1.7px);--m:calc(18*var(--u));--rule:2.5px;--hair:1.25px;--read:clamp(16px,calc(16.5*var(--u)),20px);--head:max(48px,calc(56*var(--u)))}

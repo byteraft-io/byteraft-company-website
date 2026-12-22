@@ -13,7 +13,7 @@ export const price = (c, [per, amount, from]) => {
 };
 export const button = (c, cls = '') => `<a class="btn r9${cls && ` ${cls}`}" href="${url(c, 'contact')}">${c.ask}</a>`;
 
-const ORDER = ['home', 'services', 'prices', 'about', 'contact'];
+const SITE = 'https://www.byteraft.io', ORDER = ['home', 'services', 'prices', 'about', 'contact'];
 const bar = (c) => `<aside class="sample" aria-label="${c.bar[0]}"><p><b>${c.bar[0]}</b>${isEnglish(c) ? ' ' : '　'}${c.bar[1]}</p><a href="${c.back}">${c.bar[2]}</a></aside>`;
 const top = (c, o, page) => `<header class="top"><a class="logo r9" href="${url(c, 'home')}">${c.brand}</a>
 <nav class="r7" aria-label="${c.navLabel}">${ORDER.map((p) => `<a href="${url(c, p)}"${p === page ? ' aria-current="page"' : ''}>${c.nav[p]}</a>`).join('')}</nav>
@@ -32,19 +32,27 @@ const foot = (c, page) => `<footer><div><p class="logo r9">${c.brand}</p><p>${c.
 <ul class="r7" role="list">${ORDER.map((p) => `<li><a href="${url(c, p)}"${p === page ? ' aria-current="page"' : ''}>${c.nav[p]}</a></li>`).join('')}</ul>
 <p class="note">${lines(c.foot.note)}</p></footer>`;
 
+/** What a chat shows when somebody passes the link on. The picture is the first screen, sample bar included. */
+const share = (c, l, page, title, desc, v) => Object.entries({
+  type: 'website', site_name: c.bar.slice(0, 2).join(isEnglish(c) ? ' ' : '　'), title, description: desc, url: `${SITE}${url(c, page)}`,
+  image: `${SITE}/demo/assets/share-${l}.png?v=${v.share}`, 'image:width': 1200, 'image:height': 630, locale: isEnglish(c) ? 'en_GB' : 'zh_HK',
+}).map(([k, x]) => `<meta property="og:${k}" content="${esc(x)}">`).join('\n');
+
 export function document(c, o, page, { title, desc, body, script = '' }, v) {
-  const l = isEnglish(c) ? 'en' : 'zh';
+  const l = isEnglish(c) ? 'en' : 'zh', full = `${title}${isEnglish(c) ? ' | ' : '｜'}${c.suffix}`, fonts = [`round-${l}-900`, ...(body.includes('class="num') ? ['numerals'] : [])];
   return `<!DOCTYPE html>
 <html lang="${c.lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)}｜${esc(c.suffix)}</title>
+<title>${esc(full)}</title>
 <meta name="description" content="${esc(desc)}">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#111111">
+${share(c, l, page, full, desc, v)}
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/demo/assets/icon.svg" type="image/svg+xml">
-<link rel="preload" href="/demo/assets/round-${l}-900.woff2?v=${v.fonts}" as="font" type="font/woff2" crossorigin>
+${fonts.map((f) => `<link rel="preload" href="/demo/assets/${f}.woff2?v=${v.fonts}" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="/demo/assets/site.css?v=${v.css}">
 </head>
 <body class="${l} p-${page}">

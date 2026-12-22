@@ -1,6 +1,7 @@
 /* Builds the sample website: ten pages and their files under <root>/demo/.
    Run it alone (node src/demo/build.mjs) or call buildDemo(root). Plain Node, no packages.
-   The fonts and the lines of the drawings are ready-made. tools/fonts.mjs and tools/lines.mjs make them again. */
+   The fonts and the lines of the drawings are ready-made. tools/fonts.mjs and tools/lines.mjs make them again.
+   share/ holds the pictures for passed-on links: photographs of the two home pages at 1200 x 630. */
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
@@ -32,9 +33,10 @@ export function buildDemo(root) {
     mkdirSync(dirname(file), { recursive: true }); writeFileSync(file, b); written++;
   };
   const fonts = readdirSync(join(HERE, 'fonts')).filter((f) => f.endsWith('.woff2')).sort().map((f) => [f, read(`fonts/${f}`)]);
-  const js = read('form.js'), v = { fonts: hash(Buffer.concat(fonts.map((f) => f[1]))), js: hash(js) };
+  const pictures = ['zh', 'en'].map((l) => [`share-${l}.png`, read(`share/${l}.png`)]);
+  const js = read('form.js'), v = { fonts: hash(Buffer.concat(fonts.map((f) => f[1]))), js: hash(js), share: hash(Buffer.concat(pictures.map((p) => p[1]))) };
   const css = min(read('site.css', 'utf8') + read('pages.css', 'utf8')).replace(/(\.woff2)\?v/g, `$1?v=${v.fonts}`); v.css = hash(css);
-  for (const [f, data] of fonts) put(`assets/${f}`, data);
+  for (const [f, data] of [...fonts, ...pictures]) put(`assets/${f}`, data);
   put('assets/OFL.txt', read('fonts/OFL.txt')); put('assets/site.css', css); put('assets/form.js', js); put('assets/icon.svg', read('art/icon.svg'));
 
   const pages = render(v);

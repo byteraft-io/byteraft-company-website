@@ -8,7 +8,8 @@ import { facts, strip, reading, crumbs, serviceLd } from '../service.mjs';
 export const route = 'support';
 export const css = ['service', 'support'];
 
-const YEAR = 2026, MISS = [11, 18];
+// a year that is over: 2025 has 53 Wednesdays
+const YEAR = 2025, MISS = [11, 19];
 const wednesdays = Array.from({ length: 12 }, (_, m) => { const l = []; for (let d = 1; d <= new Date(Date.UTC(YEAR, m + 1, 0)).getUTCDate(); d++) if (new Date(Date.UTC(YEAR, m, d)).getUTCDay() === 3) l.push(d); return l; });
 
 export const copy = {
@@ -17,14 +18,14 @@ export const copy = {
     description: '為沒有 IT 同事的香港中小企保養網站和系統：寄存、每晚備份、試還原、安全更新和監察，每月交一份紀錄。其他公司開發的系統也可以接手，費用按系統數量報價。',
     name: 'IT 支援|及保養', line: '備份、更新和監察，|有人負責，也有紀錄',
     lede: '人手填寫的表，漏了一次也沒有人知道。|我們接手後會自動備份，失敗便收到通知。',
-    grid: { title: '每週備份紀錄', year: '2026 年', month: (m) => `${m} 月`, day: '逢星期三', missed: '漏了?', says: '2026 年每週備份紀錄樣本。五十二個星期三之中，只有 11 月 18 日沒有剔號。',
+    grid: { title: '每週備份紀錄', year: '2025 年', month: (m) => `${m} 月`, day: '逢星期三', missed: '漏了?', says: '2025 年每週備份紀錄樣本。五十三個星期三之中，只有 11 月 19 日沒有剔號。',
       out: ['昨晚 03:00', '自動備份完成'], small: '上次試還原：12 月 1 日，成功', link: '看每月交給你的紀錄' },
     facts: { price: { h: '價錢', how: '按系統數量每月報價', p: '視乎有幾個網站或系統、保養範圍，以及出事時要多快處理。範圍寫在協議內。' }, rows: [
       ['你會收到', '每月一份保養紀錄、出事時的通知和處理，以及一份以公司名義持有的帳戶清單。'],
       ['我們需要', '網站或系統的地址、現有供應商的資料，以及一位可以批准改動的同事。'],
       ['時間取決於', '帳戶是否齊全、能否取得程式碼，以及上一次備份放在哪裏。']] },
-    month: { h: '十二月|做過甚麼', p: '每月交給你的紀錄就是這樣：甚麼做了、甚麼出過事、甚麼要你決定。', nights: '每晚 03:00 自動備份，31 晚全部完成', days: '12 月每晚備份', m: 12, first: 2, len: 31,
-      log: [[1, '試還原一次備份', '用 18 分鐘還原到測試環境，資料齊全。'], [8, '網站停了 12 分鐘', '寄存公司維修。14:05 收到警報，14:17 恢復，已電郵通知。'], [17, '安全更新 4 項', '先在測試環境試過，再更新正式網站。'], [24, '證書續期', '瀏覽器的鎖頭標記，有效期延至 3 月 24 日。']],
+    month: { h: '十一月|做過甚麼', p: '每月交給你的紀錄就是這樣：甚麼做了、甚麼出過事、甚麼要你決定。', nights: '每晚 03:00 自動備份，30 晚全部完成', days: '11 月每晚備份', y: 2026, m: 11, len: 30,
+      log: [[1, '試還原一次備份', '用 18 分鐘還原到測試環境，資料齊全。'], [8, '網站停了 12 分鐘', '寄存公司維修。14:05 收到警報，14:17 恢復，已電郵通知。'], [17, '安全更新 4 項', '先在測試環境試過，再更新正式網站。'], [24, '鎖頭標記續期', '網址旁的鎖頭，有效期延至 2 月 22 日。']],
       ask: '要你決定', askP: '網站所用的一個舊版程式已停止更新，建議升級，報價隨附。', yes: '同意升級', no: '下月再議' },
     keys: { h: '六個帳戶，|現在由誰保管？', p: '接手的第一步，是填好這張表。欠的逐項取回，全部轉到公司名下，日後換供應商也不受影響。', who: '保管人', how: '怎樣查', back: '要取回', rows: [
       ['域名', '在註冊商的網站查登記人和到期日', '公司', 1], ['網站寄存', '看每月是誰收到寄存帳單', '舊供應商', 0], ['公司電郵', '看誰可以新增和刪除戶口', '公司', 1],
@@ -46,14 +47,14 @@ const RING = '<svg class="rg" viewBox="0 0 120 80" preserveAspectRatio="none" ar
 export function render(t, x) {
   const { k, c, F } = x; const f = F.form; const g = t.grid; const m = t.month; const y = t.keys; const d = t.dev; const faqs = t.faq;
   const cell = (mo, day) => { const miss = mo === MISS[0] && day === MISS[1]; return day ? `<i class="${miss ? 'miss' : 'on'}"><b>${day}</b>${miss ? RING + pen(g.missed, { cls: 'r' }) : tick()}</i>` : '<i class="no2"></i>'; };
-  const dayOf = (n) => new Date(Date.UTC(YEAR, m.m - 1, n)).getUTCDay();
+  const dayOf = (n) => new Date(Date.UTC(m.y, m.m - 1, n)).getUTCDay();
   const body = `<section class="top ytop"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name.replace('|', '')}</li></ol><b class="smp">${c.ui.sample}</b></nav>
 <h1 style="--d:141;--p:92">${br(t.name)}<small>${br(t.line)}</small></h1>
 <div class="yr" role="img" aria-label="${g.says}"><p><span class="ttl">${g.title}</span><b>${g.day}</b><b>${g.year}</b></p><div class="wd">${wednesdays.map((l, i) => `<div class="mo${i > 8 ? ' late' : ''}"><b class="mh">${g.month(i + 1)}</b>${Array.from({ length: 5 }, (_, n) => cell(i + 1, l[n])).join('')}</div>`).join('')}</div></div></section>
 <a class="res sys" href="#record"><small>${g.out[0]}</small><b>${g.out[1]}</b><small>${g.small}</small><span class="sr">${g.link}</span></a>
 ${strip(br(t.lede), c.ui.cta)}
 ${facts(x, t.facts)}
-<section class="mon" id="record"><div class="mo1"><h2>${br(m.h)}</h2><div><b class="smp">${c.ui.sample}</b><p>${m.p}</p></div></div>
+<section class="mon" id="record" style="--len:${m.len}"><div class="mo1"><h2>${br(m.h)}</h2><div><b class="smp">${c.ui.sample}</b><p>${m.p}</p></div></div>
 <div class="nts"><p class="d">${m.nights}</p><ol style="--first:${dayOf(1) + 1}" aria-label="${m.days}">${Array.from({ length: m.len }, (_, i) => `<li${m.log.some(([n]) => n === i + 1) ? ' class="ev"' : ''}>${i + 1}</li>`).join('')}</ol></div>
 <ol class="log">${m.log.map(([n, h, p]) => `<li style="--n:${n}"><b class="dy">${n}</b><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
 <div class="dec"><h3>${m.ask}</h3><p>${m.askP}</p><p class="ck"><span><span class="box"></span>${m.yes}</span><span><span class="box"></span>${m.no}</span></p></div></section>

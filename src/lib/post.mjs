@@ -25,9 +25,17 @@ export function postParts(p, key, art, label) {
   let body = localLinks(p.body, key).replace(/<a href="(https?:)/g, '<a class="tx" rel="noopener" href="$1').replace(/<a href="\//g, '<a class="tx" href="/');
   const toc = [...body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], strip(m[2])]);
   body = body.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g, (_, h, at, s) => `<${h}${at}>${br(s)}</${h}>`);
-  // a table wider than a phone scrolls inside its own frame; the frame can be reached with the keyboard
-  let n = 0; body = body.replace(/<table>([\s\S]*?)<\/table>/g, (_, s) => { const cols = (/<tr>([\s\S]*?)<\/tr>/.exec(s)[1].match(/<t[hd]\b/g) || []).length; n++;
-    const cap = strip((/<th[^>]*>([\s\S]*?)<\/th>/.exec(s) || [])[1] || ''); return `<div class="tw c${cols}" tabindex="0" role="region" aria-label="${label.table} ${n}${cap ? `：${cap}` : ''}"><table>${s}</table></div>`; });
+  // A table made of words becomes stacked rows on a phone: the first cell is the title, the others follow with their column
+  // heading as the label. A table of short figures stays a table; if it is wider than the phone it scrolls inside its own
+  // frame, and the frame can be reached with the keyboard.
+  const wide = (s) => [...strip(s)].reduce((a, c) => a + (c.codePointAt(0) < 0x250 ? .52 : 1), 0);
+  let n = 0; body = body.replace(/<table>([\s\S]*?)<\/table>/g, (_, s) => { n++;
+    const heads = [.../<tr>([\s\S]*?)<\/tr>/.exec(s)[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => strip(m[1]).trim());
+    const cells = [...s.slice(s.indexOf('<tbody')).matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => wide(m[1]));
+    if (heads.length > 2 && cells.filter((w) => w > 11).length * 4 >= cells.length) {
+      const rows = s.replace(/<tr>([\s\S]*?)<\/tr>/g, (tr, r) => { let i = -1; return tr.includes('<td') ? `<tr>${r.replace(/<t([hd])\b/g, (x, h) => { i++; return h === 'd' ? `<td data-h="${heads[i].replace(/"/g, '&quot;')}"` : x; })}</tr>` : tr; });
+      return `<div class="tw words c${heads.length}"><table>${rows}</table></div>`; }
+    return `<div class="tw c${heads.length}" tabindex="0" role="region" aria-label="${label.table} ${n}${heads[0] ? `：${heads[0]}` : ''}"><table>${s}</table></div>`; });
   body = body.replace(/<pre>([\s\S]*?)<\/pre>/g, (_, s) => `<div class="print"><pre tabindex="0" role="region" aria-label="${label.code}">${s}</pre></div>`);
   body = body.replace(/\{\{fig:([\w-]+)\}\}/g, (_, name) => { const f = art && art.fig(name); if (!f) throw new Error(`article ${p.no}: no drawing "${name}"`); return f; });
   body = body.replace(/\{\{calc\}\}/g, () => { const f = art && art.calc(); if (!f) throw new Error(`article ${p.no}: no calculator`); return f; });

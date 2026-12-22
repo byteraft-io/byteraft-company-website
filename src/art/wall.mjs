@@ -8,7 +8,7 @@ export const words = {
     systems: { title: '存貨卡', note: '淡奶（罐）', cols: ['日期', '入', '出', '結存'], short: '少15' },
     apps: { title: '印花卡', note: '集齊 10 個送一杯', mark: '印', add: '補', memo: '上次沒帶卡', memo2: '補兩個' },
     ai: { title: '電話留言', note: '今日問過', rows: [['幾點開門', '正正正'], ['有冇車位', '正正下'], ['幾多錢', '正正正一']] },
-    training: { title: '工作紙', note: '請 AI 寫通告', bad: '寫停課通告', why: '太短', good: ['給家長，30/12', '一百字之內'] },
+    training: { title: '工作紙', note: '請 AI 寫通告', bad: '寫停課通告', why: '太短', good: ['給家長，20/1', '一百字之內'] },
     support: { title: '保養紀錄', cols: ['日期', '備份', '簽名'], rows: ['2/12', '9/12', '16/12'] },
     aicode: { title: '程式碼', note: 'main.js 第 1 頁', a: '不可寫在這裏', b: '誰都看得到？' },
   },

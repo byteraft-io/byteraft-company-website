@@ -175,7 +175,7 @@ HTTP 200
 <tr><th scope="row">5. Views and metadata</th><td>Repeat checks 1 and 3 on every view. Read the Security Advisor</td><td>Views return what tables return. No 0010 or 0015</td><td>Extra rows: set <code>security_invoker</code>. Policy reads <code>user_metadata</code>: use <code>app_metadata</code></td></tr>
 </tbody>
 </table>
-<p><small>Byteraft's <a href="/en/ai-code-review/">AI code review</a> starts at HK$4,800 (about US$615 at US$1 = HK$7.8) for a booking system built with AI tools, with login and one database. An engineer reads the code and settings and writes a report ordered by risk, with a way to fix each item. It doesn't include doing the fixes, isn't a penetration test and gives no certificate.</small></p>
+<p><small>Byteraft's <a href="/en/ai-code-review/">AI code review</a> starts at HK$4,800 (about US$615 at US$1 = HK$7.8) for a booking system built with AI tools, with login and one database. An engineer reads the code and settings and writes a report ordered by risk, with a way to fix each item. It doesn't include doing the fixes and isn't a penetration test.</small></p>
 <!-- sources -->
 <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase Docs: Row Level Security</a>: tables without RLS are readable and writable by any role with a grant, the four kinds of policy, using and with check, auth.uid(), views, user_metadata, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/api/api-keys">Supabase Docs: API keys</a>: publishable and secret keys replace the anon and service_role keys, the Postgres role each maps to, the apikey header, read 23 December 2026</li>

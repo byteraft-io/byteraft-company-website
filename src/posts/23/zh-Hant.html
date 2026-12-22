@@ -248,7 +248,7 @@ HTTP 200
 <tr><th scope="row">5. view 和 metadata</th><td>對每個 view 重複第 1 和第 3 項；查看 Security Advisor</td><td>view 的結果與 table 一致；沒有 0010 和 0015</td><td>view 多回傳了列：設 security_invoker；policy 依賴 user_metadata：改用 app_metadata</td></tr>
 </tbody>
 </table>
-<p><small>Byteraft 的 <a href="/ai-code-review/">AI 程式碼審查</a>收費 HK$4,800 起，以用 AI 工具建立、有登入功能和一個資料庫的預約系統為準。工程師閱讀程式碼和設定，按風險排序寫成報告，逐項列出修正方法。不包括代為修正，不是滲透測試，不發出證書。</small></p>
+<p><small>Byteraft 的 <a href="/ai-code-review/">AI 程式碼審查</a>收費 HK$4,800 起，以用 AI 工具建立、有登入功能和一個資料庫的預約系統為準。工程師閱讀程式碼和設定，按風險排序寫成報告，逐項列出修正方法。不包括代為修正，也不是滲透測試。</small></p>
 <!-- sources -->
 <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase Docs：Row Level Security</a>：沒有 RLS 的 table 可供獲 grant 的 role 讀寫、四類 policy 的寫法、using 與 with check、auth.uid()、view、user_metadata 及 index，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/api/api-keys">Supabase Docs：API keys</a>：publishable key 和 secret key 取代 anon 和 service_role key、各自對應的 Postgres role、apikey 標頭，2026 年 12 月 23 日查閱</li>
