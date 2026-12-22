@@ -3,7 +3,7 @@ Thumbs.db
 *.log
 src/.subset-text.txt
 src/.render.html
-.impeccable/questions/
-.impeccable/mocks/
-.impeccable/review/
-.impeccable/hook.cache.json
+# Working notes stay on this computer: everything tracked here is served on the website.
+/PRODUCT.md
+/DESIGN.md
+/.impeccable/

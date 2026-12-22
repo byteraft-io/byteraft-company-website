@@ -40,7 +40,7 @@ Hong Kong site only, in all three languages. Each article is one file in `src/po
 2. Link to other pages with `{route:orders}`; the build puts in the right language.
 3. Run the build. The index, sitemap, language links and structured data update themselves.
 
-Write in plain written Chinese, give sources for prices and rules, and do not describe client stories that did not happen. When figures are checked again, change `updated`.
+When figures are checked again, change `updated`.
 
 `/order-management-system/` (part of 系統開發) and `/app-performance-optimization/` (part of AI 程式碼審查及寄存) are `SUBPAGES` in `src/config.mjs`, so they are not in the services menu.
 
@@ -58,15 +58,14 @@ Write in plain written Chinese, give sources for prices and rules, and do not de
 
 ## Contractor page (`/contractor-partners/`)
 
-Hong Kong site only, linked from the footer. It is for IT contractors (大判) that need a development subcontractor (細判), and is meant to be sent to them directly; the rest of the site stays aimed at SMEs. Copy is `pages.partners` in each language file. Do not name tenders, claim government-supplier status or state a team size there.
+Hong Kong site only, linked from the footer. Copy is `pages.partners` in each language file.
 
 ## Taiwan site (`/tw/`)
 
 Live since 2026-12-17. It sells two services instead of the Hong Kong six: **軟體外包開發** (`/tw/software-outsourcing/`, fixed-scope projects) and **新創專用外包** (`/tw/startup-development/`, monthly subscription), plus a **法律聲明** page (`/tw/legal/`). `SITES` in `src/config.mjs` lists each site's services; pages a site does not have are not built for it, and get no hreflang to it.
 
 - Taiwan copy is generated from the Hong Kong text, with everything Taiwan-specific (both services, home, legal, privacy notice) written in `src/copy/zh-tw.mjs`. The facts it must keep true are listed at the top of that file.
-- **Chinese company name:** set `COMPANY_ZH` in `src/config.mjs` once it is registered and rebuild; the Taiwan site then prints it beside Byteraft Limited. Empty (now) keeps it off the site.
-- **Branch details:** fill in `LEGAL` in `src/config.mjs` (registered name, 統一編號, address) and rebuild. Empty fields stay off the site; filled ones appear in the footer, about, legal and privacy pages and the structured data.
+- **Branch details:** `COMPANY_ZH` and `LEGAL` in `src/config.mjs`. Empty fields stay off the site.
 - **LINE:** set `LINE_URL` in `src/config.mjs` and rebuild; a LINE link appears beside the email address in the Taiwan enquiry section.
 
 ## Photos
@@ -78,10 +77,3 @@ Only CC0 photos, stored in this repo and listed in `src/photos.mjs` with the pag
 - Every language has its own URL (`/`, `/en/`, `/zh-hans/`, `/tw/`) with `canonical`, reciprocal `hreflang` (zh-HK, zh-Hant, en, zh-Hans, zh-TW, x-default) among the languages that have the page, and a sitemap entry for each. A page's sitemap `lastmod` changes only when its HTML differs from the last commit (the `?v=` asset hash is ignored), so build from a git checkout.
 - Each service has its own page targeting the terms Hong Kong customers search for (網頁設計, App 開發, 系統開發, AI 方案, AI 培訓, IT 支援), with `Service`, `FAQPage` and `BreadcrumbList` structured data.
 - Old `?lang=en` / `?lang=zh-Hans` links redirect to the new language folders; `/privacy.html` redirects to `/privacy/`.
-
-## Content rules
-
-- Case studies listed in `HIDDEN_CASES` (`src/config.mjs`) are left out of every page, link and the sitemap. GT Map is hidden for now; remove `'gtmap'` from that set and rebuild to publish it.
-- Prices only as on `/pricing/` (Hong Kong), no government funding schemes, no testimonials or client logos that do not exist.
-- The enquiry form opens the visitor's own email app (no server, no tracking, no cookies), as described on the privacy page.
-- Product context lives in `PRODUCT.md`; visual decisions in `DESIGN.md`.
