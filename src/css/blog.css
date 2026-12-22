@@ -26,6 +26,7 @@
 .row .who{font-size:max(13px,calc(17*var(--u)));line-height:1.35;padding-left:calc(18*var(--u));align-self:stretch;display:flex;align-items:center;border-left:var(--hair) solid;margin:calc(-12*var(--u)) 0;padding-right:8px}
 .tabs{display:grid;grid-auto-rows:1fr;position:relative}
 .tabs>*{display:flex;align-items:center;justify-content:center;font-size:calc(24*var(--u));min-height:calc(56*var(--u));border-left:var(--rule) solid;white-space:nowrap}
+.tn h2:lang(en){font-size:calc(47*var(--u))}.tabs>:lang(en){font-size:calc(21*var(--u))!important}.btop h2:lang(en){letter-spacing:.02em}
 .tabs i{background:var(--white)}.tabs a{background:var(--sheet);border-top:var(--hair) solid}.tabs a:first-child{border-top:0}.tabs a.on{border-left:0;font-size:calc(30*var(--u))}.tabs i+a{border-top:var(--rule) solid}.tabs a:hover{text-decoration:underline;text-underline-offset:.3em;text-decoration-thickness:3px}
 @media(max-width:860px){
 .bhead{display:block;padding:calc(4*var(--u)) var(--m) calc(20*var(--u))}.bhead h1{font-size:calc(124*var(--u));line-height:1.1}.bhead h2{font-size:calc(27*var(--u))}.bhead p{padding:calc(8*var(--u)) 0 0}

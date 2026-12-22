@@ -25,14 +25,29 @@ function countdown(left, right, ground, step) {
   return { ...last, art: `<g class="fig">${drawStrokes([ring])}<g class="roll">${drawStrokes([two, four])}<g class="warm">${frames}</g></g></g>` };
 }
 
-/* mark: where the top line carries its temperature (left edge and foot of the figure, height) */
+/* mark: where on the top line its temperature stands */
 export const SCENES = {
-  home: { lines: 9, wide: { w: 1440, ground: 700, ...countdown(706, 1400, 700, 760), hot: heading(604, 474), mark: [330, 476, 24] }, tall: { w: 390, ground: 300, ...countdown(18, 372, 300, 760), mark: [342, 0, 13] } },
-  services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420), mark: [330, 420, 24] }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484), mark: [342, 0, 13] } },
-  prices: { lines: 5, wide: { w: 1440, ground: 560, ...lineup([461, 722, 984, 1245], 560, [.34, .39, .62, .66]), hot: heading(500, 330), mark: [200, 332, 24] }, tall: { w: 390, ground: 206, ...lineup([62, 151, 239, 328], 206, [.128, .146, .236, .245]), mark: [342, 0, 13] } },
-  about: { lines: 3, wide: { w: 1440, ground: 620, ...stand(street(), 470, 620, .863), hot: heading(700, 330), mark: [200, 332, 24] }, tall: { w: 390, ground: 300, ...stand(street(1, 4), 18, 300, .5315), mark: [342, 0, 13] } },
-  contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250), mark: [200, 300, 24] }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40), mark: [342, 0, 13] } },
+  home: { lines: 9, wide: { w: 1440, ground: 700, ...countdown(706, 1400, 700, 760), hot: heading(604, 474), mark: 330 }, tall: { w: 390, ground: 300, ...countdown(18, 372, 300, 760), mark: 340 } },
+  services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420), mark: 330 }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484), mark: 340 } },
+  prices: { lines: 5, wide: { w: 1440, ground: 560, ...lineup([461, 722, 984, 1245], 560, [.34, .39, .62, .66]), hot: heading(500, 330), mark: 200 }, tall: { w: 390, ground: 206, ...lineup([62, 151, 239, 328], 206, [.128, .146, .236, .245]), mark: 340 } },
+  about: { lines: 3, wide: { w: 1440, ground: 620, ...stand(street(), 470, 620, .863), hot: heading(700, 330), mark: 200 }, tall: { w: 390, ground: 300, ...stand(street(1, 4), 18, 300, .5315), mark: 340 } },
+  contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250), mark: 392 }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40), mark: 340 } },
 };
+/** How high a line runs at x: follows its upper edge from the left. */
+function edge(d, at) {
+  let x = 0, y = 0;
+  for (const [, c, rest] of d.matchAll(/([MHVcz])([^MHVcz]*)/g)) {
+    const v = (rest.match(/-?[\d.]+/g) || []).map(Number);
+    if (c === 'M') [x, y] = v;
+    else if (c === 'H') { if (v[0] >= at) return y; x = v[0]; }
+    else if (c === 'c') {
+      const [a, b, e, f, g, h] = v, on = (p, q, r, t) => 3 * p * t * (1 - t) ** 2 + 3 * q * t * t * (1 - t) + r * t ** 3;
+      if (x + g >= at) { let lo = 0, hi = 1; for (let i = 0; i < 20; i++) { const t = (lo + hi) / 2; if (x + on(a, e, g, t) < at) lo = t; else hi = t; } return y + on(b, f, h, lo); }
+      x += g; y += h;
+    }
+  }
+  return y;
+}
 /* Hong Kong as cold land in a hot sea, for the districts on the home page. */
 const HK = JSON.parse(readFileSync(new URL('./hongkong.json', import.meta.url), 'utf8'));
 const land = (x, y, s) => HK.land.map((p) => ({ d: `M${p.map((q) => q.join(' ')).join('L')}z`, s, at: [x, y], round: 7 * s ** .5 }));
@@ -47,14 +62,17 @@ export function jobs() {
       bands: bands(s.lines, ...PEN[s.lines]), digits: wide ? 0 : 1, error: wide ? .6 : .3 };
   }
   for (const [view, m] of Object.entries(MAP)) { const wide = view === 'wide';
-    out[`map-${view}`] = { domain: wide ? [-100, -60, 1960, 1180] : [-130, -70, 660, 470], cell: wide ? 2.5 : 1, frame: true, trace: true, cold: land(m.x, m.y, m.s), hot: wide ? [{ d: 'M-100 -60H470V600H-100Z' }] : [], bands: bands(6, .74, .14, .05), digits: wide ? 0 : 1, error: wide ? .6 : .3, shortest: 60 }; }
+    out[`map-${view}`] = { domain: wide ? [-100, -60, 1960, 1180] : [-130, 3, 660, 327], // on a phone all lines stay between the upper and the lower edge
+ cell: wide ? 2.5 : 1, frame: true, trace: true, cold: land(m.x, m.y, m.s), hot: wide ? [{ d: 'M-100 -60H480V790H-100Z' }] : [], bands: bands(6, .74, .14, .05), digits: wide ? 0 : 1, error: wide ? .6 : .3, shortest: 60 }; }
   return out;
 }
 const FILE = new URL('./lines.json', import.meta.url);
 const LINES = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : {};
 export function hero(name, view) {
   const s = SCENES[name], v = s[view]; const L = LINES[`${name}-${view}`] || [];
-  return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/>${figure(`${24 + s.lines}°`, ...v.mark).svg}</svg>`;
+  const [size, gap] = view === 'wide' ? [24, 11] : [13, 6], degrees = `${24 + s.lines}°`, top = L.at(-1) || 'M0 0';
+  const foot = Math.min(edge(top, v.mark), edge(top, v.mark + figure(degrees, 0, 0, size).w)) - gap;
+  return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/>${figure(degrees, v.mark, foot, size, 'kl mark').svg}</svg>`;
 }
 export function map(view, alt, names) {
   const m = MAP[view], L = LINES[`map-${view}`] || [], at = (x, y) => [n(m.x + x * m.s), n(m.y + y * m.s)]; const size = view === 'wide' ? 38 : 21;

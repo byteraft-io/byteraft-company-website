@@ -7,25 +7,29 @@
 @font-face{font-family:Num;font-weight:100 900;font-display:swap;src:url(numerals.woff2?v) format("woff2")}
 
 :root{
---hot:#ff5a1f;--ice:#d6f1f7;--ice2:#bde7f0;--ice3:#a2dbe9;--ice4:#86d0e3;--deep:#6cc7de;--ink:#04222f;
+--fire:#ff5a1f;--hot:var(--fire);--ice:#d6f1f7;--ice2:#bde7f0;--ice3:#a2dbe9;--ice4:#86d0e3;--deep:#6cc7de;--ink:#04222f;
 --text:system-ui,-apple-system,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif;
---w:min(100vw / 1440,1.34px);--p:calc(100vw / 390);--u:var(--w);
+--w:min(100vw / 1440,1.34px);--p:calc(100vw / 390);--q:min(100vw / 390,1.6px);--u:var(--w);
 --m:calc(50vw - 656 * var(--w));--top:clamp(60px,80 * var(--w),100px)
 }
+@media (color-gamut:p3){@supports (color:color(display-p3 1 1 1)){:root{--fire:color(display-p3 1 .38 .13)}}}
 .zh{--round:Zh,var(--text)}
 .en{--round:En,var(--text)}
 
 *,::before,::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ink);scroll-padding:56px 0 24px}
 body{margin:0;background:var(--ice);color:var(--ink);font:400 18px/1.7 var(--text);overflow-wrap:break-word}
-h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure,fieldset,legend{margin:0;padding:0}
 h1,h2,h3{line-height:1.12;letter-spacing:-.01em}
 h1,h2,h3,.r9{font-family:var(--round);font-weight:900}
 .r7{font-family:var(--round);font-weight:700}
 .num{font-family:Num,var(--round);font-weight:400;letter-spacing:0}
+p,li,dd{text-wrap:pretty}
+h2,h3,figcaption,.lead{text-wrap:balance}
 .ln{display:inline-block}
 h1 .ln,h2 .ln{display:block}
 a{color:inherit;text-underline-offset:.22em}
+[role=list]{list-style:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 :focus-visible{outline:4px solid var(--ink);outline-offset:3px}
 ::selection{background:var(--ink);color:#fff}
@@ -34,14 +38,12 @@ a{color:inherit;text-underline-offset:.22em}
 /* the drawings: i ice, h hot, k ink, w white, with an l for lines */
 svg{display:block}
 svg text{font-family:var(--round);fill:var(--ink)}
-.i{fill:var(--ice)}.h{fill:var(--hot)}.k,.cut{fill:var(--ink)}.w,.c-w{fill:#fff}.c3{fill:var(--ice3)}
+.i{fill:var(--ice)}.h{fill:var(--hot)}.k,.cut{fill:var(--ink)}.w,svg .c-w{fill:#fff}.c3{fill:var(--ice3)}
 .il,.i-l,.hl,.kl,.wl,.w-l,.fig{fill:none;stroke-linecap:round;stroke-linejoin:round}
 .il,.i-l,.fig{stroke:var(--ice)}.hl{stroke:var(--hot)}.kl{stroke:var(--ink)}.wl,.w-l{stroke:#fff}
 
 /* not part of the company's design: says on every screen that this is a sample */
 .sample{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 var(--m);background:#111;color:#fff;font-size:13px;line-height:1.2}
-.sample p{display:flex;gap:1em}
-.en .sample p{gap:.3em}
 .sample b{font-weight:600}
 .sample a{display:flex;align-items:center;height:32px}
 .sample a:focus-visible{outline-color:#fff;outline-offset:-4px}
@@ -57,7 +59,7 @@ svg text{font-family:var(--round);fill:var(--ink)}
 .top nav a:hover,.lang:hover,.top nav [aria-current]{background:var(--ice)}
 .lang{font-size:max(16px,17 * var(--w));line-height:1.3;box-shadow:inset 0 0 0 3px var(--ink)}
 
-.btn{display:inline-block;padding:.62em 1.35em;border:0;border-radius:3em;background:var(--hot);color:var(--ink);font-size:max(21px,26 * var(--w));line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+.btn{display:inline-block;padding:.62em 1.35em;border:0;border-radius:3em;background:var(--hot);color:var(--ink);font-size:max(21px,26 * var(--w));line-height:1.25;text-align:center;text-decoration:none;white-space:nowrap;cursor:pointer}
 .btn.cold{background:var(--ice)}
 .btn:hover{background:#fff}
 
@@ -68,6 +70,7 @@ svg text{font-family:var(--round);fill:var(--ink)}
 .price{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap}
 .price .per{font-size:max(16px,19 * var(--w))}
 .price .from{font-size:max(18px,28 * var(--w))}
+.zh .price .per,.zh .price .from{position:relative;top:-.1em}
 
 .call{background:var(--hot)}
 .call .big{white-space:nowrap}
@@ -75,13 +78,36 @@ svg text{font-family:var(--round);fill:var(--ink)}
 footer{background:var(--ink);color:#fff}
 footer a{text-decoration:none}
 footer a:hover,footer [aria-current]{text-decoration:underline;text-decoration-thickness:3px}
-footer :focus-visible,.plan :focus-visible{outline-color:#fff}
-footer ul{list-style:none}
+footer :focus-visible{outline-color:#fff}
+
+/* Home counts down from 33 to 24 once while it loads: with every degree one more line of cold air */
+.warm{visibility:hidden}
+@media (prefers-reduced-motion:no-preference){
+.roll{animation:roll 1.4s step-end}
+.warm{animation:warm 1.4s step-end}
+.p-home .air path{animation:air .2s backwards}
+.p-home .air path:nth-child(9){animation-delay:.1s}
+.p-home .air path:nth-child(8){animation-delay:.2s}
+.p-home .air path:nth-child(7){animation-delay:.31s}
+.p-home .air path:nth-child(6){animation-delay:.43s}
+.p-home .air path:nth-child(5){animation-delay:.57s}
+.p-home .air path:nth-child(4){animation-delay:.71s}
+.p-home .air path:nth-child(3){animation-delay:.88s}
+.p-home .air path:nth-child(2){animation-delay:1.09s}
+.p-home .air path:nth-child(1){animation-delay:1.36s}
+.top nav a,.lang,.btn,.jump a,.menu li a{transition:background-color .15s}
+@view-transition{navigation:auto}
+.sample{view-transition-name:sample}
+}
+@keyframes roll{0%{transform:translateY(-6840px)}7%{transform:translateY(-6080px)}14.5%{transform:translateY(-5320px)}22.5%{transform:translateY(-4560px)}31%{transform:translateY(-3800px)}40.5%{transform:translateY(-3040px)}51%{transform:translateY(-2280px)}63%{transform:translateY(-1520px)}78%{transform:translateY(-760px)}100%{transform:none}}
+@keyframes warm{0%,100%{visibility:visible}}
+@keyframes air{0%{opacity:0}}
 
 @media (min-width:900px){
 .tall,.first,.float{display:none!important}
 .say{position:absolute;z-index:1;left:var(--m);top:calc(18 * var(--u))}
-.say .lead{margin:calc(20 * var(--u)) 0 calc(26 * var(--u))}
+.say .lead{margin:calc(18 * var(--u)) 0 calc(24 * var(--u))}
+.zh .say .ln{display:block}
 .art.wide{position:absolute;bottom:0;right:calc(50% - 720 * var(--w));width:calc(1440 * var(--u));height:auto}
 .p-home{--u:max(min(var(--w),(100svh - 32px - var(--top)) / 700),.7 * var(--w))}
 .p-home .hero{height:calc(700 * var(--u))}
@@ -93,19 +119,22 @@ h1{font-size:calc(150 * var(--u))}
 .p-home h1{font-size:calc(104 * var(--u));line-height:1.1;letter-spacing:-.02em}
 .p-contact h1{font-size:calc(96 * var(--u))}
 .en h1{font-size:calc(124 * var(--u))}
-.en.p-home h1{font-size:calc(68 * var(--u))}
-.en.p-contact h1{font-size:calc(96 * var(--u));line-height:1}
+.en.p-home h1{font-size:calc(65 * var(--u))}
+.en.p-contact h1{font-size:calc(84 * var(--u));line-height:1}
 .en .say .lead{max-width:calc(520 * var(--u))}
+.en.p-prices .say .lead{max-width:calc(420 * var(--u))}
+.p-contact .say .lead{margin-bottom:0}
+.when{font-size:max(16px,18 * var(--u))}
 .say .btn{font-size:max(20px,26 * var(--u))}
 
-.call{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 calc(60 * var(--w));padding:calc(70 * var(--w)) var(--m) calc(76 * var(--w))}
-.call p{font-size:calc(22 * var(--w))}
+.call{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 calc(60 * var(--w));padding:calc(66 * var(--w)) var(--m) calc(72 * var(--w))}
+.call .r7{font-size:max(17px,22 * var(--w));line-height:1.7}
 .call .big{font-size:calc(236 * var(--w));line-height:.86}
-.call .btn{grid-column:2;grid-row:1/span 4;font-size:calc(38 * var(--w))}
+.call .btn{grid-column:2;grid-row:1/span 3;font-size:calc(38 * var(--w))}
+.en .call .btn{font-size:calc(34 * var(--w))}
 
 footer{display:grid;grid-template-columns:1fr auto;gap:calc(20 * var(--w)) calc(60 * var(--w));padding:calc(60 * var(--w)) var(--m) calc(50 * var(--w))}
-footer .logo{font-size:calc(34 * var(--w));line-height:1.3}
-footer .num{font-size:calc(46 * var(--w));line-height:1.2}
+footer .logo{margin-bottom:.2em;font-size:calc(34 * var(--w));line-height:1.3}
 footer ul{display:flex;gap:calc(30 * var(--w));font-size:max(17px,19 * var(--w))}
 footer li a{display:block;padding:4px 0}
 footer .note{grid-column:1/-1;font-size:16px}
@@ -127,6 +156,7 @@ body{font-size:17px}
 .hero{padding-top:calc(12 * var(--p))}
 .say{padding:0 var(--m)}
 .art.tall{position:relative;width:100%;height:auto}
+.hero .art.tall{margin-top:calc(6 * var(--p))}
 h1{font-size:calc(66 * var(--p))}
 .zh.p-home h1{font-size:calc(56 * var(--p));line-height:1.08;letter-spacing:-.02em}
 .zh.p-contact h1{font-size:calc(58 * var(--p))}
@@ -137,16 +167,19 @@ h1{font-size:calc(66 * var(--p))}
 .say .lead{margin:6px 0 4px}
 .btn{font-size:22px;padding:.68em 1.4em}
 
-.float{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;margin-top:-74px;height:60px;text-align:center;pointer-events:none}
+/* travels along the lower edge of the screen, then slides behind the section that has its own button */
+.float{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;height:74px;padding-top:14px;text-align:center;pointer-events:none}
 .float .btn{pointer-events:auto;font-size:21px;line-height:30px;padding:15px 30px;box-shadow:0 0 0 5px var(--ice)}
+.run+section{position:relative;z-index:4;margin-top:-74px}
 
-.call{padding:44px var(--m) 52px}
-.call .big{font-size:calc(108 * var(--p));line-height:.9}
-.call .btn{display:block;margin-top:24px}
-footer{padding:40px var(--m) 48px}
-footer .logo{font-size:26px;line-height:1.3}
-footer .num{font-size:40px;line-height:1.3}
-footer ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:20px -6px;font-size:18px}
+.call{padding:38px var(--m) 50px}
+.call h2{font-size:20px;line-height:1.6}
+.call .big{font-size:calc(96 * var(--p));line-height:.92}
+.call .btn{display:block;margin-top:22px;font-size:25px}
+footer{padding:38px var(--m) 46px}
+footer .logo{margin-bottom:6px;font-size:26px;line-height:1.3}
+footer ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:16px -6px;font-size:18px}
+.en footer ul{gap:0 9px;font-size:17px}
 footer li a{display:block;padding:8px 6px}
 footer .note{font-size:15px}
 }

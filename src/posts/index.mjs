@@ -1,15 +1,6 @@
-// The blog: eight topics in the order of the index, and the articles. Each article has a folder posts/NN/ with one file
-// per hand-written language (zh-Hant.html, en.html), its cover and its drawings (art.mjs).
-export const TOPICS = [
-  { id: 'cost', 'zh-Hant': ['價錢', '買現成，還是訂造'], en: ['Prices', 'Buy it or have it built'] },
-  { id: 'shop', 'zh-Hant': ['網店', '網上生意和存貨'], en: ['Shop', 'Selling online and stock'] },
-  { id: 'talk', 'zh-Hant': ['客戶', '客戶和訊息'], en: ['Customers', 'Customers and messages'] },
-  { id: 'site', 'zh-Hant': ['網站', '公司網站'], en: ['Website', 'The company website'] },
-  { id: 'office', 'zh-Hant': ['用 AI', '在公司用 AI'], en: ['Using AI', 'AI in the office'] },
-  { id: 'made', 'zh-Hant': ['AI 寫', '用 AI 寫的系統'], en: ['AI-built', 'Systems written with AI'] },
-  { id: 'apps', 'zh-Hant': ['App', 'App 和速度'], en: ['Apps', 'Apps and speed'] },
-  { id: 'books', 'zh-Hant': ['會計', '會計、ERP 和搜尋排名'], en: ['Accounts', 'Accounts, ERP and being found'] },
-];
+// The blog: eight topics in the order of the index (their names are in copy/blog.mjs), and the articles. Each article has a
+// folder posts/NN/ with one file per hand-written language (zh-Hant.html, en.html), its cover and its drawings (art.mjs).
+export const TOPICS = ['cost', 'shop', 'talk', 'site', 'office', 'made', 'apps', 'books'];
 // reader: owner (no technical words) or tech. services: pages the article leads to. more: articles to read next, by number.
 export const POSTS = [
   { no: 1, slug: 'website-system-cost-hong-kong', topic: 'cost', reader: 'owner', services: ['web', 'pricing'], more: [13, 2, 25] },
@@ -45,5 +36,6 @@ export const POSTS = [
   { no: 31, slug: 'sme-erp-comparison', topic: 'books', reader: 'owner', services: ['systems', 'orders'], more: [2, 29, 3] },
   { no: 32, slug: 'website-redesign-seo-checklist', topic: 'books', reader: 'tech', services: ['web'], more: [28, 16, 19] },
 ];
-// The covers at the top of the blog's front page: one for owners, one for technical readers, with three more titles each.
-export const FIRST = { owner: [2, 1, 13, 7], tech: [23, 22, 16, 28] };
+// The top of the blog's front page: the first of these that is published stands with its cover, up to three more under it.
+// Both lists always show the same number, so the page looks finished with two articles and with thirty-two.
+export const FIRST = { owner: [2, 1, 13, 7, 3, 18], tech: [23, 22, 16, 28, 21] };

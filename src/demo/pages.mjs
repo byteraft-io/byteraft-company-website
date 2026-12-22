@@ -9,14 +9,14 @@ const para = (list) => list.map((t) => `<p>${esc(t)}</p>`).join('');
 export function home(c) {
   const t = c.home, s = t.services, a = t.area, en = c.lang === 'en-HK';
   return { ...t, body: `${opening('home', { h1: t.h1, lead: t.lead, more: button(c, 'cold') })}
-${run(c, `<section class="menu"><div class="first">${button(c)}<p class="lead r7">${lines(t.lead)}</p></div>
+<section class="menu"><div class="first">${button(c)}<p class="lead r7">${lines(t.lead)}</p></div>
 <h2>${lines(s.h)}</h2>
 <ul role="list">${s.rows.map(([id, name, text, per, amount, from]) => `<li><a href="${url(c, 'services', `#${id}`)}"><h3>${name}</h3><p>${esc(text)}</p>${price(c, [per, amount, from])}</a></li>`).join('')}</ul></section>
-<section class="unit">${unitWide(t.inside.alt)}<div class="words"><h2>${lines(t.inside.h)}</h2><p>${esc(t.inside.p)}</p></div>${unitTall(t.inside.alt)}
+${run(c, `<section class="unit">${unitWide(t.inside.alt)}<div class="words"><h2>${lines(t.inside.h)}</h2><p>${esc(t.inside.p)}</p></div>${unitTall(t.inside.alt)}
 <ol role="list">${t.inside.parts.map(([h, p], i) => `<li><span class="no num" aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${esc(p)}</p></li>`).join('')}</ol></section>
 `)}
 <section class="area">${map('wide', a.alt, a.names)}<div class="words"><h2>${lines(a.h)}</h2>${map('tall', a.alt, a.names)}
-<dl>${a.groups.map(([h, list]) => `<div><dt class="r9">${h}</dt><dd>${list.join(en ? ', ' : '、')}</dd></div>`).join('')}</dl><p>${esc(a.p)}</p>
+<dl>${a.groups.map(([h, list]) => `<div><dt class="r9">${h}</dt><dd>${list.map((d) => `<span class="nb">${d}</span>`).join(en ? ', ' : '、')}</dd></div>`).join('')}</dl><p>${esc(a.p)}</p>
 <div class="need"><p class="r7">${lines(a.ask)}</p>${button(c, 'cold')}<p class="r7 tel">${c.phone} <span class="num">${c.tel}</span></p></div></div></section>` };
 }
 
@@ -62,13 +62,13 @@ ${call(c)}` };
 
 export function contact(c) {
   const t = c.contact, f = t.form; const groups = c.home.area.groups; const kinds = Object.values(c.units), pictures = machines();
-  const field = (id, label, hint, control, help = '') => `<div class="field" data-field="${id}"><label class="r7" for="${id}">${label}${hint && ` <span class="opt">${hint}</span>`}</label>${help}${control}<p class="err" id="${id}-err" hidden></p></div>`;
-  const kind = (k, picture) => `<label${picture ? '' : ' class="unsure"'}><input type="radio" name="unit" value="${k}" required>${picture}<span class="r7">${k}</span></label>`;
+  const field = (id, label, hint, control, help = '') => `<div class="field" data-field="${id}"><label class="r7" for="${id}">${label}${hint && ` <span class="opt">${hint}</span>`}</label>${control}${help}<p class="err" id="${id}-err" hidden></p></div>`;
+  const kind = (k, i) => `<label${k === f.unsure ? ' class="unsure"' : ''}><input type="radio" name="unit" value="${k}" required>${pictures[i]}<span class="r7">${k}</span></label>`;
   return { ...t, script: 'form.js', body: `${opening('contact', { h1: t.h1, lead: t.lead, more: `<p class="r7 when">${c.foot.hours}</p><p class="sr">${c.phone} ${c.tel}</p>` })}
 <section class="ask"><form method="dialog" data-words="${esc(JSON.stringify({ err: f.err, left: f.left }))}">
 ${field('name', f.name, '', '<input id="name" name="name" autocomplete="name" required>')}
 ${field('phone', f.phone, f.phoneHelp, '<input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required>')}
-<fieldset class="field pick" data-field="unit" role="radiogroup"><legend class="r7">${f.unit}</legend><div class="kinds">${kinds.map((k, i) => kind(k, pictures[i])).join('')}${kind(f.unsure, '')}</div><p class="err" id="unit-err" hidden></p></fieldset>
+<fieldset class="field pick" data-field="unit" role="radiogroup"><legend class="r7">${f.unit}</legend><div class="kinds">${[...kinds, f.unsure].map(kind).join('')}</div><p class="err" id="unit-err" hidden></p></fieldset>
 ${field('area', f.area, '', `<select id="area" name="area" required><option value="">${f.choose}</option>${groups.map(([g, l]) => `<optgroup label="${g}">${l.map((d) => `<option>${d}</option>`).join('')}</optgroup>`).join('')}</select>`)}
 ${field('msg', f.msg, f.optional, '<textarea id="msg" name="msg" rows="3" aria-describedby="msg-help"></textarea>', `<p class="help" id="msg-help">${f.msgHelp}</p>`)}
 <div class="send"><p class="sum" role="alert"></p><button class="btn r9">${f.send}</button><p class="note">${f.note}</p></div></form>

@@ -134,6 +134,10 @@ a:hover>.box .tick,a:focus-visible>.box .tick,[aria-current]>.box .tick,.on>.box
 html:has(.psheet:popover-open){overflow:hidden}
 .pbar{display:none}
 
+/* a title with marks breaks only at its marks, so it has the same lines before and after its font arrives */
+.mk{white-space:nowrap}.mk wbr{white-space:normal}
+.ttl:lang(en),.lab:lang(en){letter-spacing:.06em}
+
 /* ---------- strip under a page heading: one sentence and the button ---------- */
 .strip{display:flex;border-top:var(--rule) solid var(--ink);min-height:calc(98*var(--u));position:relative}
 .sr{position:absolute!important;width:1px;height:1px;padding:0!important;margin:0;border:0!important;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

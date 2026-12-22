@@ -40,8 +40,9 @@ export function floorUnit() {
     `<path class="i" d="${box(0, 0, W, Hh, 34)}"/>` + slots(12, range(7, (i) => [41 + i * 23, 46, 41 + i * 23, 176]))
     + `<path class="h" d="${box(66, 216, 88, 40, 12)}"/>` + slots(9, [[88, 236, 132, 236]], 'il') + slots(9, range(9, (i) => [44, 372 + i * 22, 176, 372 + i * 22])) };
 }
-/** The four machines at one scale, each standing on the lower edge of its own picture. For the enquiry form. */
-export const machines = () => [windowUnit, wallUnit, ceilingUnit, floorUnit].map((f) => { const o = f(); return `<svg viewBox="0 0 660 600" aria-hidden="true" focusable="false"><g transform="translate(${n((660 - o.w) / 2)} ${600 - o.h})">${o.draw}</g></svg>`; });
+/** For the enquiry form: the four machines at one scale and a question mark, each standing on the lower edge of its own picture. */
+export const machines = () => [windowUnit, wallUnit, ceilingUnit, floorUnit, () => ({ w: 280, h: 390, draw: `<path class="il" stroke-width="72" d="M36 134C36 74 80 36 140 36S244 76 244 134C244 196 200 214 162 238C146 248 140 262 140 284M140 354h.1"/>` })]
+  .map((f) => { const o = f(); return `<svg viewBox="0 0 660 600" aria-hidden="true" focusable="false"><g transform="translate(${n((660 - o.w) / 2)} ${600 - o.h})">${o.draw}</g></svg>`; });
 
 /* A street from left to right: village house, old building with a shop, round corner, housing estate, offices.
    Every window that has a machine shows it: a small cold box with three slots. */

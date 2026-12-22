@@ -9,7 +9,7 @@ const isEnglish = (c) => c.lang === 'en-HK';
 /** A price with the words around it in the order the language wants. */
 export const price = (c, [per, amount, from]) => {
   const f = from ? `<span class="r9 from">${c.from}</span>` : '', p = per ? `<span class="r7 per">${per}</span>` : '', a = `<span class="num">$${amount}</span>`;
-  return `<span class="price">${(isEnglish(c) ? [f, a, p] : [p, a, f]).filter(Boolean).join(' ')}</span>`;
+  return `<span class="price${from ? '' : ' flat'}">${(isEnglish(c) ? [f, a, p] : [p, a, f]).filter(Boolean).join(' ')}</span>`;
 };
 export const button = (c, cls = '') => `<a class="btn r9${cls && ` ${cls}`}" href="${url(c, 'contact')}">${c.ask}</a>`;
 

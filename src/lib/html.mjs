@@ -8,6 +8,9 @@ const gaps = (s) => s.replace(/([\x21-\x7e])\s*\|\s*(?=\S)/g, '$1 |').replace(/(
 // A space between Chinese and a figure or an English word never breaks: "10 項" and "view 和 table" stay in one piece.
 const hold = (s) => s.replace(/([\u3400-\u9fff]) (?=[\w$№])/g, '$1\u00a0').replace(/([\w%+)]) (?=[\u3400-\u9fff])/g, '$1\u00a0');
 export const br = (s) => gaps(hold(String(s))).split('|').join('<wbr>').replace(/([，、；：。？！])(?=[^\s<」』）”])/g, '$1<wbr>');
+/** The same for a title with marks in it: it breaks at the marks and nowhere else. */
+export const marks = (s) => (String(s).includes('|') ? gaps(hold(String(s))).split('|').join('<wbr>') : br(s));
+export const titled = (s) => (String(s).includes('|') ? `<span class="mk">${marks(s)}</span>` : br(s));
 /** The pieces of a heading that cannot be broken, with their width in Chinese characters. */
 export const pieces = (s) => strip(br(s).replace(/<wbr>/g, '\n')).split(/[\n ]/).filter(Boolean).map((x) => [x, [...x].reduce((n, c) => n + (c.codePointAt(0) < 0x250 ? .52 : 1), 0)]);
 // Short texts: every clause stays in one piece while it fits, so a line ends at a comma and never inside a word.

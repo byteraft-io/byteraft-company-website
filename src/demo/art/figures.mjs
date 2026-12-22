@@ -40,10 +40,11 @@ export function unitWide(alt) {
   const warm = range(5, (i) => { const y = 34 + i * 26, x = X + 226 + (4 - i) * 52; return line('hl', [5, 8, 11, 14, 17][i], `M-2600 ${y}H${x - 120}C${x - 40} ${y} ${x} ${y + 20} ${x} ${y + 70 - i * 2}V${Y - 14}`); }).join('');
   return svg('art wide', 1440, 1010, `${warm}${cold}<g transform="translate(${X} ${Y})">${wallAndPipe}${machine()}${marks}</g>`, alt);
 }
+/** Tall: the same under a ceiling, because the words stand above it here. */
 export function unitTall(alt) {
-  const s = .56, X = 34, Y = 92; const warm = range(4, (i) => { const y = 10 + i * 15, x = X + 268 - i * 34; return line('hl', [3.5, 5, 6.5, 8][i], `M-900 ${y}H${x - 60}C${x - 20} ${y} ${x} ${y + 10} ${x} ${y + 36}V${Y - 8}`); }).join('');
-  const cold = range(5, (i) => { const mx = X + 42 + i * 6, my = Y + 232 + i * 4.5, y = 352 + i * 19; return line('w-l', [4, 6, 8, 10, 12][i], `M${mx} ${my}C${mx - 30} ${my + 34} ${mx - 20 + i * 4} ${y} ${-20} ${y}H-900`); }).join('');
-  return svg('art tall', 390, 444, `${warm}${cold}<g transform="translate(${X} ${Y}) scale(${s})">${wallAndPipe}${machine()}${marks}</g>`, alt);
+  const s = .56, X = 34, Y = 122; const warm = range(4, (i) => { const y = 38 + i * 15, x = X + 254 - i * 34; return line('hl', [3.5, 5, 6.5, 8][i], `M-900 ${y}H${x - 60}C${x - 20} ${y} ${x} ${y + 10} ${x} ${y + 36}V${Y - 8}`); }).join('');
+  const cold = range(5, (i) => { const mx = X + 42 + i * 6, my = Y + 232 + i * 4.5, y = 382 + i * 19; return line('w-l', [4, 6, 8, 10, 12][i], `M${mx} ${my}C${mx - 30} ${my + 34} ${mx - 20 + i * 4} ${y} ${-20} ${y}H-900`); }).join('');
+  return svg('art tall', 390, 474, `${fill('k', 'M-900 0H320.700V19H-900z')}${warm}${cold}<g transform="translate(${X} ${Y}) scale(${s})">${wallAndPipe}${machine()}${marks}</g>`, alt);
 }
 
 /* ---------- a filter: small holes where it is clogged, large where it is clean ---------- */
@@ -100,7 +101,7 @@ export function step(i) {
   ][i]();
   const tall = [
     [172, () => breaker(6, 6, 342, 160)],
-    [256, () => unit(6, 6, 342) + mesh(96, 56)],
+    [256, () => unit(6, 6, 342) + mesh(50, 56)],
     [236, () => fill('k', 'M170 0h34V236h-34z') + line('kl', TH, 'M26 -4V50C26 76 40 90 66 90H90') + pipe('M92 90H262C284 90 296 102 296 124V144') + fill('h', drop(296, 184, 11) + drop(296, 228, 11))],
   ][i];
   return svg('fig-step wide', 420, 330, wide) + svg('fig-step tall', 354, tall[0], tall[1]());

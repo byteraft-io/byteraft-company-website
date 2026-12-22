@@ -3,7 +3,7 @@
 //   node src/build.mjs home,posts      only these page modules ("posts" = all articles)
 // Optional tools: `uv` (cuts the web fonts) and `opencc` (makes Simplified Chinese). Without them the last results are used.
 // Share pictures are made by make-images.mjs.
-import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { createHash } from 'node:crypto';
 import { ORIGIN, LANGS, ROUTES, hasRoute, href, abs } from './config.mjs';
@@ -22,6 +22,7 @@ const min = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '
 // Modules that the build and the browser share become one plain script: imports and exports go, the order of the files stays.
 const bundle = (...files) => `(() => {\n'use strict';\n${files.map((f) => read(f).replace(/^import .*\n/gm, '').replace(/^export /gm, '')).join('\n')}})();\n`;
 const site = { 'site.css': min(read('styles.css')), 'site.js': read('site.js'), 'form.js': read('form.js'), 'stamps.js': read('stamps.js'), 'demo.js': bundle('order/rules.mjs', 'order/view.mjs', 'order/demo.mjs') };
+for (const n of readdirSync(join(ROOT, 'src/posts'))) if (existsSync(join(ROOT, 'src/posts', n, 'calc.mjs'))) site[`calc-${n}.js`] = bundle(`posts/${n}/calc.mjs`, 'calc/view.mjs', 'calc/run.mjs');
 const version = createHash('sha256').update(Object.values(site).join('')).digest('hex').slice(0, 10);
 for (const [f, s] of Object.entries(site)) write('assets/' + f, s);
 const fonts = fontBook(ROOT);
@@ -52,7 +53,7 @@ for (const L of LANGS) {
   for (const x of posts) {
     if (x.soon) continue; newPage();
     const alternates = LANGS.filter((l) => postsIn(l.key).some((y) => y.no === x.no && !y.soon)).map((l) => ({ l, url: ORIGIN + href(l.key, 'blog') + x.slug + '/' }));
-    const p = article(x, { t: words('blog', k), k, L, c, posts, cover, art: artOf(x.no, k), alternates }); page(L, c, p, p.url.slice(1), 'blog', ['article'], p.js);
+    const p = article(x, { t: words('blog', k), k, L, c, posts, cover, art: artOf(x.no, k), alternates }); page(L, c, p, p.url.slice(1), 'blog', ['article', ...(p.body.includes('data-calc') ? ['calc'] : [])], p.js);
   }
 }
 /* ---------- sitemap ---------- */

@@ -1,10 +1,9 @@
 // One article: a numbered page of the account book. The cover is a form about its subject; the text is in the reader's own font.
 import { ORIGIN, PRICES, MENU, href } from './config.mjs';
-import { br, nobr, pieces } from './lib/html.mjs';
+import { br, marks, titled, nobr, pieces } from './lib/html.mjs';
 import { price } from './layout.mjs';
 import { cta } from './parts.mjs';
 import { day } from './copy/blog.mjs';
-import { TOPICS } from './posts/index.mjs';
 import { postParts } from './lib/post.mjs';
 
 const no = (n) => String(n).padStart(2, '0');
@@ -12,16 +11,17 @@ const priceKey = Object.fromEntries(MENU.flatMap((g) => g.items.flatMap((i) => [
 
 export function article(p, { t, k, L, c, posts, art, cover, alternates }) {
   const url = href(k, 'blog') + p.slug + '/'; const { body, toc, sources } = postParts(p, k, art, t);
-  const topic = TOPICS.find((x) => x.id === p.topic)[k === 'en' ? 'en' : 'zh-Hant']; const title = nobr(p.title);
+  const topic = t.topics[p.topic]; const title = nobr(p.title);
   if (k !== 'en') { for (const [s, max] of [[p.title, 9.6], ...[...p.body.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => [m[2], m[1] === '2' ? 12.2 : 16])]) for (const [x, n] of pieces(s)) if (n > max && k === 'zh-Hant') console.warn(`! article ${p.no}: too long for a phone line, add a | : ${x}`); }
   const share = `/assets/share/blog-${p.slug}-${L.key.toLowerCase()}.png`;
   const next = p.more.map((n) => posts.find((x) => x.no === n)).filter((x) => x && !x.soon);
   const services = p.services.map((id) => `<li><a href="${href(k, id)}"><strong>${c.svc[id] ? c.svc[id][0] : c.nav[id]}</strong>${priceKey[id] ? price(c, k, PRICES[priceKey[id]]) : ''}<span aria-hidden="true">→</span></a></li>`).join('');
   const [askH, askP] = t.ask[p.reader];
+  const pic = cover(p.no); const paper = (/fill="(#[0-9a-f]+)"/.exec(pic) || [])[1] || '#fff'; const long = pieces(p.title).reduce((n, [, w]) => n + w, 0) > (k === 'en' ? 32 : 27);
   const cut = body.indexOf('<h2'); const lead = body.slice(0, cut), rest = body.slice(cut);
   const html = `<article class="art ${p.reader}">
 <header class="ahead"><p class="aline"><a class="d" href="${href(k, 'blog')}">Blog</a><a class="d" href="${href(k, 'blog')}#${p.topic}">${topic[1]}</a><span class="no">№ ${no(p.no)}</span></p>
-<h1${p.title.includes("|") ? ` class="mk"` : ""}>${br(p.title)}</h1><div class="acover">${cover(p.no)}</div>
+<h1 class="${p.title.includes('|') ? 'mk' : ''}${long ? ' long' : ''}">${marks(p.title)}</h1><div class="acover" style="background:${paper}">${pic}</div>
 <dl class="afacts"><div><dt class="d">${t.by}</dt><dd>Byteraft</dd></div><div><dt class="d">${t.published}</dt><dd><time datetime="${p.published}">${day(p.published, k)}</time></dd></div><div><dt class="d">${t.checked}</dt><dd><time datetime="${p.checked}">${day(p.checked, k)}</time></dd></div><div class="who"><dt class="d">${t.reader}</dt><dd>${t.who[p.reader]}</dd></div></dl></header>
 <div class="agrid${toc.length > 3 ? '' : ' short'}"><div class="txt n lead1">
 ${lead}</div>
@@ -32,7 +32,7 @@ ${rest}
 <footer class="asrc"><h2>${t.sources}</h2><ol class="n">${sources}</ol></footer></div>
 </article>
 <section class="aend"><div class="ask1"><h2>${br(askH)}</h2><p>${askP}</p></div><div class="ask2"><h2 class="lab">${t.service}</h2><ul>${services}</ul></div>${cta(c.ui.cta, href(k, 'contact'))}</section>
-${next.length ? `<section class="anext"><h2>${t.next}</h2><ul>${next.map((x) => `<li>${cover(x.no)}<a href="${href(k, 'blog')}${x.slug}/"><b class="no">${no(x.no)}</b><h3>${br(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;
+${next.length ? `<section class="anext"><h2>${t.next}</h2><ul>${next.map((x) => `<li>${cover(x.no)}<a href="${href(k, 'blog')}${x.slug}/"><b class="no">${no(x.no)}</b><h3>${titled(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;
   const ld = [{
     '@type': 'BlogPosting', '@id': ORIGIN + url + '#article', headline: title, description: p.description, image: [ORIGIN + share], datePublished: p.published, dateModified: p.checked, inLanguage: L.html, articleSection: topic[1],
     author: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Byteraft', url: ORIGIN + '/' }, publisher: { '@id': ORIGIN + '/#org' }, mainEntityOfPage: ORIGIN + url, isPartOf: { '@id': ORIGIN + href(k, 'blog') + '#blog' },
