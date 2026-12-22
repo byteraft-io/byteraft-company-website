@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Dev-only: makes the pictures that appear when a page is shared (assets/share/, 1200 x 630) from the same drawings the
-// pages use. Run it after changing a cover:   node src/make-images.mjs [--all]
+// pages use, and pictures of the sample website for the pages that link to it (assets/work/demo-*.webp). Run it after
+// changing a cover, the top of a page or the sample website:   node src/build.mjs && node src/make-images.mjs [--all]
 // Needs Playwright (PLAYWRIGHT=/path/to/node_modules/playwright) and, for small files, ImageMagick. Only changed pictures
 // are drawn again; src/share.json remembers what each one was made from.
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
@@ -48,4 +49,18 @@ if (jobs.length) {
   };
   await Promise.all(Array.from({ length: Math.min(12, cpus().length, jobs.length) }, worker)); await browser.close(); console.log(`${done} share pictures drawn`);
 } else console.log('share pictures are up to date');
+
+/* The sample website, photographed: its five pages on a desktop and the home page on a phone, in both languages. */
+{ const PAGES = ['home', 'services', 'prices', 'about', 'contact']; const at = (l, p) => `/demo/${l === 'en' ? 'en/' : ''}${p === 'home' ? '' : p + '/'}`;
+  const from = ['en', 'zh'].flatMap((l) => PAGES.map((p) => at(l, p) + 'index.html')).concat('demo/assets/site.css').map((f) => join(ROOT, f)); const all = ['zh', 'en'].flatMap((l) => [...PAGES, 'phone'].map((n) => join(ROOT, `assets/work/demo-${l}-${n}.webp`)));
+  if (from.every(existsSync)) { now.demo = createHash('sha256').update(from.map((f) => readFileSync(f)).join('')).digest('hex').slice(0, 12);
+    if (was.demo !== now.demo || !all.every(existsSync) || process.argv.includes('--all')) {
+      const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright'); const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
+      const TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+      for (const l of ['zh', 'en']) for (const [name, path, w, h, zoom, width] of [...PAGES.map((p) => [p, at(l, p), 1440, 936, 1, p === 'home' ? 1200 : 720]), ['phone', at(l, 'home'), 390, 780, 2, 520]]) {
+        const page = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: zoom, reducedMotion: 'reduce' });
+        await page.route('**/*', (r) => { const u = new URL(r.request().url()).pathname; const f = join(ROOT, u.endsWith('/') ? u + 'index.html' : u); return existsSync(f) ? r.fulfill({ contentType: TYPES[extname(f)] || 'application/octet-stream', body: readFileSync(f) }) : r.abort(); });
+        await page.goto('http://sample.local' + path); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300); const png = join(TMP, `demo-${l}-${name}.png`); await page.screenshot({ path: png });
+        execFileSync('magick', [png, '-resize', `${width}x`, '-quality', '86', '-define', 'webp:method=6', '-define', 'webp:use-sharp-yuv=1', join(ROOT, `assets/work/demo-${l}-${name}.webp`)]); await page.close(); }
+      await browser.close(); console.log('sample website photographed'); } } }
 writeFileSync(MEMO, JSON.stringify(now, null, 0).replace(/,"/g, ',\n"') + '\n');

@@ -160,6 +160,7 @@ figcaption{margin-top:.8em}
 .repair li p{max-width:27em;font-size:max(17px,20 * var(--w));line-height:1.6}
 .install figure{max-width:calc(560 * var(--w));justify-self:end;width:100%}
 .install .fig-opening{max-width:calc(440 * var(--w));margin-top:calc(26 * var(--w))}
+.en .install .fig-opening{margin-left:calc(-8 * var(--w))}
 .plan .words{display:grid;grid-template-columns:calc(640 * var(--w)) 1fr;gap:calc(60 * var(--w))}
 .plan .words p+p{margin:0}
 .plan figure{margin-top:calc(34 * var(--w))}
@@ -279,6 +280,7 @@ figcaption{margin-top:12px;line-height:1.5}
 .repair li p{margin-top:10px}
 .repair .f-drip p{margin-top:calc(28 * var(--q))}
 .install .fig-opening{max-width:calc(330 * var(--q));margin:18px 0 0 -14px}
+.en .install .fig-opening{margin-left:-6px}
 .install figure,.plan figure{margin-top:26px}
 
 .list{padding:0 var(--m) 38px}
@@ -315,7 +317,7 @@ figcaption{margin-top:12px;line-height:1.5}
 .check ol{margin-top:26px}
 .check li{position:relative;padding-bottom:22px}
 .check li svg{position:relative}
-.check li:not(:last-child)::before{content:"";position:absolute;left:calc(20.5 * var(--p));top:20px;bottom:-2px;width:calc(11 * var(--p));background:var(--ink)}
+.check li:not(:last-child)::before{content:"";position:absolute;left:calc(21 * var(--p));top:20px;bottom:-2px;width:calc(11 * var(--p));background:var(--ink)}
 .check h3{padding:12px 0 2px calc(54 * var(--p));font-size:32px}
 .check li p{padding-left:calc(54 * var(--p))}
 .after{margin-top:6px;font-size:23px;line-height:1.45}
@@ -345,6 +347,7 @@ form .note{margin-top:12px;font-size:16px;line-height:1.5}
 /* a tablet held upright: the drawing is so tall that the button has to stand above it */
 @media (min-width:600px) and (max-width:899.98px){
 .first{display:none}
+.float .btn{display:inline-block;padding:15px 34px}
 .p-home .hero .art.tall{margin-top:calc(11 * var(--p))}
 .p-home .say .lead{display:block;margin:10px 0 14px;font-size:21px}
 .p-home .say .btn{display:inline-block;font-size:26px}
