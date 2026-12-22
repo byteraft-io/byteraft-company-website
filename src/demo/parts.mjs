@@ -30,7 +30,7 @@ export const call = (c) => `<section class="call"><h2 class="r7">${c.phone}</h2>
 
 const foot = (c, page) => `<footer><div><p class="logo r9">${c.brand}</p><p>${c.phone} ${c.tel}<br>${c.foot.address}<br>${c.foot.hours}</p></div>
 <ul class="r7" role="list">${ORDER.map((p) => `<li><a href="${url(c, p)}"${p === page ? ' aria-current="page"' : ''}>${c.nav[p]}</a></li>`).join('')}</ul>
-<p class="note">${c.foot.note}</p></footer>`;
+<p class="note">${lines(c.foot.note)}</p></footer>`;
 
 export function document(c, o, page, { title, desc, body, script = '' }, v) {
   const l = isEnglish(c) ? 'en' : 'zh';

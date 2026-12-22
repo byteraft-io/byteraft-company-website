@@ -5,12 +5,17 @@ import { join } from 'node:path';
 import { ROUTES, hasRoute, href } from '../config.mjs';
 import { br, strip } from './html.mjs';
 
+/** Printed quotation marks for the straight ones in English text; tags and code stay as they are. */
+const quotes = (html) => { let code = 0; return html.split(/(<[^>]+>)/).map((s) => { if (s[0] === '<') { if (/^<(pre|code)\b/.test(s)) code++; if (/^<\/(pre|code)>/.test(s)) code--; return s; }
+  return code ? s : s.replace(/(\w|[.,;:!?)])'/g, '$1’').replace(/'/g, '‘').replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”'); }).join(''); };
+
 export function readPost(dir, no, key) {
   const f = join(dir, String(no).padStart(2, '0'), key + '.html'); if (!existsSync(f)) return null;
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(readFileSync(f, 'utf8')); if (!m) throw new Error(f + ': no front matter');
   const meta = Object.fromEntries(m[1].split('\n').filter((l) => l.includes(':')).map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
   const [body, sources = ''] = m[2].split('<!-- sources -->');
-  return { ...meta, body: body.trim(), sources: sources.trim() };
+  if (key === 'en') for (const n of ['title', 'seo', 'description', 'short']) if (meta[n]) meta[n] = quotes(meta[n]);
+  return { ...meta, body: key === 'en' ? quotes(body.trim()) : body.trim(), sources: key === 'en' ? quotes(sources.trim()) : sources.trim() };
 }
 const byPath = Object.fromEntries(Object.entries(ROUTES).map(([r, p]) => ['/' + p, r]));
 /** /order-management-system/#demo -> the same page in this language. */

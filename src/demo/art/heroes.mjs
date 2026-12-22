@@ -27,8 +27,8 @@ function countdown(left, right, ground, step) {
 
 /* mark: where on the top line its temperature stands */
 export const SCENES = {
-  home: { lines: 9, wide: { w: 1440, ground: 700, ...countdown(706, 1400, 700, 760), hot: heading(604, 474), mark: 330 }, tall: { w: 390, ground: 300, ...countdown(18, 372, 300, 760), mark: 340 } },
-  services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420), mark: 330 }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484), mark: 340 } },
+  home: { lines: 9, wide: { w: 1440, ground: 700, ...countdown(706, 1400, 700, 760), hot: heading(604, 474), mark: 410 }, tall: { w: 390, ground: 300, ...countdown(18, 372, 300, 760), mark: 340 } },
+  services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420), mark: 410 }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484), mark: 340 } },
   prices: { lines: 5, wide: { w: 1440, ground: 560, ...lineup([461, 722, 984, 1245], 560, [.34, .39, .62, .66]), hot: heading(500, 330), mark: 200 }, tall: { w: 390, ground: 206, ...lineup([62, 151, 239, 328], 206, [.128, .146, .236, .245]), mark: 340 } },
   about: { lines: 3, wide: { w: 1440, ground: 620, ...stand(street(), 470, 620, .863), hot: heading(700, 330), mark: 200 }, tall: { w: 390, ground: 300, ...stand(street(1, 4), 18, 300, .5315), mark: 340 } },
   contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250), mark: 392 }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40), mark: 340 } },

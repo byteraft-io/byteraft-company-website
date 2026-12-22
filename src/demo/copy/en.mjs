@@ -18,7 +18,7 @@ export default {
       parts: [['Filter', 'Full of dust, it lets less air through.'], ['Coil', 'Under a layer of dust, it can’t cool the air properly.'], ['Fan', 'When it goes mouldy, you smell it as soon as you switch on.'], ['Drip tray', 'Once it fills with dirt, water runs down the wall.'], ['Drain pipe', 'If it blocks, the water comes back into the room.']], alt: 'Section through a wall unit showing the filter, coil, fan, drip tray and drain pipe. Warm air enters at the top and cold air leaves at the bottom.' },
     area: { h: 'Hong Kong Island,|Kowloon and the|New Territories', p: 'On Lantau we go to Tung Chung and Discovery Bay, by arrangement.', alt: 'Map of Hong Kong', names: [['New Territories', 365, 205], ['Kowloon', 575, 425], ['HK Island', 545, 566]],
       groups: [['Hong Kong Island', ['Central and Western', 'Wan Chai', 'Eastern', 'Southern']], ['Kowloon', ['Yau Tsim Mong', 'Sham Shui Po', 'Kowloon City', 'Wong Tai Sin', 'Kwun Tong']], ['New Territories', ['Kwai Tsing', 'Tsuen Wan', 'Tuen Mun', 'Yuen Long', 'North', 'Tai Po', 'Sha Tin', 'Sai Kung', 'Tung Chung', 'Discovery Bay']]],
-      ask: 'For a price, tell us the type of unit, how many you have, and your district.' },
+      ask: 'For a price, we only need the type of unit and your district.' },
   },
 
   services: {
@@ -56,7 +56,7 @@ export default {
   contact: {
     title: 'Contact and quotes', desc: 'Sample website: enquiry form. This is a sample, so nothing is sent or stored.',
     h1: 'Ask for|a quote', lead: 'Fill in the form, or phone and speak to a technician.',
-    form: { name: 'Name', phone: 'Phone', phoneHelp: 'Eight digits', unit: 'Type of unit', area: 'District', msg: 'What’s wrong, or what you need', optional: 'optional', msgHelp: 'For example: the window unit in the bedroom drips. Saturday morning would suit.', choose: 'Please choose', unsure: 'Not sure', send: 'Send enquiry', note: 'This is a sample form. Nothing is sent when you press the button.',
+    form: { name: 'Name', phone: 'Phone', phoneHelp: 'Eight digits', unit: 'Type of unit', area: 'District', msg: 'What do you need?', optional: 'optional', msgHelp: 'For example: the window unit in the bedroom drips. Saturday morning would suit.', choose: 'Please choose', unsure: 'Not sure', send: 'Send enquiry', note: 'This is a sample form. Nothing is sent when you press the button.',
       err: { name: 'Please enter your name.', phone: 'Please enter your phone number.', phone8: 'A phone number has eight digits.', unit: 'Please choose a type of unit. “Not sure” is fine.', area: 'Please choose a district.' }, left: 'Still to fill in: #.',
       done: { h: 'End of the sample.|Nothing was sent', p: 'This is a sample website. What you typed has not been sent or stored, and it disappears when you leave the page.', p2: 'A real website would email this enquiry to the company:', again: 'Start again' } },
   },

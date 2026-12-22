@@ -120,7 +120,8 @@ h1{font-size:calc(150 * var(--u))}
 .p-contact h1{font-size:calc(96 * var(--u))}
 .en h1{font-size:calc(124 * var(--u))}
 .en.p-home h1{font-size:calc(65 * var(--u))}
-.en.p-contact h1{font-size:calc(84 * var(--u));line-height:1}
+.en.p-contact h1{font-size:calc(74 * var(--u))}
+.en.p-contact h1 .ln{display:inline}
 .en .say .lead{max-width:calc(520 * var(--u))}
 .en.p-prices .say .lead{max-width:calc(420 * var(--u))}
 .p-contact .say .lead{margin-bottom:0}
@@ -157,6 +158,7 @@ body{font-size:17px}
 .say{padding:0 var(--m)}
 .art.tall{position:relative;width:100%;height:auto}
 .hero .art.tall{margin-top:calc(6 * var(--p))}
+.en.p-prices .hero .tall,.en.p-about .hero .tall{margin-top:calc(16 * var(--p))}
 h1{font-size:calc(66 * var(--p))}
 .zh.p-home h1{font-size:calc(56 * var(--p));line-height:1.08;letter-spacing:-.02em}
 .zh.p-contact h1{font-size:calc(58 * var(--p))}
@@ -179,7 +181,7 @@ h1{font-size:calc(66 * var(--p))}
 footer{padding:38px var(--m) 46px}
 footer .logo{margin-bottom:6px;font-size:26px;line-height:1.3}
 footer ul{display:flex;flex-wrap:wrap;gap:0 18px;margin:16px -6px;font-size:18px}
-.en footer ul{gap:0 9px;font-size:17px}
+.en footer ul{gap:0 5px;font-size:16px}
 footer li a{display:block;padding:8px 6px}
 footer .note{font-size:15px}
 }

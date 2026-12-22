@@ -39,6 +39,28 @@ const W = {
     },
   },
 };
+W.en = {
+  name: 'Three-year cost calculator', h: 'Three-year total|for your headcount', cols: ['Route', 'Three-year total'],
+  fields: {
+    n: { label: 'Users', small: 'Staff who can log in, plus an outside accountant.', less: 'One user fewer', more: 'One user more' },
+    orders: { label: 'Orders a month', small: 'Above 5,000 orders a month, ask Zoho.', options: { s: 'Under 50', m: '51 to 3,000', l: '3,001 to 5,000' } },
+    change: { label: 'Must documents follow your own format, or must the system link to other software?', small: 'Your logo and footer don’t count.', options: { no: 'No', yes: 'Yes' } },
+  },
+  note: 'US dollar prices converted at US$1 = HK$7.8 and rounded to the nearest thousand, paid yearly, read 23 December 2026. Odoo’s are the prices its website shows to Singapore, with the first-year discount and, by our assumption, the full price from the second year. Zoho is worked out on the Professional plan, which allows separate prices for regular customers; with up to 500 orders a month and one price for everybody, the cheaper Standard plan will do. HK$68,000 is our starting price for a custom system and covers orders, stock and delivery notes for one warehouse only.',
+  out: {
+    about: 'about', own: 'from HK$68,000', less: ['Zoho is lower.', 'Odoo is lower.', 'The two are about the same.'],
+    rows: { odoo: 'Odoo Standard plan, with {h} hours of set-up', odoo2: 'Odoo Custom plan, with {h} hours of set-up', zoho: 'Zoho Inventory with Books, with 20 hours of set-up', zoho2: 'Zoho Inventory Premium with Books, with 20 hours of set-up', own: 'Custom order system' },
+    say: {
+      few: 'With fewer than 50 orders a month, taken and packed by the same one or two people, Excel or Zoho Inventory’s free plan (50 orders a month, one user) still copes. The figures below are for later reference.',
+      no: '{n} users over three years: Odoo’s Standard plan with {h} hours of set-up comes to about {O}, and Zoho to about {Z}. {less} Odoo’s figure leaves out setting up the accounts, changing screens and changing document layouts. Zoho’s leaves out setting up Books.',
+      many: 'The Zoho figure includes the charge for orders above 3,000 a month. Ask Zoho about the invoice limit in Books first.',
+      end: 'If your process has no special rules, ready-made software will do. HK$68,000 is our starting price for one warehouse, not a quotation for your company, and it leaves out hosting, monthly care and accounts.',
+      yes: 'For documents in your own format, or a link to other software, Zoho needs its Premium plan: about {Z} for {n} users over three years. Ask Zoho first whether it can do what you need. Odoo needs its Custom plan with 100 hours of set-up: about {O}.',
+      manyYes: 'The Premium plan includes 7,500 orders a month, so this volume costs nothing extra.',
+      endYes: 'HK$68,000 is our starting price for one warehouse, not a quotation for your company. It leaves out links to other software, hosting and monthly care, so only a quotation can be compared.',
+    },
+  },
+};
 export const calc = (t) => calcHtml(sums, t);
 export const words = Object.fromEntries(['zh-Hant', 'en'].filter((k) => W[k] || C[k]).map((k) => [k, { cover: C[k], calc: W[k] }]));
 words['zh-Hans'] = { cover: { open: '托管？' } };

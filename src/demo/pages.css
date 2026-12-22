@@ -25,6 +25,7 @@
 .clean figcaption{display:flex;justify-content:space-between;gap:1em}
 .fig-filter,.fig-rooms,.fig-opening,.fig-year{width:100%;height:auto}
 .fig-year{overflow:hidden}
+.install figcaption b{display:block;font-size:1.12em}
 .repair h3 span{display:inline-block;position:relative}
 .f-cold h3 svg{display:inline-block;width:.8em;height:.8em;margin-left:.24em;vertical-align:-.04em;fill:none;stroke:var(--ink);stroke-width:12;stroke-linecap:round}
 .f-smell h3 span{text-decoration:underline wavy .07em;text-underline-offset:.12em}
@@ -35,6 +36,9 @@
 .f-drip i:nth-of-type(1){left:.42em}
 .f-drip i:nth-of-type(2){left:1.18em;margin-top:.16em}
 .f-drip i:nth-of-type(3){left:1.62em;margin-top:-.02em}
+/* clear of the letters that reach below the line */
+.en .f-drip i:nth-of-type(3){left:2.84em}
+.en .f-smell h3 span{text-underline-offset:.27em;text-decoration-skip-ink:none}
 .plan small{display:block;font-size:15px;opacity:.85}
 
 /* prices */
@@ -128,7 +132,7 @@ figcaption{margin-top:.8em}
 .need .num{margin-left:.15em;font-size:calc(56 * var(--w));line-height:1;vertical-align:-.12em}
 
 .jump{display:flex;flex-wrap:wrap;gap:calc(12 * var(--w));max-width:calc(560 * var(--w));font-size:calc(26 * var(--w));line-height:1.25}
-.en .jump{font-size:calc(23 * var(--w));max-width:calc(480 * var(--w))}
+.en .jump{font-size:calc(24 * var(--w));max-width:calc(420 * var(--w))}
 .jump a{display:block;padding:.45em .95em;border-radius:3em;background:var(--ice);text-decoration:none}
 .jump a:hover{background:#fff}
 .p-services .run section{padding:calc(80 * var(--w)) var(--m) calc(92 * var(--w))}
@@ -175,7 +179,7 @@ figcaption{margin-top:.8em}
 
 .story{display:grid;grid-template-columns:calc(660 * var(--w)) 1fr;gap:calc(70 * var(--w));padding:calc(80 * var(--w)) var(--m) calc(90 * var(--w))}
 .story .big{font-size:calc(64 * var(--w));line-height:1.3}
-.en .story .big{font-size:calc(52 * var(--w))}
+.en .story .big{font-size:calc(48 * var(--w))}
 .story .words{padding-top:calc(14 * var(--w));font-size:max(17px,19 * var(--w))}
 .big .num{font-size:1.3em;line-height:.8}
 .story .big .ln{display:block}
@@ -249,8 +253,10 @@ figcaption{margin-top:12px;line-height:1.5}
 
 .jump{display:flex;flex-wrap:wrap;gap:8px 7px;margin:12px 0 8px;font-size:calc(18 * var(--q));line-height:1.25}
 .jump a{display:block;padding:.52em .74em;border-radius:3em;background:var(--ice);text-decoration:none}
+.en .jump{max-width:calc(300 * var(--q))}
 .p-services .run section{padding:44px var(--m) 50px}
 .p-services .run header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 16px;margin-bottom:14px}
+.en .run header h2{width:100%}
 .run header h2{font-size:calc(60 * var(--q))}
 .en .run header h2{font-size:calc(46 * var(--q))}
 .run header .num{font-size:calc(56 * var(--q));line-height:1.05}
@@ -270,7 +276,6 @@ figcaption{margin-top:12px;line-height:1.5}
 .repair .f-smell p{margin-top:20px}
 .install .fig-opening{max-width:calc(330 * var(--q));margin:18px 0 0 -14px}
 .install figure,.plan figure{margin-top:26px}
-.install figcaption b{display:block;font-size:19px}
 
 .list{padding:0 var(--m) 38px}
 .list table,.list thead,.list tbody{display:block}
@@ -295,9 +300,10 @@ figcaption{margin-top:12px;line-height:1.5}
 
 .story{padding:42px var(--m) 46px}
 .story .big{margin-bottom:22px;font-size:calc(42 * var(--p));line-height:1.32}
-.en .story .big{font-size:calc(31 * var(--p))}
+.en .story .big{font-size:calc(35 * var(--p));line-height:1.25}
 .big .num{font-size:1.28em;line-height:.8}
-.story .big .ln{display:block}
+.zh .story .big .ln{display:block}
+.en .story .big .ln{display:inline}
 .check{padding:42px var(--m) 46px}
 .check h2{font-size:calc(46 * var(--q))}
 .en .check h2{font-size:calc(40 * var(--q))}
@@ -317,7 +323,7 @@ form{display:grid;gap:22px}
 .kinds label{align-content:start;padding:8px 5px 10px}
 .kinds span{margin-top:8px;font-size:14.5px}
 .kinds .unsure svg{display:none}
-.kinds .unsure{grid-column:1/-1;justify-items:start;padding:8px 12px 8px 30px}
+.kinds .unsure{grid-column:1/-1;justify-items:start;padding:8px 12px 8px calc(12.5% - 12px)}
 .kinds .unsure span{display:flex;align-items:center;gap:10px;margin:0;font-size:17px}
 .kinds .unsure span::before{margin:0}
 .send .btn{width:100%;font-size:25px}

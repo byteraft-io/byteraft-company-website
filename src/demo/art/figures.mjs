@@ -64,9 +64,9 @@ export function rooms(list, ft, alt) {
 
 /* ---------- what to measure at the window: a box with its width, height and depth ---------- */
 export function measure([width, height, depth], alt) {
-  const X = 118, Y = 84, W = 268, Hh = 158, dx = 92, dy = -58; const p = (a, b, c) => `${X + a * W + c * dx} ${Y + b * Hh + c * dy}`;
+  const long = height.length > 1, X = long ? 136 : 118, Y = 84, W = 268, Hh = 158, dx = 92, dy = -58; const p = (a, b, c) => `${X + a * W + c * dx} ${Y + b * Hh + c * dy}`;
   const arrow = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = 13; const head = (x, y, s) => `M${n(x + s * h * ux - h * uy)} ${n(y + s * h * uy + h * ux)}L${n(x)} ${n(y)}L${n(x + s * h * ux + h * uy)} ${n(y + s * h * uy - h * ux)}`; return line('hl', 7, `M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}${head(x1, y1, 1)}${head(x2, y2, -1)}`); };
-  return svg('fig-opening', 500, 300, fill('i', `M${p(0, 0, 0)}L${p(0, 0, 1)}L${p(1, 0, 1)}L${p(1, 1, 1)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`) + fill('w', `M${p(0, 0, 0)}L${p(1, 0, 0)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`)
+  return svg('fig-opening', long ? 570 : 500, 300, fill('i', `M${p(0, 0, 0)}L${p(0, 0, 1)}L${p(1, 0, 1)}L${p(1, 1, 1)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`) + fill('w', `M${p(0, 0, 0)}L${p(1, 0, 0)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`)
     + line('kl', 10, `M${p(0, 0, 0)}L${p(0, 0, 1)}L${p(1, 0, 1)}L${p(1, 1, 1)}L${p(1, 1, 0)}M${p(1, 0, 0)}L${p(1, 0, 1)}M${p(0, 0, 0)}L${p(1, 0, 0)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`)
     + arrow(X, Y + Hh + 26, X + W, Y + Hh + 26) + arrow(X - 26, Y, X - 26, Y + Hh) + arrow(X + W + 18, Y + Hh + 12, X + W + dx + 18, Y + Hh + dy + 12)
     + word(width, X + W / 2, Y + Hh + 56, 25, 'r9', 'middle') + word(height, X - 42, Y + Hh / 2 + 9, 25, 'r9', 'end') + word(depth, X + W + dx * .62 + 28, Y + Hh + dy * .5 + 34, 25), alt);
