@@ -16,7 +16,7 @@ export default {
     title: 'Blog | Prices, comparisons and checklists for Hong Kong companies | Byteraft',
     description: 'Comparisons, costs and checklists for Hong Kong companies: websites, order systems, CRM, WhatsApp, AI tools and apps, with official sources and the date we checked them.',
     h1: 'Blog', sub: 'Comparisons, costs and checklists',
-    lede: 'Each article is written for one reader. The ones for owners and managers use no technical words. The ones for IT people and developers come with code and test results.',
+    lede: 'Each article is written for one reader. Owners and managers get no technical words. IT people and developers get the code and the test results.',
     first: { owner: 'Owners and managers:|start here', tech: 'IT people and developers:|start here' },
     who: { owner: 'Owners', tech: 'Technical' },
     topics: { cost: ['Prices', 'Buy it or have it built'], shop: ['Shop', 'Selling online and stock'], talk: ['Clients', 'Customers and messages'], site: ['Site', 'The company website'], office: ['Use AI', 'AI in the office'], made: ['AI-built', 'Systems written with AI'], apps: ['Apps', 'Apps and speed'], books: ['Books', 'Accounts, ERP and being found'] },

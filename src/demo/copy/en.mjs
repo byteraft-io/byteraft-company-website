@@ -8,7 +8,7 @@ export default {
 
   home: {
     title: 'Air-con cleaning, repairs and installation', desc: 'Sample website: air-con cleaning, repairs, installation and yearly plans for shops, with prices by type of unit. The company and its prices are made up.',
-    h1: 'Air-con cleaning,|repairs and|installation', lead: 'For homes, shops and offices. Prices are listed by type of unit, and you have a quote before anyone comes round.',
+    h1: 'Air-con cleaning,|repairs and|installation', lead: 'For homes, shops and offices.|Prices are listed, and we quote before we come.',
     services: { h: 'What we do|and what it costs', rows: [
       ['clean', 'Cleaning', 'We take out the front panel and the fan, wash them, and test the unit before we go.', 'per unit', '500', true],
       ['repair', 'Repairs', 'Not cold, dripping, smelly or dead: we look first, then give you a price.', 'to inspect', '300', false],
@@ -31,7 +31,7 @@ export default {
     install: { h: 'Installation', price: ['per unit', '800', true], p: ['Measure the room before you buy. A unit that’s too small never gets there, even running all night. One that’s too big keeps switching itself on and off, and the room ends up cold and damp.', 'For a window unit, measure the opening: width, height and depth. For a split unit, send us a photo of where the outdoor part will go. If it needs scaffolding, we quote for that separately.'],
       dims: ['Width', 'Height', 'Depth'], dimsAlt: 'Which sides of the window opening are its width, height and depth.', fig: 'Room size and unit size', rooms: [[70, '¾ HP'], [100, '1 HP'], [150, '1½ HP'], [200, '2 HP']], ft: 'sq ft', note: 'Afternoon sun or a flat roof above? Go up one size.', alt: 'Unit size by room: up to 70 square feet three-quarter horsepower, up to 100 one horsepower, up to 150 one and a half, up to 200 two.' },
     plan: { h: 'Yearly plan', price: ['per unit a year', '900', true], p: ['For shops and offices. We clean in April, before the heat, and again in October. If a unit breaks down in between, the inspection is free.', 'Two units minimum, one year at a time.'],
-      cap: 'Average temperature in Hong Kong by month. From May to October it is above 24°.', src: 'Source: Hong Kong Observatory, 1991 to 2020 averages', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], visit: 'Clean', alt: 'Average temperature by month in Hong Kong: January 16.5 degrees, April 23, July 28.9, October 25.7, December 18.2. Cleaning visits in April and October.' },
+      cap: 'Average temperature in Hong Kong by month.|From May to October it is above 24°.', src: 'Source: Hong Kong Observatory, 1991 to 2020 averages', months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], visit: 'Clean', alt: 'Average temperature by month in Hong Kong: January 16.5 degrees, April 23, July 28.9, October 25.7, December 18.2. Cleaning visits in April and October.' },
   },
 
   prices: {

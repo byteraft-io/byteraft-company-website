@@ -28,8 +28,8 @@
 .install figcaption b{display:block;font-size:1.12em}
 .repair h3 span{display:inline-block;position:relative}
 .f-cold h3 svg{display:inline-block;width:.8em;height:.8em;margin-left:.24em;vertical-align:-.04em;fill:none;stroke:var(--ink);stroke-width:12;stroke-linecap:round}
-.f-smell h3 span{text-decoration:underline wavy .07em;text-underline-offset:.12em}
-.f-noise h3 span{text-shadow:.055em .02em 0 rgb(4 34 47/.3),-.055em -.02em 0 rgb(4 34 47/.3)}
+.f-smell h3 span{padding-bottom:.17em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 16'%3E%3Cpath d='M-10 8q5-10 10 0t10 0 10 0 10 0' fill='none' stroke='%2304222f' stroke-width='4'/%3E%3C/svg%3E") repeat-x 0 100%/.3em .24em}
+.f-noise h3 span{text-shadow:.06em .02em 0 var(--ice),-.06em -.02em 0 var(--ice)}
 .f-dead h3 span{-webkit-text-fill-color:var(--hot);-webkit-text-stroke:.075em var(--ink);paint-order:stroke fill}
 .f-drip h3{position:relative}
 .f-drip i{position:absolute;top:98%;width:.13em;height:.2em;border-radius:50% 50% 50% 50%/70% 70% 40% 40%;background:var(--ice)}
@@ -38,7 +38,7 @@
 .f-drip i:nth-of-type(3){left:1.62em;margin-top:-.02em}
 /* clear of the letters that reach below the line */
 .en .f-drip i:nth-of-type(3){left:2.84em}
-.en .f-smell h3 span{text-underline-offset:.27em;text-decoration-skip-ink:none}
+.en .f-smell h3 span{padding-bottom:.25em}
 .plan small{display:block;font-size:15px;opacity:.85}
 
 /* prices */
@@ -57,6 +57,7 @@
 /* contact */
 .field{border:0;min-width:0}
 .field label,.pick legend{font-size:1.1em;line-height:1.5}
+.field>label{display:inline-block}
 .field input,.field select,.field textarea{display:block;width:100%;margin:6px 0 0;padding:.62em .8em;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);font:400 18px/1.4 var(--text);-webkit-appearance:none;appearance:none}
 .field textarea{resize:vertical}
 .field select{padding-right:2.6em;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 8l8 9 8-9' fill='none' stroke='%2304222f' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .8em center/20px}
@@ -81,12 +82,15 @@
 .kinds span::before{content:"";width:20px;height:20px;margin:0 0 6px;border:3px solid var(--ink);border-radius:50%;background:#fff}
 .kinds input:checked~span::before{background:var(--fire);box-shadow:inset 0 0 0 3px #fff}
 /* sent: the room is at 24 degrees, so the last line and the heat are gone */
-.top,.hero{transition:background-color 1.4s}
 .sent .top,.sent .hero{background:var(--ice)}
 .sent .top [aria-current],.sent .top nav a:hover,.sent .lang:hover{background:var(--hot)}
-.sent .air,.sent .mark{opacity:0}
-.sent .fig{stroke:var(--deep)}
-.air,.mark,.fig{transition:opacity 1.4s,stroke 1.4s}
+.after,.sent .air,.sent .mark,.sent .fig{opacity:0}
+.after{stroke:var(--deep)}
+.sent .after{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+.p-contact .top,.p-contact .hero{transition:background-color 1.4s}
+.p-contact .air,.p-contact .mark,.p-contact .fig{transition:opacity 1.4s}
+}
 .done:focus{outline:0}
 .done dl{background:#fff;border-radius:18px}
 .done dl div{display:grid;grid-template-columns:6.4em 1fr;gap:1em}
@@ -197,8 +201,9 @@ figcaption{margin-top:.8em}
 form{display:grid;grid-template-columns:1fr 1fr;gap:calc(34 * var(--w)) calc(40 * var(--w));align-items:start}
 .pick,.send{grid-column:1/-1}
 .kinds{grid-template-columns:repeat(4,1fr) .7fr;gap:calc(14 * var(--w))}
-.kinds label{padding:calc(20 * var(--w)) calc(28 * var(--w)) calc(16 * var(--w))}
-.kinds span{margin-top:calc(14 * var(--w));font-size:max(17px,20 * var(--w))}
+.kinds label{padding:calc(20 * var(--w)) 0 calc(16 * var(--w))}
+.kinds svg{width:calc(100% - 56 * var(--w))}
+.kinds span{margin-top:calc(14 * var(--w));font-size:max(15px,20 * var(--w))}
 form .note{margin-top:12px;font-size:16px}
 .sum{margin-bottom:12px}
 .done{max-width:calc(860 * var(--w))}
@@ -272,8 +277,7 @@ figcaption{margin-top:12px;line-height:1.5}
 .repair h3{font-size:calc(64 * var(--q))}
 .en .repair h3{font-size:calc(54 * var(--q))}
 .repair li p{margin-top:10px}
-.repair .f-drip p{margin-top:28px}
-.repair .f-smell p{margin-top:20px}
+.repair .f-drip p{margin-top:calc(28 * var(--q))}
 .install .fig-opening{max-width:calc(330 * var(--q));margin:18px 0 0 -14px}
 .install figure,.plan figure{margin-top:26px}
 
@@ -281,7 +285,7 @@ figcaption{margin-top:12px;line-height:1.5}
 .list table,.list thead,.list tbody{display:block}
 .list tr{display:grid;grid-template-columns:repeat(4,1fr)}
 .list thead td{display:none}
-.list th[scope=col]{padding:10px 2px 0;font-size:16px;line-height:1.25}
+.list th[scope=col]{padding:10px 2px 0;font-size:min(16px,4.1vw);line-height:1.25}
 .en .list th[scope=col]{font-size:14px}
 .list th[scope=row]{grid-column:1/-1;padding-top:24px;font-size:28px;line-height:1.3}
 .list tbody .num{font-size:calc(34 * var(--p));line-height:1.35}
@@ -320,8 +324,9 @@ figcaption{margin-top:12px;line-height:1.5}
 form{display:grid;gap:22px}
 .when{font-size:16px;line-height:1.5}
 .kinds{grid-template-columns:repeat(4,1fr);gap:4px;margin:6px -6px 0}
-.kinds label{align-content:start;padding:8px 5px 10px}
-.kinds span{margin-top:8px;font-size:14.5px}
+.kinds label{align-content:start;padding:8px 0 10px}
+.kinds svg{width:calc(100% - 10px)}
+.kinds span{margin-top:8px;font-size:min(14.5px,4.1vw)}
 .kinds .unsure svg{display:none}
 .kinds .unsure{grid-column:1/-1;justify-items:start;padding:8px 12px 8px calc(12.5% - 12px)}
 .kinds .unsure span{display:flex;align-items:center;gap:10px;margin:0;font-size:17px}
@@ -336,4 +341,12 @@ form .note{margin-top:12px;font-size:16px;line-height:1.5}
 .done dl div{padding:6px 0}
 .done dt{margin:0!important}
 .done .btn{margin-top:24px}
+}
+/* a tablet held upright: the drawing is so tall that the button has to stand above it */
+@media (min-width:600px) and (max-width:899.98px){
+.first{display:none}
+.p-home .say .lead{display:block;margin:10px 0 14px;font-size:21px}
+.p-home .say .btn{display:inline-block;font-size:26px}
+.p-home .say .tel{display:inline;margin-left:18px;font-size:22px}
+.say .tel .num{margin-left:.1em;font-size:2em;line-height:1;vertical-align:-.08em}
 }

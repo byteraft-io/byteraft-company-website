@@ -6,7 +6,7 @@
 .cp .pen{font-size:calc(101*var(--u))}
 .k{background:none}.cp.k{background:var(--pink)}.cp.k .c .pen{filter:url(#c1);opacity:.74}.cp.y{background:var(--yellow)}.cp.y .c .pen{filter:url(#c2);opacity:.55}
 .cp>.which{position:absolute;left:calc(1180*var(--u));border:0;font-size:calc(92*var(--u));top:0;padding:0}
-.cp.s{background:var(--ink);color:#fff}.cp.s:hover{background:var(--pen)}.cp.s:focus-visible{outline-color:var(--yellow)}.cp.s>*{border-color:var(--ghost)}.cp.s>b{font-size:calc(44*var(--u));white-space:nowrap}.cp.s .who b{font-family:inherit;font-size:calc(31*var(--u))}
+.cp.s{background:var(--ink);color:#fff}.cp.s:hover{background:var(--pen)}.cp.s:focus-visible{outline-color:var(--yellow)}.cp.s>*{border-color:var(--ghost)}.cp.s>b{font-size:calc(44*var(--u));white-space:nowrap}.cp.s .who b{font-family:inherit;font-size:calc(31*var(--u))}.cp.s .who small{font-size:max(12px,.86em)}
 .cp.s .st{position:absolute;left:calc(1180*var(--u));border:0;font-size:clamp(14px,calc(20*var(--u)),23px);line-height:1.45;padding-left:0;white-space:nowrap}
 
 /* the demo */

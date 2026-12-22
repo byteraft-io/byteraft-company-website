@@ -38,7 +38,7 @@ export const copy = {
       note: '示範只用簡單規則，認得六種貨品的常見叫法。正式的系統用你的貨品表和客戶紀錄，看不明白的地方同樣交由同事確認。起步價是由同事輸入訂單；由系統先讀訊息，屬於另外加入的功能。',
       own: '換成你自己的貨品', ownP: '改了貨品名稱之後，在訊息內寫同一個名稱就可以。「其他叫法」用頓號分開。', ownCols: ['貨品', '其他叫法', '單位', '單價', '存貨', '補貨線'],
       samples: [
-        { tab: '一般落單', no: '1043', who: '示範士多', text: '早晨，陳太呀。\n檸檬茶6箱，公仔麵十箱，\n米要5包，聽日下晝送。\n上次爭嘅砂糖記得帶埋' },
+        { tab: '一般落單', no: '1043', who: '示範士多', text: '早晨，陳太呀。\n檸檬茶6箱，公仔麵十箱，\n米要5包，聽日下晝送。\n上次爭的砂糖記得帶埋' },
         { tab: '照舊再改', no: '1044', who: '樣本冰室', last: LAST, text: '照舊，不過檸檬茶改30箱，\n唔要淡奶住。\n星期五朝早送得唔得？' },
         { tab: '中英夾雜', no: '1045', who: '試用小廚', text: 'Hi，2箱檸檬茶，rice x8，\n同埋食油半打。\n送去新舖，唔該' },
       ],
@@ -98,7 +98,7 @@ const demo = (d, k, sample) => {
 </section>`;
 };
 // characters the demo can print later, for the page's fonts
-const later = (d) => { const w = d.w; const s = [...Object.values(w).flat(2).filter((x) => typeof x === 'string'), ...Object.values(d.goods).flat(), '0123456789,→–+#$?'].join('').replace(/\|/g, ''); const p = d.samples.map((x) => x.who + x.no).join(''); return `<p class="sys">${s}${p}</p><p>${s}${p}</p><p class="d">${w.wait}${w.lack}${w.go}${w.papers.flat().join('')}</p><p class="pen r">?</p>`; };
+const later = (d) => { const w = d.w; const s = [...Object.values(w).flat(2).filter((x) => typeof x === 'string'), ...Object.values(d.goods).flat(), '0123456789,→+#$?'].join('').replace(/\|/g, ''); const p = d.samples.map((x) => x.who + x.no).join(''); return `<p class="sys">${s}${p}</p><p>${s}${p}</p><p class="d">${w.wait}${w.lack}${w.go}${w.papers.flat().join('')}</p><p class="pen r">?</p>`; };
 
 export function render(t, x) {
   const { k, c, F } = x; const trail = [['systems', c.svc.systems[0]]]; const s = t.scope; const f = F.form;

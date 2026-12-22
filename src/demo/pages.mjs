@@ -8,7 +8,7 @@ const para = (list) => list.map((t) => `<p>${esc(t)}</p>`).join('');
 
 export function home(c) {
   const t = c.home, s = t.services, a = t.area, en = c.lang === 'en-HK';
-  return { ...t, body: `${opening('home', { h1: t.h1, lead: t.lead, more: button(c, 'cold') })}
+  return { ...t, body: `${opening('home', { h1: t.h1, lead: t.lead, more: `${button(c, 'cold')} <span class="r7 tel">${c.phone} <span class="num">${c.tel}</span></span>` })}
 <section class="menu"><div class="first">${button(c)}<p class="lead r7">${lines(t.lead)}</p></div>
 <h2>${lines(s.h)}</h2>
 <ul role="list">${s.rows.map(([id, name, text, per, amount, from]) => `<li><a href="${url(c, 'services', `#${id}`)}"><h3>${name}</h3><p>${esc(text)}</p>${price(c, [per, amount, from])}</a></li>`).join('')}</ul></section>
@@ -31,7 +31,7 @@ ${run(c, `<section id="clean" class="clean">${head(t.clean)}<div class="words">$
 <section id="install" class="install">${head(t.install)}<div class="words">${para(t.install.p)}${measure(t.install.dims, t.install.dimsAlt)}</div>
 <figure>${rooms(t.install.rooms, t.install.ft, t.install.alt)}<figcaption><b class="r9">${t.install.fig}</b> ${esc(t.install.note)}</figcaption></figure></section>
 <section id="plan" class="plan">${head(t.plan)}<div class="words">${para(t.plan.p)}</div>
-<figure>${year(t.plan, false)}${year(t.plan, true)}<figcaption>${esc(t.plan.cap)} <small>${esc(t.plan.src)}</small></figcaption></figure></section>
+<figure>${year(t.plan, false)}${year(t.plan, true)}<figcaption>${lines(t.plan.cap)} <small>${esc(t.plan.src)}</small></figcaption></figure></section>
 `)}
 ${call(c)}` };
 }

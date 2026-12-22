@@ -11,7 +11,7 @@ export const css = ['service', 'aicode'];
 const KEY = '"sk_demo_81f0a2"', OPEN = 'res.json(db.find(req.params.id));';
 const TOP = [[12, `const KEY = ${KEY};`, KEY, 0], [13, ''], [14, 'app.get("/bookings/:id", (req, res) => {'], [15, `  ${OPEN}`, OPEN, 1], [16, '});']];
 const FIX = [
-  ['app.get("/bookings/:id", login, (req, res) => {', '  const b = db.find(req.params.id);', '  if (b?.userId !== req.user.id)', '    return res.sendStatus(404);', '  res.json(b);', '});'],
+  ['app.get("/bookings/:id", login,', '  (req, res) => {', '  const b = db.find(req.params.id);', '  if (b?.userId !== req.user.id)', '    return res.sendStatus(404);', '  res.json(b);', '});'],
   ['const KEY = process.env.PAY_KEY;'],
   ['multer({', '  limits: { fileSize: 5_000_000 },', '  fileFilter: onlyImages', '})'],
 ];
@@ -39,7 +39,7 @@ export const copy = {
     faq: [
       ['怎樣把程式碼交給你們？', '可以提供唯讀的 GitHub 權限，或傳送壓縮檔。請不要用電郵傳送密碼和金鑰。如有需要，可以先簽保密協議。'],
       ['審查後是否保證沒有漏洞？', '沒有任何審查可以保證系統完全沒有漏洞。我們會列明檢查了甚麼、沒有檢查甚麼，並找出已知的風險，讓你決定是否適合上線。'],
-      ['這項服務等同滲透測試或安全認證嗎？', '不同。這項服務是閱讀程式碼和設定，不包括滲透測試，也不會簽發認證。如果你的客戶或監管機構要求獨立的測試報告，請在查詢時告訴我們，我們會說明這項服務是否適合。'],
+      ['這項服務等同|滲透測試或安全認證嗎？', '不同。這項服務是閱讀程式碼和設定，不包括滲透測試，也不會簽發認證。如果你的客戶或監管機構要求獨立的測試報告，請在查詢時告訴我們，我們會說明這項服務是否適合。'],
       ['日後想自己用 AI 修改系統，可以嗎？', '可以。你可以繼續修改，我們檢查改動後才更新到正式系統，這部分可以包括在每月安排內。'],
     ],
     read: '相關文章',

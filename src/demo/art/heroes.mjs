@@ -25,13 +25,13 @@ function countdown(left, right, ground, step) {
   return { ...last, art: `<g class="fig">${drawStrokes([ring])}<g class="roll">${drawStrokes([two, four])}<g class="warm">${frames}</g></g></g>` };
 }
 
-/* mark: where on the top line its temperature stands */
+/* mark: where on the top line its temperature stands. after: what stands there once the form is sent */
 export const SCENES = {
   home: { lines: 9, wide: { w: 1440, ground: 700, ...countdown(706, 1400, 700, 760), hot: heading(604, 474), mark: 410 }, tall: { w: 390, ground: 300, ...countdown(18, 372, 300, 760), mark: 340 } },
-  services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420), mark: 410 }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484), mark: 340 } },
+  services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420), mark: 486 }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484), mark: 340 } },
   prices: { lines: 5, wide: { w: 1440, ground: 560, ...lineup([461, 722, 984, 1245], 560, [.34, .39, .62, .66]), hot: heading(500, 330), mark: 200 }, tall: { w: 390, ground: 206, ...lineup([62, 151, 239, 328], 206, [.128, .146, .236, .245]), mark: 340 } },
   about: { lines: 3, wide: { w: 1440, ground: 620, ...stand(street(), 470, 620, .863), hot: heading(700, 330), mark: 200 }, tall: { w: 390, ground: 300, ...stand(street(1, 4), 18, 300, .5315), mark: 340 } },
-  contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250), mark: 392 }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40), mark: 340 } },
+  contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250), mark: 392, after: figures('24°', 840, 1376, 400) }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40), mark: 340, after: figures('24°', 18, 192, 130) } },
 };
 /** How high a line runs at x: follows its upper edge from the left. */
 function edge(d, at) {
@@ -72,7 +72,7 @@ export function hero(name, view) {
   const s = SCENES[name], v = s[view]; const L = LINES[`${name}-${view}`] || [];
   const [size, gap] = view === 'wide' ? [24, 11] : [13, 6], degrees = `${24 + s.lines}°`, top = L.at(-1) || 'M0 0';
   const foot = Math.min(edge(top, v.mark), edge(top, v.mark + figure(degrees, 0, 0, size).w)) - gap;
-  return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/>${figure(degrees, v.mark, foot, size, 'kl mark').svg}</svg>`;
+  return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}${v.after ? v.after.art.replace('"fig"', '"fig after"') : ''}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/>${figure(degrees, v.mark, foot, size, 'kl mark').svg}</svg>`;
 }
 export function map(view, alt, names) {
   const m = MAP[view], L = LINES[`map-${view}`] || [], at = (x, y) => [n(m.x + x * m.s), n(m.y + y * m.s)]; const size = view === 'wide' ? 38 : 21;

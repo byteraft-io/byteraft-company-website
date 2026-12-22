@@ -29,7 +29,7 @@ for (const p of POSTS) {
 const soon = process.env.BLOG_PREVIEW ? JSON.parse(readFileSync(process.env.BLOG_PREVIEW, 'utf8')) : {};
 
 const isObj = (v) => v && typeof v === 'object' && !Array.isArray(v);
-const over = (a, b) => { if (!b) return a; const o = Array.isArray(a) ? [...a] : { ...a }; for (const [k, v] of Object.entries(b)) o[k] = isObj(v) && isObj(o[k]) ? over(o[k], v) : v; return o; };
+const over = (a, b) => { if (!b) return a; const o = Array.isArray(a) ? [...a] : { ...a }; for (const [k, v] of Object.entries(b)) o[k] = isObj(v) && (isObj(o[k]) || Array.isArray(o[k])) ? over(o[k], v) : v; return o; };
 const sources = { common, form, blog, posts: written, art: artWords, ...Object.fromEntries(pages.map((p) => [p.name, p.copy])) };
 const hans = toHans(Object.fromEntries(Object.entries(sources).filter(([, c]) => c['zh-Hant']).map(([k, c]) => [k, c['zh-Hant']])), ROOT);
 /** The words of one part of the site in one language. Simplified is made from the Hong Kong text; a 'zh-Hans' block corrects it. */

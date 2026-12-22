@@ -14,7 +14,7 @@ export function when(o, w, date) {
   return put(w.plain, { d: o.day && 'add' in o.day ? w.days[o.day.add] : o.day && 'week' in o.day ? w.on + w.week[o.day.week] : '', p: part }).trim();
 }
 
-const step = (r, d, w) => `<button type="button" class="n" data-step="${d}" aria-label="${esc(r.p.name)}${w.gap}${d > 0 ? w.more : w.less}">${d > 0 ? '+' : '\u2013'}</button>`;
+const step = (r, d, w) => `<button type="button" class="n" data-step="${d}" aria-label="${esc(r.p.name)}${w.gap}${d > 0 ? w.more : w.less}">${d > 0 ? '+' : '\u2212'}</button>`;
 /** One line of the order. White with a red mark while a person still has to ask; black once it is settled. */
 export function row(r, w) {
   const open = r.n === null; const short = r.left < 0;

@@ -37,21 +37,30 @@ export const copy = {
     name: 'Services', line: 'Start from what is|going wrong today',
     lede: 'Take one service on its own, or have one team build it and look after it.',
     say: {
-      web: 'Site is years old, unreadable on a phone', systems: 'Bookings and stock in three notebooks', orders: 'WhatsApp orders, totals never match', apps: 'Regulars ask to book by phone',
+      web: 'Old site, unreadable on a phone', systems: 'Bookings and stock in three notebooks', orders: 'WhatsApp orders, totals never match', apps: 'Regulars ask to book by phone',
       ai: 'Same question, fifteen times a day', training: 'Staff want AI. Where to start?',
       aicode: 'Built with AI, afraid to launch', hosting: 'System is ready, nowhere to run it', speed: 'Six seconds to find one order', support: 'Website is down. Who do we call?',
     },
-    how: { systems: 'quoted by workflow', apps: 'quoted by screens and features', ai: 'quoted for a trial first', training: 'quoted by people and hours', hosting: 'quoted by scope', speed: 'quoted for measuring first', support: 'monthly, by number of systems' },
+    how: { systems: 'quoted by workflow', apps: 'quoted by features', ai: 'quoted for a trial first', training: 'quoted by people and hours', hosting: 'quoted by scope', speed: 'measuring quoted first', support: 'monthly, by number of systems' },
     note: 'Where there is no starting price, we learn about your situation first and then send a written quotation that lists every item.', noteTo: 'What the three starting prices include',
     no: { h: 'Sometimes you|do not need us', p: 'Anything custom costs money to build and to look after. In these cases what you have is enough.', rows: [
       ['Order system', 'Keep using Excel', 'A few dozen orders a month, handled by the same one or two people.'],
-      ['Custom online shop', 'Try a ready-made one', 'You sell standard goods with no special prices or delivery rules.'],
+      ['Online shop', 'Try a ready-made one', 'You sell standard goods with no special prices or delivery rules.'],
       ['Mobile app', 'Fix the mobile site', 'Customers come once or twice a year and will not install an app.'],
       ['AI assistant', 'Check your plan first', 'Your Google Workspace plan may already include Gemini.']] },
     more: [
       { h: 'IT companies with a project in hand', p: 'If you are the main contractor and only the software or AI part is missing, we can deliver it under a subcontract.', to: 'partners', a: 'How the work is divided' },
       { h: 'See what we have built', p: 'For IT9 in the UK we built a system that announces bus stops by itself, from the equipment on board to the back office.', to: 'alpha', a: 'Read the Alpha AIR case' }],
     form: { hint: 'For example: we have one shop and one warehouse, orders and stock are kept apart, and we want to know what to do first.' },
+  },
+  // the pen font has few Simplified characters, so these lines are worded with the ones it can write
+  'zh-Hans': {
+    say: {
+      web: '网站很久没更新，手机看不清', systems: '三本簿，存量各有不同', orders: 'WhatsApp 接生意，月底算不清', apps: '熟客想在手机上用',
+      ai: '同一句，每天回答十几次', training: '同事想用 AI，不知从何入手',
+      aicode: '用 AI 写好了，不敢公布', hosting: '写好了，不知放在哪里', speed: '找一次，要等五六秒', support: '网站坏了，不知找哪位',
+    },
+    no: { rows: { 0: { 1: '照用 Excel' }, 1: { 1: '先用大平台' }, 2: { 1: '做好手机版网站' }, 3: { 1: '先看公司已有的' } } },
   },
 };
 

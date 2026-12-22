@@ -64,12 +64,12 @@ export function rooms(list, ft, alt) {
 
 /* ---------- what to measure at the window: a box with its width, height and depth ---------- */
 export function measure([width, height, depth], alt) {
-  const long = height.length > 1, X = long ? 136 : 118, Y = 84, W = 268, Hh = 158, dx = 92, dy = -58; const p = (a, b, c) => `${X + a * W + c * dx} ${Y + b * Hh + c * dy}`;
-  const arrow = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = 13; const head = (x, y, s) => `M${n(x + s * h * ux - h * uy)} ${n(y + s * h * uy + h * ux)}L${n(x)} ${n(y)}L${n(x + s * h * ux + h * uy)} ${n(y + s * h * uy - h * ux)}`; return line('hl', 7, `M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}${head(x1, y1, 1)}${head(x2, y2, -1)}`); };
-  return svg('fig-opening', long ? 570 : 500, 300, fill('i', `M${p(0, 0, 0)}L${p(0, 0, 1)}L${p(1, 0, 1)}L${p(1, 1, 1)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`) + fill('w', `M${p(0, 0, 0)}L${p(1, 0, 0)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`)
+  const long = height.length > 1, size = long ? 28 : 26, X = long ? 142 : 118, Y = 84, W = 268, Hh = 158, dx = 92, dy = -58; const p = (a, b, c) => `${X + a * W + c * dx} ${Y + b * Hh + c * dy}`;
+  const arrow = (x1, y1, x2, y2) => { const L = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / L, uy = (y2 - y1) / L, h = 13; const head = (x, y, s) => `M${n(x + s * h * ux - h * uy)} ${n(y + s * h * uy + h * ux)}L${n(x)} ${n(y)}L${n(x + s * h * ux + h * uy)} ${n(y + s * h * uy - h * ux)}`; const d = `M${n(x1)} ${n(y1)}L${n(x2)} ${n(y2)}${head(x1, y1, 1)}${head(x2, y2, -1)}`; return line('kl', 16, d) + line('hl', 7, d); };
+  return svg('fig-opening', long ? 590 : 500, 312, fill('i', `M${p(0, 0, 0)}L${p(0, 0, 1)}L${p(1, 0, 1)}L${p(1, 1, 1)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`) + fill('w', `M${p(0, 0, 0)}L${p(1, 0, 0)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`)
     + line('kl', 10, `M${p(0, 0, 0)}L${p(0, 0, 1)}L${p(1, 0, 1)}L${p(1, 1, 1)}L${p(1, 1, 0)}M${p(1, 0, 0)}L${p(1, 0, 1)}M${p(0, 0, 0)}L${p(1, 0, 0)}L${p(1, 1, 0)}L${p(0, 1, 0)}z`)
-    + arrow(X, Y + Hh + 26, X + W, Y + Hh + 26) + arrow(X - 26, Y, X - 26, Y + Hh) + arrow(X + W + 18, Y + Hh + 12, X + W + dx + 18, Y + Hh + dy + 12)
-    + word(width, X + W / 2, Y + Hh + 56, 25, 'r9', 'middle') + word(height, X - 42, Y + Hh / 2 + 9, 25, 'r9', 'end') + word(depth, X + W + dx * .62 + 28, Y + Hh + dy * .5 + 34, 25), alt);
+    + arrow(X + 4, Y + Hh + 28, X + W - 4, Y + Hh + 28) + arrow(X - 28, Y + 4, X - 28, Y + Hh - 4) + arrow(X + W + 22, Y + Hh + 14, X + W + dx + 16, Y + Hh + dy + 18)
+    + word(width, X + W / 2, Y + Hh + 66, size, 'r9', 'middle') + word(height, X - 48, Y + Hh / 2 + 9, size, 'r9', 'end') + word(depth, X + W + dx * .62 + 32, Y + Hh + dy * .5 + 42, size), alt);
 }
 
 /* ---------- the year in Hong Kong, month by month ---------- */
@@ -80,11 +80,11 @@ export function year(c, tall) {
     return line(t > 24 ? 'hl' : 'i-l', bw, `M${n(x)} ${n(y(t) + bw / 2)}V${foot + 80}`) + figure(v, x - figure(v, 0, 0, size).w / 2, foot - (tall ? 10 : 22), size).svg; }).join('');
   const long = c.visit.length > 2; const visits = [3, 9].map((i) => { const x = step * (i + .5);
     if (!tall) return fill('w', box(x - 34, at + 36, 68, 38, 19)) + word(c.visit, x, at + (long ? 61 : 64), long ? 20 : 25, 'r9', 'middle');
-    const h = long ? 50 : 42; return fill('w', box(x - 9.5, at + 22, 19, h, 9.5)) + (long ? `<g transform="translate(${n(x + 4.6)} ${n(at + 22 + h / 2)}) rotate(-90)">${word(c.visit, 0, 0, 13, 'r9', 'middle')}</g>` : [...c.visit].map((z, j) => word(z, x, at + 39.5 + j * 16, 14, 'r9', 'middle')).join('')); }).join('');
+    const h = long ? 56 : 45; return fill('w', box(x - 10, at + 21, 20, h, 10)) + (long ? `<g transform="translate(${n(x + 5.5)} ${n(at + 21 + h / 2)}) rotate(-90)">${word(c.visit, 0, 0, 15.5, 'r9', 'middle')}</g>` : [...c.visit].map((z, j) => word(z, x, at + 40.5 + j * 17.5, 15.5, 'r9', 'middle')).join('')); }).join('');
   const month = (m) => (tall ? (/\d/.test(m) ? m.replace('月', '') : m[0]) : m);
   return svg(`fig-year ${tall ? 'tall' : 'wide'}`, W, foot + (tall ? 26 : 50),
     bars + line('w-l', tall ? 2 : 4, `M2 ${n(at)}H${W - 2}`, ' stroke-dasharray="1 9"') + figure('24°', 0, at - (tall ? 9 : 16), tall ? 17 : 38, 'wl').svg + visits
-    + `<path class="cut" d="M0 ${foot}H${W}V${foot + 200}H0z"/>` + c.months.map((m, i) => word(month(m), step * (i + .5), foot + (tall ? 20 : 38), tall ? 14 : 23, 'r7 c-w', 'middle')).join(''), c.alt);
+    + `<path class="cut" d="M0 ${foot}H${W}V${foot + 200}H0z"/>` + c.months.map((m, i) => word(month(m), step * (i + .5), foot + (tall ? 21 : 38), tall ? 15.5 : 23, 'r7 c-w', 'middle')).join(''), c.alt);
 }
 
 /* ---------- follow the line: breaker, filter, pipe ----------
