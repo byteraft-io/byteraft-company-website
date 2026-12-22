@@ -40,40 +40,39 @@ export function floorUnit() {
     `<path class="i" d="${box(0, 0, W, Hh, 34)}"/>` + slots(12, range(7, (i) => [41 + i * 23, 46, 41 + i * 23, 176]))
     + `<path class="h" d="${box(66, 216, 88, 40, 12)}"/>` + slots(9, [[88, 236, 132, 236]], 'il') + slots(9, range(9, (i) => [44, 372 + i * 22, 176, 372 + i * 22])) };
 }
+/** The four machines at one scale, each standing on the lower edge of its own picture. For the enquiry form. */
+export const machines = () => [windowUnit, wallUnit, ceilingUnit, floorUnit].map((f) => { const o = f(); return `<svg viewBox="0 0 660 600" aria-hidden="true" focusable="false"><g transform="translate(${n((660 - o.w) / 2)} ${600 - o.h})">${o.draw}</g></svg>`; });
 
 /* A street from left to right: village house, old building with a shop, round corner, housing estate, offices.
    Every window that has a machine shows it: a small cold box with three slots. */
 const rect = (x, y, w, h) => `M${n(x)} ${n(y)}h${n(w)}v${n(h)}h${n(-w)}z`;
 const machine = (x, y, w = 26, h = 19) => ({ box: box(x, y, w, h, 3), slots: [0, 1, 2].map((i) => [x + 5, y + 5 + i * (h - 10) / 2, x + w - 5, y + 5 + i * (h - 10) / 2]) });
-export function street() {
-  const Y = 480; const wall = [], hole = [], over = [], slits = [], out = [], thin = [];
+/** Houses number first to last (0 to 4), side by side. */
+export function street(first = 0, last = 5) {
+  const Y = 480, GAP = 18; const wall = [], hole = [], over = [], slits = [], out = [];
   const put = (x, y, w, h) => { const m = machine(x, y, w, h); over.push(m.box); slits.push(...m.slots); };
   const pane = (x, y, w, h, m) => { hole.push(box(x, y, w, h, 4)); if (m) put(x + w - 23, y + h - 17, 29, 21); };
   const mass = (...d) => { wall.push(...d); out.push(...d); };
-  { // 1 village house: three floors and a stair hood
-    const x = 0, w = 168, h = 178, y = Y - h; mass(box(x, y, w, h + 20, 10), rect(x + 18, y - 30, 52, 34));
-    for (let f = 0; f < 2; f++) { pane(x + 18, y + 20 + f * 56, 56, 32, f === 0); pane(x + 94, y + 20 + f * 56, 56, 32, f === 1); }
-    hole.push(box(x + 22, Y - 46, 34, 60, 4)); pane(x + 80, Y - 46, 66, 26, false);
-  }
-  { // 2 old building: a shop below, a water tank and an aerial on the roof
-    const x = 186, w = 204, h = 282, y = Y - h; mass(box(x, y, w, h + 20, 8)); wall.push(box(x + 124, y - 44, 56, 34, 6), rect(x + 132, y - 14, 7, 18), rect(x + 165, y - 14, 7, 18)); out.push(box(x + 124, y - 44, 56, 50, 6));
-    thin.push([x + 44, y + 4, x + 44, y - 58], [x + 20, y - 52, x + 68, y - 52], [x + 26, y - 40, x + 62, y - 40], [x + 32, y - 28, x + 56, y - 28]);
-    for (let f = 0; f < 4; f++) for (let c = 0; c < 3; c++) pane(x + 20 + c * 60, y + 20 + f * 50, 44, 32, (f + c) % 2 === 0 || (f === 1 && c === 2));
-    hole.push(rect(x + 16, Y - 54, 172, 74)); for (let i = 0; i < 7; i++) over.push(`M${x + 16 + i * 26} ${Y - 56}h16v16a8 8 0 0 1-16 0z`); over.push(box(x + 104, Y - 22, 70, 50, 5));
-  }
-  { // 3 round corner building with long windows
-    const x = 408, w = 176, h = 328, y = Y - h; mass(`M${x} ${Y + 20}V${y + 70}a70 70 0 0 1 70-70h${w - 70}V${Y + 20}z`, rect(x + 104, y - 26, 48, 30));
-    for (let f = 0; f < 5; f++) { const yy = y + 34 + f * 50, l = f ? 14 : 34; hole.push(box(x + l, yy, w - 14 - l, 28, 8)); over.push(rect(x + 58, yy - 1, 6, 30), rect(x + 110, yy - 1, 6, 30)); put(x + (f % 2 ? 126 : 72), yy + 12, 29, 21); }
-    hole.push(box(x + 20, Y - 40, 64, 60, 4), box(x + 98, Y - 40, 62, 60, 4)); over.push(rect(x + 48, Y - 41, 7, 61), rect(x + 126, Y - 41, 7, 61));
-  }
-  { // 4 housing estate, seven flats wide
-    const x = 602, w = 250, h = 420, y = Y - h; mass(rect(x, y, w, h + 20), rect(x + 96, y - 34, 58, 38));
-    for (let f = 0; f < 11; f++) for (let c = 0; c < 7; c++) { const xx = x + 14 + c * 32.6, yy = y + 18 + f * 34; hole.push(rect(xx, yy, 24, 20)); if ((f * 5 + c * 3) % 4 === 0) put(xx + 6, yy + 7, 22, 17); }
-  }
-  { // 5 offices
-    const x = 870, w = 180, h = 470, y = Y - h; mass(box(x, y, w, h + 20, 12));
-    for (let c = 0; c < 6; c++) hole.push(box(x + 20 + c * 25.4, y + 26, 13, 352, 6)); hole.push(box(x + 20, Y - 62, 140, 84, 6)); over.push(rect(x + 86, Y - 63, 8, 85), rect(x + 19, Y - 40, 142, 6));
-  }
-  return { w: 1050, h: Y, outline: out.join(''), draw:
-    `<path class="i" d="${wall.join('')}"/><path class="h" d="${hole.join('')}"/><path class="i" d="${over.join('')}"/>` + slots(4, thin, 'il') + slots(2.6, slits) };
+  const houses = [
+    [168, (x) => { // village house: three floors and a stair hood
+      const w = 168, h = 178, y = Y - h; mass(box(x, y, w, h + 20, 10), rect(x + 18, y - 30, 52, 34));
+      for (let f = 0; f < 2; f++) { pane(x + 18, y + 20 + f * 56, 56, 32, f === 0); pane(x + 94, y + 20 + f * 56, 56, 32, f === 1); }
+      hole.push(box(x + 22, Y - 46, 34, 60, 4)); pane(x + 80, Y - 46, 66, 26, false); }],
+    [204, (x) => { // old building: a shop below, a water tank on the roof
+      const w = 204, h = 282, y = Y - h; mass(box(x, y, w, h + 20, 8)); wall.push(box(x + 124, y - 44, 56, 34, 6), rect(x + 132, y - 14, 7, 18), rect(x + 165, y - 14, 7, 18)); out.push(box(x + 124, y - 44, 56, 50, 6));
+      for (let f = 0; f < 4; f++) for (let c = 0; c < 3; c++) pane(x + 20 + c * 60, y + 20 + f * 50, 44, 32, (f + c) % 2 === 0 || (f === 1 && c === 2));
+      hole.push(rect(x + 16, Y - 54, 172, 74)); for (let i = 0; i < 7; i++) over.push(`M${x + 16 + i * 26} ${Y - 56}h16v16a8 8 0 0 1-16 0z`); over.push(box(x + 104, Y - 22, 70, 50, 5)); }],
+    [176, (x) => { // round corner building with long windows
+      const w = 176, h = 328, y = Y - h; mass(`M${x} ${Y + 20}V${y + 70}a70 70 0 0 1 70-70h${w - 70}V${Y + 20}z`, rect(x + 104, y - 26, 48, 30));
+      for (let f = 0; f < 5; f++) { const yy = y + 34 + f * 50, l = f ? 14 : 34; hole.push(box(x + l, yy, w - 14 - l, 28, 8)); over.push(rect(x + 58, yy - 1, 6, 30), rect(x + 110, yy - 1, 6, 30)); put(x + (f % 2 ? 126 : 72), yy + 12, 29, 21); }
+      hole.push(box(x + 20, Y - 40, 64, 60, 4), box(x + 98, Y - 40, 62, 60, 4)); over.push(rect(x + 48, Y - 41, 7, 61), rect(x + 126, Y - 41, 7, 61)); }],
+    [250, (x) => { // housing estate, seven flats wide
+      const w = 250, h = 420, y = Y - h; mass(rect(x, y, w, h + 20), rect(x + 96, y - 34, 58, 38));
+      for (let f = 0; f < 11; f++) for (let c = 0; c < 7; c++) { const xx = x + 14 + c * 32.6, yy = y + 18 + f * 34; hole.push(rect(xx, yy, 24, 20)); if ((f * 5 + c * 3) % 4 === 0) put(xx + 6, yy + 7, 22, 17); } }],
+    [180, (x) => { // offices
+      const w = 180, h = 470, y = Y - h; mass(box(x, y, w, h + 20, 12));
+      for (let c = 0; c < 6; c++) hole.push(box(x + 20 + c * 25.4, y + 26, 13, 352, 6)); hole.push(box(x + 20, Y - 62, 140, 84, 6)); over.push(rect(x + 86, Y - 63, 8, 85), rect(x + 19, Y - 40, 142, 6)); }],
+  ];
+  let x = 0; for (const [w, build] of houses.slice(first, last)) { build(x); x += w + GAP; }
+  return { w: x - GAP, h: Y, outline: out.join(''), draw: `<path class="i" d="${wall.join('')}"/><path class="h" d="${hole.join('')}"/><path class="i" d="${over.join('')}"/>` + slots(2.6, slits) };
 }
