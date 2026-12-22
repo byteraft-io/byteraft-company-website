@@ -1,6 +1,6 @@
 // Pieces that several pages use: strip with the button, questions, enquiry form, printed marks.
 import { EMAIL, FORM_SERVICES, OWNER, LINE_URL, href } from './config.mjs';
-import { esc, br, strip as plain } from './lib/html.mjs';
+import { esc, br, nobr, strip as plain } from './lib/html.mjs';
 import { tick } from './lib/pen.mjs';
 import form from './copy/form.mjs';
 
@@ -12,15 +12,15 @@ export const chop = (word, cls = '') => `<svg class="chop${cls ? ' ' + cls : ''}
 /** Four questions, answered in the open: a heading cell and two by two ruled boxes. */
 export const ask = (h, items, more, to) => `<section class="ask"><div><h2>${br(h)}</h2><a class="tx" href="${to}">${more}</a></div><ul class="qs">${items.map(([q, a]) => `<li><h3>${br(q)}</h3>${a.startsWith('<') ? a : `<p>${a}</p>`}</li>`).join('')}</ul></section>`;
 /** Long lists of questions: printed rows that open. */
-export const faq = (items, open = 0) => `<div class="qa">${items.map(([q, a], i) => `<details${i === open ? ' open' : ''}><summary>${q}</summary><div class="a">${a.startsWith('<') ? a : `<p>${a}</p>`}</div></details>`).join('')}</div>`;
-export const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<(?!\/?(a|p|ul|li|b)\b)[^>]+>/g, '') } })) });
+export const faq = (items, open = 0) => `<div class="qa">${items.map(([q, a], i) => `<details${i === open ? ' open' : ''}><summary>${br(q)}</summary><div class="a">${a.startsWith('<') ? a : `<p>${a}</p>`}</div></details>`).join('')}</div>`;
+export const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: plain(nobr(q)), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<(?!\/?(a|p|ul|li|b)\b)[^>]+>/g, '') } })) });
 
 /** The enquiry slip. Without a sending address the finished enquiry is shown with four ways to send it; see form.js. */
-export function enquiry(k, { T, title, titleEn, text = {}, services = FORM_SERVICES, names, level = 'h2', head = '', notes = '' }) {
+export function enquiry(k, { T, title, titleEn, text = {}, services = FORM_SERVICES, names, on = [], level = 'h2', head = '', notes = '' }) {
   const f = { ...T, ...text }; const opt = `<small class="t">${f.optional}</small>`;
   const field = (id, label, input, cls = '') => `<div class="fld${cls ? ' ' + cls : ''}"><label class="lbl" for="f-${id}">${label}</label><div class="in">${input}<p class="err d" id="f-${id}-err" hidden></p></div></div>`;
   const input = (id, type, extra) => `<input id="f-${id}" name="${id}" type="${type}" aria-describedby="f-${id}-err" ${extra}>`;
-  const needs = names ? `<div class="fld need" role="group" aria-labelledby="f-need"><span class="lbl" id="f-need">${f.need}<small class="t">${f.many}</small></span><div class="opts">${[...services.map((id) => [id, names[id][0]]), ['unsure', f.unsure]].map(([id, n]) => `<label class="d"><input type="checkbox" name="need" value="${id}" data-label="${esc(n)}"><span class="box">${tick()}</span>${n}</label>`).join('')}</div></div>` : '';
+  const needs = names ? `<div class="fld need" role="group" aria-labelledby="f-need"><span class="lbl" id="f-need">${f.need}<small class="t">${f.many}</small></span><div class="opts">${[...services.map((id) => [id, names[id][0]]), ['unsure', f.unsure]].map(([id, n]) => `<label class="d"><input type="checkbox" name="need" value="${id}" data-label="${esc(n)}"${on.includes(id) ? ' checked' : ''}><span class="box">${tick()}</span>${n}</label>`).join('')}</div></div>` : '';
   const data = { url: OWNER.formUrl, to: EMAIL, lang: k, ...Object.fromEntries(['subject', 'sending', 'sent', 'sentP', 'failed', 'failedP', 'ready', 'readyP', 'copy', 'copied', 'gmail', 'outlook', 'mail', 'edit', 'errName', 'errEmail', 'errMessage', 'lName', 'lOrg', 'lEmail', 'lPhone', 'lNeed', 'none'].map((x) => [x, f[x]])) };
   return `<section class="slipform" id="enquiry"><div class="fhead">${title ? `<p class="ttl">${title}<em>${titleEn}</em></p>` : ''}<${level}>${br(f.h)}</${level}><p>${f.p}</p>${head}</div>
 <form class="enq" action="mailto:${EMAIL}" method="post" enctype="text/plain" novalidate data-enquiry='${JSON.stringify(data).replace(/'/g, '&#39;').replace(/</g, '\\u003c')}'>

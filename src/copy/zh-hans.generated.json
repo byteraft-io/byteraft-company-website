@@ -118,7 +118,7 @@
   "message": "你的情况",
   "optional": "选填",
   "hint": "例如：订单用 Excel 记录，经常出错，想改用系统。",
-  "submitMail": "完成咨询",
+  "submitMail": "预览及寄出",
   "noteMail": "按下后会显示已填好的咨询内容，由你选择用 Gmail、Outlook 或其他邮件寄出。在你寄出之前，我们不会收到任何资料。",
   "submitSend": "送出咨询",
   "noteSend": "资料只会用来回复这次咨询。",
@@ -145,6 +145,548 @@
   "errName": "请填写姓名。",
   "errEmail": "请填写有效的邮件地址，让我们可以回复。",
   "errMessage": "请简单说明你的情况。"
+ },
+ "blog": {
+  "title": "Blog｜网站、系统和 AI 的收费比较及检查清单｜Byteraft",
+  "description": "写给香港公司的比较、收费和检查清单：网站、订单系统、CRM、WhatsApp、AI 工具和手机 App，价钱附官方来源和核对日期。",
+  "h1": "Blog",
+  "sub": "收费比较、选购指南和检查清单",
+  "lede": "每篇文章只写给一类读者。老板和经理看的，不用技术词语；IT 同事和开发者看的，附代码和测试结果。",
+  "first": {
+   "owner": "老板和经理，|由这里看起",
+   "tech": "IT 同事和开发者，|由这里看起"
+  },
+  "who": {
+   "owner": "老板、经理",
+   "tech": "IT、开发"
+  },
+  "index": "目录",
+  "indexEn": "INDEX",
+  "cols": [
+   "编号",
+   "题目",
+   "内容",
+   "读者"
+  ],
+  "tabs": "按类别",
+  "soon": "准备中",
+  "by": "撰文",
+  "published": "发布",
+  "checked": "资料核对",
+  "reader": "读者",
+  "topic": "类别",
+  "toc": "内容",
+  "sources": "资料来源",
+  "next": "接着看",
+  "service": "相关服务",
+  "table": "表",
+  "code": "代码",
+  "ask": {
+   "owner": [
+    "不肯定公司适合哪一种？",
+    "用几句话说明你的情况，我们会先建议，再谈报价。"
+   ],
+   "tech": [
+    "想有人再看一次？",
+    "说明系统用什么写成、放在哪里，我们会先告诉你可以检查什么。"
+   ]
+  }
+ },
+ "posts": {
+  "23": {
+   "title": "Supabase RLS 教学：|人人读到全部资料，|改成各人只读自己的",
+   "seo": "Supabase RLS 教学：policy 写法与实测输出 | Byteraft",
+   "description": "本机实测：Supabase 的 table 未启用 RLS 而 anon 持有 grant，一条 curl 加旧式 anon key 就读到全部 4 个预约。附四条 policy 的 SQL 和遭拒绝请求的输出。",
+   "short": "用一条 curl 验证 RLS，再逐步修正",
+   "published": "2026-12-23",
+   "checked": "2026-12-23",
+   "body": "<p>Supabase 的 table 如果建在 public schema、没有启用 Row Level Security（RLS），而 anon role 又持有该 table 的 grant，任何人拿着前端代码内的 publishable key（旧称 anon key），毋须登录就可以读写整个 table。</p>\n<p>2026 年 5 月 30 日之前建立的 project，默认会自动给予这个 grant，当时建立的 table 至今仍然保留这个 grant。我们在本机用 Supabase 的 Postgres、Auth 和 PostgREST 映像重现了这个情况。一条 curl 指令读出一间虚构物理治疗中心的全部四个预约，姓名、电话和治疗项目俱全，同一条 key 还可以新增和删除记录。</p>\n<p>Supabase 本身没有漏洞，<a href=\"https://supabase.com/docs/guides/database/postgres/row-level-security\">文件</a>早已写明把关的只有 grant 和 RLS 两层，设定是开发一方的责任。以下按次序示范：RLS 未启用、启用后没有 policy、policy 只检查「已登录」、四条 policy 逐一比对 auth.uid()，以及四条齐备后仍然漏资料的 view 和 user_metadata，每一步都附 SQL、请求和实际输出。</p>\n\n<h2 id=\"setup\">测试环境：三个映像，一个 bookings table</h2>\n<p>测试用的是一间虚构物理治疗中心的 bookings table：两个病人账户，A（陈大文）和 B（李美玲），各有两个预约。</p>\n<pre><code>create table public.bookings (\n  id bigint generated always as identity primary key,\n  user_id uuid not null default auth.uid()\n    references auth.users (id),\n  name text not null,\n  phone text not null,\n  item text not null,\n  slot timestamptz not null\n);</code></pre>\n<p>table 由 postgres role 用 SQL 建立，与在 Dashboard 的 SQL Editor 或经 migration 建立相同。user_id 的默认值是 auth.uid()，用户新增预约时毋须自行填写。</p>\n<p>测试在 Docker 内执行，映像是 supabase/postgres 17.6.1.136（PostgreSQL 17.6）、supabase/gotrue v2.200.0（Supabase Auth）和 PostgREST 14.18，版本取自 Supabase 供自行托管（self-hosting）使用的 docker-compose.yml（2026 年 12 月 23 日）。</p>\n<p>映像本身会把 public 内新建 table 的全部权限自动 grant 给 anon、authenticated 和 service_role 三个 role，与旧 project 的默认相同。docker-compose.yml 另外挂载 privileges.sql 收回这些 grant，我们先不套用，套用后的结果见下一节。</p>\n\n<h2 id=\"rls-off\">RLS 未启用：只凭公开的 key|读到四个预约</h2>\n<p>下面的 $API 在本机是 PostgREST 的位址，在正式环境是 https://&lt;project-ref&gt;.supabase.co/rest/v1。$KEY 是前端那条公开的 key；本机没有 Supabase 的 API 闸道，用的是以测试密钥签署、role 为 anon 的 JWT，形式与旧式 anon key 相同。</p>\n<p>按 <a href=\"https://supabase.com/docs/guides/api/api-keys\">API keys 文件</a>，publishable key 对应 anon role，只放在 apikey 标头。本机的 PostgREST 只读 Authorization 标头，所以测试两个都送出；在正式的 project 用 publishable key 测试未登录的情况，要删去 Authorization 一行。输出的状态码由 curl 的 -w 选项另行印出，阵列经 jq 排成每个预约占一行。</p>\n<pre><code>$ curl -s \"$API/bookings?select=id,name,phone,item\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $KEY\"\nHTTP 200\n{\"id\":1,\"name\":\"陈大文\",\"phone\":\"0000 1111\",\"item\":\"膝部覆诊\"}\n{\"id\":2,\"name\":\"陈大文\",\"phone\":\"0000 1111\",\"item\":\"运动创伤\"}\n{\"id\":3,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"产后复康\"}\n{\"id\":4,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"肩颈痛症\"}</code></pre>\n<p>请求没有带任何用户的登录凭证，四列全部回传。以同一条 key 发出 POST 和 DELETE，分别得到 201 和 200，外人既可以替诊所加一个假预约，也可以删走真的。</p>\n<p>Row Level Security 文件开首已经列明原因：exposed schema 内的 table 没有 RLS，任何获 grant 的 role 都可以读写。<a href=\"https://supabase.com/docs/guides/api/securing-your-api\">Securing your API</a> 一页亦指出，经 Dashboard 建立的 table 默认启用 RLS，用 SQL Editor 或其他工具建立的要自行启用。</p>\n<p>AI 工具写出来的 migration 同样是 SQL，有没有启用，就看那段 SQL 有没有 enable row level security 这一句。</p>\n<p>上面的结果建基于自动 grant 这个旧有的默认。Supabase 于 2026 年 4 月 28 日<a href=\"https://github.com/orgs/supabase/discussions/45329\">在 GitHub 公布</a>取消这个默认：新 project 由 5 月 30 日起分批采用，现有 project 的时间表是 10 月 30 日。截至 12 月 23 日，文件仍然写明各 project 的默认因建立日期和 Data API 设定而异，是否已经全部套用，我们未能确认。</p>\n<p>新默认的情况另外测试了一次：同一个映像加上 privileges.sql，建立同一个 table 和四个预约，向这套环境的位址 $API2 发出同一个请求。RLS 同样没有启用，得到的却是 42501，没有资料。</p>\n<pre><code>$ curl -s \"$API2/bookings?select=id,name,phone,item\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $KEY\"\nHTTP 401\n{\n  \"code\": \"42501\",\n  \"details\": null,\n  \"hint\": \"Grant the required privileges to the current role with: GRANT SELECT ON public.bookings TO anon;\",\n  \"message\": \"permission denied for table bookings\"\n}</code></pre>\n<p>改动只影响其后新建的 table，旧 table 的 grant 维持不变，旧 project 因此仍然要执行下面的咨询。咨询列出 public 内未启用 RLS 的 table 和 anon 的读写 grant。</p>\n<pre><code>select c.relname as table_name,\n  has_table_privilege('anon', c.oid, 'select') as anon_read,\n  has_table_privilege('anon', c.oid,\n    'insert, update, delete') as anon_write\nfrom pg_class c\njoin pg_namespace n on n.oid = c.relnamespace\nwhere n.nspname = 'public'\n  and c.relkind in ('r', 'p')\n  and not c.relrowsecurity\norder by 1;\n\n table_name | anon_read | anon_write\n------------+-----------+------------\n bookings   | t         | t\n(1 row)</code></pre>\n<p>只要有一列出现就要处理；存放客户资料的 table，未修正前不应放入真实资料。Dashboard 的 <a href=\"https://supabase.com/docs/guides/database/database-advisors\">Security Advisor</a> 会把同一情况列为 0013_rls_disabled_in_public，级别是 ERROR。</p>\n\n<h2 id=\"no-policy\">启用 RLS|而未写 policy：|得到空白清单，没有错误</h2>\n<p>启用只需要一句 SQL，在 Dashboard 则是 Database &gt; Policies 页内的 Enable RLS。启用后不加任何 policy，再发出同一个请求：</p>\n<pre><code>alter table public.bookings enable row level security;\n\n$ curl -s \"$API/bookings?select=id,name,phone,item\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $KEY\"\nHTTP 200\n[]</code></pre>\n<p>状态码仍然是 200，内容变成空的阵列，改用病人 A 的登录凭证再查，结果一样。table 启用了 RLS 而没有 policy，Postgres 一列都不会回传，却不会报错。API keys 文件对两种情况有区分：欠缺 grant 会回传权限错误，policy 对不上任何列则回传空白结果。</p>\n<p>前端收到空阵列，画面只会显示「没有预约」，看上去像资料不见了。最快令画面回复正常的方法，就是加一条让资料重新出现的 policy，下一节的错误就是这样来的。</p>\n<p>Security Advisor 在 0024_permissive_rls_policy 的说明内，把开发期间放一条暂用 policy、其后忘记修改，列为 using (true) 的成因之一。只检查请求有没有报错的测试，在这个状态下会全部通过。</p>\n\n<h2 id=\"wrong-policy\">policy 只检查已登录：病人 B 读到|病人 A 的预约</h2>\n<p>为了让画面重新显示预约，加一条只限已登录用户读取的 policy：</p>\n<pre><code>create policy \"Logged-in users can read bookings\"\non public.bookings for select\nto authenticated\nusing ( true );\n\n$ curl -s \"$API/bookings?select=id,name,phone,item\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $TOKEN_B\"\nHTTP 200\n{\"id\":1,\"name\":\"陈大文\",\"phone\":\"0000 1111\",\"item\":\"膝部覆诊\"}\n{\"id\":2,\"name\":\"陈大文\",\"phone\":\"0000 1111\",\"item\":\"运动创伤\"}\n{\"id\":3,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"产后复康\"}\n{\"id\":4,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"肩颈痛症\"}</code></pre>\n<p>$TOKEN_B 是病人 B 登录后由 Auth 签发的 JWT。to authenticated 加上 using ( true )，意思是凡已登录的用户每一列都可以读。任何人注册一个账户，就读得到其他病人的姓名、电话和治疗项目。</p>\n<p>这个错误比完全没有 RLS 更难发现，因为未登录的请求照旧得到空阵列，用上一节的 curl 再试一次，会以为已经修妥。前端的咨询如果本身带有 user_id 的筛选，画面上也只有自己的预约。</p>\n<p>要验证，必须拿第二个账户的 JWT 直接向 API 咨询，不能只看画面。</p>\n<p>RLS policy 写得不足，已有编号记录。CVE-2025-48757 的描述是：「An insufficient database Row-Level Security policy in Lovable through 2025-04-15 allows remote unauthenticated attackers to read or write to arbitrary database tables of generated sites.」记录同时注明 Lovable 提出异议，理由是保护应用程序的资料属于每个客户自己的责任。</p>\n\n<h2 id=\"owner-policies\">四条 policy，每条都比对 auth.uid()|和 user_id</h2>\n<p>修正分三步，次序和写法都跟从 Supabase 文件。第一步 revoke anon 和 authenticated 的全部 grant，只把登录用户需要的四种操作 grant 回去。</p>\n<p>第二步为 select、insert、update 和 delete 各写一条 policy。第三步为 user_id 加 index，因为 policy 等于在每条咨询加上 user_id 的条件。</p>\n<pre><code>drop policy \"Logged-in users can read bookings\"\n  on public.bookings;\n\nrevoke all on table public.bookings from anon, authenticated;\ngrant select, insert, update, delete\n  on table public.bookings to authenticated;\n\ncreate policy \"Patients read their own bookings\"\non public.bookings for select\nto authenticated\nusing ( (select auth.uid()) = user_id );\n\ncreate policy \"Patients create their own bookings\"\non public.bookings for insert\nto authenticated\nwith check ( (select auth.uid()) = user_id );\n\ncreate policy \"Patients update their own bookings\"\non public.bookings for update\nto authenticated\nusing ( (select auth.uid()) = user_id )\nwith check ( (select auth.uid()) = user_id );\n\ncreate policy \"Patients delete their own bookings\"\non public.bookings for delete\nto authenticated\nusing ( (select auth.uid()) = user_id );\n\ncreate index bookings_user_id_idx\n  on public.bookings using btree (user_id);</code></pre>\n<p>using 决定现有的哪些列可以读、改、删，with check 决定写入后的列是否合格。update 两者都写明：using 管修改前的列，with check 阻止用户把 user_id 改成别人。省略 with check 的话，Postgres 会拿 using 的条件代替。</p>\n<p>auth.uid() 外面包一层 select 是文件建议的写法，Postgres 每条咨询只须计算一次。未登录的请求没有 sub claim，auth.uid() 回传 null，加上 grant 已经收回，得到的是 401 和上文那个 42501 错误；错误内的 hint 由 PostgREST 按欠缺的权限自动生成，预约并非公开资料，不应照着把 grant 加回去。同一条咨询，B 现在只读到自己的两列：</p>\n<pre><code>$ curl -s \"$API/bookings?select=id,name,phone,item\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $TOKEN_B\"\nHTTP 200\n{\"id\":3,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"产后复康\"}\n{\"id\":4,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"肩颈痛症\"}</code></pre>\n<p>接着由 B 以 A 的 user_id 新增一个预约，with check 不通过，Postgres 报错：</p>\n<pre><code>$ curl -s -X POST \"$API/bookings\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $TOKEN_B\" \\\n  -H \"Content-Type: application/json\" \\\n  -d \"{\\\"user_id\\\":\\\"$ID_A\\\",\\\"name\\\":\\\"陈大文\\\",\n       \\\"phone\\\":\\\"0000 1111\\\",\\\"item\\\":\\\"假预约\\\",\n       \\\"slot\\\":\\\"2027-02-01T10:00:00+08:00\\\"}\"\nHTTP 403\n{\n  \"code\": \"42501\",\n  \"details\": null,\n  \"hint\": null,\n  \"message\": \"new row violates row-level security policy for table \\\"bookings\\\"\"\n}</code></pre>\n<p>B 把自己 id 3 的预约的 user_id 改成 A，同样得到 403。update 别人的列却是另一种结果：</p>\n<pre><code>$ curl -s -X PATCH \"$API/bookings?id=eq.1\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $TOKEN_B\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Prefer: return=representation\" \\\n  -d \"{\\\"phone\\\":\\\"0000 6666\\\"}\"\nHTTP 200\n[]</code></pre>\n<p>B 尝试改掉 A 的预约 id 1 的电话，得到 200 和空阵列；拿走 Prefer 标头的话是 204，与 B 成功修改自己预约时得到的 204 没有分别，delete 亦然。using 把不属于自己的列筛走，Postgres 当作没有符合条件的列，不会报错，文件的说法是「raises nothing, matches zero rows」。</p>\n<p>前端因此不能单凭没有 error 就显示「已更新」，要检查回传了多少列；测试亦要事后在数据库确认那一列没有变动。我们其后以 postgres role 查看，A 的两个预约原封不动。</p>\n<p>本来就打算公开的 table，例如治疗项目和收费，同样要启用 RLS，只是 grant 和 policy 只开放 select 给 anon 和 authenticated，写入仍然留给服务器端：</p>\n<pre><code>alter table public.treatments enable row level security;\nrevoke all on table public.treatments from anon, authenticated;\ngrant select on table public.treatments\n  to anon, authenticated;\n\ncreate policy \"Anyone can read treatments\"\non public.treatments for select\nto anon, authenticated\nusing ( true );</code></pre>\n<p>测试中未登录的请求读到两列收费，POST 得到 401 和 42501；已登录的 B 改价，得到 403。</p>\n{{fig:who-reads-what}}\n\n<h2 id=\"after-done\">四条 policy 齐备后|仍然漏资料：|view 和 user_metadata</h2>\n<p>第一个位置是 view：为了让柜台画面只取部分栏位，在 public 建一个 view。</p>\n<pre><code>create view public.booking_list as\nselect id, name, phone, item, slot\nfrom public.bookings;\n\n$ curl -s \"$API/booking_list?select=id,name,phone,item\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $KEY\"\nHTTP 200\n{\"id\":1,\"name\":\"陈大文\",\"phone\":\"0000 1111\",\"item\":\"膝部覆诊\"}\n{\"id\":2,\"name\":\"陈大文\",\"phone\":\"0000 1111\",\"item\":\"运动创伤\"}\n{\"id\":3,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"产后复康\"}\n{\"id\":7,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"足踝覆诊\"}\n{\"id\":4,\"name\":\"李美玲\",\"phone\":\"0000 2222\",\"item\":\"肩颈痛症\"}</code></pre>\n<p>未登录的请求再次读到全部预约，B 登录后经 view 咨询亦然。预约此时共有五个：B 在上一节的测试之后，以自己的账户新增了一个。</p>\n<p>文件的解释是 view 默认以建立者的权限执行，而建立者通常是可以绕过 RLS 的 postgres。在 Postgres 15 或以上，修正只需要一句：</p>\n<pre><code>alter view public.booking_list\n  set (security_invoker = on);</code></pre>\n<p>之后未登录的请求得到同一个 42501，A 经 view 只读到自己的两列。Security Advisor 以 0010_security_definer_view 标示这类 view，级别是 ERROR。</p>\n<p>另一个位置是 JWT 内的 user_metadata。诊所职员要看到所有预约，于是多加一条 policy，检查 user_metadata 内的 role 是否 staff，然后由病人 A 向 Auth 发一个请求：</p>\n<pre><code>create policy \"Staff read all bookings\"\non public.bookings for select\nto authenticated\nusing (\n  (select auth.jwt()) -&gt; 'user_metadata' -&gt;&gt; 'role' = 'staff'\n);\n\n$ curl -s -X PUT \"$AUTH/user\" \\\n  -H \"apikey: $KEY\" \\\n  -H \"Authorization: Bearer $TOKEN_A\" \\\n  -H \"Content-Type: application/json\" \\\n  -d \"{\\\"data\\\":{\\\"role\\\":\\\"staff\\\"}}\" |\n  jq '{email, user_metadata}'\nHTTP 200\n{\n  \"email\": \"patient-a@example.com\",\n  \"user_metadata\": {\n    \"email\": \"patient-a@example.com\",\n    \"email_verified\": true,\n    \"phone_verified\": false,\n    \"role\": \"staff\",\n    \"sub\": \"992a25b1-7888-46e4-9131-ab53b1a8063e\"\n  }\n}</code></pre>\n<p>A 只用自己的登录凭证就把 role 改成 staff，重新登录后读到全部五列。文件说明 user_metadata 可以由用户经 supabase.auth.updateUser() 自行修改，不适合存放权限资料，app_metadata 才不能由用户更改。</p>\n<p>policy 改为读取 app_metadata 之后，A 以同样方法修改 app_metadata 得到 403（not_admin），读到的又只有自己的预约。职员账户的 app_metadata 要在服务器端设定，测试用的是 service_role key。</p>\n<p>Security Advisor 以 0015_rls_references_user_metadata 标示这类 policy；文件同时提醒，Advisor 的部分结果可能是有意的设定，修改前要对照自己的资料模型。</p>\n<p>最后是任何 policy 都管不到的一条 key。secret key（旧称 service_role key）对应的 service_role 带有 bypassrls。测试用的是旧式的 service_role key，在 RLS 未启用、四条 policy 齐备和测试结束时各咨询一次，每次都读到全部预约，所以这条 key 只可以留在服务器端。</p>\n\n<h2 id=\"checklist\">在自己的 project|逐项检查</h2>\n<p>下表适用于只有几个 table、每个都有 user_id 这类拥有者栏位的 App。五项毋须找人代劳，用 SQL Editor、终端机和两个测试账户就可以自行完成；全部通过，代表上文示范的几种错误都不存在。</p>\n<p>有职员和客户之分、多人共用同一列资料，或者用到 database function 和 Storage 的 project，下表并不涵盖；<a href=\"https://supabase.com/docs/guides/storage/security/access-control\">Storage</a> 另有 storage.objects 上的 policy，我们没有测试。</p>\n<p>账户的 JWT 毋须另外签发：在浏览器登录 App，打开 DevTools 的 Network 分页，找一个发往 /rest/v1 的请求，抄下 Authorization 标头。任何一项不通过，在修正之前不应放入真实资料。</p>\n<table>\n<thead>\n<tr><th scope=\"col\">检查</th><th scope=\"col\">做法</th><th scope=\"col\">通过</th><th scope=\"col\">不通过和处理</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">1. 未登录读写</th><td>只带 publishable key（只用 apikey 标头），对每个有资料的 table 发 GET；公开读取的 table 另试 POST</td><td>42501 错误，或空阵列 []；POST 遭拒绝</td><td>读到不公开的资料，或 POST 得 201：启用 RLS，收回 anon 的 grant</td></tr>\n<tr><th scope=\"row\">2. 未启用 RLS 的 table</th><td>执行上文的 SQL 咨询</td><td>0 列</td><td>列出任何一个 table：启用 RLS，再写 policy</td></tr>\n<tr><th scope=\"row\">3. 第二个账户读取</th><td>用账户 B 的 JWT 咨询同一个 table</td><td>只有 B 的列</td><td>出现 A 的列：policy 没有比对 auth.uid()</td></tr>\n<tr><th scope=\"row\">4. 第二个账户写入</th><td>B 以 A 的 user_id insert；B update A 的一列，加 Prefer: return=representation</td><td>insert 得 42501；update 回传 []，数据库内该列不变</td><td>insert 成功，或 A 的列有变动：policy 补上比对</td></tr>\n<tr><th scope=\"row\">5. view 和 metadata</th><td>对每个 view 重复第 1 和第 3 项；查看 Security Advisor</td><td>view 的结果与 table 一致；没有 0010 和 0015</td><td>view 多回传了列：设 security_invoker；policy 依赖 user_metadata：改用 app_metadata</td></tr>\n</tbody>\n</table>\n<p><small>Byteraft 的 <a href=\"/ai-code-review/\">AI 代码审查</a>收费 HK$4,800 起，以用 AI 工具建立、有登录功能和一个数据库的预约系统为准。工程师阅读代码和设定，按风险排序写成报告，逐项列出修正方法。不包括代为修正，不是渗透测试，不发出证书。</small></p>",
+   "sources": "<li><a href=\"https://supabase.com/docs/guides/database/postgres/row-level-security\">Supabase Docs：Row Level Security</a>：没有 RLS 的 table 可供获 grant 的 role 读写、四类 policy 的写法、using 与 with check、auth.uid()、view、user_metadata 及 index，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/api/api-keys\">Supabase Docs：API keys</a>：publishable key 和 secret key 取代 anon 和 service_role key、各自对应的 Postgres role、apikey 标头，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/api/securing-your-api\">Supabase Docs：Securing your API</a>：grant 与 RLS 两层、public 内新 table 的默认权限、经 Dashboard 建立的 table 默认启用 RLS、42501 的 hint，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://github.com/orgs/supabase/discussions/45329\">Supabase GitHub Discussion #45329</a>：2026 年 4 月 28 日公布新 table 不再自动开放给 Data API 及其时间表，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/database/database-advisors\">Supabase Docs：Advisors</a>：Security Advisor 的 0010、0013、0015、0024 各项检查及级别，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/database/postgres/roles\">Supabase Docs：Postgres Roles</a>：Dashboard 内的咨询以 postgres role 执行，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/storage/security/access-control\">Supabase Docs：Control access to Storage files</a>：Storage 的权限由 storage.objects 的 policy 控制，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-48757\">CVE-2025-48757</a>：CVE 记录原文及 Lovable 的异议，2025 年 5 月 30 日公布，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://github.com/supabase/supabase/blob/master/docker/docker-compose.yml\">supabase/supabase：docker/docker-compose.yml</a>：测试所用三个映像的版本，以及挂载的 privileges.sql，2026 年 12 月 23 日查阅</li>"
+  }
+ },
+ "art": {
+  "23": {
+   "cover": {
+    "title": "访客登记册",
+    "sample": "样本",
+    "cols": [
+     "日期",
+     "姓名",
+     "电话"
+    ],
+    "who": [
+     "陈先生",
+     "李小姐",
+     "黄太"
+    ],
+    "red": "人人看到",
+    "says": "访客登记册样本：每个登记的人都看到其他访客的姓名和电话"
+   },
+   "figs": {
+    "who-reads-what": {
+     "title": "同一个 bookings table，|三种请求各读到哪几列",
+     "a": "修正前：RLS 未启用",
+     "b": "修正后：revoke、四条 policy、|比对 auth.uid()",
+     "who": [
+      [
+       "未登录",
+       "公开的 key",
+       "anon"
+      ],
+      [
+       "病人 B 登录",
+       "公开的 key 加 B 的 JWT",
+       "authenticated"
+      ],
+      [
+       "服务器端",
+       "service_role key",
+       "service_role"
+      ]
+     ],
+     "rows": [
+      [
+       "1",
+       "陈大文",
+       "膝部覆诊",
+       "A"
+      ],
+      [
+       "2",
+       "陈大文",
+       "运动创伤",
+       "A"
+      ],
+      [
+       "3",
+       "李美玲",
+       "产后复康",
+       "B"
+      ],
+      [
+       "4",
+       "李美玲",
+       "肩颈痛症",
+       "B"
+      ]
+     ],
+     "id": "id",
+     "yes": "读到",
+     "no": "读不到",
+     "bad": "不应读到",
+     "before": [
+      [
+       "HTTP 200",
+       "4 列"
+      ],
+      [
+       "HTTP 200",
+       "4 列"
+      ],
+      [
+       "HTTP 200",
+       "4 列"
+      ]
+     ],
+     "after": [
+      [
+       "HTTP 401",
+       "42501"
+      ],
+      [
+       "HTTP 200",
+       "2 列"
+      ],
+      [
+       "HTTP 200",
+       "4 列"
+      ]
+     ],
+     "got": "回应",
+     "cap": "粉红色是不应该读到的列。本机测试结果：supabase/postgres 17.6.1.136、PostgREST 14.18，测试用的是旧式 anon 和 service_role key。姓名和预约均为虚构。"
+    }
+   }
+  }
+ },
+ "ai": {
+  "title": "AI 方案 香港｜AI 客服、WhatsApp 自动回复及单据处理｜Byteraft",
+  "description": "为香港公司做 AI 客服、WhatsApp 自动回复、单据读取和文件草稿。先用你公司的真实咨询小规模试行，看过答对和答错的记录，再决定是否正式使用。首次咨询免费。",
+  "name": "AI 方案",
+  "line": "每日答十几次的问题，|交给 AI 先答",
+  "lede": "AI 适合重复、耗时、有清楚答案的工作。我们先用你公司的真实咨询小规模试行，看过结果，再决定是否值得正式使用。",
+  "pad": {
+   "title": "电话留言",
+   "day": "今日问过",
+   "rows": [
+    [
+     "几点开门",
+     "正正正",
+     15,
+     "10:00 至 19:00",
+     "自动回复"
+    ],
+    [
+     "有冇车位",
+     "正正下",
+     13,
+     "大厦停车场，每小时 $25",
+     "自动回复"
+    ],
+    [
+     "几多钱",
+     "正正正一",
+     16,
+     "剪发 $280 起，见价目表",
+     "自动回复"
+    ],
+    [
+     "想改期",
+     "正",
+     5,
+     "玲姐回电",
+     "转交同事"
+    ]
+   ],
+   "times": " 次",
+   "aria": "样本电话留言簿，用正字记录今日的问题：几点开门，15 次；有冇车位，13 次；几多钱，16 次；想改期，5 次。头三个问题由系统自动回复，想改期的转交同事。"
+  },
+  "facts": {
+   "price": {
+    "h": "价钱",
+    "how": "先为试行报价",
+    "p": "选一项工作试行，看过结果才决定是否继续。AI 服务按用量收费，由你的账户直接支付，试行时会记录每月大约要多少。"
+   },
+   "rows": [
+    [
+     "你会收到",
+     "试行记录、覆核指引、接驳好的系统和全部代码。报价会列明采用哪个 AI 模型，以及官方是否支持香港。"
+    ],
+    [
+     "我们需要",
+     "最近的咨询或单据样本（先删去个人资料），以及价目表、常见问题等现有资料。"
+    ],
+    [
+     "时间取决于",
+     "资料是否齐全，以及要连接哪些系统，例如 WhatsApp 或会计软件。书面报价会附上时间表。"
+    ]
+   ]
+  },
+  "trial": {
+   "h": "先试二十条，|看它答错什么",
+   "p": "试行时，AI 只草拟回复，由同事逐条覆核。答对多少、答错什么，都有记录。",
+   "title": "试行记录",
+   "score": [
+    [
+     "20",
+     "条咨询"
+    ],
+    [
+     "17",
+     "条可以直接发出"
+    ],
+    [
+     "2",
+     "条转交同事"
+    ],
+    [
+     "1",
+     "条答错"
+    ]
+   ],
+   "cols": [
+    "客人问",
+    "AI 草拟的回复",
+    "同事覆核"
+   ],
+   "rows": [
+    [
+     "星期日开门吗？",
+     "星期日照常营业，10:00 至 19:00。",
+     "错，星期日休息",
+     0
+    ],
+    [
+     "染发大约多少钱？",
+     "染发 $580 起，取决于头发长度，见价目表第 2 页。",
+     "对",
+     1
+    ],
+    [
+     "可以带狗吗？",
+     "资料内没有这一项，已转交同事回复。",
+     "转得对",
+     1
+    ],
+    [
+     "想改星期五的预约",
+     "已通知同事，请留下姓名和电话。",
+     "转得对",
+     1
+    ]
+   ],
+   "foot": "答错的一条，是因为价目表没有写明星期日休息。补上之后再试，已经答对。"
+  },
+  "slip": {
+   "h": "一张手写收据，|变成一行记录",
+   "p": "AI 读出商户、日期和金额，填进你的系统或 Excel。看不清楚的地方不会乱填，会请同事确认。",
+   "title": "收据",
+   "no": "0386",
+   "shop": "示范文具",
+   "date": "8/12",
+   "items": [
+    [
+     "影印纸",
+     "258"
+    ],
+    [
+     "文具",
+     "128"
+    ]
+   ],
+   "total": "合计",
+   "sum": "386",
+   "aria": "样本手写收据：示范文具，影印纸 258 元，文具 128 元，合计 386 元，日期写得不清楚。",
+   "out": [
+    [
+     "商户",
+     "示范文具"
+    ],
+    [
+     "类别",
+     "办公室用品"
+    ],
+    [
+     "合计",
+     "HK$386.00"
+    ],
+    [
+     "核对",
+     "258 + 128 = 386"
+    ]
+   ],
+   "doubt": [
+    "日期",
+    "8/12 还是 9/12？",
+    "请同事确认"
+   ]
+  },
+  "more": {
+   "h": "还有四种常见用法",
+   "items": [
+    [
+     "搜索公司文件",
+     "同事用一句话，就可以在手册、合约和过往记录之中找到答案和出处。"
+    ],
+    [
+     "草拟文书",
+     "根据你的范本起草报价、报告或回复，由同事检查后才发出。"
+    ],
+    [
+     "加进现有系统",
+     "例如自动分类咨询、撮要客户记录、翻译内容。"
+    ],
+    [
+     "订立使用守则",
+     "哪些资料可以输入、由谁覆核、怎样记录，写成一页让同事跟从。"
+    ]
+   ]
+  },
+  "faqH": "用 AI 之前，|客户会问",
+  "faqMore": "全部常见问题",
+  "faq": [
+   [
+    "客户资料放进 AI 安全吗？",
+    "取决于所用的服务和设定。我们会选用不会以你的资料训练模型的服务；敏感资料可以先去除识别资料，或使用部署在你控制范围内的模型。未得你同意，客户资料不会放进外部 AI 工具。"
+   ],
+   [
+    "AI 答错了怎么办？",
+    "AI 会出错，所以我们会限制它只根据你提供的资料回答，并订明哪些情况必须由同事覆核。"
+   ],
+   [
+    "可以连接 WhatsApp 吗？",
+    "可以，透过 WhatsApp Business 的官方接口连接。我们会说明申请要求和按消息计算的费用。"
+   ],
+   [
+    "公司规模很小，|值得用 AI 吗？",
+    "不一定需要开发系统。很多时候，教同事善用现成的 AI 工具已经很有效，可以先看<a class=\"tx\" href=\"{training}\">AI 培训</a>。"
+   ]
+  ],
+  "read": "相关文章",
+  "form": {
+   "hint": "例如：每日有几十个 WhatsApp 咨询问价钱和营业时间，想先自动回复，复杂的再由同事跟进。"
+  }
+ },
+ "apps": {
+  "title": "App 开发公司 香港｜iOS 及 Android App，连同后台和上架｜Byteraft",
+  "description": "为香港公司开发 iOS 及 Android App：会员印花、预约、订购和外勤工作，连同管理后台、上架和日后更新。账户以你公司名义开设，代码归你所有。首次咨询免费。",
+  "name": "App 开发",
+  "line": "印花、订购和外勤记录，|都放进手机",
+  "lede": "一个 App 要正式运作，还需要后台、服务器和上架。我们由设计做到上架，之后继续负责更新。",
+  "card": {
+   "title": "印花卡",
+   "shop": "示范茶室",
+   "rule": "集齐 10 个送一杯",
+   "terms": "每杯饮品盖一个印，遗失不补。",
+   "mark": "印",
+   "add": "补",
+   "memo": "上次没带卡，补两个",
+   "free": "送一杯",
+   "aria": "样本印花卡，十格。五格盖了印，两格由店员手写补上，旁边写着上次没带卡，补两个，后面有一个红色问号。",
+   "out": [
+    "陈太",
+    "7 个印花",
+    "尚欠 3 个"
+   ],
+   "small": "不用带卡，报电话号码就可以",
+   "link": "看印花怎样在三个画面同时更新"
+  },
+  "facts": {
+   "price": {
+    "h": "价钱",
+    "how": "按画面和功能报价",
+    "p": "取决于画面和功能的数量、是否需要管理后台，以及要连接哪些系统。"
+   },
+   "rows": [
+    [
+     "你会收到",
+     "iOS 和 Android 版本、管理后台、上架资料和全部代码。商店账户以你公司名义开设。"
+    ],
+    [
+     "我们需要",
+     "客人或同事现在的做法、你们的会员或收费规则，以及公司标志。"
+    ],
+    [
+     "时间取决于",
+     "画面和功能的数量，以及 Apple 和 Google 审核的进度。书面报价会附上时间表。"
+    ]
+   ]
+  },
+  "demo": {
+   "h": "加一个印花，|三个画面一起更新",
+   "p": "客人看见的只是第一个画面。做一个 App，店员和办公室用的两个画面也要同时做好。按一下「加一个印花」试试。",
+   "sample": "示范",
+   "note": "示范资料，不会传送或存储。",
+   "a": {
+    "h": "客人的手机",
+    "name": "陈太",
+    "n": "个印花",
+    "left": [
+     "还差 ",
+     " 个就送一杯"
+    ],
+    "full": "可以换一杯了"
+   },
+   "b": {
+    "h": "店员的手机",
+    "ask": "客人的电话号码",
+    "tel": "0000 1111",
+    "found": [
+     "陈太，",
+     " 个印花"
+    ],
+    "add": "加一个印花",
+    "use": "换领一杯",
+    "ok": "已记录"
+   },
+   "c": {
+    "h": "办公室的电脑",
+    "day": "今日",
+    "sums": [
+     "印花",
+     "已换领"
+    ],
+    "cols": [
+     "时间",
+     "客人",
+     "记录",
+     "店员"
+    ],
+    "add": "加 1 个",
+    "use": "换领一杯",
+    "staff": "阿文",
+    "rows": [
+     [
+      "10:12",
+      "何生",
+      "add"
+     ],
+     [
+      "10:05",
+      "李小姐",
+      "use"
+     ],
+     [
+      "9:48",
+      "陈太",
+      "add"
+     ]
+    ],
+    "base": [
+     23,
+     2
+    ]
+   }
+  },
+  "which": {
+   "h": "要做 App，|还是手机网站？",
+   "cols": [
+    "手机网站",
+    "App"
+   ],
+   "rows": [
+    [
+     "多久用一次",
+     "偶尔查看、预约一次",
+     "客人或同事每星期都用"
+    ],
+    [
+     "网络",
+     "要有网络才可以使用",
+     "没有信号也可以记录，有网络时自动同步"
+    ],
+    [
+     "手机功能",
+     "拍照、上传文件",
+     "背景定位、连接蓝牙设备、随时推送通知"
+    ],
+    [
+     "更新",
+     "改好就即时生效",
+     "每次更新都要经 Apple 和 Google 审核"
+    ],
+    [
+     "费用",
+     "较低",
+     "较高，另有两个商店的账户费用"
+    ]
+   ],
+   "p": "右边有两项或以上是你需要的，才值得做 App。否则先做手机网站，日后仍然可以加上 App。",
+   "more": "看网页设计"
+  },
+  "faqH": "做 App 之前，|客户会问",
+  "faqMore": "全部常见问题",
+  "faq": [
+   [
+    "App Store 和 Google Play|的账户归谁？",
+    "建议以你公司名义开设。我们协助设定和上架，账户一直由你控制。"
+   ],
+   [
+    "原本的 App 由其他公司开发，|可以接手吗？",
+    "可以。我们会先检查代码、服务器和账户权限，再评估修改还是重做较合适。"
+   ],
+   [
+    "上线之后还有什么费用？",
+    "主要是服务器托管、Apple 及 Google 的开发者账户费用，以及你选择的维护服务。报价时会一并列出。"
+   ],
+   [
+    "可以先做一部分吗？",
+    "可以。先推出最多人用的一两项功能，看过使用情况，再决定下一步加入什么。"
+   ]
+  ],
+  "read": "相关文章",
+  "form": {
+   "hint": "例如：我们有两间店，现在用纸印花卡，想改为用手机记录，职员和客人都可以查。"
+  }
  },
  "home": {
   "title": "香港网页设计、App 及系统开发公司｜中小企业 AI 方案及 IT 支持｜Byteraft",
@@ -271,8 +813,8 @@
    ]
   },
   "alpha": {
-   "h": "英国公交车的报站系统，|由我们开发",
-   "p": "车上设备的软件、司机操作屏和公司后台都由同一个团队写好，所以你的网站、订单和库存，也可以交给同一个团队接成一套系统。",
+   "h": "英国公交车的报站系统，|为 IT9 开发",
+   "p": "Alpha AIR 由我们为英国公司 IT9 开发，车上设备的软件、司机操作屏和公司后台都出自同一个团队。你的网站、订单和库存，也可以这样接成一套系统。",
    "cta": "看 Alpha AIR",
    "alt": "旅游大巴车厢内的显示屏，列出下一站 Coventry 和之后的两个车站"
   },
@@ -336,5 +878,593 @@
     "我们在香港，日常以视频会议和邮件沟通，需要时可以安排面谈。"
    ]
   ]
+ },
+ "orders": {
+  "title": "订单管理系统｜为香港批发、贸易及零售公司订造｜HK$68,000 起｜Byteraft",
+  "description": "按你公司的下单方法开发订单管理系统：集中 WhatsApp、邮件和网店订单，更新库存，列印送货单。HK$68,000 起，页内有可以试用的示范。首次咨询免费。",
+  "name": "订单管理系统",
+  "line": "由下单到收款，|在一个地方跟进",
+  "size": [
+   190,
+   60
+  ],
+  "doc": [
+   "送货单",
+   "DELIVERY NOTE"
+  ],
+  "lede": "订单从 WhatsApp、电话、邮件和网店进来，最后由一位同事逐张抄到 Excel。我们按你公司的下单方法开发系统，销售、仓务和会计看到的是同一份资料。",
+  "set": {
+   "w": [
+    "白单",
+    "销售"
+   ],
+   "k": [
+    "红单",
+    "会计"
+   ],
+   "y": [
+    "黄单",
+    "仓务"
+   ],
+   "line": [
+    "柠檬茶",
+    "6箱",
+    "468"
+   ],
+   "q": "6？8？",
+   "aria": "样本三联单。同一行手写的柠檬茶 6 箱 468 元，白单清楚，红单变淡，黄单已经看不清是 6 还是 8。",
+   "sys": [
+    "系统",
+    "三方同看"
+   ],
+   "out": [
+    "柠檬茶 250ml",
+    "6 箱",
+    "HK$468"
+   ],
+   "small": [
+    "已开单",
+    "库存余 18 箱"
+   ],
+   "link": "在系统里，同一行三方都看得清楚。试用示范"
+  },
+  "facts": {
+   "price": {
+    "h": "价钱",
+    "key": "system",
+    "p": "例子：有一个仓库的批发公司，由 Excel 转用系统。"
+   },
+   "rows": [
+    [
+     "你会收到",
+     "下单及查单、库存记录、送货单和同事各自的登录账户，连同全部代码和使用说明。"
+    ],
+    [
+     "我们需要",
+     "最近十张订单（可先删去客户资料）、现在用的 Excel 和送货单，以及谁负责下单、拣货和收款。不用写规格书。"
+    ],
+    [
+     "时间取决于",
+     "流程有多少步、要连接哪些软件，以及旧资料有多少、是否整齐。书面报价会附上时间表。"
+    ]
+   ]
+  },
+  "demo": {
+   "h": "一个消息，|三张单一次开好",
+   "p": "把消息改成你自己客人的写法，订单、库存和三张单会立即跟着改。货品、价钱和存货都是虚构的，你输入的文字不会传送或存储。",
+   "label": "客人的消息",
+   "edit": "可以直接修改",
+   "pick": "选一个例子",
+   "noscript": "示范需要开启 JavaScript 才可以改动。以下是已经完成的例子。",
+   "key": [
+    "系统读到",
+    "要问客人"
+   ],
+   "order": "订单",
+   "to": "送货",
+   "last": "上次",
+   "cols": [
+    "消息写的",
+    "货品",
+    "数量",
+    "金额",
+    "库存"
+   ],
+   "total": "合计",
+   "note": "示范只用简单规则，认得六种货品的常见叫法。正式的系统用你的货品表和客户记录，看不明白的地方同样交由同事确认。起步价是由同事输入订单；由系统先读消息，属于另外加入的功能。",
+   "own": "换成你自己的货品",
+   "ownP": "改了货品名称之后，在消息内写同一个名称就可以。「其他叫法」用顿号分开。",
+   "ownCols": [
+    "货品",
+    "其他叫法",
+    "单位",
+    "单价",
+    "存货",
+    "补货线"
+   ],
+   "samples": [
+    {
+     "tab": "一般下单",
+     "no": "1043",
+     "who": "示范士多",
+     "text": "早晨，陈太呀。\n柠檬茶6箱，公仔面十箱，\n米要5包，听日下昼送。\n上次争嘅砂糖记得带埋"
+    },
+    {
+     "tab": "照旧再改",
+     "no": "1044",
+     "who": "样本冰室",
+     "last": [
+      [
+       "lemon",
+       8
+      ],
+      [
+       "noodle",
+       4
+      ],
+      [
+       "milk",
+       12
+      ]
+     ],
+     "text": "照旧，不过柠檬茶改30箱，\n唔要淡奶住。\n星期五朝早送得唔得？"
+    },
+    {
+     "tab": "中英夹杂",
+     "no": "1045",
+     "who": "试用小厨",
+     "text": "Hi，2箱柠檬茶，rice x8，\n同埋食油半打。\n送去新铺，唔该"
+    }
+   ],
+   "goods": {
+    "lemon": [
+     "柠檬茶",
+     "250ml 纸包",
+     "箱"
+    ],
+    "noodle": [
+     "即食面",
+     "每箱 30 包",
+     "箱"
+    ],
+    "rice": [
+     "白米",
+     "每包 5 公斤",
+     "包"
+    ],
+    "sugar": [
+     "砂糖",
+     "每包 1 公斤",
+     "包"
+    ],
+    "milk": [
+     "淡奶",
+     "每罐 410 克",
+     "罐"
+    ],
+    "oil": [
+     "食油",
+     "每罐 5 公升",
+     "罐"
+    ]
+   },
+   "w": {
+    "quote": [
+     "「",
+     "」"
+    ],
+    "gap": "",
+    "plural": false,
+    "more": "加一",
+    "less": "减一",
+    "qty": "数量",
+    "missing": "客人没有写数量",
+    "short": "存货不足，差 {q}",
+    "usual": "按上次的数量",
+    "changed": "按消息改动",
+    "last": "上次订单",
+    "unread": "系统看不明白，|交由同事跟进",
+    "settled": "已问清",
+    "empty": "消息内没有认得的货品。可以试试「柠檬茶6箱，白米5包」。",
+    "nothing": "未有货品",
+    "noday": "未定",
+    "am": "上午",
+    "pm": "下午",
+    "days": [
+     "今天",
+     "明天",
+     "后天",
+     "大后天"
+    ],
+    "on": "",
+    "week": [
+     "星期日",
+     "星期一",
+     "星期二",
+     "星期三",
+     "星期四",
+     "星期五",
+     "星期六"
+    ],
+    "plain": "{d}{p}",
+    "date": "{m} 月 {d} 日{w}{p}",
+    "total": "合计",
+    "bill": "单号",
+    "client": "客户",
+    "paid": "已收",
+    "due": "尚欠",
+    "left": "余",
+    "low": "要补货",
+    "wait": "待问清",
+    "lack": "存货不足",
+    "lacks": "{n} 项存货不足，未能出货",
+    "go": "可以出货",
+    "sample": "样本",
+    "count": "共 {n} 项",
+    "pieces": "{n} 件",
+    "papers": [
+     [
+      "送货单",
+      "客户"
+     ],
+     [
+      "应收帐",
+      "会计"
+     ],
+     [
+      "拣货单",
+      "仓务"
+     ]
+    ],
+    "live": "订单已更新：{n} 项货品，合计 HK${t}，{q} 项要问客人。",
+    "openOne": "还有 {n} 项要问客人",
+    "openMany": "还有 {n} 项要问客人",
+    "clear": "全部问清，可以出货"
+   }
+  },
+  "scope": {
+   "h": [
+    "HK$68,000|已经包括",
+    "按需要加入，|另外报价"
+   ],
+   "yes": [
+    [
+     "下单及查单",
+     "同事输入订单，按客户或单号咨询。"
+    ],
+    [
+     "库存",
+     "下单和出货时更新，出入都有记录。"
+    ],
+    [
+     "送货单",
+     "由订单直接列印，不用重新输入。"
+    ],
+    [
+     "登录账户",
+     "每位同事用自己的账户登录。"
+    ]
+   ],
+   "more": [
+    [
+     "自动读取消息",
+     "如上面的示范，同事确认后开单。"
+    ],
+    [
+     "客户价及报价单",
+     "按客户级别或数量计算价钱。"
+    ],
+    [
+     "分批出货及签收",
+     "每次送了多少，由谁签收。"
+    ],
+    [
+     "发票及收款",
+     "记录订金、尾数和过期未付款项。"
+    ],
+    [
+     "连接会计软件或网店",
+     "取决于对方是否提供接口。"
+    ],
+    [
+     "搬移大量旧资料",
+     "先整理，再与你核对。"
+    ],
+    [
+     "托管及维护",
+     "备份、更新和日常支持，每月收费。"
+    ]
+   ],
+   "more2": "看收费页的完整说明"
+  },
+  "ready": {
+   "h": "只有网店|一个下单渠道，|先用网店平台|本身的订单功能",
+   "p": "有批发价、分批送货，或者订单同时从 WhatsApp、电话和网店进来，才值得考虑订造。现成软件和订造系统用三年分别要多少钱，我们另外写了一篇比较。",
+   "more": "Odoo、Zoho 和订造系统的三年开支"
+  },
+  "faqH": "开发之前，|客户会问",
+  "faqMore": "全部常见问题",
+  "faq": [
+   [
+    "客人仍然想用|WhatsApp 下单，可以吗？",
+    "可以。客人照常传送消息，由同事在系统开单。如果订单格式固定，可以再加入自动读取，但每张单仍然要由同事确认。"
+   ],
+   [
+    "旧订单和客户资料|可以搬到新系统吗？",
+    "可以由 Excel 或旧系统导入。我们建议只搬客户、货品和未完成的订单，较旧的记录留在原有文件，有需要时再翻查。"
+   ],
+   [
+    "转用系统期间，会影响生意吗？",
+    "开发期间照用原有做法。上线之前，我们会用真实订单与旧方法一起试行，核对结果一致后才正式转用。"
+   ],
+   [
+    "仓库和送货的同事|用手机可以吗？",
+    "可以。仓务和送货同事通常用手机，管理和会计用电脑，两边的画面会分开设计。"
+   ]
+  ],
+  "read": "相关文章",
+  "who": "系统由哪些人开发、怎样分阶段进行，见",
+  "whoLink": "关于我们",
+  "form": {
+   "hint": "例如：批发食品，每日约 40 张单，由 WhatsApp 和电话下单，现在抄到 Excel。"
+  }
+ },
+ "systems": {
+  "title": "系统开发 香港｜订造预约、库存及客户管理系统｜Byteraft",
+  "description": "按香港公司现在的工作流程订造系统：网上预约、库存、客户管理、内部审批和报表，取代分散的 Excel 和人手记录。先做最花时间的一个流程，书面报价，代码归你所有。",
+  "name": "系统开发",
+  "line": "由最花时间的|一个流程开始",
+  "lede": "现成软件要公司迁就它的流程。订造的系统跟着你现在的做法设计，同事容易上手，资料集中在一个地方。",
+  "card": {
+   "title": "存货卡",
+   "item": "淡奶（罐）",
+   "cols": [
+    "日期",
+    "入",
+    "出",
+    "结存",
+    "经手"
+   ],
+   "rows": [
+    [
+     "3/12",
+     "48",
+     "",
+     "60",
+     "明"
+    ],
+    [
+     "5/12",
+     "",
+     "6",
+     "54",
+     "玲"
+    ],
+    [
+     "9/12",
+     "",
+     "12",
+     "27",
+     ""
+    ]
+   ],
+   "q": "？",
+   "short": "应为42",
+   "aria": "样本存货卡，货品是淡奶。十二月三日入 48 罐，结存 60；五日出 6 罐，结存 54；九日出 12 罐，结存写了 27，应为 42，而且没有写经手人。",
+   "out": [
+    "淡奶 42 罐",
+    "每次出入都有时间和经手人"
+   ],
+   "link": "看系统开发的例子"
+  },
+  "facts": {
+   "price": {
+    "h": "价钱",
+    "how": "按流程报价",
+    "p": "取决于做多少个流程、有几类用户、要连接哪些软件，以及旧资料有多少。可以参考：<a class=\"tx\" href=\"{orders}\">订单管理系统 HK${system} 起</a>。"
+   },
+   "rows": [
+    [
+     "你会收到",
+     "可以试用的画面设计、按流程验收的系统、全部代码、使用说明，以及同事培训。"
+    ],
+    [
+     "我们需要",
+     "一位熟悉流程的同事，以及现在用的表格、Excel 和单据样本（可先删去客户资料）。"
+    ],
+    [
+     "时间取决于",
+     "流程的数目、要连接的软件，以及你们确认画面的速度。书面报价会附上时间表。"
+    ]
+   ]
+  },
+  "old": {
+   "h": "同一件事，|两种做法",
+   "cols": [
+    "现在",
+    "用系统"
+   ],
+   "rows": [
+    [
+     "预约",
+     "打电话留位",
+     "客人自己选服务和时间，系统发出确认和提醒。"
+    ],
+    [
+     "库存",
+     "月底逐箱点",
+     "入货、出货即时加减，存货不足时提示。"
+    ],
+    [
+     "客户",
+     "报价在旧手机",
+     "每位客户的咨询、报价和购买记录放在一起，换人跟进也接得上。"
+    ],
+    [
+     "审批",
+     "请假纸不见了",
+     "请假、报销和采购在手机上申请和批核，每一步都有记录。"
+    ],
+    [
+     "报表",
+     "抄三个 Excel",
+     "各部门的数字放在同一个画面，报表自动产生。"
+    ],
+    [
+     "会计",
+     "同一张单入两次",
+     "连接会计软件、网店或 Google Sheets，不用重复输入。"
+    ]
+   ],
+   "more": "试用订单系统示范"
+  },
+  "page": {
+   "h": "开工之前，|你会先看到这一页",
+   "p": "每个流程写成一页：现在怎样做、改成怎样、怎样才算完成。你签名确认之后我们才开始开发，完工时就用同一页逐项验收。以下是一份样本。",
+   "title": "流程说明",
+   "no": "0017",
+   "now": "现在",
+   "then": "改成",
+   "test": "怎样才算完成",
+   "out": "不包括",
+   "who": "谁使用",
+   "sign": "客户签名",
+   "by": "何生",
+   "name": "补货",
+   "old": [
+    "店长每晚点货，",
+    "欠货写在纸上，",
+    "第二天打电话叫货。"
+   ],
+   "steps": [
+    "卖出或领用时，系统即时扣数。",
+    "低于补货线的货品，自动列入清单。",
+    "店长核对数量，按下确认。",
+    "系统把订货单邮件给供应商。"
+   ],
+   "tests": [
+    "卖出一罐淡奶，结存减一。",
+    "结存低于 20 罐，淡奶在清单内出现。",
+    "店长未确认，订货单不会寄出。"
+   ],
+   "users": "店长、仓务员",
+   "not": "条码机、供应商的系统"
+  },
+  "faqH": "订造系统之前，|客户会问",
+  "faqMore": "全部常见问题",
+  "faq": [
+   [
+    "订造会比现成软件|贵很多吗？",
+    "开发时的费用通常较高，但不用按用户人数每月付费，也不用迁就不合适的流程。如果现成软件已经足够，我们会建议你直接使用。"
+   ],
+   [
+    "同事不太懂电脑，|学得会吗？",
+    "画面按同事的实际工作设计，用他们平日说的名称。开发之前先让他们试用设计稿，上线时再到公司培训。"
+   ],
+   [
+    "系统放在哪里？安全吗？",
+    "一般放在云端服务器，设有权限控制、加密连线和定期备份。有需要的话，也可以放在你公司自己的服务器。"
+   ],
+   [
+    "旧资料可以搬进|新系统吗？",
+    "可以。我们会整理和转换现有 Excel 或旧系统的资料，上线之前与你一起核对。"
+   ]
+  ],
+  "read": "相关文章",
+  "partner": "IT 承办商想把系统的其中一部分分包出来，见",
+  "partnerLink": "承办商合作",
+  "form": {
+   "hint": "例如：诊所预约由两位姑娘接电话写在簿上，经常撞时间，想让客人自己选。"
+  }
+ },
+ "web": {
+  "title": "网页设计｜香港中小企业公司网站，HK$18,000 起｜Byteraft",
+  "description": "为香港公司设计五页中英文网站，连手机版、咨询表格和基本搜索设定，HK$18,000 起。页内有可以打开的示范网站，域名和全部文件归你所有。首次咨询免费。",
+  "name": "网页设计",
+  "line": "做一个客人|看得明白的公司网站",
+  "size": [
+   190,
+   88
+  ],
+  "lede": "很多客人先在手机上搜索你的公司，再决定是否联络。我们把服务、价钱和联络方法写清楚，客人看完就可以咨询或预约。",
+  "book": {
+   "title": "预约簿",
+   "day": "26/12 星期六",
+   "rows": [
+    [
+     "10:00",
+     "陈太 剪发"
+    ],
+    [
+     "10:30",
+     "黄生",
+     "改2点"
+    ],
+    [
+     "11:00",
+     "李小姐",
+     "张生"
+    ]
+   ],
+   "q": "?",
+   "aria": "样本预约簿。十时陈太剪发；十时半黄生的预约删去，改到两点；十一时写了李小姐和张生两个人。",
+   "out": [
+    [
+     "11:00",
+     "李小姐"
+    ],
+    [
+     "11:30",
+     "张生"
+    ]
+   ],
+   "small": "客人在网上自己选时间，两位都收到确认",
+   "link": "打开示范网站"
+  },
+  "facts": {
+   "price": {
+    "h": "价钱",
+    "key": "web",
+    "p": "例子：一间服务公司的五页中英文网站，连手机版和咨询表格。"
+   },
+   "rows": [
+    [
+     "你会收到",
+     "设计稿、五页中英文网站、全部文件，以及以你公司名义登记的域名。"
+    ],
+    [
+     "我们需要",
+     "你的服务、价钱和联络方法。有现成网站、单张或照片的话，一并传来就可以。"
+    ],
+    [
+     "时间取决于",
+     "页数，以及内容和照片是否已经准备好。书面报价会附上时间表。"
+    ]
+   ]
+  },
+  "faqH": "做网站之前，|客户会问",
+  "faqMore": "全部常见问题",
+  "faq": [
+   [
+    "我们没有文案和照片，|可以帮忙吗？",
+    "可以。我们按你提供的资料撰写内容，并列出需要拍摄的照片。这部分按篇幅另外报价。"
+   ],
+   [
+    "网站和域名归谁所有？",
+    "归你。域名以你公司名义登记，网站文件在付清款项后全部交给你，日后交给其他公司跟进也可以。"
+   ],
+   [
+    "可以保证在 Google 排第一吗？",
+    "没有人可以保证搜索排名。我们会做好技术设定和内容结构，让 Google 容易理解你的网站，排名还要看竞争和内容。"
+   ],
+   [
+    "已经有网站，|可以只做改版吗？",
+    "可以。我们会先检查现有的内容、网址和搜索排名，再建议哪些保留、哪些修改。"
+   ]
+  ],
+  "read": "相关文章",
+  "form": {
+   "hint": "例如：我们是一间维修公司，现在只有 Facebook 专页，想做中英文网站让客人咨询。"
+  }
  }
 }

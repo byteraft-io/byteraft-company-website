@@ -19,8 +19,8 @@ const SETS = {
 const FAMILY = { d: ['Ming9', 900], t: ['Ming6', 600], s: ['Hei', 700], p: ['Pen', 400] };
 const latin = (c) => c.codePointAt(0) < 0x250 || '№’‘“”•–€™→←'.includes(c);
 
-export function fontBook(root) {
-  const src = join(root, 'src/fonts'); const dir = join(root, 'assets/fonts');
+export function fontBook(root, dir = join(root, 'assets/fonts')) {
+  const src = join(root, 'src/fonts');
   mkdirSync(dir, { recursive: true });
   const salt = readFileSync(join(src, 'subset.py'), 'utf8');
   const jobs = new Map(); const used = new Set(); const core = {};
@@ -28,7 +28,7 @@ export function fontBook(root) {
     const text = [...chars].sort().join(''); if (!text) return null;
     const a = role === 'p' ? Object.fromEntries(Object.entries(alts).sort()) : undefined;
     const name = `${role}-${createHash('sha256').update(JSON.stringify([master, upem, text, a, salt])).digest('hex').slice(0, 10)}.woff2`;
-    used.add(name); if (!existsSync(join(dir, name))) jobs.set(name, { master, upem, chars: text, alts: a, out: join(dir, name) });
+    used.add(name); if (!existsSync(join(dir, name))) jobs.set(name, { master, upem, chars: text, alts: a, down: role === 'd', out: join(dir, name) });
     return name;
   };
   const pick = (role, set) => new Set([...set].filter((c) => (role === 's' || role === 'p') || !latin(c)));
@@ -44,7 +44,7 @@ export function fontBook(root) {
     },
     /** Styles and preloads for one page. */
     page(key, html) {
-      const t = fontText(html); let css = core[key].css; const first = [];
+      core[key] ||= { css: '', has: {} }; const t = fontText(html); let css = core[key].css; const first = [];
       for (const role of ['d', 't', 's', 'p']) {
         const set = new Set([...pick(role, t[role])].filter((c) => !(core[key].has[role] || new Set()).has(c)));
         const f = job(role, SETS[key][role], set, t.alts); if (!f) continue;
@@ -54,7 +54,7 @@ export function fontBook(root) {
       return { css, preload: first };
     },
     /** Cut the files that do not exist yet and drop the ones no page uses any more. */
-    finish() {
+    finish(all = true) {
       const list = [...jobs.values()]; let note = `${used.size} font files, ${list.length} new`;
       if (list.length) {
         const run = spawnSync('uv', ['run', '--quiet', '--no-project', '--with', 'fonttools[woff]', 'python', join(src, 'subset.py')], { input: JSON.stringify(list), maxBuffer: 1 << 28 });
@@ -62,7 +62,7 @@ export function fontBook(root) {
         const miss = new Map(); for (const [f, , m] of JSON.parse(run.stdout)) for (const c of m) miss.set(c, (miss.get(c) || new Set()).add(f.split('/').pop()));
         for (const [c, f] of miss) console.warn(`! no master font has "${c}" (${[...f].slice(0, 3).join(', ')})`);
       }
-      for (const f of readdirSync(dir)) if (f.endsWith('.woff2') && !used.has(f)) rmSync(join(dir, f));
+      if (all) for (const f of readdirSync(dir)) if (f.endsWith('.woff2') && !used.has(f)) rmSync(join(dir, f));
       return note;
     },
   };

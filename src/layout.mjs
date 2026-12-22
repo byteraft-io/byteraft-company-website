@@ -20,11 +20,18 @@ function orgLd(t, L) {
   };
 }
 
+/** The same page in the other languages, as [hreflang, address]; the first language is also the default. */
+export function hreflangs(key, route, p) {
+  const same = p.alternates || LANGS.filter((l) => hasRoute(l.key, route)).map((l) => ({ l, url: abs(l.key, route) }));
+  if (p.noindex || same.length < 2) return [];
+  const out = same.flatMap(({ l, url }) => l.hreflang.map((h) => [h, url]));
+  if (same[0].l.key === 'zh-Hant') out.push(['x-default', same[0].url]);
+  return out;
+}
+
 export function head(t, L, route, p, { css, preload, version }) {
   const url = p.url ? ORIGIN + p.url : abs(L.key, route);
-  const same = p.alternates || LANGS.filter((l) => hasRoute(l.key, route)).map((l) => ({ l, url: abs(l.key, route) }));
-  const alts = p.noindex || same.length < 2 ? [] : same.flatMap(({ l, url: u }) => l.hreflang.map((h) => `<link rel="alternate" hreflang="${h}" href="${u}">`));
-  if (alts.length && same[0].l.key === 'zh-Hant') alts.push(`<link rel="alternate" hreflang="x-default" href="${same[0].url}">`);
+  const alts = hreflangs(L.key, route, p).map(([h, u]) => `<link rel="alternate" hreflang="${h}" href="${u}">`);
   const graph = [orgLd(t, L), { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'Byteraft', publisher: { '@id': ORIGIN + '/#org' }, inLanguage: L.html }];
   if (p.crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: p.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: strip(c.label), item: c.route ? abs(L.key, c.route) : url })) });
   graph.push(...(p.ld || []));
