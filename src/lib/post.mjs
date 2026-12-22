@@ -33,7 +33,7 @@ export function postParts(p, key, art, label) {
     const heads = [.../<tr>([\s\S]*?)<\/tr>/.exec(s)[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => strip(m[1]).trim());
     const cells = [...s.slice(s.indexOf('<tbody')).matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => wide(m[1]));
     if (heads.length > 2 && cells.filter((w) => w > 11).length * 4 >= cells.length) {
-      const rows = s.replace(/<tr>([\s\S]*?)<\/tr>/g, (tr, r) => { let i = -1; return tr.includes('<td') ? `<tr>${r.replace(/<t([hd])\b/g, (x, h) => { i++; return h === 'd' ? `<td data-h="${heads[i].replace(/"/g, '&quot;')}"` : x; })}</tr>` : tr; });
+      const rows = s.replace(/<tr>([\s\S]*?)<\/tr>/g, (tr, r) => { let i = -1; return tr.includes('<td') ? `<tr>${r.replace(/<t([hd])\b/g, (x, h) => { i++; return h === 'd' ? `<td data-h="${heads[i].replace(/"/g, '&quot;')}"` : x; }).replace(/(<td\b[^>]*>)([\s\S]*?)(<\/td>)/g, '$1<span>$2</span>$3')}</tr>` : tr; });
       return `<div class="tw words c${heads.length}"><table>${rows}</table></div>`; }
     return `<div class="tw c${heads.length}" tabindex="0" role="region" aria-label="${label.table} ${n}${heads[0] ? `：${heads[0]}` : ''}"><table>${s}</table></div>`; });
   body = body.replace(/<pre>([\s\S]*?)<\/pre>/g, (_, s) => `<div class="print"><pre tabindex="0" role="region" aria-label="${label.code}">${s}</pre></div>`);

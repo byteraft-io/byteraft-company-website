@@ -21,7 +21,7 @@ const write = (p, s) => { const f = join(ROOT, p); if (existsSync(f) && readFile
 const min = (css) => css.replace(/\/\*[\s\S]*?\*\//g, '').replace(/\s*\n\s*/g, '').replace(/;}/g, '}');
 // Modules that the build and the browser share become one plain script: imports and exports go, the order of the files stays.
 const bundle = (...files) => `(() => {\n'use strict';\n${files.map((f) => read(f).replace(/^import .*\n/gm, '').replace(/^export /gm, '')).join('\n')}})();\n`;
-const site = { 'site.css': min(read('styles.css')), 'site.js': read('site.js'), 'form.js': read('form.js'), 'stamps.js': read('stamps.js'), 'demo.js': bundle('order/rules.mjs', 'order/view.mjs', 'order/demo.mjs') };
+const site = { 'site.css': min(read('styles.css')), 'site.js': read('site.js'), 'form.js': read('form.js'), 'stamps.js': read('stamps.js'), 'budget.js': read('budget.js'), 'demo.js': bundle('order/rules.mjs', 'order/view.mjs', 'order/demo.mjs') };
 for (const n of readdirSync(join(ROOT, 'src/posts'))) if (existsSync(join(ROOT, 'src/posts', n, 'calc.mjs'))) site[`calc-${n}.js`] = bundle(`posts/${n}/calc.mjs`, 'calc/view.mjs', 'calc/run.mjs');
 const version = createHash('sha256').update(Object.values(site).join('')).digest('hex').slice(0, 10);
 for (const [f, s] of Object.entries(site)) write('assets/' + f, s);
