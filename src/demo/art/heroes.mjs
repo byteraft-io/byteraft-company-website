@@ -20,7 +20,7 @@ const lineup = (xs, ground, k) => join(...[windowUnit, wallUnit, ceilingUnit, fl
 export const SCENES = {
   home: { lines: 9, wide: { w: 1440, ground: 700, ...figures('24°', 706, 1400, 700), hot: heading(604, 474) }, tall: { w: 390, ground: 300, ...figures('24°', 18, 372, 300) } },
   services: { lines: 7, wide: { w: 1440, ground: 610, ...stand(windowUnit(), 772, 610, .944), hot: heading(640, 420) }, tall: { w: 390, ground: 288, ...stand(windowUnit(), 62, 288, .484) } },
-  prices: { lines: 5, wide: { w: 1440, ground: 560, ...lineup([461, 722, 984, 1245], 560, [.34, .39, .62, .66]), hot: heading(500, 330) }, tall: { w: 390, ground: 206, ...lineup([62, 174, 274, 348], 206, [.142, .186, .215, .21]) } },
+  prices: { lines: 5, wide: { w: 1440, ground: 560, ...lineup([461, 722, 984, 1245], 560, [.34, .39, .62, .66]), hot: heading(500, 330) }, tall: { w: 390, ground: 206, ...lineup([62, 151, 239, 328], 206, [.128, .146, .236, .245]) } },
   about: { lines: 3, wide: { w: 1440, ground: 620, ...stand(street(), 470, 620, .94), hot: heading(700, 330) }, tall: { w: 390, ground: 300, ...stand(street(), -76, 300, .47) } },
   contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250) }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40) } },
 };

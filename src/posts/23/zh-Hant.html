@@ -102,7 +102,7 @@ HTTP 200
 <p>要驗證，必須拿第二個帳戶的 JWT 直接向 API 查詢，不能只看畫面。</p>
 <p>RLS policy 寫得不足，已有編號紀錄。CVE-2025-48757 的描述是：「An insufficient database Row-Level Security policy in Lovable through 2025-04-15 allows remote unauthenticated attackers to read or write to arbitrary database tables of generated sites.」紀錄同時註明 Lovable 提出異議，理由是保護應用程式的資料屬於每個客戶自己的責任。</p>
 
-<h2 id="owner-policies">四條 policy，每條都比對 auth.uid()|和 user_id</h2>
+<h2 id="owner-policies">四條 policy，|每條比對 user_id</h2>
 <p>修正分三步，次序和寫法都跟從 Supabase 文件。第一步 revoke anon 和 authenticated 的全部 grant，只把登入用戶需要的四種操作 grant 回去。</p>
 <p>第二步為 select、insert、update 和 delete 各寫一條 policy。第三步為 user_id 加 index，因為 policy 等於在每條查詢加上 user_id 的條件。</p>
 <pre><code>drop policy "Logged-in users can read bookings"
@@ -182,7 +182,7 @@ using ( true );</code></pre>
 <p>測試中未登入的請求讀到兩列收費，POST 得到 401 和 42501；已登入的 B 改價，得到 403。</p>
 {{fig:who-reads-what}}
 
-<h2 id="after-done">四條 policy 齊備後|仍然漏資料：|view 和 user_metadata</h2>
+<h2 id="after-done">四條 policy 齊備後|仍然漏資料的兩處</h2>
 <p>第一個位置是 view：為了讓櫃枱畫面只取部分欄位，在 public 建一個 view。</p>
 <pre><code>create view public.booking_list as
 select id, name, phone, item, slot

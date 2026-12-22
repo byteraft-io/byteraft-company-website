@@ -4,7 +4,7 @@ export const strip = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&nbsp;/g,
 // "|" in a heading marks where a line may break; nothing else in it can be split, so no line ends in one lost character.
 // Safari does not break after Chinese punctuation when words are kept whole, so those places are marked too.
 // Where Latin meets Chinese, or in English, the mark becomes an ordinary space.
-const gaps = (s) => s.replace(/([\x21-\x7e])\s*\|\s*(?=\S)/g, '$1 ').replace(/([^\x00-\x7f，、；：。？！」』）])\|(?=[A-Za-z0-9])/g, '$1 ');
+const gaps = (s) => s.replace(/([\x21-\x7e])\s*\|\s*(?=\S)/g, '$1 |').replace(/([^\x00-\x7f，、；：。？！」』）])\|(?=[A-Za-z0-9])/g, '$1 |');
 // A space between Chinese and a figure or an English word never breaks: "10 項" and "view 和 table" stay in one piece.
 const hold = (s) => s.replace(/([\u3400-\u9fff]) (?=[\w$№])/g, '$1\u00a0').replace(/([\w%+)]) (?=[\u3400-\u9fff])/g, '$1\u00a0');
 export const br = (s) => gaps(hold(String(s))).split('|').join('<wbr>').replace(/([，、；：。？！])(?=[^\s<」』）”])/g, '$1<wbr>');

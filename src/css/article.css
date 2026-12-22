@@ -3,6 +3,8 @@
 .aline{grid-column:1;display:flex;align-items:stretch;height:calc(58*var(--u));border-bottom:var(--hair) solid;padding-left:var(--m);font-size:max(15px,calc(19*var(--u)))}
 .aline>*{display:flex;align-items:center;padding:0 calc(22*var(--u))}.aline>:first-child{padding-left:0}.aline>*+*{border-left:var(--hair) solid}.aline>.no{margin-left:auto;font-size:calc(38*var(--u))}.aline a:hover{color:var(--pen)}
 .ahead h1{grid-column:1;font-size:calc(63*var(--u));line-height:1.17;padding:calc(24*var(--u)) calc(28*var(--u)) calc(28*var(--u)) var(--m);align-self:center}
+/* the title breaks only at its marks, so it has the same lines before and after its font arrives */
+.mk{white-space:nowrap}.mk wbr{white-space:normal}
 .acover{grid-column:2;grid-row:1/3;border-left:var(--rule) solid;display:flex;align-items:center;background:var(--white)}.cov{width:100%;height:auto}
 .afacts{grid-column:1/3;display:flex;border-block:var(--rule) solid;font-size:max(15px,calc(18*var(--u)));line-height:1.4}.afacts dd{white-space:nowrap}.afacts div{display:flex;gap:.9em;padding:calc(13*var(--u)) calc(28*var(--u));border-left:var(--hair) solid}.afacts div:first-child{padding-left:var(--m);border:0}.afacts dt{font-weight:900;font-family:var(--bold)}.afacts .who{margin-left:auto;padding-right:var(--m)}
 .agrid{display:grid;grid-template-columns:calc(320*var(--u)) minmax(0,1fr);grid-template-rows:auto auto auto}

@@ -21,7 +21,7 @@ export function article(p, { t, k, L, c, posts, art, cover, alternates }) {
   const cut = body.indexOf('<h2'); const lead = body.slice(0, cut), rest = body.slice(cut);
   const html = `<article class="art ${p.reader}">
 <header class="ahead"><p class="aline"><a class="d" href="${href(k, 'blog')}">Blog</a><a class="d" href="${href(k, 'blog')}#${p.topic}">${topic[1]}</a><span class="no">№ ${no(p.no)}</span></p>
-<h1>${br(p.title)}</h1><div class="acover">${cover(p.no)}</div>
+<h1${p.title.includes("|") ? ` class="mk"` : ""}>${br(p.title)}</h1><div class="acover">${cover(p.no)}</div>
 <dl class="afacts"><div><dt class="d">${t.by}</dt><dd>Byteraft</dd></div><div><dt class="d">${t.published}</dt><dd><time datetime="${p.published}">${day(p.published, k)}</time></dd></div><div><dt class="d">${t.checked}</dt><dd><time datetime="${p.checked}">${day(p.checked, k)}</time></dd></div><div class="who"><dt class="d">${t.reader}</dt><dd>${t.who[p.reader]}</dd></div></dl></header>
 <div class="agrid${toc.length > 3 ? '' : ' short'}"><div class="txt n lead1">
 ${lead}</div>
@@ -32,7 +32,7 @@ ${rest}
 <footer class="asrc"><h2>${t.sources}</h2><ol class="n">${sources}</ol></footer></div>
 </article>
 <section class="aend"><div class="ask1"><h2>${br(askH)}</h2><p>${askP}</p></div><div class="ask2"><h2 class="lab">${t.service}</h2><ul>${services}</ul></div>${cta(c.ui.cta, href(k, 'contact'))}</section>
-${next.length ? `<section class="anext"><h2>${t.next}</h2><ul>${next.map((x) => `<li><a href="${href(k, 'blog')}${x.slug}/">${cover(x.no)}<b class="no">${no(x.no)}</b><h3>${br(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;
+${next.length ? `<section class="anext"><h2>${t.next}</h2><ul>${next.map((x) => `<li>${cover(x.no)}<a href="${href(k, 'blog')}${x.slug}/"><b class="no">${no(x.no)}</b><h3>${br(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;
   const ld = [{
     '@type': 'BlogPosting', '@id': ORIGIN + url + '#article', headline: title, description: p.description, image: [ORIGIN + share], datePublished: p.published, dateModified: p.checked, inLanguage: L.html, articleSection: topic[1],
     author: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Byteraft', url: ORIGIN + '/' }, publisher: { '@id': ORIGIN + '/#org' }, mainEntityOfPage: ORIGIN + url, isPartOf: { '@id': ORIGIN + href(k, 'blog') + '#blog' },

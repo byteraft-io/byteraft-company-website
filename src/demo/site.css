@@ -1,0 +1,152 @@
+/* Twenty-Four Degrees: a hot orange room, a cold ice-blue ground, and the air in between.
+   --w is one unit of a wide drawing (the page is 1440 across), --p the same on a phone (390 across). */
+@font-face{font-family:Zh;font-weight:900;font-display:swap;src:url(round-zh-900.woff2?v) format("woff2")}
+@font-face{font-family:Zh;font-weight:700;font-display:swap;src:url(round-zh-700.woff2?v) format("woff2")}
+@font-face{font-family:En;font-weight:900;font-display:swap;src:url(round-en-900.woff2?v) format("woff2")}
+@font-face{font-family:En;font-weight:700;font-display:swap;src:url(round-en-700.woff2?v) format("woff2")}
+@font-face{font-family:Num;font-weight:100 900;font-display:swap;src:url(numerals.woff2?v) format("woff2")}
+
+:root{
+--hot:#ff5a1f;--ice:#d6f1f7;--ice2:#bde7f0;--ice3:#a2dbe9;--ice4:#86d0e3;--deep:#6cc7de;--ink:#04222f;
+--text:system-ui,-apple-system,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif;
+--w:min(100vw / 1440,1.34px);--p:calc(100vw / 390);--u:var(--w);
+--m:calc(50vw - 656 * var(--w));--top:clamp(60px,80 * var(--w),100px)
+}
+.zh{--round:Zh,var(--text)}
+.en{--round:En,var(--text)}
+
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--ink);scroll-padding:56px 0 24px}
+body{margin:0;background:var(--ice);color:var(--ink);font:400 18px/1.7 var(--text);overflow-wrap:break-word}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{line-height:1.12;letter-spacing:-.01em}
+h1,h2,h3,.r9{font-family:var(--round);font-weight:900}
+.r7{font-family:var(--round);font-weight:700}
+.num{font-family:Num,var(--round);font-weight:400;letter-spacing:0}
+.ln{display:inline-block}
+h1 .ln,h2 .ln{display:block}
+a{color:inherit;text-underline-offset:.22em}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:4px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:#fff}
+[hidden]{display:none!important}
+
+/* the drawings: i ice, h hot, k ink, w white, with an l for lines */
+svg{display:block}
+svg text{font-family:var(--round);fill:var(--ink)}
+.i{fill:var(--ice)}.h{fill:var(--hot)}.k,.cut{fill:var(--ink)}.w,.c-w{fill:#fff}.c3{fill:var(--ice3)}
+.il,.i-l,.hl,.kl,.wl,.w-l,.fig{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.il,.i-l,.fig{stroke:var(--ice)}.hl{stroke:var(--hot)}.kl{stroke:var(--ink)}.wl,.w-l{stroke:#fff}
+
+/* not part of the company's design: says on every screen that this is a sample */
+.sample{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:12px;height:32px;padding:0 var(--m);background:#111;color:#fff;font-size:13px;line-height:1.2}
+.sample p{display:flex;gap:1em}
+.en .sample p{gap:.3em}
+.sample b{font-weight:600}
+.sample a{display:flex;align-items:center;height:32px}
+.sample a:focus-visible{outline-color:#fff;outline-offset:-4px}
+.skip{position:absolute;left:12px;top:-80px;z-index:20;padding:10px 20px;background:#fff}
+.skip:focus{top:40px}
+
+.top{position:relative;z-index:2;background:var(--hot);display:flex;align-items:center;gap:calc(26 * var(--w));height:var(--top);padding:0 var(--m)}
+.top a{text-decoration:none}
+.top .logo{margin-right:auto;font-size:max(23px,30 * var(--w));line-height:1.3;white-space:nowrap}
+.en .top .logo{font-size:max(21px,27 * var(--w))}
+.top nav{display:flex;gap:calc(8 * var(--w));font-size:max(17px,19 * var(--w));line-height:1.3}
+.top nav a,.lang{padding:.42em .8em;border-radius:3em}
+.top nav a:hover,.lang:hover,.top nav [aria-current]{background:var(--ice)}
+.lang{font-size:max(16px,17 * var(--w));line-height:1.3;box-shadow:inset 0 0 0 3px var(--ink)}
+
+.btn{display:inline-block;padding:.62em 1.35em;border:0;border-radius:3em;background:var(--hot);color:var(--ink);font-size:max(21px,26 * var(--w));line-height:1.25;text-align:center;text-decoration:none;cursor:pointer}
+.btn.cold{background:var(--ice)}
+.btn:hover{background:#fff}
+
+.hero{position:relative;background:var(--hot);overflow:hidden;overflow:clip}
+.art{overflow:visible}
+.lead{font-size:max(17px,22 * var(--u));line-height:1.6}
+
+.price{display:inline-flex;align-items:baseline;gap:.35em;white-space:nowrap}
+.price .per{font-size:max(16px,19 * var(--w))}
+.price .from{font-size:max(18px,28 * var(--w))}
+
+.call{background:var(--hot)}
+.call .big{white-space:nowrap}
+
+footer{background:var(--ink);color:#fff}
+footer a{text-decoration:none}
+footer a:hover,footer [aria-current]{text-decoration:underline;text-decoration-thickness:3px}
+footer :focus-visible,.plan :focus-visible{outline-color:#fff}
+footer ul{list-style:none}
+
+@media (min-width:900px){
+.tall,.first,.float{display:none!important}
+.say{position:absolute;z-index:1;left:var(--m);top:calc(18 * var(--u))}
+.say .lead{margin:calc(20 * var(--u)) 0 calc(26 * var(--u))}
+.art.wide{position:absolute;bottom:0;right:calc(50% - 720 * var(--w));width:calc(1440 * var(--u));height:auto}
+.p-home{--u:max(min(var(--w),(100svh - 32px - var(--top)) / 700),.7 * var(--w))}
+.p-home .hero{height:calc(700 * var(--u))}
+.p-services .hero{height:calc(610 * var(--u))}
+.p-prices .hero{height:calc(560 * var(--u))}
+.p-about .hero{height:calc(620 * var(--u))}
+.p-contact .hero{height:calc(400 * var(--u))}
+h1{font-size:calc(150 * var(--u))}
+.p-home h1{font-size:calc(104 * var(--u));line-height:1.1;letter-spacing:-.02em}
+.p-contact h1{font-size:calc(96 * var(--u))}
+.en h1{font-size:calc(124 * var(--u))}
+.en.p-home h1{font-size:calc(68 * var(--u))}
+.en.p-contact h1{font-size:calc(96 * var(--u));line-height:1}
+.en .say .lead{max-width:calc(520 * var(--u))}
+.say .btn{font-size:max(20px,26 * var(--u))}
+
+.call{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 calc(60 * var(--w));padding:calc(70 * var(--w)) var(--m) calc(76 * var(--w))}
+.call p{font-size:calc(22 * var(--w))}
+.call .big{font-size:calc(236 * var(--w));line-height:.86}
+.call .btn{grid-column:2;grid-row:1/span 4;font-size:calc(38 * var(--w))}
+
+footer{display:grid;grid-template-columns:1fr auto;gap:calc(20 * var(--w)) calc(60 * var(--w));padding:calc(60 * var(--w)) var(--m) calc(50 * var(--w))}
+footer .logo{font-size:calc(34 * var(--w));line-height:1.3}
+footer .num{font-size:calc(46 * var(--w));line-height:1.2}
+footer ul{display:flex;gap:calc(30 * var(--w));font-size:max(17px,19 * var(--w))}
+footer li a{display:block;padding:4px 0}
+footer .note{grid-column:1/-1;font-size:16px}
+}
+
+@media (max-width:899.98px){
+:root{--m:calc(18 * var(--p))}
+html{scroll-padding:44px 0 96px}
+body{font-size:17px}
+.wide{display:none!important}
+.top{display:grid;grid-template-columns:1fr auto;gap:0;height:auto;padding:0 var(--m)}
+.top .logo,.en .top .logo{font-size:23px;line-height:50px}
+.en .top .logo{font-size:21px}
+.top .lang{grid-column:2;grid-row:1;justify-self:end;font-size:15px;padding:.3em .85em}
+.top nav{grid-column:1/-1;justify-content:space-between;margin:0 -8px;gap:0;font-size:17px}
+.top nav a{padding:0 12px;line-height:36px}
+.en .top nav{font-size:16px}
+.en .top nav a{padding:0 9px}
+.hero{padding-top:calc(12 * var(--p))}
+.say{padding:0 var(--m)}
+.art.tall{position:relative;width:100%;height:auto}
+h1{font-size:calc(66 * var(--p))}
+.zh.p-home h1{font-size:calc(56 * var(--p));line-height:1.08;letter-spacing:-.02em}
+.zh.p-contact h1{font-size:calc(58 * var(--p))}
+.en h1{font-size:calc(58 * var(--p))}
+.en.p-home h1{font-size:calc(42 * var(--p))}
+.en.p-contact h1{line-height:1}
+.p-home .say .lead,.p-home .say .btn{display:none}
+.say .lead{margin:6px 0 4px}
+.btn{font-size:22px;padding:.68em 1.4em}
+
+.float{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:3;margin-top:-74px;height:60px;text-align:center;pointer-events:none}
+.float .btn{pointer-events:auto;font-size:21px;line-height:30px;padding:15px 30px;box-shadow:0 0 0 5px var(--ice)}
+
+.call{padding:44px var(--m) 52px}
+.call .big{font-size:calc(108 * var(--p));line-height:.9}
+.call .btn{display:block;margin-top:24px}
+footer{padding:40px var(--m) 48px}
+footer .logo{font-size:26px;line-height:1.3}
+footer .num{font-size:40px;line-height:1.3}
+footer ul{display:flex;flex-wrap:wrap;gap:0 24px;margin:20px -6px;font-size:18px}
+footer li a{display:block;padding:8px 6px}
+footer .note{font-size:15px}
+}

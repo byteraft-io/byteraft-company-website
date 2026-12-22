@@ -7,7 +7,7 @@ const cutOf = (tag, cls, now) => (cls.includes('num') ? 'num' : cls.includes('r9
 export function wanted(pages) {
   const need = {};
   const add = (key, s) => { const set = need[key] ??= new Set(); for (const ch of s) if (ch.trim()) set.add(ch); };
-  for (const [lang, html] of pages) {
+  for (const [lang, , html] of pages) {
     const stack = ['']; const body = html.slice(html.indexOf('<body')).replace(/<script[\s\S]*?<\/script>/g, '');
     for (const m of body.matchAll(/<(\/?)([a-z][a-z0-9]*)([^>]*?)(\/?)>|([^<]+)/g)) {
       const [, close, tag, attrs, self, text] = m;
