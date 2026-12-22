@@ -6,10 +6,10 @@ const C = {
   en: { title: 'Visitors’ book', sample: 'Sample', cols: ['Date', 'Name', 'Phone'], who: ['Mr Chan', 'Miss Lee', 'Mrs Wong'], red: 'all can read it', says: 'A sample visitors’ book: everyone who signs can read the names and phone numbers of all the others' },
 };
 export const cover = (t, k) => { const rows = [['21/12', '0000 1111'], ['21/12', '0000 2222'], ['22/12', '0000 3333']];
-  return sheet('pink', D(56, 100, 72, t.title, { 'letter-spacing': k === 'en' ? 0 : 10 }) + D(1148, 98, 44, t.sample, END) + thick('M0 136H1200') + thin('M0 220H1200M0 357H1200M0 494H1200M286 136V630M640 136V630')
+  return sheet('pink', D(56, 100, 72, t.title, { 'letter-spacing': k === 'en' ? 0 : 10 }) + D(1148, 98, 44, t.sample, END) + thick('M0 136H1200') + thin('M0 220H1200M0 345H1200M0 470H1200M0 595H1200M286 136V630M640 136V630')
     + D(56, 196, 48, t.cols[0]) + D(318, 196, 48, t.cols[1]) + D(672, 196, 48, t.cols[2])
-    + rows.map(([d, n], i) => pen(40, 326 + i * 137, 96, d) + pen(312, 328 + i * 137, k === 'en' ? 86 : 104, t.who[i]) + pen(672, 326 + i * 137, 94, n)).join('')
-    + ring(646, 232, 430, 384, 10) + pen(k === 'en' ? 700 : 760, 104, k === 'en' ? 66 : 74, t.red, { cls: 'r' }), t.says); };
+    + rows.map(([d, n], i) => pen(40, 318 + i * 125, 92, d) + pen(312, 318 + i * 125, k === 'en' ? 84 : 98, t.who[i]) + pen(688, 316 + i * 125, 90, n)).join('')
+    + ring(644, 224, 470, 392, 10) + pen(k === 'en' ? 610 : 760, 102, k === 'en' ? 62 : 74, t.red, { cls: 'r' }), t.says); };
 
 const F = {
   'zh-Hant': {
@@ -19,8 +19,15 @@ const F = {
     before: [['HTTP 200', '4 列'], ['HTTP 200', '4 列'], ['HTTP 200', '4 列']], after: [['HTTP 401', '42501'], ['HTTP 200', '2 列'], ['HTTP 200', '4 列']], got: '回應',
     cap: '粉紅色是不應該讀到的列。本機測試結果：supabase/postgres 17.6.1.136、PostgREST 14.18，測試用的是舊式 anon 和 service_role key。姓名和預約均為虛構。',
   },
+  en: {
+    title: 'One bookings table:|which rows each request can read',
+    a: 'Before: RLS off', b: 'After: revoke, four policies,|auth.uid() compared', who: [['No login', 'public key only', 'anon'], ['Patient B', 'public key + B’s JWT', 'authenticated'], ['Server side', 'service_role key', 'service_role']],
+    rows: [['1', '陳大文', 'A’s booking', 'A'], ['2', '陳大文', 'A’s booking', 'A'], ['3', '李美玲', 'B’s booking', 'B'], ['4', '李美玲', 'B’s booking', 'B']], of: (x) => `${x}’s booking`, id: 'id', yes: 'read', no: 'not readable', bad: 'should not be readable',
+    before: [['HTTP 200', '4 rows'], ['HTTP 200', '4 rows'], ['HTTP 200', '4 rows']], after: [['HTTP 401', '42501'], ['HTTP 200', '2 rows'], ['HTTP 200', '4 rows']], got: 'Answer',
+    cap: 'Pink marks rows that should not be readable. Local test: supabase/postgres 17.6.1.136 and PostgREST 14.18, with old-style anon and service_role keys. Names and bookings are invented.',
+  },
 };
-const panel = (t, h, sees, ans) => `<table><caption>${br(h)}</caption><thead><tr><td></td>${t.who.map(([a, b, c]) => `<th scope="col">${a}<small>${b}<br>${c}</small></th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr><th scope="row"><span>${t.id} ${r[0]}</span> ${r[1]}<small>${r[2]}</small></th>${sees.map((s) => (s[i] === 2 ? `<td class="bad">${t.yes}<span class="sr">（${t.bad}）</span></td>` : s[i] ? `<td>${t.yes}</td>` : `<td class="none"><span class="sr">${t.no}</span></td>`)).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">${t.got}</th>${ans.map((a) => `<td>${a.join('<br>')}</td>`).join('')}</tr></tfoot></table>`;
+const panel = (t, h, sees, ans) => `<table><caption>${br(h)}</caption><thead><tr><td></td>${t.who.map(([a, b, c]) => `<th scope="col">${a}<small>${b}<br>${c}</small></th>`).join('')}</tr></thead><tbody>${t.rows.map((r, i) => `<tr><th scope="row"><span>${t.id} ${r[0]}</span> ${r[1]}<small>${r[2]}</small></th>${sees.map((s) => (s[i] === 2 ? `<td class="bad">${t.yes}<span class="sr"> (${t.bad})</span></td>` : s[i] ? `<td>${t.yes}</td>` : `<td class="none"><span class="sr">${t.no}</span></td>`)).join('')}</tr>`).join('')}</tbody><tfoot><tr><th scope="row">${t.got}</th>${ans.map((a) => `<td>${a.join('<br>')}</td>`).join('')}</tr></tfoot></table>`;
 export const figs = {
   'who-reads-what': (t) => `<figure class="reads"><h3>${br(t.title)}</h3><div>${panel(t, t.a, [[2, 2, 2, 2], [2, 2, 1, 1], [1, 1, 1, 1]], t.before)}${panel(t, t.b, [[0, 0, 0, 0], [0, 0, 1, 1], [1, 1, 1, 1]], t.after)}</div><figcaption>${t.cap}</figcaption></figure>`,
 };

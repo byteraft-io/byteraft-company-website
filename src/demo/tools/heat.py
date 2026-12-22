@@ -276,10 +276,26 @@ def run(job):
     return out
 
 
+def trace(job):
+    """The cold shapes themselves as one smooth outline."""
+    pen = Pen(job.get('digits', 0))
+    g = unary_union([geometry(s) for s in job['cold']])
+    for p in getattr(g, 'geoms', [g]):
+        ring = p.exterior.segmentize(2)
+        pts = ndimage.gaussian_filter1d(np.array(ring.coords)[:-1], 1.5, axis=0, mode='wrap')
+        pts = np.vstack([pts, pts[0]])
+        pen.move(*pts[0])
+        pen.curves(fit(pts, job.get('error', .6)))
+        pen.o += 'z'
+    return pen.o
+
+
 if __name__ == '__main__':
     jobs = json.load(open(sys.argv[1]))
     result = {}
     for name, job in jobs.items():
         result[name] = run(job)
+        if job.get('trace'):
+            result[name + '-shape'] = [trace(job)]
         print(f'{name}: {len(result[name])} lines, {sum(map(len, result[name]))} characters')
     json.dump(result, open(sys.argv[2], 'w'))

@@ -24,6 +24,10 @@ export const SCENES = {
   about: { lines: 3, wide: { w: 1440, ground: 620, ...stand(street(), 470, 620, .94), hot: heading(700, 330) }, tall: { w: 390, ground: 300, ...stand(street(), -76, 300, .47) } },
   contact: { lines: 1, wide: { w: 1440, ground: 400, ...figures('0000 0000', 600, 1376, 400, 40), hot: heading(560, 250) }, tall: { w: 390, ground: 130, ...figures('0000 0000', 18, 372, 130, 40) } },
 };
+/* Hong Kong as cold land in a hot sea, for the districts on the home page. */
+const HK = JSON.parse(readFileSync(new URL('./hongkong.json', import.meta.url), 'utf8'));
+const land = (x, y, s) => HK.land.map((p) => ({ d: `M${p.map((q) => q.join(' ')).join('L')}z`, s, at: [x, y], round: 7 * s ** .5 }));
+export const MAP = { wide: { w: 1440, h: 860, x: 560, y: 120, s: .905 }, tall: { w: 390, h: 330, x: 22, y: 38, s: .38 } };
 const PEN = { 9: [.8, .1], 7: [.8, .14], 5: [.8, .2], 3: [.78, .3], 1: [.5, .5] };
 /** What the line calculator needs for all drawings. */
 export function jobs() {
@@ -33,6 +37,8 @@ export function jobs() {
     out[`${name}-${view}`] = { domain: wide ? [-700, -30, 3100, v.ground + 45] : [-300, -10, 1000, v.ground + 25], cell: wide ? 3 : 1.25, ground: v.ground, ceiling: wide ? -14 : 4, cold: v.cold, hot: v.hot || [],
       bands: bands(s.lines, ...PEN[s.lines]), digits: wide ? 0 : 1, error: wide ? .6 : .3 };
   }
+  for (const [view, m] of Object.entries(MAP)) { const wide = view === 'wide';
+    out[`map-${view}`] = { domain: wide ? [-100, -60, 1960, 980] : [-130, -70, 660, 470], cell: wide ? 2.5 : 1, frame: true, trace: true, cold: land(m.x, m.y, m.s), hot: wide ? [{ d: 'M-100 -60H470V600H-100Z' }] : [], bands: bands(6, .74, .14, .05), digits: wide ? 0 : 1, error: wide ? .6 : .3, shortest: 60 }; }
   return out;
 }
 const FILE = new URL('./lines.json', import.meta.url);
@@ -40,4 +46,9 @@ const LINES = existsSync(FILE) ? JSON.parse(readFileSync(FILE, 'utf8')) : {};
 export function hero(name, view) {
   const v = SCENES[name][view]; const L = LINES[`${name}-${view}`] || [];
   return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/></svg>`;
+}
+export function map(view, alt, names) {
+  const m = MAP[view], L = LINES[`map-${view}`] || [], at = (x, y) => [n(m.x + x * m.s), n(m.y + y * m.s)]; const size = view === 'wide' ? 38 : 21;
+  const word = (t, x, y) => { const [a, b] = at(x, y); return `<text class="r9" x="${a}" y="${b}" font-size="${size}" text-anchor="middle">${t}</text>`; };
+  return `<svg class="map ${view}" viewBox="0 0 ${m.w} ${m.h}" role="img" aria-label="${alt}" focusable="false"><g class="i" fill-rule="evenodd">${L.map((d) => `<path d="${d}"/>`).join('')}</g><path class="i" d="${(LINES[`map-${view}-shape`] || [''])[0]}"/>${names.map(([t, x, y]) => word(t, x, y)).join('')}</svg>`;
 }

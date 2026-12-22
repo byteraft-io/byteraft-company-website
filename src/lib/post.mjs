@@ -14,7 +14,7 @@ export function readPost(dir, no, key) {
 }
 const byPath = Object.fromEntries(Object.entries(ROUTES).map(([r, p]) => ['/' + p, r]));
 /** /order-management-system/#demo -> the same page in this language. */
-export const localLinks = (html, key) => html.replace(/href="(\/[^"#]*)(#[^"]*)?"/g, (all, path, hash = '') => { const r = byPath[path]; if (!r) { if (path.startsWith('/blog/')) return `href="${href(key, 'blog')}${path.slice(6)}${hash}"`; throw new Error('article links to an unknown page: ' + path); } return hasRoute(key, r) ? `href="${href(key, r)}${hash}"` : all; });
+export const localLinks = (html, key) => html.replace(/href="(?:\/en|\/zh-hans)?(\/[^"#]*)(#[^"]*)?"/g, (all, path, hash = '') => { const r = byPath[path]; if (!r) { if (path.startsWith('/blog/')) return `href="${href(key, 'blog')}${path.slice(6)}${hash}"`; throw new Error('article links to an unknown page: ' + path); } return hasRoute(key, r) ? `href="${href(key, r)}${hash}"` : all; });
 
 export function postParts(p, key, art, label) {
   let body = localLinks(p.body, key).replace(/<a href="(https?:)/g, '<a class="tx" rel="noopener" href="$1').replace(/<a href="\//g, '<a class="tx" href="/');

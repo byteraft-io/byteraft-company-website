@@ -1,0 +1,186 @@
+---
+title: Supabase RLS: find the tables anyone can read, then close them
+seo: Supabase RLS: find open tables and fix them | Byteraft
+description: A Supabase table without RLS is open when the anon role holds a grant. In our local test one curl read all 4 bookings. The SQL check and the four policies.
+short: Check Supabase RLS with one query, then fix it in order
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>A Supabase table is open to anyone holding the key in your front-end code when two things are both true: Row Level Security (RLS) is off, and the <code>anon</code> role holds a grant on the table. Projects created before 30 May 2026 gave that grant to every new table in the <code>public</code> schema by default, and those tables still carry it.</p>
+<p>We reproduced this on a local copy of Supabase's Postgres, Auth and PostgREST images. One curl command with an old-style anon key and no login read all four bookings of an invented physiotherapy clinic, and the same key could add and delete rows. Supabase isn't at fault: its <a href="https://supabase.com/docs/guides/database/postgres/row-level-security">documentation</a> names grants and RLS as the two checks between a client and a table, and setting them is the developer's job.</p>
+
+<h2 id="check">One query lists every table without RLS</h2>
+<p>Run this in the SQL Editor. It lists tables in <code>public</code> that have RLS off, and whether <code>anon</code>, the role a request without a login runs as, may read or write each one.</p>
+<pre><code>select c.relname as table_name,
+  has_table_privilege('anon', c.oid, 'select') as anon_read,
+  has_table_privilege('anon', c.oid,
+    'insert, update, delete') as anon_write
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relkind in ('r', 'p')
+  and not c.relrowsecurity
+order by 1;
+
+ table_name | anon_read | anon_write
+------------+-----------+------------
+ bookings   | t         | t
+(1 row)</code></pre>
+<p>A <code>t</code> means strangers can reach the table, and it shouldn't hold real customer data until that changes. A row showing <code>f | f</code> is closed to requests without a login, but the query doesn't look at what logged-in users hold, so fix it too. The pass is zero rows.</p>
+<p>The Dashboard's <a href="https://supabase.com/docs/guides/database/database-advisors">Security Advisor</a> reports the same condition as <code>0013_rls_disabled_in_public</code>. Tables created through the Dashboard have RLS on by default, says <a href="https://supabase.com/docs/guides/api/securing-your-api">Securing your API</a>. Tables created in SQL don't, and a migration written by an AI tool is SQL: RLS is on only if it contains <code>enable row level security</code>.</p>
+
+<h2 id="proof">With RLS off, the public key alone read four bookings</h2>
+<p>The test table has two patient accounts, A and B, with two bookings each. The Chinese names belong to invented patients of an invented clinic. <code>$API</code> is the local PostgREST address (on a hosted project, <code>https://&lt;project-ref&gt;.supabase.co/rest/v1</code>) and <code>$KEY</code> is the front end's public key.</p>
+<pre><code>$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $KEY"
+HTTP 200
+{"id":1,"name":"陳大文","phone":"0000 1111","item":"膝部覆診"}
+{"id":2,"name":"陳大文","phone":"0000 1111","item":"運動創傷"}
+{"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
+{"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre>
+<p>With the same key a POST returned 201 and a DELETE returned 200: an outsider could add a fake booking or remove a real one.</p>
+<p>The test ran in Docker on supabase/postgres 17.6.1.136, supabase/gotrue v2.200.0 and PostgREST 14.18, the versions in Supabase's self-hosting <code>docker-compose.yml</code> on 23 December 2026. The public key was a JWT with the role <code>anon</code>, signed with a test secret, which is what a legacy anon key is. We tested no hosted project, no new-style publishable key and no Dashboard. Anything said about those comes from Supabase's docs.</p>
+<p>The <a href="https://supabase.com/docs/guides/api/api-keys">API keys page</a> says a publishable key maps to <code>anon</code> and goes in the <code>apikey</code> header only. Our local PostgREST reads only <code>Authorization</code>, so the test sends both. On a real project, delete the <code>Authorization</code> line unless it carries a logged-in user's JWT.</p>
+
+<h2 id="new-default">Newer projects may refuse the same request</h2>
+<p>Supabase <a href="https://github.com/orgs/supabase/discussions/45329">announced on 28 April 2026</a> that new tables in <code>public</code> would stop being granted to the API roles automatically. New projects began to get this default on 30 May 2026, over a few weeks. The published timetable had existing projects following on 30 October. As of 23 December 2026 we couldn't confirm from Supabase's documentation that this is complete.</p>
+<p>Supabase's compose file mounts a script, <code>privileges.sql</code>, that takes the default grants away. Our first run left it out on purpose, to reproduce an older project. In a second run with it applied, and RLS still off, the same request got HTTP 401 and error 42501.</p>
+<p>The change covers only tables created after it: "Existing tables keep their grants and stay reachable through the Data API." An older project needs the query whatever its settings say today.</p>
+
+<h2 id="fix">Close it: enable RLS, revoke the grants, write four policies</h2>
+<p>One statement enables it.</p>
+<pre><code>alter table public.bookings enable row level security;</code></pre>
+<p>With RLS on and no policy, the same curl returned HTTP 200 and <code>[]</code>. Nothing reports an error, so the app shows "no bookings". The rest follows the order in Supabase's docs: revoke every grant from both client roles, grant back what logged-in users need, write one policy per operation, index the owner column.</p>
+<pre><code>revoke all on table public.bookings from anon, authenticated;
+grant select, insert, update, delete
+  on table public.bookings to authenticated;
+
+create policy "Patients read their own bookings"
+on public.bookings for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create policy "Patients create their own bookings"
+on public.bookings for insert
+to authenticated
+with check ( (select auth.uid()) = user_id );
+
+create policy "Patients update their own bookings"
+on public.bookings for update
+to authenticated
+using ( (select auth.uid()) = user_id )
+with check ( (select auth.uid()) = user_id );
+
+create policy "Patients delete their own bookings"
+on public.bookings for delete
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create index bookings_user_id_idx
+  on public.bookings using btree (user_id);</code></pre>
+<p><code>using</code> decides which existing rows a user may read, change or delete. <code>with check</code> decides whether the row being written is acceptable, and on update it refuses a user who sets <code>user_id</code> to somebody else's.</p>
+<p>Patient B then read only B's two rows, and the request without a login was refused:</p>
+<pre><code>$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_B"
+HTTP 200
+{"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
+{"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}
+
+$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $KEY"
+HTTP 401
+{
+  "code": "42501",
+  "details": null,
+  "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.bookings TO anon;",
+  "message": "permission denied for table bookings"
+}</code></pre>
+<p><code>$TOKEN_B</code> is the JWT that Auth issued when B logged in. PostgREST writes the hint from whichever privilege is missing. Bookings aren't public, so don't run it. When B tried to insert a booking under A's <code>user_id</code>, the answer was HTTP 403, "new row violates row-level security policy".</p>
+{{fig:who-reads-what}}
+
+<h2 id="traps">The traps that remain once RLS is on</h2>
+<h3 id="using-true">A <code>using ( true )</code> policy lets any account read every row</h3>
+<p>The empty list looks like lost data, and this policy is the quickest way to bring the screen back. We tried it before the four above, then dropped it.</p>
+<pre><code>create policy "Logged-in users can read bookings"
+on public.bookings for select
+to authenticated
+using ( true );</code></pre>
+<p>Patient B read all four bookings, and so could anyone who signs up. It's harder to spot than no RLS at all: the request without a login still returns <code>[]</code>, and a front end that filters by <code>user_id</code> shows each user only their own rows. Test it by sending a second account's JWT straight to the API.</p>
+
+<h3 id="silent-writes">A blocked update or delete looks like a success</h3>
+<pre><code>$ curl -s -X PATCH "$API/bookings?id=eq.1" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_B" \
+  -H "Content-Type: application/json" \
+  -H "Prefer: return=representation" \
+  -d "{\"phone\":\"0000 6666\"}"
+HTTP 200
+[]</code></pre>
+<p>B tried to change the phone number on A's booking 1 and got HTTP 200 with an empty list. Without the <code>Prefer</code> header the answer was 204, exactly what B got for a real update of B's own booking. Deleting A's booking gave the same answers.</p>
+<p>A front end has to count the rows returned before it shows "saved", and a test has to look in the database afterwards. We did: A's bookings were untouched.</p>
+
+<h3 id="views">A view over the table hands every row back</h3>
+<pre><code>create view public.booking_list as
+select id, name, phone, item, slot
+from public.bookings;</code></pre>
+<p>With the four policies in place, a request without a login read every booking through this view, and so did patient B. The docs: "Views bypass RLS by default because they are usually created with the <code>postgres</code> user." On Postgres 15 and above, one statement fixes it.</p>
+<pre><code>alter view public.booking_list
+  set (security_invoker = on);</code></pre>
+<p>After it, the request without a login got 42501 again and patient A saw only A's rows. The Advisor lists such views as <code>0010_security_definer_view</code>, and policies like the next one as <code>0015_rls_references_user_metadata</code>.</p>
+
+<h3 id="user-metadata">A role kept in <code>user_metadata</code> can be set by the user</h3>
+<p>Clinic staff need every booking, so a policy reads a role from the JWT. Patient A then sends Auth one request.</p>
+<pre><code>create policy "Staff read all bookings"
+on public.bookings for select
+to authenticated
+using (
+  (select auth.jwt()) -&gt; 'user_metadata' -&gt;&gt; 'role' = 'staff'
+);
+
+$ curl -s -X PUT "$AUTH/user" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_A" \
+  -H "Content-Type: application/json" \
+  -d "{\"data\":{\"role\":\"staff\"}}" |
+  jq '{email, user_metadata}'
+HTTP 200
+{
+  "email": "patient-a@example.com",
+  "user_metadata": {
+    "email": "patient-a@example.com",
+    "email_verified": true,
+    "phone_verified": false,
+    "role": "staff",
+    "sub": "992a25b1-7888-46e4-9131-ab53b1a8063e"
+  }
+}</code></pre>
+<p>A made its own account staff, logged in again and read every booking. The docs say <code>user_metadata</code> can be updated by the user and "is not a good place to store authorization data"; <code>app_metadata</code> can't be.</p>
+<p>With the policy reading <code>app_metadata</code> instead, A's attempt to set it returned 403, <code>not_admin</code>, and A was back to two rows. A staff account's <code>app_metadata</code> is set from the server; the test used an old-style service_role key. That key runs as <code>service_role</code>, which has the <code>bypassrls</code> attribute, and it read every booking at all three points we tried it. It never belongs in a front end.</p>
+
+<h2 id="checklist">Five checks to run on your own project</h2>
+<p>These suit an app with a few tables, each with an owner column such as <code>user_id</code>. Its developer or founder can run all five with the SQL Editor, a terminal and two test accounts, without hiring anyone. Passing means the faults shown above are absent, and no more than that. The checks don't cover staff and customer roles, rows shared between several people, database functions or <a href="https://supabase.com/docs/guides/storage/security/access-control">Storage</a>, which has its own policies and which we didn't test.</p>
+<p>For an account's JWT, log in to the app in a browser, open the developer tools' Network tab, find a request to <code>/rest/v1</code> and copy its <code>Authorization</code> header.</p>
+<table>
+<thead>
+<tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">Pass</th><th scope="col">Fail, and what to do</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1. No login</th><td>GET each table that holds rows, publishable key in the <code>apikey</code> header only</td><td>Error 42501 or <code>[]</code></td><td>Private rows come back: enable RLS, revoke <code>anon</code>'s grants</td></tr>
+<tr><th scope="row">2. Tables without RLS</th><td>Run the query at the top</td><td>0 rows</td><td>Any table listed: enable RLS, then write policies</td></tr>
+<tr><th scope="row">3. Second account reads</th><td>Query the same table with account B's JWT</td><td>Only B's rows</td><td>A's rows appear: the policy doesn't compare <code>auth.uid()</code></td></tr>
+<tr><th scope="row">4. Second account writes</th><td>B inserts with A's <code>user_id</code>. B updates a row of A's with <code>Prefer: return=representation</code></td><td>Insert gets 42501. Update returns <code>[]</code>, row unchanged</td><td>Insert succeeds, or A's row changes: add the comparison</td></tr>
+<tr><th scope="row">5. Views and metadata</th><td>Repeat checks 1 and 3 on every view. Read the Security Advisor</td><td>Views return what tables return. No 0010 or 0015</td><td>Extra rows: set <code>security_invoker</code>. Policy reads <code>user_metadata</code>: use <code>app_metadata</code></td></tr>
+</tbody>
+</table>
+<p><small>Byteraft's <a href="/en/ai-code-review/">AI code review</a> starts at HK$4,800 (about US$615 at US$1 = HK$7.8) for a booking system built with AI tools, with login and one database. An engineer reads the code and settings and writes a report ordered by risk, with a way to fix each item. It doesn't include doing the fixes, isn't a penetration test and gives no certificate.</small></p>
+<!-- sources -->
+<li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase Docs: Row Level Security</a>: tables without RLS are readable and writable by any role with a grant, the four kinds of policy, using and with check, auth.uid(), views, user_metadata, read 23 December 2026</li>
+<li><a href="https://supabase.com/docs/guides/api/api-keys">Supabase Docs: API keys</a>: publishable and secret keys replace the anon and service_role keys, the Postgres role each maps to, the apikey header, read 23 December 2026</li>
+<li><a href="https://supabase.com/docs/guides/api/securing-your-api">Supabase Docs: Securing your API</a>: grants and RLS as two layers, default privileges on new tables in public, RLS on by default for Dashboard tables, the 42501 hint, read 23 December 2026</li>
+<li><a href="https://github.com/orgs/supabase/discussions/45329">Supabase GitHub Discussion #45329</a>: the announcement of 28 April 2026 that new tables are no longer exposed to the Data API by default, and its timetable, read 23 December 2026</li>
+<li><a href="https://supabase.com/docs/guides/database/database-advisors">Supabase Docs: Advisors</a>: Security Advisor checks 0010, 0013 and 0015, read 23 December 2026</li>
+<li><a href="https://supabase.com/docs/guides/storage/security/access-control">Supabase Docs: Control access to Storage files</a>: Storage access is set by policies on storage.objects, read 23 December 2026</li>
+<li><a href="https://github.com/supabase/supabase/blob/master/docker/docker-compose.yml">supabase/supabase: docker/docker-compose.yml</a>: the versions of the three images tested, and the privileges.sql it mounts, read 23 December 2026</li>

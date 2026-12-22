@@ -14,6 +14,7 @@
 --ming:OldStd,Ming9P,Ming9C,var(--cjk),serif;--ming6:OldStd,Ming6P,Ming6C,var(--cjk),serif;--text:OldText,Ming6P,Ming6C,var(--cjk),serif;--bold:OldText,Ming9P,Ming9C,var(--cjk),serif;
 --down:Ming9P,Ming9C,var(--cjk),serif;--hei:HeiP,HeiC,var(--sans)}
 :lang(zh-Hans){--cjk:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun;--sans:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+:lang(en){--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif}
 :lang(zh-Hant-TW){--cjk:"Songti TC","Noto Serif CJK TC","Noto Serif TC",PMingLiU;--sans:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}
 *,::before,::after{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 12px);scroll-behavior:smooth}
@@ -183,9 +184,10 @@ html:has(.psheet:popover-open){overflow:hidden}
 .foot li a{display:inline-block;padding:.32em 0}.foot a:hover{color:var(--pen)}.foot li a:hover,.foot li a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}
 .f3 ul{columns:2;column-gap:20px}.f3 li{break-inside:avoid}
 .f2>div{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:0 16px}
-.f4{display:flex;flex-direction:column}.f4 .seg a{padding:.4em .5em}.f4 .seg{margin-left:-.5em}.f4 .seg a::after{left:.5em!important;right:.5em!important}.f4 p{margin-top:auto;padding-top:calc(20*var(--u))}.f4 ul{display:flex;flex-wrap:wrap;gap:0 1.2em;white-space:nowrap}
+.f4{display:flex;flex-direction:column}.f4 .seg a{padding:.4em .5em}.f4 .seg{margin-left:-.5em;flex-wrap:wrap}.f4 .seg a{white-space:nowrap}.f4 .seg a::after{left:.5em!important;right:.5em!important}.f4 p{margin-top:auto;padding-top:calc(20*var(--u))}.f4 ul{display:flex;flex-wrap:wrap;gap:0 1.2em;white-space:nowrap}
 
 @media(max-width:1240px){.strip br{display:none}}
+@media(min-width:861px){.cta:lang(en){font-size:calc(25*var(--u))}}
 @media(max-width:860px){
 :root{--u:min(calc(100vw/390),1.7px);--m:calc(18*var(--u));--rule:2.5px;--hair:1.25px;--read:clamp(16px,calc(16.5*var(--u)),20px);--head:max(48px,calc(56*var(--u)))}
 html{scroll-padding-top:12px}
