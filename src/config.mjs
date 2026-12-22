@@ -1,3 +1,5 @@
+import { POSTS } from './posts/index.mjs';
+
 // Site-wide constants. Every URL the site publishes is derived from here.
 export const ORIGIN = 'https://www.byteraft.io';
 export const EMAIL = 'hello@byteraft.io';
@@ -21,7 +23,7 @@ export const LINE_URL = '';
 // to .gitignore while it is a draft. Each site lists the services it sells: Hong Kong sells six kinds of work,
 // Taiwan sells two ways of working (project outsourcing, and a monthly subscription for startups).
 export const SITES = {
-  hk: { live: true, country: 'HK', countryName: 'Hong Kong', services: ['web', 'apps', 'systems', 'ai', 'training', 'support'] },
+  hk: { live: true, country: 'HK', countryName: 'Hong Kong', services: ['web', 'apps', 'systems', 'ai', 'training', 'support', 'aicode'], extra: ['orders', 'speed', 'partners', 'legal', 'blog', ...POSTS.map((p) => p.id)] },
   tw: { live: true, country: 'TW', countryName: 'Taiwan', services: ['outsource', 'startup'], extra: ['legal'] },
 };
 
@@ -49,25 +51,35 @@ export const ROUTES = {
   ai: 'ai-solutions/',
   training: 'ai-training/',
   support: 'it-support/',
+  aicode: 'ai-code-review/',
   work: 'work/',
   alpha: 'work/alpha-air/',
   gtmap: 'work/gt-map/',
   about: 'about/',
   contact: 'contact/',
   privacy: 'privacy/',
+  legal: 'legal/',
+  faq: 'faq/',
+  // Hong Kong only: subcontract work for IT contractors
+  partners: 'contractor-partners/',
+  orders: 'order-management-system/',
+  speed: 'app-performance-optimization/',
+  blog: 'blog/',
+  ...Object.fromEntries(POSTS.map((p) => [p.id, `blog/${p.slug}/`])),
   // Taiwan only
   outsource: 'software-outsourcing/',
   startup: 'startup-development/',
-  legal: 'legal/',
 };
 // Case studies kept out of the built site for now (pages, links, sitemap, artwork). Remove an id to publish it again.
 export const HIDDEN_CASES = new Set(['gtmap']);
 export const CASES = ['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id));
 export const SERVICES = [...new Set(Object.values(SITES).flatMap((s) => s.services))];
-export const SERVICE_ICON = { web: 'globe', apps: 'phone', systems: 'layout', ai: 'spark', training: 'teach', support: 'shield', outsource: 'code', startup: 'refresh' };
+export const SERVICE_ICON = { web: 'globe', apps: 'phone', systems: 'layout', ai: 'spark', training: 'teach', support: 'shield', aicode: 'code', outsource: 'code', startup: 'refresh' };
+// Pages about one part of a service: page id -> the service it belongs to (breadcrumb and enquiry form).
+export const SUBPAGES = { orders: 'systems', speed: 'aicode' };
 // Services sold on a language's site, and the routes that site publishes.
 export const servicesFor = (lang) => SITES[langInfo(lang).site].services;
-const SHARED_ROUTES = ['home', 'work', ...['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id)), 'about', 'contact', 'privacy'];
+const SHARED_ROUTES = ['home', 'work', ...['alpha', 'gtmap'].filter((id) => !HIDDEN_CASES.has(id)), 'about', 'faq', 'contact', 'privacy'];
 export const routesFor = (lang) => { const s = SITES[langInfo(lang).site]; return [...SHARED_ROUTES, ...s.services, ...(s.extra || [])]; };
 export const hasRoute = (lang, route) => routesFor(lang).includes(route);
 

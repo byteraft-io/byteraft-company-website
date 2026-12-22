@@ -64,7 +64,7 @@ export function head(t, lang, route, page) {
 ${draft ? '<meta name="robots" content="noindex, nofollow">\n' : ''}<link rel="canonical" href="${canonical}">
 ${alts.join('\n')}
 <meta name="theme-color" content="#0d3b34">
-<meta property="og:type" content="website">
+<meta property="og:type" content="${page.article ? 'article' : 'website'}">${page.article ? `\n<meta property="article:published_time" content="${page.article.date}">\n<meta property="article:modified_time" content="${page.article.updated}">` : ''}
 <meta property="og:site_name" content="Byteraft">
 <meta property="og:url" content="${canonical}">
 <meta property="og:title" content="${esc(page.ogTitle || page.title)}">
@@ -118,7 +118,8 @@ export function header(t, lang, route) {
     <a class="brand" href="${href(lang, 'home')}" aria-label="Byteraft ${t.ui.home}"><span class="mark">${mark}</span><span class="word">Byteraft</span></a>
     <nav class="nav" aria-label="${t.ui.mainNav}">
       ${navLinks}
-      <a href="${href(lang, 'about')}"${cur('about')}>${t.nav.about}</a>
+      <a href="${href(lang, 'about')}"${cur('about')}>${t.nav.about}</a>${hasRoute(lang, 'blog') ? `
+      <a href="${href(lang, 'blog')}"${cur('blog')}>${t.nav.blog}</a>` : ''}
     </nav>
     <div class="head-tools">
       ${regionSwitch}${langSwitch()}
@@ -132,6 +133,7 @@ export function header(t, lang, route) {
         <h2>Byteraft</h2>
         <a href="${href(lang, 'work')}">${t.nav.work}${icon('arrow')}</a>
         <a href="${href(lang, 'about')}">${t.nav.about}${icon('arrow')}</a>
+        ${hasRoute(lang, 'blog') ? `<a href="${href(lang, 'blog')}">${t.nav.blog}${icon('arrow')}</a>` : ''}
         <a href="${href(lang, 'contact')}">${t.nav.contact}${icon('arrow')}</a>
         <a class="btn btn-primary" href="${href(lang, 'contact')}">${t.ui.cta}</a>
         ${regionSwitch || siteLangs.length > 1 ? `<div class="mnav-tools">${regionSwitch}${langSwitch()}</div>` : ''}
@@ -160,7 +162,7 @@ export function footer(t, lang, route) {
     </div>
     <div><h2>${t.nav.services}</h2>${list(servicesFor(lang).map((id) => [id, t.services[id].name]))}</div>
     <div><h2>${t.nav.work}</h2>${list([['alpha', 'Alpha AIR'], ['gtmap', t.cases.gtmap.name], ['work', t.footer.allWork]].filter(([r]) => !HIDDEN_CASES.has(r)))}</div>
-    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['contact', t.nav.contact], ['privacy', t.footer.privacy], ['legal', t.footer.legal]].filter(([r]) => hasRoute(lang, r)))}</div>
+    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['blog', t.nav.blog], ['partners', t.pages.partners.navLabel], ['faq', t.pages.faq.navLabel], ['contact', t.nav.contact], ['privacy', t.footer.privacy], ['legal', t.footer.legal]].filter(([r]) => hasRoute(lang, r)))}</div>
   </div>
   <div class="wrap foot-bottom">
     <span>© ${year} ${t.footer.owner || `${COMPANY}. ${t.footer.place}`}${legalLine ? `<br>${legalLine}` : ''}</span>

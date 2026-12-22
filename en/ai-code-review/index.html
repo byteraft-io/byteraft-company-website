@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI-Generated Code Security Review and Hosting Hong Kong | Byteraft</title>
+<meta name="description" content="Built an app with ChatGPT, Claude, Cursor or Lovable? A Byteraft engineer reviews the code for data leaks and security risks. We can also fix it, host it and add logins and user permissions.">
+<link rel="canonical" href="https://www.byteraft.io/en/ai-code-review/">
+<link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/ai-code-review/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/ai-code-review/">
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/ai-code-review/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/ai-code-review/">
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/ai-code-review/">
+<meta name="theme-color" content="#0d3b34">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="https://www.byteraft.io/en/ai-code-review/">
+<meta property="og:title" content="AI-Generated Code Security Review and Hosting Hong Kong | Byteraft">
+<meta property="og:description" content="Built an app with ChatGPT, Claude, Cursor or Lovable? A Byteraft engineer reviews the code for data leaks and security risks. We can also fix it, host it and add logins and user permissions.">
+<meta property="og:image" content="https://www.byteraft.io/assets/og-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="zh_HK">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=0925ee5b6e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.byteraft.io/#org","name":"Byteraft Limited","alternateName":"Byteraft","url":"https://www.byteraft.io/","logo":"https://www.byteraft.io/assets/logo.png","image":"https://www.byteraft.io/assets/og-en.png","email":"hello@byteraft.io","description":"Byteraft Limited is a Hong Kong software company providing web design, app and system development, AI solutions, AI training and IT support for SMEs, social enterprises and NGOs.","address":{"@type":"PostalAddress","addressRegion":"Hong Kong","addressCountry":"HK"},"areaServed":[{"@type":"Country","name":"Hong Kong"},{"@type":"Country","name":"Taiwan"}],"knowsLanguage":["zh-Hant-HK","en-HK","zh-Hans","zh-Hant-TW"],"contactPoint":{"@type":"ContactPoint","email":"hello@byteraft.io","contactType":"customer service","availableLanguage":["Chinese","English"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Web design","url":"https://www.byteraft.io/en/web-design/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App development","url":"https://www.byteraft.io/en/app-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Custom systems","url":"https://www.byteraft.io/en/custom-systems/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI solutions","url":"https://www.byteraft.io/en/ai-solutions/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI training","url":"https://www.byteraft.io/en/ai-training/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"IT support","url":"https://www.byteraft.io/en/it-support/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI code review and hosting","url":"https://www.byteraft.io/en/ai-code-review/"}}]},{"@type":"WebSite","@id":"https://www.byteraft.io/#website","url":"https://www.byteraft.io/","name":"Byteraft","publisher":{"@id":"https://www.byteraft.io/#org"},"inLanguage":"en-HK"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.byteraft.io/en/"},{"@type":"ListItem","position":2,"name":"AI code review and hosting","item":"https://www.byteraft.io/en/ai-code-review/"}]},{"@type":"Service","name":"AI code review and hosting","serviceType":"AI-generated code review and hosting","description":"Built an app with ChatGPT, Claude, Cursor or Lovable? A Byteraft engineer reviews the code for data leaks and security risks. We can also fix it, host it and add logins and user permissions.","url":"https://www.byteraft.io/en/ai-code-review/","provider":{"@id":"https://www.byteraft.io/#org"},"areaServed":{"@type":"Country","name":"Hong Kong"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Which AI tools do you cover?","acceptedAnswer":{"@type":"Answer","text":"Any, as long as we can get the code. That includes websites and systems made with ChatGPT, Claude, Cursor, Lovable, Bolt or Replit. If a platform does not let you export the code, we will tell you first how much we can check."}},{"@type":"Question","name":"How do we send you the code?","acceptedAnswer":{"@type":"Answer","text":"Give us read-only access on GitHub or send a zip file. Please do not email passwords or keys. We can sign an NDA first if you need one."}},{"@type":"Question","name":"Do you guarantee there are no security holes?","acceptedAnswer":{"@type":"Answer","text":"No review can guarantee that. We tell you what we checked, what we did not check and the risks we found, so you can decide whether to launch."}},{"@type":"Question","name":"Is this a penetration test or a security certificate?","acceptedAnswer":{"@type":"Answer","text":"No. We read the code and settings. The service does not include penetration testing and we do not issue certificates. If your client or regulator asks for an independent test report, tell us when you enquire and we will say whether this service is suitable."}},{"@type":"Question","name":"Can you host it without a review?","acceptedAnswer":{"@type":"Answer","text":"No. We need to know how a system handles data before we can take responsibility for hosting it. For a simple system the review is smaller too."}},{"@type":"Question","name":"Who pays for the AI services the system uses?","acceptedAnswer":{"@type":"Answer","text":"If it uses OpenAI or another AI service, that is normally billed straight to your own account. We help you set a usage limit so the bill stays within budget."}},{"@type":"Question","name":"Can I keep changing it with AI afterwards?","acceptedAnswer":{"@type":"Answer","text":"Yes. You carry on making changes, and we check them before they go to the live system. This can be part of the monthly arrangement."}}]}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="/en/" aria-label="Byteraft Home"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+    <nav class="nav" aria-label="Main menu">
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">Services<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel" id="dd-services"><a href="/en/web-design/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span><b>Web design</b><span>Company websites, online booking, bilingual sites</span></span></a><a href="/en/app-development/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span><b>App development</b><span>iOS and Android apps, with the admin side</span></span></a><a href="/en/custom-systems/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></span><span><b>Custom systems</b><span>Booking, inventory, CRM and admin systems</span></span></a><a href="/en/ai-solutions/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>AI solutions</b><span>AI customer service, document automation, AI features</span></span></a><a href="/en/ai-training/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.4 2.2 3 5 3s5-1.6 5-3v-5M21 8v6"/></svg></span><span><b>AI training</b><span>For SMEs, social enterprises and NGOs</span></span></a><a href="/en/it-support/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><span><b>IT support</b><span>Hosting, backups, updates, monitoring</span></span></a><a href="/en/ai-code-review/" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><b>AI code review and hosting</b><span>Security checks, launch and login control</span></span></a></div></div>
+      <a href="/en/work/">Work</a>
+      <a href="/en/ai-training/">AI training</a>
+      <a href="/en/about/">About</a>
+      <a href="/en/blog/">Blog</a>
+    </nav>
+    <div class="head-tools">
+      <nav class="lang rsw" aria-label="Region"><span class="rsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><a href="/en/ai-code-review/" aria-current="true" title="Hong Kong" aria-label="Hong Kong">HK</a><a href="/tw/" hreflang="zh-Hant-TW" title="Taiwan" aria-label="Taiwan">TW</a></nav><nav class="lang" aria-label="Language"><a href="/ai-code-review/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="/en/ai-code-review/" hreflang="en-HK" lang="en-HK" aria-current="true" title="English">EN</a><a href="/zh-hans/ai-code-review/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav>
+      <a class="btn btn-primary btn-sm" href="/en/contact/">Free consultation</a>
+    </div>
+    <details class="mnav">
+      <summary aria-label="Menu"><span class="i-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="i-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span></summary>
+      <div class="mnav-panel">
+        <h2>Services</h2>
+        <a href="/en/web-design/">Web design<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/en/app-development/">App development<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/en/custom-systems/">Custom systems<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/en/ai-solutions/">AI solutions<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/en/ai-training/">AI training<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/en/it-support/">IT support<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/en/ai-code-review/">AI code review and hosting<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h2>Byteraft</h2>
+        <a href="/en/work/">Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/en/about/">About<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/en/blog/">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/en/contact/">Contact<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="/en/contact/">Free consultation</a>
+        <div class="mnav-tools"><nav class="lang rsw" aria-label="Region"><span class="rsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><a href="/en/ai-code-review/" aria-current="true" title="Hong Kong" aria-label="Hong Kong">HK</a><a href="/tw/" hreflang="zh-Hant-TW" title="Taiwan" aria-label="Taiwan">TW</a></nav><nav class="lang" aria-label="Language"><a href="/ai-code-review/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="/en/ai-code-review/" hreflang="en-HK" lang="en-HK" aria-current="true" title="English">EN</a><a href="/zh-hans/ai-code-review/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav></div>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="You are here"><ol class="crumbs"><li><a href="/en/">Home</a></li><li aria-current="page">AI code review and hosting</li></ol></nav>
+    <div class="page-hero-grid">
+      <div>
+        <h1><span class="h1-k">AI code review and hosting</span><span class="h1-t">Launch what you built, safely</span></h1>
+        <p class="lede">You no longer need to be a programmer to build something useful with AI. But a system that works can still leak customer data. We check the code before you open it to others, then host it and manage logins if you need us to.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="/en/contact/#need=aicode">Free consultation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <figure class="page-art art-mint"><div class="plan"><div class="plan-head"><b>Review report</b><span>4 findings</span></div><ul><li><span>API key visible in the browser</span><em class="st st-new">High</em></li><li><span>Users can read other people’s orders</span><em class="st st-new">High</em></li><li><span>Package with a known security hole</span><em class="st st-wait">Medium</em></li><li><span>No size limit on uploads</span><em class="st st-ok">Low</em></li></ul><p class="plan-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Ready to launch once the two high risks are fixed</p></div><span class="tag-demo">Example screen</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tight band-white" aria-labelledby="fit-h">
+  <div class="wrap split">
+    <div><h2 id="fit-h">This is for you if</h2></div>
+    <ul class="fit"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You built a system with AI and are not sure it is safe to release</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>It stores customer, staff or student data</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>It only runs on your own computer and you do not know how to share it with colleagues</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>You want to control who can log in and what each person can see</span></li></ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="del-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="del-h">What we check</h2><p class="lede">An engineer reads the code and settings, and tries out the main features.</p></div>
+    <ul class="deliver"><li><h3>Passwords and keys</h3><p>Whether API keys or database passwords are written in the code or visible in the browser.</p></li><li><h3>Access to data</h3><p>Whether a user can see other people’s records, or read the database without logging in.</p></li><li><h3>Logins and accounts</h3><p>Whether login, password reset and logout work properly, and whether admin features are protected.</p></li><li><h3>Forms and uploads</h3><p>Whether forms, search boxes or file uploads could be used to break in.</p></li><li><h3>Third-party packages</h3><p>Whether any package has known security holes, is no longer updated or comes from a doubtful source.</p></li><li><h3>Backups and errors</h3><p>Whether data can be restored, and whether error messages reveal internal details.</p></li></ul>
+  </div>
+</section><section class="sec band-white" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="cmp-h">Choose a hosting option</h2><p class="lede">Have the review on its own, or start there and let us host the system afterwards.</p></div>
+    <div class="compare-wrap"><table class="compare">
+  <caption class="sr-only">Comparison of the two hosting options</caption>
+  <thead><tr><td></td><th scope="col">Hosting</th><th scope="col" class="ours">Hosting + login control</th></tr></thead>
+  <tbody><tr><th scope="row">Suits</th><td data-label="Hosting">Public websites, or systems that already have a sound login</td><td class="ours" data-label="Hosting + login control">Internal systems, or systems for selected customers only</td></tr><tr><th scope="row">Before launch</th><td data-label="Hosting">Code review done and high-risk problems fixed</td><td class="ours" data-label="Hosting + login control">The same review and fixes</td></tr><tr><th scope="row">Server</th><td data-label="Hosting">Cloud hosting, domain setup and HTTPS</td><td class="ours" data-label="Hosting + login control">Same as Hosting</td></tr><tr><th scope="row">Day to day</th><td data-label="Hosting">Backups, security updates and monitoring</td><td class="ours" data-label="Hosting + login control">Same as Hosting</td></tr><tr><th scope="row">Login</th><td data-label="Hosting">The system’s existing login</td><td class="ours" data-label="Hosting + login control">A login added for you, which can use your company’s Google or Microsoft accounts</td></tr><tr><th scope="row">Permissions</th><td data-label="Hosting">The system’s existing settings</td><td class="ours" data-label="Hosting + login control">Features limited by role, and accounts switched off when someone leaves</td></tr></tbody>
+</table></div>
+  </div>
+</section>
+
+<section class="sec-tight" aria-labelledby="x0-h">
+  <div class="wrap split">
+    <div><h2 id="x0-h">What you get from the review</h2><p class="lede">The report is written in plain language, so you can follow it without a technical background.</p></div>
+    <div class="prose"><ul class="facts"><li><span>List of problems</span><b>Ordered by risk</b></li><li><span>For each one</span><b>What could happen and where it is</b></li><li><span>How to fix it</span><b>For your AI tool or an engineer to follow</b></li><li><span>Launch advice</span><b>What must be fixed first and what can wait</b></li></ul></div>
+  </div>
+</section>
+<section class="sec-tight band-white" aria-labelledby="x1-h">
+  <div class="wrap split">
+    <div><h2 id="x1-h">How we quote</h2><p class="lede">The first consultation is free. Charges start only after you accept a written quote.</p></div>
+    <div class="prose"><ul class="facts"><li><span>Review</span><b>One-off fee, based on code size and features</b></li><li><span>Fixes</span><b>Quoted separately after the review</b></li><li><span>Hosting</span><b>Monthly fee, based on usage and support</b></li><li><span>Login control</span><b>Setup fee plus monthly hosting</b></li></ul></div>
+  </div>
+</section>
+<section class="sec-tight" aria-labelledby="x2-h">
+  <div class="wrap split">
+    <div><h2 id="x2-h">It works, but it is slow?</h2></div>
+    <div class="prose"><p>We can find out why and fix it. Common causes include too many database queries, oversized images and repeated AI calls. See <a href="/en/app-performance-optimization/">app and website performance</a>.</p></div>
+  </div>
+</section>
+
+
+
+<section class="sec" aria-labelledby="sfaq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="sfaq-h">Questions about AI code review</h2></div>
+    <div class="faq"><details><summary>Which AI tools do you cover?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Any, as long as we can get the code. That includes websites and systems made with ChatGPT, Claude, Cursor, Lovable, Bolt or Replit. If a platform does not let you export the code, we will tell you first how much we can check.</p></div></details><details><summary>How do we send you the code?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Give us read-only access on GitHub or send a zip file. Please do not email passwords or keys. We can sign an NDA first if you need one.</p></div></details><details><summary>Do you guarantee there are no security holes?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No review can guarantee that. We tell you what we checked, what we did not check and the risks we found, so you can decide whether to launch.</p></div></details><details><summary>Is this a penetration test or a security certificate?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No. We read the code and settings. The service does not include penetration testing and we do not issue certificates. If your client or regulator asks for an independent test report, tell us when you enquire and we will say whether this service is suitable.</p></div></details><details><summary>Can you host it without a review?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>No. We need to know how a system handles data before we can take responsibility for hosting it. For a simple system the review is smaller too.</p></div></details><details><summary>Who pays for the AI services the system uses?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>If it uses OpenAI or another AI service, that is normally billed straight to your own account. We help you set a usage limit so the bill stays within budget.</p></div></details><details><summary>Can I keep changing it with AI afterwards?<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>Yes. You carry on making changes, and we check them before they go to the live system. This can be part of the monthly arrangement.</p></div></details></div>
+  </div>
+</section>
+
+
+
+<section class="sec-tight" aria-labelledby="rel-h">
+  <div class="wrap"><div class="sec-head"><h2 id="rel-h">Related</h2></div><div class="related"><a href="/en/app-performance-optimization/"><b>App and website performance</b><span>Find out why it is slow, then fix it</span></a><a href="/en/it-support/"><b>IT support</b><span>Hosting, backups, updates, monitoring</span></a><a href="/en/blog/check-ai-built-app-before-launch/"><b>What to check before you launch an AI-built app</b><span>If it works when you try it, you know it works when used correctly. Here are six more checks, and you can do most of them without knowing how to code.</span></a></div></div>
+</section>
+
+<section class="sec-tight"><div class="wrap"><div class="cta-band"><div><h2>Not sure whether this fits your business?</h2><p>The first consultation is free. Tell us about your situation and we will give you an honest recommendation.</p></div><a class="btn btn-primary" href="/en/contact/#need=aicode">Free consultation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="/en/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+      <p>Byteraft Limited is a Hong Kong software company providing web design, app and system development, AI solutions, AI training and IT support for SMEs, social enterprises and NGOs.</p>
+      <p><a href="mailto:hello@byteraft.io">hello@byteraft.io</a></p>
+    </div>
+    <div><h2>Services</h2><ul><li><a href="/en/web-design/">Web design</a></li><li><a href="/en/app-development/">App development</a></li><li><a href="/en/custom-systems/">Custom systems</a></li><li><a href="/en/ai-solutions/">AI solutions</a></li><li><a href="/en/ai-training/">AI training</a></li><li><a href="/en/it-support/">IT support</a></li><li><a href="/en/ai-code-review/">AI code review and hosting</a></li></ul></div>
+    <div><h2>Work</h2><ul><li><a href="/en/work/alpha-air/">Alpha AIR</a></li><li><a href="/en/work/">All work</a></li></ul></div>
+    <div><h2>Byteraft</h2><ul><li><a href="/en/about/">About</a></li><li><a href="/en/blog/">Blog</a></li><li><a href="/en/contractor-partners/">For IT contractors</a></li><li><a href="/en/faq/">FAQ</a></li><li><a href="/en/contact/">Contact</a></li><li><a href="/en/privacy/">Privacy</a></li><li><a href="/en/legal/">Terms</a></li></ul></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Byteraft Limited. Hong Kong</span>
+    <span class="foot-links"><span><a href="/ai-code-review/" lang="zh-Hant-HK">繁體中文</a> · <a href="/en/ai-code-review/" lang="en-HK">English</a> · <a href="/zh-hans/ai-code-review/" lang="zh-Hans">简体中文</a></span><span class="region">Region: <a href="/en/ai-code-review/" aria-current="true">Hong Kong</a> · <a href="/tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">Taiwan</a></span></span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=0925ee5b6e" defer></script>
+</body>
+</html>

@@ -244,7 +244,7 @@ A warm-neutral green world: sage paper, white cards, a forest-deep green that ow
 
 A centred 1200px container with fluid gutters (gutter token), on a single-column vertical story. Sections breathe with `section` padding (72–128px) or `section-tight` (56–96px); section heads cap at 760px with 36–56px below them. The hero and inner-page heroes are two-column splits (about 1.06 : 1 and 1.1 : 0.9) with copy left, artefact right.
 
-Recurring grids: a six-column services bento (two half tiles, three third tiles, one full-width tile split copy/art); two-column problem→fix list divided by hairlines; five process steps; a 0.85 : 1.15 enquiry split with the form on the right; three-column gallery, related and deliverables rows. Internal gaps step through 8 / 14 / 16–18 / 28px.
+Recurring grids: a six-column services bento (two half tiles, three third tiles, two full-width tiles split copy/art); two-column problem→fix list divided by hairlines; five process steps; a 0.85 : 1.15 enquiry split with the form on the right; three-column gallery, related and deliverables rows. Internal gaps step through 8 / 14 / 16–18 / 28px.
 
 Breakpoints: 1080px (steps to three columns, bento third tiles to halves), 1020px (header nav collapses into a full-screen green "menu" sheet), 900px (every split goes single column; footer to two columns), 680px (bento, steps, forms to one column; body to 16.5px; workbench tabs drop icons; demo screens drop sidebars and extra rows; hero and CTA buttons go full width). The sticky header is 72px tall; anchor scrolling is offset by 88px.
 

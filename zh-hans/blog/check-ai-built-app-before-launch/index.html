@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>用 AI 自制系统，公开使用前要检查什么？｜Vibe Coding 上线清单｜Byteraft</title>
+<meta name="description" content="用 AI 工具做好了网站或系统，公开之前可以自己做的六项检查：未登录能否看到资料、用户能否看到别人的记录、密钥有没有外泄、备份能否还原，以及用量上限。">
+<link rel="canonical" href="https://www.byteraft.io/zh-hans/blog/check-ai-built-app-before-launch/">
+<link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/blog/check-ai-built-app-before-launch/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/blog/check-ai-built-app-before-launch/">
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/blog/check-ai-built-app-before-launch/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/blog/check-ai-built-app-before-launch/">
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/blog/check-ai-built-app-before-launch/">
+<meta name="theme-color" content="#0d3b34">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="https://www.byteraft.io/zh-hans/blog/check-ai-built-app-before-launch/">
+<meta property="og:title" content="用 AI 自制系统，公开使用前要检查什么？｜Vibe Coding 上线清单｜Byteraft">
+<meta property="og:description" content="用 AI 工具做好了网站或系统，公开之前可以自己做的六项检查：未登录能否看到资料、用户能否看到别人的记录、密钥有没有外泄、备份能否还原，以及用量上限。">
+<meta property="og:image" content="https://www.byteraft.io/assets/og-zh-hans.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_HK">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=0925ee5b6e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.byteraft.io/#org","name":"Byteraft Limited","alternateName":"Byteraft","url":"https://www.byteraft.io/","logo":"https://www.byteraft.io/assets/logo.png","image":"https://www.byteraft.io/assets/og-zh-hans.png","email":"hello@byteraft.io","description":"Byteraft Limited 是香港的软件公司，为中小企业、社会企业及非营利机构提供网页设计、App 及系统开发、AI 方案、AI 培训和 IT 支持。","address":{"@type":"PostalAddress","addressRegion":"Hong Kong","addressCountry":"HK"},"areaServed":[{"@type":"Country","name":"Hong Kong"},{"@type":"Country","name":"Taiwan"}],"knowsLanguage":["zh-Hant-HK","en-HK","zh-Hans","zh-Hant-TW"],"contactPoint":{"@type":"ContactPoint","email":"hello@byteraft.io","contactType":"customer service","availableLanguage":["Chinese","English"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"网页设计","url":"https://www.byteraft.io/zh-hans/web-design/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 开发","url":"https://www.byteraft.io/zh-hans/app-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"系统开发","url":"https://www.byteraft.io/zh-hans/custom-systems/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 方案","url":"https://www.byteraft.io/zh-hans/ai-solutions/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 培训","url":"https://www.byteraft.io/zh-hans/ai-training/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"IT 支持及维护","url":"https://www.byteraft.io/zh-hans/it-support/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 代码审查及托管","url":"https://www.byteraft.io/zh-hans/ai-code-review/"}}]},{"@type":"WebSite","@id":"https://www.byteraft.io/#website","url":"https://www.byteraft.io/","name":"Byteraft","publisher":{"@id":"https://www.byteraft.io/#org"},"inLanguage":"zh-Hans"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.byteraft.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.byteraft.io/zh-hans/blog/"},{"@type":"ListItem","position":3,"name":"用 AI 自制系统，公开使用前要检查什么？","item":"https://www.byteraft.io/zh-hans/blog/check-ai-built-app-before-launch/"}]},{"@type":"BlogPosting","headline":"用 AI 自制系统，公开使用前要检查什么？","description":"用 AI 工具做好了网站或系统，公开之前可以自己做的六项检查：未登录能否看到资料、用户能否看到别人的记录、密钥有没有外泄、备份能否还原，以及用量上限。","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"zh-Hans","mainEntityOfPage":"https://www.byteraft.io/zh-hans/blog/check-ai-built-app-before-launch/","author":{"@id":"https://www.byteraft.io/#org"},"publisher":{"@id":"https://www.byteraft.io/#org"}}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="/zh-hans/" aria-label="Byteraft 首页"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+    <nav class="nav" aria-label="主选单">
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">服务<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel" id="dd-services"><a href="/zh-hans/web-design/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span><b>网页设计</b><span>公司网站、网上预约、中英文版本</span></span></a><a href="/zh-hans/app-development/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span><b>App 开发</b><span>iOS 及 Android App，连同后台</span></span></a><a href="/zh-hans/custom-systems/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></span><span><b>系统开发</b><span>预约、库存、CRM 及管理后台</span></span></a><a href="/zh-hans/ai-solutions/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>AI 方案</b><span>AI 客服、文件自动化、AI 功能</span></span></a><a href="/zh-hans/ai-training/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.4 2.2 3 5 3s5-1.6 5-3v-5M21 8v6"/></svg></span><span><b>AI 培训</b><span>为中小企业、社会企业及非营利机构而设</span></span></a><a href="/zh-hans/it-support/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><span><b>IT 支持及维护</b><span>托管、备份、更新、监察</span></span></a><a href="/zh-hans/ai-code-review/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><b>AI 代码审查及托管</b><span>安全检查、上线、登录权限</span></span></a></div></div>
+      <a href="/zh-hans/work/">案例</a>
+      <a href="/zh-hans/ai-training/">AI 培训</a>
+      <a href="/zh-hans/about/">关于我们</a>
+      <a href="/zh-hans/blog/">Blog</a>
+    </nav>
+    <div class="head-tools">
+      <nav class="lang rsw" aria-label="地区"><span class="rsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><a href="/zh-hans/blog/check-ai-built-app-before-launch/" aria-current="true" title="香港">香港</a><a href="/tw/" hreflang="zh-Hant-TW" title="台湾">台湾</a></nav><nav class="lang" aria-label="语言"><a href="/blog/check-ai-built-app-before-launch/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="/en/blog/check-ai-built-app-before-launch/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/blog/check-ai-built-app-before-launch/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true" title="简体中文">简</a></nav>
+      <a class="btn btn-primary btn-sm" href="/zh-hans/contact/">免费咨询</a>
+    </div>
+    <details class="mnav">
+      <summary aria-label="选单"><span class="i-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="i-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span></summary>
+      <div class="mnav-panel">
+        <h2>服务</h2>
+        <a href="/zh-hans/web-design/">网页设计<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/app-development/">App 开发<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/custom-systems/">系统开发<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/ai-solutions/">AI 方案<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/ai-training/">AI 培训<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/it-support/">IT 支持及维护<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/ai-code-review/">AI 代码审查及托管<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h2>Byteraft</h2>
+        <a href="/zh-hans/work/">案例<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/zh-hans/about/">关于我们<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/zh-hans/blog/">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/zh-hans/contact/">联络我们<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="/zh-hans/contact/">免费咨询</a>
+        <div class="mnav-tools"><nav class="lang rsw" aria-label="地区"><span class="rsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><a href="/zh-hans/blog/check-ai-built-app-before-launch/" aria-current="true" title="香港">香港</a><a href="/tw/" hreflang="zh-Hant-TW" title="台湾">台湾</a></nav><nav class="lang" aria-label="语言"><a href="/blog/check-ai-built-app-before-launch/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="/en/blog/check-ai-built-app-before-launch/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/blog/check-ai-built-app-before-launch/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true" title="简体中文">简</a></nav></div>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<article>
+  <header class="page-hero post-hero">
+    <div class="wrap"><nav aria-label="你在这里"><ol class="crumbs"><li><a href="/zh-hans/">首页</a></li><li><a href="/zh-hans/blog/">Blog</a></li><li aria-current="page">用 AI 自制系统，公开使用前要检查什么？</li></ol></nav><h1>用 AI 自制系统，公开使用前要检查什么？</h1><p class="lede">自己试用时一切正常，只代表你用正确的方法操作时没有问题。以下六项检查，大部分不用懂编程也做得到。</p>
+      <p class="post-meta"><span>作者：Byteraft</span><span>发表 <time datetime="2026-12-23">2026年12月23日</time></span></p></div>
+  </header>
+  <div class="sec-tight band-white"><div class="wrap"><div class="prose post">
+<p>用 AI 做系统，通常是你描述想要的功能，它做出来，你按几下，觉得可以便继续。这个过程很少会有人问：「如果有人没有登录，直接打开这个网址会怎样？」你没有问，AI 也未必会提醒你。</p>
+<p>开始之前，请先准备两个测试账户，并使用虚构的客户资料。以下测试只应该在你自己的系统上进行。</p>
+
+<h2>1. 不登录，能否打开内部页面？</h2>
+<p>登录系统，打开一个只有自己才应该看到的页面，例如客户名单，然后复制网址。再开一个无痕窗口粘贴。正常情况下，你应该会被带到登录页。如果资料照样出现，登录页便只是装饰。</p>
+
+<h2>2. 用户能否看到别人的记录？</h2>
+<p>用甲账户打开一张订单，看看网址有没有编号，例如 <code>/orders/102</code>。然后登录乙账户，打开同一个网址。乙不应该看到甲的订单。</p>
+<p>这类问题叫「访问控制失效」，在国际组织 OWASP 的 2025 年网页应用程序十大风险中排第一。它不容易发现，因为每个用户正常使用时，看到的都是自己的资料。</p>
+<p>还要留意，页面上看不到，不等于资料没有传送出来。有些系统会先把所有人的资料传到浏览器，再隐藏不应该显示的部分。这一点要由懂技术的人检查。</p>
+
+<h2>3. 密钥有没有放在浏览器？</h2>
+<p>密钥是系统用来连接数据库、AI 或付款服务的密码。可以直接问你的 AI 工具：「列出这个项目用到的所有密钥，哪些会传送到浏览器？」它的答案不一定完整，但可以作为起点。</p>
+<p>在浏览器看到密钥，也不一定有问题。以很多 AI 工具采用的 Supabase 为例，它有两种密钥：</p>
+<ul>
+<li><b>公开密钥（publishable key，旧称 anon key）</b>可以放在浏览器，但数据表必须启用「行级权限」（Row Level Security），并设定好规则。</li>
+<li><b>私有密钥（secret key，旧称 service_role key）</b>会绕过所有行级权限，绝对不可以出现在浏览器或手机 App。</li>
+</ul>
+<p>如果私有密钥曾经公开，只删除那行代码并不足够，因为别人可能已经抄下。你需要到供应商的后台停用旧密钥，再换上新的。</p>
+
+<h2>4. 删错资料，可以还原吗？</h2>
+<p>很多人知道要备份，但没有试过还原。用测试资料试一次：删除一笔记录，再由备份取回。如果不知道从哪里取回，或者发现备份功能要另外付费才有，现在知道总比出事后才知道好。</p>
+
+<h2>5. 有人不停按，账单会变成多少？</h2>
+<p>如果系统会使用 AI、短信或地图服务，每次使用都可能收费。到每个供应商的后台查看能否设定用量上限或通知。有些服务只会发出通知，不会自动停止，设定时要看清楚。</p>
+
+<h2>6. 账户在谁的名下？</h2>
+<p>列出域名、托管、数据库和 AI 服务的账户，写明由谁登记、用哪个邮箱和哪张信用卡。如果全部都在一位同事的私人邮箱名下，他离职后，公司可能连自己的系统也进不去。</p>
+
+<h2>什么时候应该先停一停</h2>
+<p>第 1 至 3 项只要有一项不通过，就不要放入真实的客户资料。如果系统已经在使用，先暂停对外开放，再找出原因。</p>
+<p>六项都通过，也不等于系统没有漏洞。这份清单只能找出较明显的问题。如果只是自己用来计数的小工具，做到这里已经差不多。但如果系统会存储身份证号码、健康资料、付款记录或学生资料，应该请工程师阅读过代码才公开。</p>
+<p>我们也提供<a href="/zh-hans/ai-code-review/">AI 代码审查及托管</a>。无论找谁检查，都要问清楚对方会检查什么、不会检查什么，以及报告是否看得明白。</p>
+
+<h2>资料来源</h2>
+<ul>
+<li><a href="https://owasp.org/Top10/2025/A01_2025-Broken_Access_Control/" rel="noopener">OWASP Top 10:2025，A01 Broken Access Control</a></li>
+<li><a href="https://supabase.com/docs/guides/api/api-keys" rel="noopener">Supabase：API keys</a></li>
+<li><a href="https://supabase.com/docs/guides/database/secure-data" rel="noopener">Supabase：Securing your data</a></li>
+</ul></div></div></div>
+</article>
+<section class="sec-tight" aria-labelledby="rel-h">
+  <div class="wrap"><div class="sec-head"><h2 id="rel-h">延伸阅读</h2></div><div class="related"><a href="/zh-hans/ai-code-review/"><b>AI 代码审查及托管</b><span>安全检查、上线、登录权限</span></a><a href="/zh-hans/app-performance-optimization/"><b>App 及网站性能优化</b><span>找出太慢的原因，改善速度</span></a><a href="/zh-hans/blog/crm-or-custom-system/"><b>现成 CRM 还是量身定制？</b><span>我们从事系统开发，但仍然认为，大部分公司的第一套客户管理系统应该先试用现成软件。</span></a></div></div>
+</section>
+<section class="sec-tight"><div class="wrap"><div class="cta-band"><div><h2>想知道这个方案适不适合你的公司？</h2><p>首次咨询免费。告诉我们你的情况，我们会坦白给你建议。</p></div><a class="btn btn-primary" href="/zh-hans/contact/#need=aicode">免费咨询<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="/zh-hans/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+      <p>Byteraft Limited 是香港的软件公司，为中小企业、社会企业及非营利机构提供网页设计、App 及系统开发、AI 方案、AI 培训和 IT 支持。</p>
+      <p><a href="mailto:hello@byteraft.io">hello@byteraft.io</a></p>
+    </div>
+    <div><h2>服务</h2><ul><li><a href="/zh-hans/web-design/">网页设计</a></li><li><a href="/zh-hans/app-development/">App 开发</a></li><li><a href="/zh-hans/custom-systems/">系统开发</a></li><li><a href="/zh-hans/ai-solutions/">AI 方案</a></li><li><a href="/zh-hans/ai-training/">AI 培训</a></li><li><a href="/zh-hans/it-support/">IT 支持及维护</a></li><li><a href="/zh-hans/ai-code-review/">AI 代码审查及托管</a></li></ul></div>
+    <div><h2>案例</h2><ul><li><a href="/zh-hans/work/alpha-air/">Alpha AIR</a></li><li><a href="/zh-hans/work/">全部案例</a></li></ul></div>
+    <div><h2>Byteraft</h2><ul><li><a href="/zh-hans/about/">关于我们</a></li><li><a href="/zh-hans/blog/">Blog</a></li><li><a href="/zh-hans/contractor-partners/">承办商技术合作</a></li><li><a href="/zh-hans/faq/">常见问题</a></li><li><a href="/zh-hans/contact/">联络我们</a></li><li><a href="/zh-hans/privacy/">隐私政策</a></li><li><a href="/zh-hans/legal/">使用条款</a></li></ul></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Byteraft Limited. 香港</span>
+    <span class="foot-links"><span><a href="/blog/check-ai-built-app-before-launch/" lang="zh-Hant-HK">繁體中文</a> · <a href="/en/blog/check-ai-built-app-before-launch/" lang="en-HK">English</a> · <a href="/zh-hans/blog/check-ai-built-app-before-launch/" lang="zh-Hans">简体中文</a></span><span class="region">地区：<a href="/zh-hans/blog/check-ai-built-app-before-launch/" aria-current="true">香港</a> · <a href="/tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">台湾</a></span></span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=0925ee5b6e" defer></script>
+</body>
+</html>

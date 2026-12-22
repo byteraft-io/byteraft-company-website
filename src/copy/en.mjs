@@ -5,10 +5,10 @@ export default {
   },
   ui: {
     skip: 'Skip to main content', home: 'Home', mainNav: 'Main menu', language: 'Language', cta: 'Free consultation', menu: 'Menu',
-    breadcrumb: 'You are here', relatedWork: 'Related work', relatedServices: 'Related services',
+    breadcrumb: 'You are here', relatedWork: 'Related work', relatedMixed: 'Related', relatedServices: 'Related services',
     regions: { hk: 'HK', tw: 'TW' },
   },
-  nav: { services: 'Services', work: 'Work', training: 'AI training', about: 'About', contact: 'Contact' },
+  nav: { services: 'Services', work: 'Work', training: 'AI training', about: 'About', contact: 'Contact', blog: 'Blog' },
 
   services: {
     web: {
@@ -130,7 +130,148 @@ export default {
           ['How is a custom system priced?', 'It depends on the features, the types of user and the systems it connects to. After the first consultation we send a written quote listing each feature.'],
         ],
         case: 'alpha',
-        related: ['apps', 'ai', 'support'],
+        related: ['orders', 'crmguide', 'support'],
+      },
+    },
+    speed: {
+      name: 'App and website performance', short: 'Find out why it is slow, then fix it', serviceType: 'Application performance optimisation',
+      page: {
+        title: 'App and Website Performance Optimisation Hong Kong | Byteraft',
+        description: 'Is your app, website or AI-built system too slow? Byteraft measures it, finds the cause in the database, code, images or server, fixes it and shows you the before and after figures.',
+        h1: 'App and website performance: it works, but it is too slow',
+        lede: 'A system built with AI is usually fast with a few dozen test records. It can slow down once real data and real users arrive. We measure first, find where the time goes and fix the parts that affect people most, without rebuilding everything.',
+        fitH: 'This may sound familiar',
+        fit: ['Pages or searches take several seconds', 'It was fast at launch and slowed down as data grew', 'It freezes or fails when several colleagues use it at once', 'The cloud or AI bill keeps rising and you do not know why'],
+        deliverH: 'What we look at',
+        deliverP: 'There are many reasons for a slow system. We find the cause before changing anything.',
+        deliver: [
+          ['Database', 'Missing indexes, repeated queries, or loading every record each time.'],
+          ['Page loading', 'Oversized images, fonts and scripts, and anything loaded but never used.'],
+          ['Server and APIs', 'Which requests are slowest, and whether they can run in parallel, be cached or move to the background.'],
+          ['AI features', 'Prompts that are too long, repeated calls, and whether answers can appear as they are generated.'],
+          ['Mobile apps', 'Start-up time, smooth scrolling and memory use.'],
+          ['Many users at once', 'We simulate the number of users you expect in a test environment and see what gives way first.'],
+        ],
+        extra: [
+          {
+            h: 'How it works', p: 'You see the figures before deciding whether changes are worth making.',
+            list: [['Measure', 'Pick the most important actions and time them'], ['Report', 'Causes, fixes and the work involved'], ['Fix', 'Start with the changes that help most and carry less risk'], ['Accept', 'Measure again the same way and compare']],
+          },
+          {
+            h: 'How fast is fast enough?', body: '<p>For web pages, Google’s Core Web Vitals are a useful guide: main content within 2.5 seconds and a response within 200 milliseconds of an action, for at least 75% of visits. For internal systems we set targets around your work, such as finding an order within one second.</p><p>Reference: <a href="https://web.dev/articles/vitals" rel="noopener">Web Vitals on web.dev</a></p>',
+          },
+        ],
+        faqH: 'Questions about performance',
+        faq: [
+          ['Does it have to be built with AI?', 'No. We also work on websites, apps and internal systems built by another company or a former colleague, as long as we can get access to the code and server.'],
+          ['Can’t we just get a faster server?', 'Sometimes, and it may be the cheapest answer. If the problem is in the code or database, though, it will slow down again and you will be paying more each month. Measuring tells you which it is.'],
+          ['Can you guarantee how much faster it will be?', 'Not before measuring. After that, the quote states the target and how we will test it. If a third-party service limits part of the system, we tell you in advance.'],
+          ['Will the system be offline while you work?', 'Most of the work happens in a test environment. If an update needs a short break in service, we agree a time with you.'],
+          ['Will you change how it works?', 'The aim is to keep the features the same. We test the main ones before and after, and ask you first if a step needs to change.'],
+          ['How do you charge?', 'We quote for measuring and the report first. Once you have seen the results you decide whether to go ahead, and the fixes get their own written quote.'],
+        ],
+        related: ['aicode', 'support', 'aicheckguide'],
+      },
+    },
+    aicode: {
+      name: 'AI code review and hosting', short: 'Security checks, launch and login control', tile: 'Built something with AI? We check it and host it',
+      blurb: 'You built a website or system with an AI tool. An engineer checks the code for security problems, then we can host it for you and add logins and user permissions.',
+      ticks: ['Code security review', 'Fixes, or advice on how to fix', 'Hosting, backups and monitoring', 'Logins and user permissions'],
+      more: 'About review and hosting', serviceType: 'AI-generated code review and hosting',
+      page: {
+        title: 'AI-Generated Code Security Review and Hosting Hong Kong | Byteraft',
+        description: 'Built an app with ChatGPT, Claude, Cursor or Lovable? A Byteraft engineer reviews the code for data leaks and security risks. We can also fix it, host it and add logins and user permissions.',
+        h1: 'AI code review and hosting: launch what you built, safely',
+        lede: 'You no longer need to be a programmer to build something useful with AI. But a system that works can still leak customer data. We check the code before you open it to others, then host it and manage logins if you need us to.',
+        fitH: 'This is for you if',
+        fit: ['You built a system with AI and are not sure it is safe to release', 'It stores customer, staff or student data', 'It only runs on your own computer and you do not know how to share it with colleagues', 'You want to control who can log in and what each person can see'],
+        deliverH: 'What we check',
+        deliverP: 'An engineer reads the code and settings, and tries out the main features.',
+        deliver: [
+          ['Passwords and keys', 'Whether API keys or database passwords are written in the code or visible in the browser.'],
+          ['Access to data', 'Whether a user can see other people’s records, or read the database without logging in.'],
+          ['Logins and accounts', 'Whether login, password reset and logout work properly, and whether admin features are protected.'],
+          ['Forms and uploads', 'Whether forms, search boxes or file uploads could be used to break in.'],
+          ['Third-party packages', 'Whether any package has known security holes, is no longer updated or comes from a doubtful source.'],
+          ['Backups and errors', 'Whether data can be restored, and whether error messages reveal internal details.'],
+        ],
+        compareLast: true,
+        compare: {
+          h: 'Choose a hosting option', p: 'Have the review on its own, or start there and let us host the system afterwards.', caption: 'Comparison of the two hosting options',
+          cols: ['', 'Hosting', 'Hosting + login control'],
+          rows: [
+            ['Suits', 'Public websites, or systems that already have a sound login', 'Internal systems, or systems for selected customers only'],
+            ['Before launch', 'Code review done and high-risk problems fixed', 'The same review and fixes'],
+            ['Server', 'Cloud hosting, domain setup and HTTPS', 'Same as Hosting'],
+            ['Day to day', 'Backups, security updates and monitoring', 'Same as Hosting'],
+            ['Login', 'The system’s existing login', 'A login added for you, which can use your company’s Google or Microsoft accounts'],
+            ['Permissions', 'The system’s existing settings', 'Features limited by role, and accounts switched off when someone leaves'],
+          ],
+        },
+        extra: [
+          {
+            h: 'What you get from the review', p: 'The report is written in plain language, so you can follow it without a technical background.',
+            list: [['List of problems', 'Ordered by risk'], ['For each one', 'What could happen and where it is'], ['How to fix it', 'For your AI tool or an engineer to follow'], ['Launch advice', 'What must be fixed first and what can wait']],
+          },
+          {
+            h: 'How we quote', p: 'The first consultation is free. Charges start only after you accept a written quote.',
+            list: [['Review', 'One-off fee, based on code size and features'], ['Fixes', 'Quoted separately after the review'], ['Hosting', 'Monthly fee, based on usage and support'], ['Login control', 'Setup fee plus monthly hosting']],
+          },
+          { h: 'It works, but it is slow?', body: '<p>We can find out why and fix it. Common causes include too many database queries, oversized images and repeated AI calls. See <a href="{route:speed}">app and website performance</a>.</p>' },
+        ],
+        faqH: 'Questions about AI code review',
+        faq: [
+          ['Which AI tools do you cover?', 'Any, as long as we can get the code. That includes websites and systems made with ChatGPT, Claude, Cursor, Lovable, Bolt or Replit. If a platform does not let you export the code, we will tell you first how much we can check.'],
+          ['How do we send you the code?', 'Give us read-only access on GitHub or send a zip file. Please do not email passwords or keys. We can sign an NDA first if you need one.'],
+          ['Do you guarantee there are no security holes?', 'No review can guarantee that. We tell you what we checked, what we did not check and the risks we found, so you can decide whether to launch.'],
+          ['Is this a penetration test or a security certificate?', 'No. We read the code and settings. The service does not include penetration testing and we do not issue certificates. If your client or regulator asks for an independent test report, tell us when you enquire and we will say whether this service is suitable.'],
+          ['Can you host it without a review?', 'No. We need to know how a system handles data before we can take responsibility for hosting it. For a simple system the review is smaller too.'],
+          ['Who pays for the AI services the system uses?', 'If it uses OpenAI or another AI service, that is normally billed straight to your own account. We help you set a usage limit so the bill stays within budget.'],
+          ['Can I keep changing it with AI afterwards?', 'Yes. You carry on making changes, and we check them before they go to the live system. This can be part of the monthly arrangement.'],
+        ],
+        related: ['speed', 'support', 'aicheckguide'],
+      },
+    },
+    // Its own page, but sold as part of Custom systems: not in the menus or the enquiry form (config.mjs SUBPAGES).
+    orders: {
+      name: 'Order management systems', short: 'Orders, stock, delivery and payment', serviceType: 'Order management system development',
+      page: {
+        title: 'Order Management System Hong Kong | Custom Built | Byteraft',
+        description: 'Custom order management systems for Hong Kong wholesalers, traders and retailers. Bring WhatsApp, email and online shop orders together, and track stock, delivery and payment.',
+        h1: 'Order management systems: from order to payment in one place',
+        lede: 'Orders arrive by WhatsApp, phone, email and the online shop, and one person copies them all into Excel. We build a system around how you take orders, so sales, the warehouse and accounts work from the same record.',
+        caseLink: ['systems', 'See other systems'],
+        fitH: 'This may sound familiar',
+        fit: ['You scroll through WhatsApp to find out what the customer last changed', 'Something is sold before the warehouse says it is out of stock', 'It takes several calls to tell a customer where their delivery is', 'At month end someone checks every order to see who has not paid'],
+        deliverH: 'What it can include',
+        deliverP: 'You do not need all of this at once. Most companies can start with orders and stock, and add the rest after using it for a while.',
+        deliver: [
+          ['One order list', 'Orders typed in by staff, placed online by customers or imported from your shop all go into the same list.'],
+          ['Quotes and customer pricing', 'Prices worked out by customer tier, quantity or contract, and quotes that turn into orders.'],
+          ['Stock', 'Stock is reserved when an order is placed and deducted when it ships, with a warning when it runs low.'],
+          ['Picking and delivery', 'Print picking lists and delivery notes, and record part shipments and signatures.'],
+          ['Invoices and payment', 'Create invoices from orders and list deposits, balances and overdue payments separately.'],
+          ['Links to your software', 'Connect accounting software, an online shop or Google Sheets where they allow it, or import files where they do not.'],
+        ],
+        extra: [
+          {
+            h: 'Check ready-made software first',
+            body: '<p>If all your orders come from an online shop, the order tools in the shop platform may be enough. Companies that need something built usually have trade prices, part deliveries or several ways of taking orders.</p><p>If you have not decided, our guide <a href="{route:crmguide}">Off-the-shelf CRM or a custom system?</a> works for order systems too.</p>',
+          },
+          {
+            h: 'What to bring to the first meeting', p: 'You do not need to write a specification.',
+            list: [['Orders', 'Your last ten, with customer details removed if you like'], ['Forms', 'The spreadsheet, delivery note and invoice you use now'], ['People', 'Who takes orders, who picks and who collects payment'], ['Software', 'Which accounting and shop software you use']],
+          },
+        ],
+        faqH: 'Order management questions',
+        faq: [
+          ['Can customers keep ordering by WhatsApp?', 'Yes. The simplest way is for customers to message as usual and staff to enter the order. If your orders follow a fixed format, reading them automatically is possible, but someone should still confirm each one.'],
+          ['Can you move our old orders and customers across?', 'Yes, from Excel or an old system. We suggest moving customers, products and open orders, and keeping very old records in their original files.'],
+          ['Will it disrupt the business while you build it?', 'You keep using your current method. Before launch we run real orders through the new system and switch only when the results match.'],
+          ['Does it work on a phone?', 'Yes. Warehouse and delivery staff usually use phones, while managers and accounts use computers, so we design the screens separately.'],
+          ['How much does it cost and how long does it take?', 'It depends on your order process, the types of user and how much software it connects to. The first consultation is free, and the written quote lists each feature with its time and cost.'],
+        ],
+        related: ['systems', 'crmguide', 'support'],
       },
     },
     ai: {
@@ -218,7 +359,7 @@ export default {
           ['Can different teams attend separate sessions?', 'Yes. Frontline, admin and management staff focus on different work, so separate sessions usually work better.'],
           ['How is training priced?', 'It depends on the number of participants, the hours and whether we need to prepare tailored exercises. We send a quote after the consultation.'],
         ],
-        related: ['ai', 'systems', 'support'],
+        related: ['aitrainingguide', 'ai', 'support'],
       },
     },
     support: {
@@ -264,6 +405,16 @@ export default {
   },
 
   art: {
+    speed: {
+      title: 'Before and after', meta: 'Example figures',
+      items: [['Open home page', '4.8 → 1.6 s', 'ok'], ['Search orders', '3.2 → 0.4 s', 'ok'], ['Export report', 'In progress', 'wait']],
+      next: 'Each action is measured the same way',
+    },
+    review: {
+      title: 'Review report', meta: '4 findings',
+      items: [['API key visible in the browser', 'High', 'new'], ['Users can read other people’s orders', 'High', 'new'], ['Package with a known security hole', 'Medium', 'wait'], ['No size limit on uploads', 'Low', 'ok']],
+      next: 'Ready to launch once the two high risks are fixed',
+    },
     apps: { brand: 'Your Company', hello: 'Hello, Ms Chan', points: ['Member points', '1,280'], next: ['Next booking', 'Saturday 14:00'], actions: ['Book', 'Orders', 'Offers'], note: ['Order shipped', '#1041 arrives tomorrow'] },
     web: { done: 'Booking confirmed', when: 'Saturday 14:00, confirmation text sent' },
     ai: ['Are you open on Saturday?', 'Yes, from 10 am to 4 pm. Would you like to book a time?'],
@@ -292,6 +443,13 @@ export default {
       sys: { url: 'admin.yourcompany.hk', brand: 'Your Company', menu: ['Orders', 'Stock', 'Customers', 'Reports'], kpis: [['Orders today', '18'], ['To ship', '6'], ['Low stock', '3']], cols: ['Order', 'Customer', 'Amount', 'Status'], rows: [['#1042', 'Mr Chan', 'HK$1,280', 'ok', 'Paid'], ['#1041', 'Good Living Ltd', 'HK$6,450', 'wait', 'To ship'], ['#1040', 'Ms Lee', 'HK$860', 'new', 'New'], ['#1039', 'Ming Tak Centre', 'HK$3,200', 'ok', 'Done']] },
       ai: { url: 'Customer enquiries', chat: [['in', 'Are you open on Saturday?', ''], ['out', 'Yes, from 10 am to 4 pm. Would you like to book a time?', 'AI assistant · source: opening hours'], ['in', 'Yes, 2 pm please.', ''], ['out', 'Saturday 2 pm is held for you. A confirmation text is on its way.', 'AI assistant']], sourcesTitle: 'Sources the AI uses', sources: ['price-list.pdf', 'opening-hours.docx', 'faq.xlsx'], handoff: 'Pass to a colleague' },
       ops: { url: 'System status', cards: [['Website', 'Running', true], ['Last backup', 'Today 03:00', false], ['SSL certificate', '74 days left', false], ['Security updates', 'Done', true]], chart: 'Visitors, last 14 days', logTitle: 'Recent work', log: [['Database backup completed', 'Today 03:00'], ['SSL certificate renewed', '8 Dec'], ['System updated to latest version', '5 Dec']] },
+    },
+    start: {
+      h: 'Where are you now?', items: [
+        ['I want a new website, app or system', 'Tell us the problem you want to solve. You do not need a specification.', 'See our services', '#services'],
+        ['My project is half finished, too slow, or built with AI and maybe not safe', 'We check the existing code, then tell you what to keep, fix or rebuild.', 'About code review', 'aicode'],
+        ['My system is running but nobody looks after it', 'We take over hosting, backups, updates and day-to-day support.', 'About IT support', 'support'],
+      ],
     },
     fixesH: 'Problems many SMEs deal with every day',
     fixesP: 'You do not need to know anything technical. Tell us how the work gets done and where the time goes, and we will suggest what to do.',
@@ -442,7 +600,7 @@ export default {
   ctaBand: { h: 'Not sure whether this fits your business?', p: 'The first consultation is free. Tell us about your situation and we will give you an honest recommendation.' },
   footer: {
     about: 'Byteraft Limited is a Hong Kong software company providing web design, app and system development, AI solutions, AI training and IT support for SMEs, social enterprises and NGOs.',
-    allWork: 'All work', privacy: 'Privacy', place: 'Hong Kong',
+    allWork: 'All work', legal: 'Terms', privacy: 'Privacy', place: 'Hong Kong',
     region: 'Region', sites: { hk: 'Hong Kong', tw: 'Taiwan' },
   },
 
@@ -485,6 +643,95 @@ export default {
       nameH: 'The name',
       name: 'Byteraft combines byte (the basic unit of computer data) and raft: many small, dependable parts lashed together, so the whole stays afloat even if one part fails. That is how we build systems.',
     },
+    blog: {
+      title: 'Blog for Hong Kong SMEs | Systems, CRM and AI Training | Byteraft', description: 'Practical guides from Byteraft for Hong Kong SMEs, schools and NGOs on choosing systems, comparing quotes and planning AI training.',
+      navLabel: 'Blog', h1: 'Blog', lede: 'For people who have to make the decision but do not work in IT.',
+      published: 'Published', updated: 'Updated', read: 'Read the article', by: 'By Byteraft', related: 'Read next',
+    },
+    faq: {
+      title: 'FAQ | Websites, Apps, Systems and AI Services | Byteraft', description: 'Common questions about working with Byteraft: what to prepare, quotes and payment, changes during a project, acceptance and handover, hosting and confidentiality.',
+      navLabel: 'FAQ', short: 'Pricing, process, handover and confidentiality', h1: 'Frequently asked questions', lede: 'What clients usually want to know before starting. If your question is not here, email {email}.',
+      commonH: 'Asked most often', all: 'See all questions',
+      groups: [
+        { id: 'start', h: 'Before you start', items: [
+          ['What should I prepare before getting in touch?', 'A few sentences about the problem are enough. You can attach an existing website, spreadsheet or screenshot, but hide customer details first and do not send passwords.'],
+          ['I only have an idea and no feature list. Can I still ask?', 'Yes. In the first consultation we work out who will use it and what it should solve, then suggest what to build first.'],
+          ['Can you take over a project another company left unfinished?', 'We can assess it. We check the code, servers and accounts, then tell you what can be kept and what needs redoing. If starting again is better value, we will say so.'],
+          ['Do you ever turn projects down?', 'Yes. If existing software already does the job, the timing will not work or it is not something we are good at, we tell you during the consultation.'],
+        ] },
+        { id: 'price', h: 'Quotes and payment', items: [
+          ['Why are there no prices on the site?', 'Two websites or systems can differ a lot in cost depending on features and size. We find out what you need first, then send a written quote listing each item so you can decide what to keep.'],
+          ['Will the price go up after you quote?', 'Work within the quoted scope is charged as quoted. If you want to add features or change the scope, we send a written quote first and start only after you accept it.'],
+          ['How do payments work?', 'In stages set out in the quote or contract. Each stage states what is delivered and when payment is due.'],
+          ['What will I pay for besides development?', 'Often a domain name, cloud server, SMS, payment platform fees, AI usage, and App Store or Google Play developer accounts. The quote lists the ones your project needs.'],
+        ] },
+        { id: 'process', h: 'During the project', items: [
+          ['How long does a project take?', 'It depends on the features and how quickly your side can confirm things. The written quote comes with a timeline. If there is a date you must meet, tell us at the start.'],
+          ['What if I do not like the design?', 'We change it. You try the design before development starts, because changes are quicker at that stage than after the system is built.'],
+          ['Will our staff need to be involved?', 'We need one person who can provide information, explain how the work is done and confirm results. Others can give feedback when they try it.'],
+          ['How do we agree that it is finished?', 'We write down the acceptance criteria before starting. You test against them, we fix anything that does not meet them, and then it goes live.'],
+        ] },
+        { id: 'after', h: 'Launch and handover', items: [
+          ['What do we receive at the end?', 'The code, technical documents, a user guide and accounts held in your company’s name. The quote lists the exact items.'],
+          ['Do you charge for fixing errors found after launch?', 'Errors against the agreed scope are handled within the correction period set out in the contract. Later support, new features and changes to third-party services can go into a maintenance agreement or be quoted separately.'],
+          ['Do we have to use you for maintenance?', 'No. You can run it yourself or give it to another company. We hand over all the code and documents whether or not you sign a maintenance agreement.'],
+          ['Can we move to another company later?', 'Yes. The code, data and accounts are already yours, and we help with the handover as agreed.'],
+        ] },
+        { id: 'data', h: 'Data and confidentiality', items: [
+          ['Will you sign an NDA?', 'Yes. If we need to see internal documents or code, we can sign one before you share them.'],
+          ['How do you handle our customers’ data?', 'We look at it only when the work requires it, and use test data or copies with personal details removed where we can. See our <a href="{route:privacy}">privacy policy</a>.'],
+          ['Our system will store personal data. What should we watch for?', 'Collect only what you need, limit who can see it and decide when it is deleted. We build this into the design but do not give legal advice. For sensitive data, speak to a lawyer as well.'],
+        ] },
+      ],
+    },
+    legal: {
+      title: 'Website Terms of Use | Byteraft', description: 'Terms of use for the Byteraft website: site content, quotes and contracts, intellectual property, external links and governing law.',
+      navLabel: 'Terms', short: 'Site content, contracts and governing law', h1: 'Website terms of use', lede: 'These terms cover your use of this website. Actual services are governed by the quote or contract both sides sign.',
+      updated: 'Last updated: December 2026',
+      facts: [['Company', 'Byteraft Limited'], ['Registered in', 'Hong Kong'], ['Contact', '{email}']],
+      body: '<h2>Content</h2><p>This website describes our services and gives general information. It is not an offer, professional advice or legal advice. We try to keep it accurate but do not guarantee that it is complete, current or free of errors. Prices and rules mentioned in blog articles are correct as of the date shown, so please check with the company or authority concerned before making a decision.</p><h2>Quotes and contracts</h2><p>A consultation or enquiry does not create a contract for services. Scope, fees, payment, acceptance, maintenance, confidentiality and intellectual property are governed by the written quote or contract agreed by both sides, which takes priority over anything on this website.</p><h2>Intellectual property</h2><p>Unless stated otherwise, the text, images, design and code on this website belong to Byteraft Limited. You may share links or quote short passages with credit. Please get our written consent before copying the content or using it commercially. Company names, product names and trade marks mentioned in case studies and articles belong to their owners, and mentioning them does not mean they endorse us. The Wix Madefor and Noto Sans CJK fonts are used under the SIL Open Font License.</p><h2>External links</h2><p>We may link to websites run by others. We are not responsible for their content, prices or privacy practices.</p><h2>Liability</h2><p>To the extent the law allows, we are not liable for loss caused by relying on the general information on this website. Nothing in these terms excludes or limits liability that cannot be excluded or limited by law, or affects a contract both sides have signed.</p><h2>Personal data</h2><p>See our <a href="{route:privacy}">privacy policy</a>.</p><h2>Governing law</h2><p>These terms are governed by the laws of the Hong Kong Special Administrative Region.</p><h2>Changes and questions</h2><p>We may update these terms and will show the date on this page. Email {email} with any questions.</p>',
+    },
+    partners: {
+      title: 'IT Subcontractor Hong Kong | Software and AI Development | Byteraft', description: 'Byteraft takes on software development as a subcontractor to Hong Kong IT contractors: document AI, APIs and integration, web systems and mobile apps, with written scope, dates and acceptance criteria.',
+      navLabel: 'For IT contractors', serviceType: 'Software development subcontracting',
+      h1: 'For IT contractors: software and AI development as your subcontractor',
+      lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.',
+      cta: 'Tell us the scope', caseLink: 'See the Alpha AIR case study',
+      facts: [['Who we work with', 'IT contractors and system integrators'], ['What we take on', 'Development with a defined scope'], ['When to involve us', 'Before the bid or after the award'], ['Confidentiality', 'NDA first, if you need one']],
+      deliverH: 'What we can take on', deliverP: 'A whole system, or a single module within a larger one.',
+      deliver: [
+        ['Document AI', 'Extract data from forms, PDFs and scans, with a step for people to check the results.'],
+        ['AI features', 'Search, summaries, classification or question answering in a new or existing system, designed for the hosting environment you specify.'],
+        ['APIs and integration', 'Connect existing systems, databases and third-party services, or take over an older API.'],
+        ['Web systems and dashboards', 'Applications, approvals, records and reports, with the admin dashboard.'],
+        ['Mobile apps', 'iOS and Android apps, including store release and updates.'],
+        ['Device software', 'Software that works with on-site GPS, screens and audio, including offline.'],
+      ],
+      compare: {
+        h: 'Who does what', p: 'This is the usual arrangement. The subcontract sets it out for each project.', caption: 'How work is divided between the main contractor and Byteraft',
+        cols: ['', 'You (main contractor)', 'Byteraft'],
+        rows: [
+          ['Client', 'Own the relationship and the main contract', 'Communicate through you, or join meetings when you ask'],
+          ['Bid', 'Submit the tender, track record and financial documents', 'Provide the technical write-up, effort estimate and demo'],
+          ['Build', 'Confirm requirements and priorities', 'Design, develop, test and fix'],
+          ['Acceptance', 'Arrange acceptance with the client', 'Deliver to the agreed criteria and fix issues'],
+          ['After handover', 'Hold the source code and documents, and pass them on as the main contract requires', 'Provide maintenance and technical support as agreed'],
+        ],
+      },
+      faqH: 'Questions from contractors',
+      faq: [
+        ['Can we work together if the main contract bans subcontracting?', 'Not as your subcontractor. Some tenders ban subcontracting and others need the client’s written consent first, so please check the terms. We do not take part without the required approval.'],
+        ['Can you help with the bid?', 'Yes. We can write the technical sections for our part, estimate the effort and prepare a demo. We only put forward real projects and the people who will actually do the work.'],
+        ['Will our client know Byteraft is involved?', 'You decide how to introduce us. If the tender or contract requires subcontractors to be disclosed, we must be disclosed.'],
+        ['How do you charge for subcontract work?', 'We review the scope and send a written quote. The agreement sets out the deliverables, acceptance criteria and payment date for each milestone.'],
+        ['Who owns the source code?', 'Once paid for, it goes to you or your client as agreed, with technical documentation. Open-source components are listed separately.'],
+      ],
+      enquiry: {
+        h: 'Tell us about the project', p: 'Tell us which part needs building, the tender closing or start date, and whether subcontracting is allowed. We will reply by email to say whether it suits us.',
+        points: ['If it is not a fit, we will say so', 'We can sign an NDA before you share documents', 'Please do not send restricted or confidential tender papers before then'],
+        form: { message: 'Project scope and dates', placeholder: 'For example: we need a document extraction module, the tender closes in mid-January and subcontracting is allowed.', errMessage: 'Please describe the project scope briefly.', mailSubject: 'Contractor enquiry' },
+      },
+    },
     contact: {
       title: 'Contact | Free Consultation | Byteraft', description: 'Contact Byteraft for a free consultation on web design, app and system development, AI solutions, AI training or IT support. Email hello@byteraft.io.',
       navLabel: 'Contact', short: 'Book a free consultation',
@@ -495,7 +742,9 @@ export default {
     privacy: {
       title: 'Privacy | Byteraft', description: 'Privacy notice for the Byteraft website: no tracking, analytics or cookies. The enquiry form only opens your own email app.',
       navLabel: 'Privacy', h1: 'Privacy', updated: 'Last updated: December 2026',
-      body: '<h2>No tracking, analytics or cookies</h2><p>This is a static website. It loads no third-party code, uses no analytics, advertising trackers or cookies, and stores nothing in your browser.</p><h2>The enquiry form</h2><p>The enquiry form does not send anything to our servers. When you press send, it opens your own email app with a message addressed to {email}. We receive nothing until you send that email yourself.</p><h2>Email enquiries</h2><p>If you email us, we use the details you provide (such as your name, company and project) only to reply and, if we work together, to deliver the project. We do not sell or share them with third parties.</p><h2>Hosting</h2><p>This site is hosted on GitHub Pages. GitHub may log basic request data (such as IP addresses) when operating its service; this is governed by GitHub’s own privacy policy.</p><h2>Questions</h2><p>Email {email} with any questions about this notice.</p>',
+      // Hong Kong only; the Taiwan notice is in zh-tw.mjs. Goes where {extra} is in the body.
+      extra: '<h2>Your personal data</h2><p>Byteraft Limited collects and uses this information. We handle personal data under Hong Kong’s Personal Data (Privacy) Ordinance:</p><ul><li><b>What you must provide:</b> it is up to you, but we cannot reply without contact details.</li><li><b>Where it is kept:</b> our company email runs on Google Workspace, so data may be stored on servers outside Hong Kong. Google handles it only as our email provider.</li><li><b>How long we keep it:</b> only until it is no longer needed to answer you, carry out a contract or meet a legal requirement.</li><li><b>Marketing:</b> we do not use your data for direct marketing without your consent.</li></ul><h2>Access, correction and deletion</h2><p>You may ask to see and correct the personal data we hold about you, and ask us to delete data that is no longer needed. Email {email} and we will respond within 40 days. We may need to confirm your identity first.</p><h2>Data we see while providing services</h2><p>When we build, review, host or maintain a system, we may come across data inside it. We look at it only on the client’s instructions and as the work requires, do not use it for anything else, and return or delete it as the contract says when the work ends. We do not put personal data from a client’s system into third-party AI tools without the client’s consent. Please do not email passwords, keys or unmasked personal data.</p><p>If you use a system run by one of our clients and want to see or correct your data, please contact that organisation first.</p><h2>Changes</h2><p>If this policy changes, we will update this page and its date.</p>',
+      body: '<h2>No tracking, analytics or cookies</h2><p>This is a static website. It loads no third-party code, uses no analytics, advertising trackers or cookies, and stores nothing in your browser.</p><h2>The enquiry form</h2><p>The enquiry form does not send anything to our servers. When you press send, it opens your own email app with a message addressed to {email}. We receive nothing until you send that email yourself.</p><h2>Email enquiries</h2><p>If you email us, we use the details you provide (such as your name, company and project) only to reply and, if we work together, to deliver the project. We do not sell or share them with third parties.</p><h2>Hosting</h2><p>This site is hosted on GitHub Pages. GitHub may log basic request data (such as IP addresses) when operating its service; this is governed by GitHub’s own privacy policy.</p>{extra}<h2>Questions</h2><p>Email {email} with any questions about this notice.</p>',
     },
   },
 

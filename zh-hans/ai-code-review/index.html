@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 生成代码安全审查及托管 香港｜Vibe Coding 上线服务｜Byteraft</title>
+<meta name="description" content="用 ChatGPT、Claude、Cursor 或 Lovable 自制了系统？Byteraft 由工程师审查 AI 生成的代码，指出资料外泄和安全风险，并可代为修正、托管，以及加设登录和用户权限。">
+<link rel="canonical" href="https://www.byteraft.io/zh-hans/ai-code-review/">
+<link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/ai-code-review/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/ai-code-review/">
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/ai-code-review/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/ai-code-review/">
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/ai-code-review/">
+<meta name="theme-color" content="#0d3b34">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="https://www.byteraft.io/zh-hans/ai-code-review/">
+<meta property="og:title" content="AI 生成代码安全审查及托管 香港｜Vibe Coding 上线服务｜Byteraft">
+<meta property="og:description" content="用 ChatGPT、Claude、Cursor 或 Lovable 自制了系统？Byteraft 由工程师审查 AI 生成的代码，指出资料外泄和安全风险，并可代为修正、托管，以及加设登录和用户权限。">
+<meta property="og:image" content="https://www.byteraft.io/assets/og-zh-hans.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="zh_HK">
+<meta property="og:locale:alternate" content="en_GB">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/assets/fonts/display-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css?v=0925ee5b6e">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.byteraft.io/#org","name":"Byteraft Limited","alternateName":"Byteraft","url":"https://www.byteraft.io/","logo":"https://www.byteraft.io/assets/logo.png","image":"https://www.byteraft.io/assets/og-zh-hans.png","email":"hello@byteraft.io","description":"Byteraft Limited 是香港的软件公司，为中小企业、社会企业及非营利机构提供网页设计、App 及系统开发、AI 方案、AI 培训和 IT 支持。","address":{"@type":"PostalAddress","addressRegion":"Hong Kong","addressCountry":"HK"},"areaServed":[{"@type":"Country","name":"Hong Kong"},{"@type":"Country","name":"Taiwan"}],"knowsLanguage":["zh-Hant-HK","en-HK","zh-Hans","zh-Hant-TW"],"contactPoint":{"@type":"ContactPoint","email":"hello@byteraft.io","contactType":"customer service","availableLanguage":["Chinese","English"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"网页设计","url":"https://www.byteraft.io/zh-hans/web-design/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 开发","url":"https://www.byteraft.io/zh-hans/app-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"系统开发","url":"https://www.byteraft.io/zh-hans/custom-systems/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 方案","url":"https://www.byteraft.io/zh-hans/ai-solutions/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 培训","url":"https://www.byteraft.io/zh-hans/ai-training/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"IT 支持及维护","url":"https://www.byteraft.io/zh-hans/it-support/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 代码审查及托管","url":"https://www.byteraft.io/zh-hans/ai-code-review/"}}]},{"@type":"WebSite","@id":"https://www.byteraft.io/#website","url":"https://www.byteraft.io/","name":"Byteraft","publisher":{"@id":"https://www.byteraft.io/#org"},"inLanguage":"zh-Hans"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://www.byteraft.io/zh-hans/"},{"@type":"ListItem","position":2,"name":"AI 代码审查及托管","item":"https://www.byteraft.io/zh-hans/ai-code-review/"}]},{"@type":"Service","name":"AI 代码审查及托管","serviceType":"AI-generated code review and hosting","description":"用 ChatGPT、Claude、Cursor 或 Lovable 自制了系统？Byteraft 由工程师审查 AI 生成的代码，指出资料外泄和安全风险，并可代为修正、托管，以及加设登录和用户权限。","url":"https://www.byteraft.io/zh-hans/ai-code-review/","provider":{"@id":"https://www.byteraft.io/#org"},"areaServed":{"@type":"Country","name":"Hong Kong"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"用哪些 AI 工具制作的系统可以审查？","acceptedAnswer":{"@type":"Answer","text":"只要能够取得代码便可以，例如用 ChatGPT、Claude、Cursor、Lovable、Bolt 或 Replit 制作的网站和系统。如果平台不容许导出代码，我们会先告诉你可以检查到什么程度。"}},{"@type":"Question","name":"怎样把代码交给你们？","acceptedAnswer":{"@type":"Answer","text":"可以提供只读的 GitHub 权限，或传送压缩包。请不要用邮件传送密码和密钥。如有需要，可以先签保密协议。"}},{"@type":"Question","name":"审查后是否保证没有漏洞？","acceptedAnswer":{"@type":"Answer","text":"没有任何审查可以保证系统完全没有漏洞。我们会列明检查了什么、没有检查什么，并找出已知的风险，让你决定是否适合上线。"}},{"@type":"Question","name":"这项服务等同渗透测试或安全认证吗？","acceptedAnswer":{"@type":"Answer","text":"不同。这项服务是阅读代码和设定，不包括渗透测试，也不会签发认证。如果你的客户或监管机构要求独立的测试报告，请在咨询时告诉我们，我们会说明这项服务是否适合。"}},{"@type":"Question","name":"可以不做审查，直接托管吗？","acceptedAnswer":{"@type":"Answer","text":"不可以。我们需要先了解系统如何处理资料，才能负责托管。如果系统很简单，审查范围也会相应缩小。"}},{"@type":"Question","name":"系统使用的 AI 服务费用由谁支付？","acceptedAnswer":{"@type":"Answer","text":"如果系统会使用 OpenAI 或其他 AI 服务，费用一般由你的账户直接支付。我们会协助设定用量上限，避免账单超出预算。"}},{"@type":"Question","name":"日后想自己用 AI 修改系统，可以吗？","acceptedAnswer":{"@type":"Answer","text":"可以。你可以继续修改，我们检查改动后才更新到正式系统，这部分可以包括在每月安排内。"}}]}]}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="/zh-hans/" aria-label="Byteraft 首页"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+    <nav class="nav" aria-label="主选单">
+      <div class="dd"><button type="button" aria-expanded="false" aria-controls="dd-services">服务<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-panel" id="dd-services"><a href="/zh-hans/web-design/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9c-2.6-2.6-3.8-5.6-3.8-9S9.4 5.6 12 3z"/></svg></span><span><b>网页设计</b><span>公司网站、网上预约、中英文版本</span></span></a><a href="/zh-hans/app-development/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/></svg></span><span><b>App 开发</b><span>iOS 及 Android App，连同后台</span></span></a><a href="/zh-hans/custom-systems/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M9 9v11"/></svg></span><span><b>系统开发</b><span>预约、库存、CRM 及管理后台</span></span></a><a href="/zh-hans/ai-solutions/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/><path d="M18.5 15.5l.8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/></svg></span><span><b>AI 方案</b><span>AI 客服、文件自动化、AI 功能</span></span></a><a href="/zh-hans/ai-training/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8l9-4 9 4-9 4-9-4z"/><path d="M7 10v5c0 1.4 2.2 3 5 3s5-1.6 5-3v-5M21 8v6"/></svg></span><span><b>AI 培训</b><span>为中小企业、社会企业及非营利机构而设</span></span></a><a href="/zh-hans/it-support/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7.5 3v5.5c0 4.4-3.1 8.1-7.5 9.5-4.4-1.4-7.5-5.1-7.5-9.5V6z"/><path d="M8.8 12.2l2.2 2.2 4.3-4.4"/></svg></span><span><b>IT 支持及维护</b><span>托管、备份、更新、监察</span></span></a><a href="/zh-hans/ai-code-review/" aria-current="page"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><span><b>AI 代码审查及托管</b><span>安全检查、上线、登录权限</span></span></a></div></div>
+      <a href="/zh-hans/work/">案例</a>
+      <a href="/zh-hans/ai-training/">AI 培训</a>
+      <a href="/zh-hans/about/">关于我们</a>
+      <a href="/zh-hans/blog/">Blog</a>
+    </nav>
+    <div class="head-tools">
+      <nav class="lang rsw" aria-label="地区"><span class="rsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><a href="/zh-hans/ai-code-review/" aria-current="true" title="香港">香港</a><a href="/tw/" hreflang="zh-Hant-TW" title="台湾">台湾</a></nav><nav class="lang" aria-label="语言"><a href="/ai-code-review/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="/en/ai-code-review/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/ai-code-review/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true" title="简体中文">简</a></nav>
+      <a class="btn btn-primary btn-sm" href="/zh-hans/contact/">免费咨询</a>
+    </div>
+    <details class="mnav">
+      <summary aria-label="选单"><span class="i-open"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span><span class="i-close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 6l12 12M18 6L6 18"/></svg></span></summary>
+      <div class="mnav-panel">
+        <h2>服务</h2>
+        <a href="/zh-hans/web-design/">网页设计<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/app-development/">App 开发<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/custom-systems/">系统开发<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/ai-solutions/">AI 方案<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/ai-training/">AI 培训<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/it-support/">IT 支持及维护<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a href="/zh-hans/ai-code-review/">AI 代码审查及托管<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h2>Byteraft</h2>
+        <a href="/zh-hans/work/">案例<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/zh-hans/about/">关于我们<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/zh-hans/blog/">Blog<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a href="/zh-hans/contact/">联络我们<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-primary" href="/zh-hans/contact/">免费咨询</a>
+        <div class="mnav-tools"><nav class="lang rsw" aria-label="地区"><span class="rsw-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0113 0c0 4.8-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg></span><a href="/zh-hans/ai-code-review/" aria-current="true" title="香港">香港</a><a href="/tw/" hreflang="zh-Hant-TW" title="台湾">台湾</a></nav><nav class="lang" aria-label="语言"><a href="/ai-code-review/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文">繁</a><a href="/en/ai-code-review/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/ai-code-review/" hreflang="zh-Hans" lang="zh-Hans" aria-current="true" title="简体中文">简</a></nav></div>
+      </div>
+    </details>
+  </div>
+</header>
+<main id="main">
+
+<section class="page-hero">
+  <div class="wrap">
+    <nav aria-label="你在这里"><ol class="crumbs"><li><a href="/zh-hans/">首页</a></li><li aria-current="page">AI 代码审查及托管</li></ol></nav>
+    <div class="page-hero-grid">
+      <div>
+        <h1><span class="h1-k">AI 代码审查及托管</span><span class="h1-t">自制系统，安全上线</span></h1>
+        <p class="lede">不懂编程的人，现在也可以用 AI 做出很好用的系统。不过系统运作正常，不等于客户资料安全。我们在你公开使用前检查代码，再按需要代你托管和管理登录。</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="/zh-hans/contact/#need=aicode">免费咨询<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <figure class="page-art art-mint"><div class="plan"><div class="plan-head"><b>审查报告</b><span>4 项发现</span></div><ul><li><span>API 密钥可在浏览器中看到</span><em class="st st-new">高风险</em></li><li><span>用户可读取他人的订单</span><em class="st st-new">高风险</em></li><li><span>组件有已知漏洞</span><em class="st st-wait">中风险</em></li><li><span>上传文件没有大小限制</span><em class="st st-ok">低风险</em></li></ul><p class="plan-next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>修正两项高风险问题后可以上线</p></div><span class="tag-demo">示意画面</span></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec-tight band-white" aria-labelledby="fit-h">
+  <div class="wrap split">
+    <div><h2 id="fit-h">适合以下情况</h2></div>
+    <ul class="fit"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>用 AI 做好了系统，但不肯定能否放心公开使用</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>系统会存储客户、员工或学生的资料</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>系统只能在自己的电脑运作，不知道怎样让同事使用</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>想限制谁可以登录，以及各人可以看到什么</span></li></ul>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="del-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="del-h">我们会检查什么</h2><p class="lede">工程师会阅读代码和相关设定，并实际操作主要功能。</p></div>
+    <ul class="deliver"><li><h3>密码及密钥</h3><p>API 密钥、数据库密码有没有写在代码内，或在浏览器中可以看到。</p></li><li><h3>资料权限</h3><p>一般用户能否看到其他人的资料，或不用登录便可读取数据库。</p></li><li><h3>登录及账户</h3><p>登录、重设密码和登出是否妥当，管理员功能有没有保护。</p></li><li><h3>输入及上传</h3><p>表格、搜索和文件上传会否被利用来入侵系统。</p></li><li><h3>第三方组件</h3><p>有没有使用已知有漏洞、不再更新或来历不明的组件。</p></li><li><h3>备份及错误处理</h3><p>资料能否还原，错误消息会否泄露内部资料。</p></li></ul>
+  </div>
+</section><section class="sec band-white" aria-labelledby="cmp-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="cmp-h">按需要选择托管安排</h2><p class="lede">可以只做审查，也可以由审查开始，再交由我们托管。</p></div>
+    <div class="compare-wrap"><table class="compare">
+  <caption class="sr-only">两种托管安排的比较</caption>
+  <thead><tr><td></td><th scope="col">托管</th><th scope="col" class="ours">托管＋登录权限</th></tr></thead>
+  <tbody><tr><th scope="row">适合</th><td data-label="托管">公开网站，或本身已有妥善登录功能的系统</td><td class="ours" data-label="托管＋登录权限">内部系统，或只限指定客户使用的系统</td></tr><tr><th scope="row">上线前</th><td data-label="托管">先完成代码审查，并修正高风险问题</td><td class="ours" data-label="托管＋登录权限">同样先完成审查和修正</td></tr><tr><th scope="row">服务器</th><td data-label="托管">云端托管、域名设定及 HTTPS 加密</td><td class="ours" data-label="托管＋登录权限">与「托管」相同</td></tr><tr><th scope="row">日常管理</th><td data-label="托管">备份、安全更新及监察</td><td class="ours" data-label="托管＋登录权限">与「托管」相同</td></tr><tr><th scope="row">登录</th><td data-label="托管">沿用系统原有的登录方式</td><td class="ours" data-label="托管＋登录权限">加设登录，可配合公司的 Google 或 Microsoft 账户</td></tr><tr><th scope="row">权限</th><td data-label="托管">沿用系统原有设定</td><td class="ours" data-label="托管＋登录权限">按职位设定可使用的功能，员工离职后即时停用账户</td></tr></tbody>
+</table></div>
+  </div>
+</section>
+
+<section class="sec-tight" aria-labelledby="x0-h">
+  <div class="wrap split">
+    <div><h2 id="x0-h">审查后你会收到</h2><p class="lede">报告会用日常用语说明，不懂技术也看得明白。</p></div>
+    <div class="prose"><ul class="facts"><li><span>问题清单</span><b>按风险高低排列</b></li><li><span>每项问题</span><b>可能造成的后果和出现位置</b></li><li><span>修正方法</span><b>可交给 AI 工具或工程师跟进</b></li><li><span>上线建议</span><b>哪些必须先修正，哪些可以稍后处理</b></li></ul></div>
+  </div>
+</section>
+<section class="sec-tight band-white" aria-labelledby="x1-h">
+  <div class="wrap split">
+    <div><h2 id="x1-h">如何报价</h2><p class="lede">首次咨询免费，确认书面报价后才开始收费。</p></div>
+    <div class="prose"><ul class="facts"><li><span>审查</span><b>按代码的规模和功能，一次性收费</b></li><li><span>修正</span><b>看过审查结果后另行报价</b></li><li><span>托管</span><b>按用量和维护范围，每月收费</b></li><li><span>登录权限</span><b>设定费，连同托管月费</b></li></ul></div>
+  </div>
+</section>
+<section class="sec-tight" aria-labelledby="x2-h">
+  <div class="wrap split">
+    <div><h2 id="x2-h">系统没有问题，只是太慢？</h2></div>
+    <div class="prose"><p>我们也可以找出速度慢的原因并修正，例如数据库咨询太多、图片太大，或 AI 功能重复调用。详情请看<a href="/zh-hans/app-performance-optimization/">App 及网站性能优化</a>。</p></div>
+  </div>
+</section>
+
+
+
+<section class="sec" aria-labelledby="sfaq-h">
+  <div class="wrap">
+    <div class="sec-head"><h2 id="sfaq-h">AI 代码审查常见问题</h2></div>
+    <div class="faq"><details><summary>用哪些 AI 工具制作的系统可以审查？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>只要能够取得代码便可以，例如用 ChatGPT、Claude、Cursor、Lovable、Bolt 或 Replit 制作的网站和系统。如果平台不容许导出代码，我们会先告诉你可以检查到什么程度。</p></div></details><details><summary>怎样把代码交给你们？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>可以提供只读的 GitHub 权限，或传送压缩包。请不要用邮件传送密码和密钥。如有需要，可以先签保密协议。</p></div></details><details><summary>审查后是否保证没有漏洞？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>没有任何审查可以保证系统完全没有漏洞。我们会列明检查了什么、没有检查什么，并找出已知的风险，让你决定是否适合上线。</p></div></details><details><summary>这项服务等同渗透测试或安全认证吗？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>不同。这项服务是阅读代码和设定，不包括渗透测试，也不会签发认证。如果你的客户或监管机构要求独立的测试报告，请在咨询时告诉我们，我们会说明这项服务是否适合。</p></div></details><details><summary>可以不做审查，直接托管吗？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>不可以。我们需要先了解系统如何处理资料，才能负责托管。如果系统很简单，审查范围也会相应缩小。</p></div></details><details><summary>系统使用的 AI 服务费用由谁支付？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>如果系统会使用 OpenAI 或其他 AI 服务，费用一般由你的账户直接支付。我们会协助设定用量上限，避免账单超出预算。</p></div></details><details><summary>日后想自己用 AI 修改系统，可以吗？<span class="pm"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 5v14M5 12h14"/></svg></span></summary><div class="ans"><p>可以。你可以继续修改，我们检查改动后才更新到正式系统，这部分可以包括在每月安排内。</p></div></details></div>
+  </div>
+</section>
+
+
+
+<section class="sec-tight" aria-labelledby="rel-h">
+  <div class="wrap"><div class="sec-head"><h2 id="rel-h">相关内容</h2></div><div class="related"><a href="/zh-hans/app-performance-optimization/"><b>App 及网站性能优化</b><span>找出太慢的原因，改善速度</span></a><a href="/zh-hans/it-support/"><b>IT 支持及维护</b><span>托管、备份、更新、监察</span></a><a href="/zh-hans/blog/check-ai-built-app-before-launch/"><b>用 AI 自制系统，公开使用前要检查什么？</b><span>自己试用时一切正常，只代表你用正确的方法操作时没有问题。以下六项检查，大部分不用懂编程也做得到。</span></a></div></div>
+</section>
+
+<section class="sec-tight"><div class="wrap"><div class="cta-band"><div><h2>想知道这个方案适不适合你的公司？</h2><p>首次咨询免费。告诉我们你的情况，我们会坦白给你建议。</p></div><a class="btn btn-primary" href="/zh-hans/contact/#need=aicode">免费咨询<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div></section>
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-grid">
+    <div class="foot-about">
+      <a class="brand" href="/zh-hans/"><span class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#ffb03c" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 8l-4 4 4 4M16.5 8l4 4-4 4M13.8 5l-3.6 14"/></svg></span><span class="word">Byteraft</span></a>
+      <p>Byteraft Limited 是香港的软件公司，为中小企业、社会企业及非营利机构提供网页设计、App 及系统开发、AI 方案、AI 培训和 IT 支持。</p>
+      <p><a href="mailto:hello@byteraft.io">hello@byteraft.io</a></p>
+    </div>
+    <div><h2>服务</h2><ul><li><a href="/zh-hans/web-design/">网页设计</a></li><li><a href="/zh-hans/app-development/">App 开发</a></li><li><a href="/zh-hans/custom-systems/">系统开发</a></li><li><a href="/zh-hans/ai-solutions/">AI 方案</a></li><li><a href="/zh-hans/ai-training/">AI 培训</a></li><li><a href="/zh-hans/it-support/">IT 支持及维护</a></li><li><a href="/zh-hans/ai-code-review/">AI 代码审查及托管</a></li></ul></div>
+    <div><h2>案例</h2><ul><li><a href="/zh-hans/work/alpha-air/">Alpha AIR</a></li><li><a href="/zh-hans/work/">全部案例</a></li></ul></div>
+    <div><h2>Byteraft</h2><ul><li><a href="/zh-hans/about/">关于我们</a></li><li><a href="/zh-hans/blog/">Blog</a></li><li><a href="/zh-hans/contractor-partners/">承办商技术合作</a></li><li><a href="/zh-hans/faq/">常见问题</a></li><li><a href="/zh-hans/contact/">联络我们</a></li><li><a href="/zh-hans/privacy/">隐私政策</a></li><li><a href="/zh-hans/legal/">使用条款</a></li></ul></div>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Byteraft Limited. 香港</span>
+    <span class="foot-links"><span><a href="/ai-code-review/" lang="zh-Hant-HK">繁體中文</a> · <a href="/en/ai-code-review/" lang="en-HK">English</a> · <a href="/zh-hans/ai-code-review/" lang="zh-Hans">简体中文</a></span><span class="region">地区：<a href="/zh-hans/ai-code-review/" aria-current="true">香港</a> · <a href="/tw/" hreflang="zh-Hant-TW" lang="zh-Hant-TW">台湾</a></span></span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=0925ee5b6e" defer></script>
+</body>
+</html>

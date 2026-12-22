@@ -103,10 +103,10 @@
         L.name + ': ' + v('name'),
         L.org + ': ' + (v('organisation') || '-'),
         L.email + ': ' + v('email'),
-        L.need + ': ' + (needs.join(', ') || '-'),
         '',
         v('message'),
       ];
+      if (form.elements.need) lines.splice(3, 0, L.need + ': ' + (needs.join(', ') || '-'));
       var subject = strings.subject + (v('organisation') ? ' · ' + v('organisation') : ' · ' + v('name'));
       window.location.href = 'mailto:' + form.getAttribute('action').replace('mailto:', '') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
       done.classList.add('show');

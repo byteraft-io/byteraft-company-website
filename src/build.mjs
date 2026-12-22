@@ -8,11 +8,12 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
-import { LANGS, ALL_LANGS, ROUTES, ORIGIN, href, HIDDEN_CASES, CASES, isLive, servicesFor, hasRoute, routesFor } from './config.mjs';
+import { LANGS, ALL_LANGS, ROUTES, ORIGIN, href, HIDDEN_CASES, CASES, SUBPAGES, isLive, servicesFor, hasRoute, routesFor } from './config.mjs';
 import { shell, esc } from './layout.mjs';
 import * as P from './pages.mjs';
 import zhHant from './copy/zh-hant.mjs';
 import en from './copy/en.mjs';
+import { POSTS } from './posts/index.mjs';
 import twOverrides from './copy/zh-tw.mjs';
 
 const SRC = dirname(fileURLToPath(import.meta.url));
@@ -29,7 +30,23 @@ const HANS_WORDS = [
   ['度身订造', '量身定制'], ['中小企', '中小企业'], ['中小企业业', '中小企业'], ['社企', '社会企业'], ['社会企业业', '社会企业'],
   ['非牟利机构', '非营利机构'], ['质素', '质量'], ['私隐', '隐私'], ['档案', '文件'], ['工作天', '工作日'],
   ['支援', '支持'], ['保养', '维护'], ['讯号', '信号'], ['旅游巴', '旅游大巴'], ['巴士', '公交车'], ['相片', '照片'],
-  ['谘询', '咨询'], ['查询', '咨询'], ['视乎', '取决于'], ['规例', '法规'], ['资讯', '信息'], ['储存', '存储'], ['载入', '加载'], ['开启你', '打开你'], ['营运商', '运营商'], ['营运', '运营'], ['套件', '组件'], ['预设', '默认'], ['介面', '界面'],
+  ['分判', '分包'], ['金钥', '密钥'], ['唯读', '只读'], ['压缩档', '压缩包'], ['上载', '上传'], ['网域', '域名'], ['搜寻', '搜索'], ['保安', '安全'], ['帐单', '账单'], ['汇出', '导出'], ['汇入', '导入'], ['甚么', '什么'], ['纪录', '记录'], ['讯息', '消息'], ['落单', '下单'], ['执货', '拣货'], ['谘询', '咨询'], ['查询', '咨询'], ['视乎', '取决于'], ['规例', '法规'], ['资讯', '信息'], ['储存', '存储'], ['载入', '加载'], ['开启你', '打开你'], ['营运商', '运营商'], ['营运', '运营'], ['套件', '组件'], ['预设', '默认'], ['介面', '界面'],
+  // After the words above, on their results.
+  ['重复咨询', '重复查询'],
+  ['记忆体', '内存'],
+  ['无痕视窗贴上', '无痕窗口粘贴'],
+  ['资料表', '数据表'],
+  ['资料列权限', '行级权限'],
+  ['秘密密钥', '私有密钥'],
+  ['卷动', '滚动'],
+  ['在背景执行', '在后台运行'],
+  ['重复呼叫', '重复调用'],
+  ['身分证', '身份证'],
+  ['存取控制', '访问控制'],
+  ['用哪个邮件', '用哪个邮箱'],
+  ['私人邮件名下', '私人邮箱名下'],
+  ['效能', '性能'],
+  ['字型', '字体'],
 ];
 function toHans(obj) {
   const cache = join(SRC, 'copy', 'zh-hans.generated.json');
@@ -88,7 +105,10 @@ function toTW(obj) {
   }
   return deepMerge(tw, twOverrides);
 }
-const COPY = { 'zh-Hant': zhHant, en, 'zh-Hans': toHans(zhHant), 'zh-TW': toTW(zhHant) };
+// Articles are Hong Kong only, so they are added after the Taiwan copy is made and before Simplified Chinese is.
+const twCopy = toTW(zhHant);
+for (const [t, key] of [[zhHant, 'zh-Hant'], [en, 'en']]) t.posts = Object.fromEntries(POSTS.map((p) => [p.id, p[key]]));
+const COPY = { 'zh-Hant': zhHant, en, 'zh-Hans': toHans(zhHant), 'zh-TW': twCopy };
 // While GT Map is hidden, swap in the copy that does not mention it (kept in each copy file under gtmapHidden).
 if (HIDDEN_CASES.has('gtmap')) for (const t of Object.values(COPY)) {
   const o = t.gtmapHidden;
@@ -138,7 +158,14 @@ for (const L of ALL_LANGS) {
   for (const id of CASES) render(id, { ...meta(t.cases[id].detail.title, t.cases[id].detail.description), ...P.caseStudy(t, L.key, id) });
   render('about', { ...meta(t.pages.about.title, t.pages.about.description), ...P.about(t, L.key) });
   render('contact', { ...meta(t.pages.contact.title, t.pages.contact.description), ...P.contact(t, L.key) });
+  render('faq', { ...meta(t.pages.faq.title, t.pages.faq.description), ...P.faqPage(t, L.key) });
   render('privacy', { ...meta(t.pages.privacy.title, t.pages.privacy.description), ...P.privacy(t, L.key) });
+  for (const id of Object.keys(SUBPAGES)) if (hasRoute(L.key, id)) render(id, { ...meta(t.services[id].page.title, t.services[id].page.description), ...P.service(t, L.key, id) });
+  if (hasRoute(L.key, 'blog')) {
+    render('blog', { ...meta(t.pages.blog.title, t.pages.blog.description), ...P.blogIndex(t, L.key) });
+    for (const p of POSTS) render(p.id, { ...meta(t.posts[p.id].title, t.posts[p.id].description), ...P.blogPost(t, L.key, p) });
+  }
+  if (hasRoute(L.key, 'partners')) render('partners', { ...meta(t.pages.partners.title, t.pages.partners.description), ...P.partners(t, L.key) });
   if (hasRoute(L.key, 'legal')) render('legal', { ...meta(t.pages.legal.title, t.pages.legal.description), ...P.legal(t, L.key) });
 }
 
