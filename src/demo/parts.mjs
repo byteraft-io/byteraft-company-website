@@ -17,7 +17,7 @@ const SITE = 'https://www.byteraft.io', ORDER = ['home', 'services', 'prices', '
 const bar = (c) => `<aside class="sample" aria-label="${c.bar[0]}"><p><b>${c.bar[0]}</b>${isEnglish(c) ? ' ' : '　'}${c.bar[1]}</p><a href="${c.back}">${c.bar[2]}</a></aside>`;
 const top = (c, o, page) => `<header class="top"><a class="logo r9" href="${url(c, 'home')}">${c.brand}</a>
 <nav class="r7" aria-label="${c.navLabel}">${ORDER.map((p) => `<a href="${url(c, p)}"${p === page ? ' aria-current="page"' : ''}>${c.nav[p]}</a>`).join('')}</nav>
-<a class="lang r7" href="${url(o, page)}" hreflang="${o.lang}" lang="${c.other.lang}"${c.other.name === c.other.label ? '' : ` aria-label="${c.other.name}"`}>${c.other.label}</a></header>`;
+<a class="lang r7" href="${url(o, page)}" hreflang="${o.lang}" lang="${c.other.lang}">${c.other.label}${c.other.name === c.other.label ? '' : `<span class="sr"> ${c.other.name}</span>`}</a></header>`;
 
 /** The hot first screen: heading, words, then the drawing. */
 export const opening = (page, { h1, lead, more = '' }) => `<div class="hero"><div class="say"><h1>${lines(h1)}</h1><p class="lead r7">${lines(lead)}</p>${more}</div>

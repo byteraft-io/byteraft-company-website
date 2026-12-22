@@ -1,8 +1,9 @@
-/* Which characters each font file must hold. Class r9 and headings are the heavy cut, r7 the bold one, num the numerals. */
+/* Which characters each font file must hold. Class r9 and headings are the heavy cut, r7 the bold one, num the numerals.
+   Text for screen readers only (sr) is never drawn. */
 import { readFileSync, existsSync } from 'node:fs';
 const HAVE = new URL('./have.json', import.meta.url);
 const VOID = /^(area|br|col|hr|img|input|link|meta|source|wbr|path)$/;
-const cutOf = (tag, cls, now) => (cls.includes('num') ? 'num' : cls.includes('r9') ? '900' : cls.includes('r7') ? '700' : cls.includes('opt') ? '' : /^h[123]$/.test(tag) ? '900' : now);
+const cutOf = (tag, cls, now) => (cls.includes('sr') ? '' : cls.includes('num') ? 'num' : cls.includes('r9') ? '900' : cls.includes('r7') ? '700' : cls.includes('opt') ? '' : /^h[123]$/.test(tag) ? '900' : now);
 
 export function wanted(pages) {
   const need = {};

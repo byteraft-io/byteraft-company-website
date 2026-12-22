@@ -88,7 +88,7 @@ export const copy = {
     form: { h: 'Tell us|the scope', p: 'Which part needs building, the closing or start date, and whether subcontracting is allowed. We reply by email to say whether it suits us.', message: 'Project scope and dates', hint: 'For example: we need a document extraction module, the tender closes in mid-January and subcontracting is allowed.', errMessage: 'Please describe the project scope briefly.', subject: 'Contractor enquiry' },
     end: 'If it is not a fit, we will say so. How we work is on the page', endLink: 'About us',
   },
-  'zh-Hans': { jobs: { list: { 1: ['硬件供应', '已下单'], 2: ['网络安装', '星期一开工'], 3: ['软件开发', '没人做?'] } } },
+  'zh-Hans': { jobs: { list: { 1: ['硬件供应', '已到'], 2: ['网络安装', '下星期一'], 3: ['软件开发', '没人做?'] } } }, // the handwriting font has no 单, 开 or 谁
 };
 
 const RING = '<svg class="rg" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path class="rl" d="M88 8C60 -3 14 6 7 36C1 62 32 77 68 74C102 71 117 52 111 30C105 9 74 1 42 8"/></svg>';
