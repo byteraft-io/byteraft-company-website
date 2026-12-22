@@ -1,13 +1,13 @@
 // What the service pages have in common: the top, the facts under it, the articles about the service. Everything between
 // those parts belongs to the page itself: no two service pages are built the same way.
 import { PRICES, money, href } from './config.mjs';
-import { br, titled, nobr } from './lib/html.mjs';
+import { br, titled, nobr, lines } from './lib/html.mjs';
 import { cta, serial } from './parts.mjs';
 import { number } from './posts/index.mjs';
 
 /** Where you are, the name as large as one line allows (size: units on a desktop and on a phone), and what it is for. */
-export const top = ({ k, c }, { trail, name, line, size: [d, p], doc, no, sample = c.ui.sample, cls = '' }) => `<section class="top${cls ? ' ' + cls : ''}"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol>${[['home', c.ui.home], ...trail].map(([r, n]) => `<li><a href="${href(k, r)}">${n}</a></li>`).join('')}<li aria-current="page">${nobr(name)}</li></ol>${sample ? `<b class="smp">${sample}</b>` : ''}</nav>
-<h1 style="--d:${d};--p:${p}">${br(name)}<small>${br(line)}</small></h1>${doc ? `<div class="doc" aria-hidden="true"><p class="ttl">${doc[0]}${doc[1] ? `<em>${doc[1]}</em>` : ''}</p>${no ? serial(no) : ''}</div>` : ''}</section>`;
+export const top = ({ k, c }, { trail, name, line, size: [d, p], doc, no, sample = c.ui.sample, cls = '', two }) => `<section class="top${cls ? ' ' + cls : ''}"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol>${[['home', c.ui.home], ...trail].map(([r, n]) => `<li><a href="${href(k, r)}">${n}</a></li>`).join('')}<li aria-current="page">${nobr(name)}</li></ol>${sample ? `<b class="smp">${sample}</b>` : ''}</nav>
+<h1 style="--d:${d};--p:${p}">${br(name)} <small>${two ? lines(line) : br(line)}</small></h1>${doc ? `<div class="doc" aria-hidden="true"><p class="ttl">${doc[0]}${doc[1] ? `<em>${doc[1]}</em>` : ''}</p>${no ? serial(no) : ''}</div>` : ''}</section>`;
 export const strip = (text, label, to = '#enquiry') => `<div class="strip"><p>${text}</p>${cta(label, to, 'first')}</div>`;
 /** Price or what decides it, what you receive, what we need, what the time depends on. */
 export const facts = ({ k, c }, { price, rows }) => `<dl class="facts"><div class="pay"><dt class="d">${price.h}</dt><dd>${price.key ? `<span class="amt"><small>${k === 'en' ? c.ui.from + ' ' : ''}HK$</small>${money(PRICES[price.key])}${k === 'en' ? '' : `<small>${c.ui.from}</small>`}</span>` : `<b class="how">${br(price.how)}</b>`}<p>${price.p}</p></dd></div>${rows.map(([h, p]) => `<div><dt class="d">${h}</dt><dd>${p}</dd></div>`).join('')}</dl>`;

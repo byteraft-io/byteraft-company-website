@@ -11,6 +11,8 @@ export const br = (s) => gaps(hold(String(s))).split('|').join('<wbr>').replace(
 /** The same for a title with marks in it: it breaks at the marks and nowhere else. */
 export const marks = (s) => (String(s).includes('|') ? gaps(hold(String(s))).split('|').join('<wbr>') : br(s));
 export const titled = (s) => (String(s).includes('|') ? `<span class="mk">${marks(s)}</span>` : br(s));
+/** Every part between marks on a line of its own (class ln in the style sheet). A forced break that every browser keeps. */
+export const lines = (s) => gaps(hold(String(s))).split('|').map((x) => `<span class="ln">${x}</span>`).join('');
 /** The pieces of a heading that cannot be broken, with their width in Chinese characters. */
 export const pieces = (s) => strip(br(s).replace(/<wbr>/g, '\n')).split(/[\n ]/).filter(Boolean).map((x) => [x, [...x].reduce((n, c) => n + (c.codePointAt(0) < 0x250 ? .52 : 1), 0)]);
 // Short texts: every clause stays in one piece while it fits, so a line ends at a comma and never inside a word.

@@ -68,7 +68,7 @@ export function render(t, x) {
   const { k, c, F } = x; const f = F.form; const en = k === 'en';
   const price = (id, key) => (key ? (en ? `<small>${c.ui.from}</small> HK$${money(PRICES[key])}` : `HK$${money(PRICES[key])} <small>${c.ui.from}</small>`) : `<small>${t.how[id]}</small>`);
   const row = (o, kid) => `<li${kid ? ' class="kid"' : ''}><p class="say"><span class="sr">${t.say[o.id]}</span><span aria-hidden="true">${pen(t.say[o.id])}</span></p><a class="sys" href="${href(k, o.to || o.id)}"><b>${c.svc[o.id][0]}</b><span>${c.svc[o.id][1]}</span><em${o.price ? ' class="hk"' : ''}>${price(o.id, o.price)}</em></a></li>`;
-  const body = `${top(x, { trail: [], name: t.name, line: t.line, size: en ? [170, 84] : [190, 90], sample: '', cls: 'svtop' })}
+  const body = `${top(x, { trail: [], name: t.name, line: t.line, size: en ? [170, 84] : [190, 90], sample: '', cls: 'svtop', two: true })}
 ${strip(br(t.lede), c.ui.cta)}
 ${MENU.map((g, i) => `<section class="svc ${['', 'y', 'p'][i]}"><h2>${br(c.menu[g.id])}</h2><ul>${g.items.map((o) => row(o) + (o.kids || []).map((y) => row(y, 1)).join('')).join('')}</ul></section>`).join('\n')}
 <p class="svn">${t.note} <a class="tx" href="${href(k, 'pricing')}">${t.noteTo}</a></p>

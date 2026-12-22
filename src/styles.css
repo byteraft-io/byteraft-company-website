@@ -138,6 +138,7 @@ html:has(.psheet:popover-open){overflow:hidden}
 
 /* a title with marks breaks only at its marks, so it has the same lines before and after its font arrives */
 .mk{white-space:nowrap}.mk wbr{white-space:normal}
+.ln{display:block}
 .ttl:lang(en),.lab:lang(en){letter-spacing:.06em}
 
 /* ---------- strip under a page heading: one sentence and the button ---------- */

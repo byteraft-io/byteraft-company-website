@@ -1,4 +1,4 @@
-@media(min-width:861px){.svtop h1{display:flex;align-items:flex-end;gap:calc(64*var(--u))}.svtop h1 small{margin:0 0 calc(12*var(--u));font-size:calc(58*var(--u));line-height:1.16}.svtop h1 small wbr{display:block;content:""}}
+@media(min-width:861px){.svtop h1{display:flex;align-items:flex-end;gap:calc(64*var(--u))}.svtop h1 small{margin:0 0 calc(12*var(--u));font-size:calc(58*var(--u));line-height:1.16}}
 /* every service: today's situation written on paper, the service that takes it over in black */
 .svc{display:grid;grid-template-columns:calc(256*var(--u)) 1fr;border-top:var(--rule) solid}.svc.y{background:var(--yellow)}.svc.p{background:var(--pink)}
 .svc h2{font-size:calc(36*var(--u));line-height:1.24;padding:calc(20*var(--u)) 0 calc(20*var(--u)) var(--m)}
