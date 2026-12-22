@@ -23,6 +23,7 @@ python3 -m http.server 8791 # preview at http://127.0.0.1:8791/
 | `src/styles.css`, `src/site.js` | Copied to `assets/site.css` and `assets/site.js`. |
 | `src/fonts/` | Wix Madefor Display/Text source fonts (SIL OFL). Subset to `assets/fonts/` during the build. |
 | `src/make-images.mjs` | Dev-only: renders the share images, favicons and logo with Playwright. |
+| `src/photos.mjs` | Stock photos (`assets/photo/`): source page, sizes and alt text of each. All CC0. |
 | `src/images/` | Original Alpha AIR photos; the site serves resized WebP copies from `assets/work/`. |
 
 ### Editing copy
@@ -43,6 +44,12 @@ Write in plain written Chinese, give sources for prices and rules, and do not de
 
 `/order-management-system/` (part of 系統開發) and `/app-performance-optimization/` (part of AI 程式碼審查及寄存) are `SUBPAGES` in `src/config.mjs`, so they are not in the services menu.
 
+## Prices and widgets
+
+- `/pricing/` is `pages.pricing`. Our three starting prices are `OUR_PRICES` in `src/posts/widgets.mjs`, but they are also written in the FAQ answers, service pages and articles: search for the old figure when changing one.
+- Competitors' prices in the same file must come from their own public pages, with a link and the date in `CHECKED`.
+- The widgets (price comparison, CRM cost, launch checklist, time saved) work from `[data-w]` in `src/site.js`, store and send nothing, and still read properly without JavaScript.
+
 ## FAQ, privacy and terms
 
 - `/faq/` shows the home page's questions first, then the groups in `pages.faq`. Hong Kong copy is in `zh-hant.mjs` and `en.mjs`; Taiwan has its own in `zh-tw.mjs`.
@@ -62,6 +69,10 @@ Live since 2026-12-17. It sells two services instead of the Hong Kong six: **軟
 - **Branch details:** fill in `LEGAL` in `src/config.mjs` (registered name, 統一編號, address) and rebuild. Empty fields stay off the site; filled ones appear in the footer, about, legal and privacy pages and the structured data.
 - **LINE:** set `LINE_URL` in `src/config.mjs` and rebuild; a LINE link appears beside the email address in the Taiwan enquiry section.
 
+## Photos
+
+Only CC0 photos, stored in this repo and listed in `src/photos.mjs` with the page each came from. They show places and working scenes; never caption one as our staff, office or client. Files are `assets/photo/<key>-<width>.webp`. `PAGE_PHOTO` and `POST_PHOTO` in `src/pages.mjs` say which page or article uses which photo; a new article needs an entry in `POST_PHOTO`.
+
 ## SEO
 
 - Every language has its own URL (`/`, `/en/`, `/zh-hans/`, `/tw/`) with `canonical`, reciprocal `hreflang` (zh-HK, zh-Hant, en, zh-Hans, zh-TW, x-default) among the languages that have the page, and a sitemap entry for each. A page's sitemap `lastmod` changes only when its HTML differs from the last commit (the `?v=` asset hash is ignored), so build from a git checkout.
@@ -71,6 +82,6 @@ Live since 2026-12-17. It sells two services instead of the Hong Kong six: **軟
 ## Content rules
 
 - Case studies listed in `HIDDEN_CASES` (`src/config.mjs`) are left out of every page, link and the sitemap. GT Map is hidden for now; remove `'gtmap'` from that set and rebuild to publish it.
-- No prices, no government funding schemes, no testimonials or client logos that do not exist.
+- Prices only as on `/pricing/` (Hong Kong), no government funding schemes, no testimonials or client logos that do not exist.
 - The enquiry form opens the visitor's own email app (no server, no tracking, no cookies), as described on the privacy page.
 - Product context lives in `PRODUCT.md`; visual decisions in `DESIGN.md`.

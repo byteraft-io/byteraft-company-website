@@ -162,7 +162,7 @@ export function footer(t, lang, route) {
     </div>
     <div><h2>${t.nav.services}</h2>${list(servicesFor(lang).map((id) => [id, t.services[id].name]))}</div>
     <div><h2>${t.nav.work}</h2>${list([['alpha', 'Alpha AIR'], ['gtmap', t.cases.gtmap.name], ['work', t.footer.allWork]].filter(([r]) => !HIDDEN_CASES.has(r)))}</div>
-    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['blog', t.nav.blog], ['partners', t.pages.partners.navLabel], ['faq', t.pages.faq.navLabel], ['contact', t.nav.contact], ['privacy', t.footer.privacy], ['legal', t.footer.legal]].filter(([r]) => hasRoute(lang, r)))}</div>
+    <div><h2>Byteraft</h2>${list([['about', t.nav.about], ['pricing', t.pages.pricing.navLabel], ['blog', t.nav.blog], ['partners', t.pages.partners.navLabel], ['faq', t.pages.faq.navLabel], ['contact', t.nav.contact], ['privacy', t.footer.privacy], ['legal', t.footer.legal]].filter(([r]) => hasRoute(lang, r)))}</div>
   </div>
   <div class="wrap foot-bottom">
     <span>© ${year} ${t.footer.owner || `${COMPANY}. ${t.footer.place}`}${legalLine ? `<br>${legalLine}` : ''}</span>

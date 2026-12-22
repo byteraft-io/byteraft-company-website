@@ -23,7 +23,7 @@ export const LINE_URL = '';
 // to .gitignore while it is a draft. Each site lists the services it sells: Hong Kong sells six kinds of work,
 // Taiwan sells two ways of working (project outsourcing, and a monthly subscription for startups).
 export const SITES = {
-  hk: { live: true, country: 'HK', countryName: 'Hong Kong', services: ['web', 'apps', 'systems', 'ai', 'training', 'support', 'aicode'], extra: ['orders', 'speed', 'partners', 'legal', 'blog', ...POSTS.map((p) => p.id)] },
+  hk: { live: true, country: 'HK', countryName: 'Hong Kong', services: ['web', 'apps', 'systems', 'ai', 'training', 'support', 'aicode'], extra: ['orders', 'speed', 'pricing', 'partners', 'legal', 'blog', ...POSTS.map((p) => p.id)] },
   tw: { live: true, country: 'TW', countryName: 'Taiwan', services: ['outsource', 'startup'], extra: ['legal'] },
 };
 
@@ -60,6 +60,7 @@ export const ROUTES = {
   privacy: 'privacy/',
   legal: 'legal/',
   faq: 'faq/',
+  pricing: 'pricing/',
   // Hong Kong only: subcontract work for IT contractors
   partners: 'contractor-partners/',
   orders: 'order-management-system/',

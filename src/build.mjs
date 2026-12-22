@@ -158,6 +158,7 @@ for (const L of ALL_LANGS) {
   for (const id of CASES) render(id, { ...meta(t.cases[id].detail.title, t.cases[id].detail.description), ...P.caseStudy(t, L.key, id) });
   render('about', { ...meta(t.pages.about.title, t.pages.about.description), ...P.about(t, L.key) });
   render('contact', { ...meta(t.pages.contact.title, t.pages.contact.description), ...P.contact(t, L.key) });
+  if (hasRoute(L.key, 'pricing')) render('pricing', { ...meta(t.pages.pricing.title, t.pages.pricing.description), ...P.pricing(t, L.key) });
   render('faq', { ...meta(t.pages.faq.title, t.pages.faq.description), ...P.faqPage(t, L.key) });
   render('privacy', { ...meta(t.pages.privacy.title, t.pages.privacy.description), ...P.privacy(t, L.key) });
   for (const id of Object.keys(SUBPAGES)) if (hasRoute(L.key, id)) render(id, { ...meta(t.services[id].page.title, t.services[id].page.description), ...P.service(t, L.key, id) });

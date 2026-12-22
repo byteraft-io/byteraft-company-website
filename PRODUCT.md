@@ -31,11 +31,11 @@ Visitors arrive from Google searches for services (e.g. website design, app deve
 ## Capabilities and Constraints
 
 - Services offered: company websites; custom apps and business systems (iOS/Android apps, web systems, admin dashboards, integrations); AI transformation (chatbots, document and workflow automation, AI features inside apps) **including AI training and workshops that teach staff to use AI tools in their own work**; IT and DevOps support (hosting, cloud, backups, monitoring, updates, maintenance).
-- **AI code review and hosting** (added 2026-12-23, Hong Kong site): a security review of AI-generated code, optional fixes, then hosting, or hosting plus login and user permissions. Hosting always follows a review. Quoted in writing; no prices on the site. The page must keep saying it is not a penetration test, issues no certificate and cannot guarantee zero vulnerabilities.
+- **AI code review and hosting** (added 2026-12-23, Hong Kong site): a security review of AI-generated code, optional fixes, then hosting, or hosting plus login and user permissions. Hosting always follows a review. Reviews start at HK$4,800; the rest is quoted. The page must keep saying it is not a penetration test, issues no certificate and cannot guarantee zero vulnerabilities.
 - **App and website performance** (added 2026-12-23, Hong Kong site): measure, report, fix and measure again, for AI-built and other systems. The assessment is quoted before the fixes. Do not promise a speed-up before measuring.
 - Team capabilities: DevOps, frontend, backend, mobile app.
 - Contact: email `hello@byteraft.io` plus an enquiry form that composes an email in the visitor's own mail app (no backend). No phone or WhatsApp number is published.
-- Pricing: **no prices on the site.** Offer a free first consultation and a written quote.
+- Pricing: the Hong Kong site shows three starting prices only (website HK$18,000, order system HK$68,000, AI code review HK$4,800; `OUR_PRICES` in `src/posts/widgets.mjs`). Everything else is quoted after a free first consultation. No prices on the Taiwan site.
 - Government funding (科技券 TVP, BUD 專項基金): **do not mention.**
 - Languages: Traditional Chinese (primary, root URL), English, Simplified Chinese.
 - The FWMH product is **removed** from this site entirely (no section, links, assets or metadata).

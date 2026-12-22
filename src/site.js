@@ -1,20 +1,13 @@
-/* Byteraft site behaviour. Everything works without this file; it adds tabs, the services menu and the email form. */
+/* Byteraft site behaviour. Everything works without this file; it adds the services menu, article widgets and the email form. */
 (function () {
   'use strict';
-
-  // Header border once the page scrolls.
-  var head = document.querySelector('.site-head');
-  if (head) {
-    var onScroll = function () { head.classList.toggle('scrolled', window.scrollY > 8); };
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-  }
 
   // Services dropdown (desktop).
   document.querySelectorAll('.nav .dd').forEach(function (dd) {
     var btn = dd.querySelector('button');
     var set = function (open) { dd.classList.toggle('open', open); btn.setAttribute('aria-expanded', String(open)); };
-    btn.addEventListener('click', function () { set(!dd.classList.contains('open')); });
+    // A mouse has already opened the menu by hovering, so its click must not close it again. Keys and touch toggle.
+    btn.addEventListener('click', function (e) { set(e.detail && window.matchMedia('(hover: hover)').matches ? true : !dd.classList.contains('open')); });
     dd.addEventListener('mouseenter', function () { if (window.matchMedia('(hover: hover)').matches) set(true); });
     dd.addEventListener('mouseleave', function () { if (window.matchMedia('(hover: hover)').matches) set(false); });
     document.addEventListener('click', function (e) { if (!dd.contains(e.target)) set(false); });
@@ -26,44 +19,6 @@
   document.querySelectorAll('.mnav').forEach(function (m) {
     m.addEventListener('keydown', function (e) { if (e.key === 'Escape') { m.open = false; m.querySelector('summary').focus(); } });
     m.addEventListener('toggle', function () { document.documentElement.style.overflow = m.open ? 'hidden' : ''; });
-  });
-
-  // Hero workbench tabs (WAI-ARIA tabs pattern).
-  document.querySelectorAll('[data-bench]').forEach(function (bench) {
-    var tabs = Array.prototype.slice.call(bench.querySelectorAll('[role="tab"]'));
-    var caps = JSON.parse(bench.querySelector('[data-bench-caps]').textContent);
-    var cap = bench.querySelector('[data-bench-cap]');
-    var keys = ['web', 'sys', 'ai', 'ops'];
-    var auto = null;
-    var select = function (i, focus) {
-      tabs.forEach(function (t, j) {
-        var on = i === j;
-        t.setAttribute('aria-selected', String(on));
-        t.tabIndex = on ? 0 : -1;
-        document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
-      });
-      cap.innerHTML = caps[keys[i]]; // authored at build time, not user input
-      if (focus) tabs[i].focus();
-    };
-    var stop = function () { if (auto) { clearInterval(auto); auto = null; } };
-    tabs.forEach(function (t, i) {
-      t.addEventListener('click', function () { stop(); select(i); });
-      t.addEventListener('keydown', function (e) {
-        var n = null;
-        if (e.key === 'ArrowRight') n = (i + 1) % tabs.length;
-        if (e.key === 'ArrowLeft') n = (i - 1 + tabs.length) % tabs.length;
-        if (e.key === 'Home') n = 0;
-        if (e.key === 'End') n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); stop(); select(n, true); }
-      });
-    });
-    // Gentle rotation until the visitor interacts, unless they prefer reduced motion.
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      var idx = 0;
-      auto = setInterval(function () { idx = (idx + 1) % tabs.length; select(idx); }, 5200);
-      bench.addEventListener('pointerenter', stop);
-      bench.addEventListener('focusin', stop);
-    }
   });
 
   // Enquiry form: compose an email in the visitor's own mail app. Nothing is sent to a server.
@@ -112,5 +67,106 @@
       done.classList.add('show');
       done.focus();
     });
+  });
+
+  // Article and pricing widgets (src/posts/widgets.mjs). Values stay on the page: nothing is stored or sent.
+  document.querySelectorAll('[data-w]').forEach(function (w) {
+    var one = function (q) { return w.querySelector(q); };
+    var all = function (q) { return Array.prototype.slice.call(w.querySelectorAll(q)); };
+    var num = function (n) { return Math.round(n).toLocaleString('en-US'); };
+    var S = one('[data-w-strings]') ? JSON.parse(one('[data-w-strings]').textContent) : {};
+    var val = function (id) { return Number(one('[data-in="' + id + '"]').value); };
+    var say = function (text) { var m = one('[data-msg]'); if (m.textContent !== text) m.textContent = text; };
+    var update;
+    all('.w-controls, .w-tabs, .w-result').forEach(function (e) { e.hidden = false; });
+
+    if (w.dataset.w === 'prices') {
+      var tabs = all('[data-tab]');
+      var current = tabs[0].dataset.tab;
+      var pick = function (key, focus) {
+        current = key;
+        tabs.forEach(function (b) {
+          var on = b.dataset.tab === key;
+          b.setAttribute('aria-selected', String(on));
+          b.tabIndex = on ? 0 : -1;
+          if (on && focus) b.focus();
+        });
+        all('[data-panel]').forEach(function (p) { p.hidden = p.dataset.panel !== key; });
+        // Budget range follows the prices on show, starting near the middle.
+        var top = Number(one('[data-panel="' + key + '"]').dataset.top);
+        var r = one('[data-in="budget"]');
+        r.step = top > 100000 ? 5000 : top > 20000 ? 1000 : 200;
+        r.min = 0;
+        r.max = Math.ceil(top * 1.1 / r.step) * r.step;
+        r.value = Math.round(top * 0.4 / r.step) * r.step;
+        update();
+      };
+      all('[data-panel]').forEach(function (p) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', 'w-t-' + p.dataset.panel); p.querySelector('h4').hidden = true; });
+      tabs.forEach(function (b, i) {
+        b.addEventListener('click', function () { pick(b.dataset.tab); });
+        b.addEventListener('keydown', function (e) {
+          var n = { ArrowRight: (i + 1) % tabs.length, ArrowLeft: (i - 1 + tabs.length) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+          if (n !== undefined) { e.preventDefault(); pick(tabs[n].dataset.tab, true); }
+        });
+      });
+      update = function () {
+        var budget = val('budget');
+        var fit = 0;
+        all('[data-panel="' + current + '"] li').forEach(function (li) {
+          var ok = Number(li.dataset.price) <= budget;
+          if (ok) fit += 1;
+          li.classList.toggle('over', !ok);
+          li.querySelector('.w-over').hidden = ok;
+        });
+        say(S.fit.replace('{n}', fit));
+      };
+      pick(current);
+    }
+
+    if (w.dataset.w === 'crm') {
+      update = function () {
+        var n = val('users'); var y = val('years'); var build = Number(w.dataset.build);
+        var v = { hub: 20 * 7.8 * 12 * n * y, sf: 25 * 7.8 * 12 * n * y, custom: build * (1 + 0.15 * y) };
+        var top = Math.max(v.hub, v.sf, v.custom);
+        var low = Math.min(v.hub, v.sf, v.custom);
+        all('[data-row]').forEach(function (li) {
+          var x = v[li.dataset.row];
+          li.querySelector('[data-val]').textContent = 'HK$' + num(x);
+          li.querySelector('.w-track i').style.width = Math.max(1, x / top * 100) + '%';
+          li.querySelector('[data-low]').hidden = x !== low;
+        });
+        say(n <= 2 ? S.free : v.custom === low ? S.custom : S.ready);
+      };
+    }
+
+    if (w.dataset.w === 'check') {
+      update = function () {
+        var done = all('input').map(function (i) { return i.checked; });
+        var n = done.filter(Boolean).length;
+        one('[data-count]').textContent = S.count.replace('{n}', n);
+        one('.w-track i').style.width = n / done.length * 100 + '%';
+        say(!(done[0] && done[1] && done[2]) ? S.stop : n === done.length ? S.all : S.some);
+      };
+    }
+
+    if (w.dataset.w === 'time') {
+      update = function () {
+        var hours = val('mins') * val('staff') * 48 / 60;
+        one('[data-total]').textContent = num(hours);
+        one('[data-saved]').textContent = num(hours * val('save') / 100);
+      };
+    }
+
+    var refresh = function () {
+      all('[data-in]').forEach(function (i) {
+        var text = i.dataset.pre + num(i.value) + i.dataset.unit;
+        one('[data-out="' + i.dataset.in + '"]').textContent = text;
+        i.setAttribute('aria-valuetext', text);
+      });
+    };
+    var run = update;
+    update = function () { run(); refresh(); };
+    w.addEventListener('input', update);
+    update();
   });
 })();

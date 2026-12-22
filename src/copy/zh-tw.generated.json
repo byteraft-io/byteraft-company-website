@@ -78,7 +78,7 @@
     "extra": [
      {
       "h": "網頁設計費用怎樣計算？",
-      "p": "我們不設套餐價，因為每間公司需要的頁數和功能都不同。首次諮詢後，我們會提供列明每一項的書面報價。",
+      "p": "5 頁中英文公司網站 NT$18,000 起。每間公司需要的頁數和功能不同，首次諮詢後，我們會提供列明每一項的書面報價。",
       "list": [
        [
         "頁數及語言",
@@ -103,7 +103,7 @@
     "faq": [
      [
       "網頁設計收費多少？",
-      "取決於頁數、語言和功能。我們會在免費諮詢後提供書面報價，列明每一項的內容和費用。如預算有限，我們會建議先完成最重要的頁面，之後再擴充。"
+      "NT$18,000 起，包括 5 頁、中英文版本、手機版和洽詢表單。實際費用取決於頁數和功能，詳見<a href=\"{route:pricing}\">收費頁</a>。如預算有限，可以先完成最重要的頁面。"
      ],
      [
       "做一個公司網站需要多久？",
@@ -581,7 +581,7 @@
       "list": [
        [
         "審查",
-        "按程式碼的規模和功能，一次性收費"
+        "小型系統 NT$4,800 起，一次性收費"
        ],
        [
         "修正",
@@ -736,7 +736,7 @@
      ],
      [
       "費用和開發時間大約是多少？",
-      "取決於訂單流程、使用者類型和需要連接的軟體數量。首次諮詢免費，之後會有書面報價，列明每項功能、時間和費用。"
+      "NT$68,000 起，例子是一個倉庫的訂單、庫存和送貨單，詳見<a href=\"{route:pricing}\">收費頁</a>。實際費用和時間取決於流程和需要連接的軟體，會在書面報價內逐項列明。"
      ]
     ],
     "related": [
@@ -1069,147 +1069,32 @@
    }
   }
  },
- "art": {
-  "speed": {
-   "title": "優化前後",
-   "meta": "示例資料",
-   "items": [
-    [
-     "開啟首頁",
-     "4.8 → 1.6 秒",
-     "ok"
-    ],
-    [
-     "搜尋訂單",
-     "3.2 → 0.4 秒",
-     "ok"
-    ],
-    [
-     "匯出報表",
-     "修正中",
-     "wait"
-    ]
-   ],
-   "next": "每項都用相同方法量度"
-  },
-  "review": {
-   "title": "審查報告",
-   "meta": "4 項發現",
-   "items": [
-    [
-     "API 金鑰可在瀏覽器中看到",
-     "高風險",
-     "new"
-    ],
-    [
-     "使用者可讀取他人的訂單",
-     "高風險",
-     "new"
-    ],
-    [
-     "套件有已知漏洞",
-     "中風險",
-     "wait"
-    ],
-    [
-     "上傳檔案沒有大小限制",
-     "低風險",
-     "ok"
-    ]
-   ],
-   "next": "修正兩項高風險問題後可以上線"
-  },
-  "apps": {
-   "brand": "你的公司",
-   "hello": "你好，陳小姐",
-   "points": [
-    "會員點數",
-    "1,280"
-   ],
-   "next": [
-    "下次預約",
-    "星期六 14:00"
-   ],
-   "actions": [
-    "預約",
-    "訂單",
-    "優惠"
-   ],
-   "note": [
-    "訂單已出貨",
-    "#1041 預計明天送達"
-   ]
-  },
-  "web": {
-   "done": "預約已確認",
-   "when": "星期六 14:00，已發送確認簡訊"
-  },
-  "ai": [
-   "請問星期六有營業嗎？",
-   "星期六上午 10 時至下午 4 時營業。需要為你預約嗎？"
-  ],
-  "training": {
-   "title": "工作坊：用 AI 處理文書作業",
-   "items": [
-    "AI 的能力和限制",
-    "用機構文件練習",
-    "隱私及資料安全",
-    "整理團隊範本"
-   ]
-  },
-  "support": [
-   [
-    "網站狀態",
-    "正常運作"
-   ],
-   [
-    "最近備份",
-    "今日 03:00"
-   ],
-   [
-    "SSL 憑證",
-    "剩餘 74 天"
-   ],
-   [
-    "安全更新",
-    "已完成"
-   ]
-  ],
-  "systems": {
-   "kpis": [
-    [
-     "今日訂單",
-     "18"
-    ],
-    [
-     "待出貨",
-     "6"
-    ],
-    [
-     "庫存不足",
-     "3"
-    ]
-   ],
-   "rows": [
-    [
-     "#1042 陳先生",
-     "已付款",
-     "ok"
-    ],
-    [
-     "#1041 好生活股份有限公司",
-     "待出貨",
-     "wait"
-    ],
-    [
-     "#1040 李小姐",
-     "新訂單",
-     "new"
-    ]
-   ]
-  }
+ "photos": {
+  "market": "香港舊區街市，兩旁是舊式大廈，街上是攤檔和招牌",
+  "shops": "香港街道，店舖招牌林立",
+  "store": "服裝店內的貨架和陳列檯",
+  "phone": "一隻手拿著手機，背景是香港的屋邨大廈",
+  "handphone": "一個人站著使用手機，旁邊有一杯奶茶",
+  "coder": "一個人在手提電腦前寫程式",
+  "code": "電腦螢幕上的程式碼",
+  "skyline": "由山上望向密集的住宅大廈和遠處的山",
+  "facade": "香港舊式大廈外牆，裝有窗花和冷氣機",
+  "cables": "黃色網路線的接頭",
+  "team": "幾個人圍著桌子用手提電腦工作，從上方拍攝",
+  "boardroom": "窗邊的長會議桌",
+  "carton": "印有單號和貨品編號欄的紙箱",
+  "cafe": "咖啡師在吧檯沖咖啡",
+  "board": "一個人在白板前講解",
+  "meeting": "三個人在會議桌前討論",
+  "taipei": "日落時的台北市，遠處是台北 101",
+  "station": "台北車站大廳"
  },
  "home": {
+  "pricesH": "起步價",
+  "pricesP": "先看價錢，再決定要不要談。開始之前，你會收到列明每一項的書面報價。",
+  "pricesMore": "看看包括什麼",
+  "blogH": "最新文章",
+  "blogMore": "所有文章",
   "title": "香港網頁設計、App 及客製化系統開發公司｜中小企業 AI 導入及 IT 維護｜Byteraft",
   "description": "Byteraft 為香港中小企業及社會企業提供網頁設計、App 及客製化系統開發、AI 導入、AI 課程和 IT 維護。由需求分析、設計、開發到上線後的維護，由同一團隊負責。首次諮詢免費。",
   "h1": "公司沒有 IT 部？<br><span class=\"nw\">由我們做你的 <em>IT 團隊</em>。</span>",
@@ -1221,52 +1106,7 @@
    "程式碼和資料歸你所有"
   ],
   "bench": {
-   "label": "服務示意畫面",
    "demoTag": "示意畫面",
-   "tabs": {
-    "web": "網站",
-    "sys": "系統",
-    "ai": "AI 客服",
-    "ops": "IT 維護"
-   },
-   "caps": {
-    "web": "<b>網站</b>：客人在手機上看服務、直接預約。",
-    "sys": "<b>系統</b>：訂單和庫存集中在一個畫面。",
-    "ai": "<b>AI 客服</b>：按你的資料回覆，複雜問題轉交同事。",
-    "ops": "<b>IT 維護</b>：備份、更新和監控，有人負責。"
-   },
-   "web": {
-    "url": "www.你的公司.tw",
-    "brand": "你的公司",
-    "links": [
-     "服務",
-     "收費",
-     "聯絡"
-    ],
-    "h": "線上預約，一分鐘完成",
-    "p": "選擇服務和時間，即時收到確認。",
-    "cta": "立即預約",
-    "day": "選擇時間：星期六",
-    "full": "已滿",
-    "slots": [
-     [
-      "10:00",
-      ""
-     ],
-     [
-      "11:30",
-      "full"
-     ],
-     [
-      "14:00",
-      "on"
-     ],
-     [
-      "15:30",
-      ""
-     ]
-    ]
-   },
    "sys": {
     "url": "admin.你的公司.tw",
     "brand": "你的公司",
@@ -1324,79 +1164,6 @@
       "NT$3,200",
       "ok",
       "已完成"
-     ]
-    ]
-   },
-   "ai": {
-    "url": "客戶洽詢",
-    "chat": [
-     [
-      "in",
-      "請問星期六有營業嗎？",
-      ""
-     ],
-     [
-      "out",
-      "星期六上午 10 時至下午 4 時營業。需要為你預約嗎？",
-      "AI 助手 · 參考：營業時間"
-     ],
-     [
-      "in",
-      "好，下午兩點。",
-      ""
-     ],
-     [
-      "out",
-      "已為你預留星期六下午 2 時，稍後會收到確認簡訊。",
-      "AI 助手"
-     ]
-    ],
-    "sourcesTitle": "AI 參考的資料",
-    "sources": [
-     "價目表.pdf",
-     "營業時間.docx",
-     "常見問題.xlsx"
-    ],
-    "handoff": "轉交同事處理"
-   },
-   "ops": {
-    "url": "系統狀態",
-    "cards": [
-     [
-      "網站",
-      "正常運作",
-      true
-     ],
-     [
-      "最近備份",
-      "今日 03:00",
-      false
-     ],
-     [
-      "SSL 憑證",
-      "剩餘 74 天",
-      false
-     ],
-     [
-      "安全更新",
-      "已完成",
-      true
-     ]
-    ],
-    "chart": "過去 14 日訪客",
-    "logTitle": "最近處理",
-    "log": [
-     [
-      "資料庫備份完成",
-      "今日 03:00"
-     ],
-     [
-      "SSL 憑證已續期",
-      "12 月 8 日"
-     ],
-     [
-      "系統更新至最新版本",
-      "12 月 5 日"
      ]
     ]
    }
@@ -1523,7 +1290,7 @@
   "faq": [
    [
     "做一個網站或系統要多少錢？",
-    "取決於功能和規模。我們會在免費諮詢後提供書面報價，列明每一項功能、時間和費用。如預算有限，我們會建議先完成最重要的部分，之後再逐步加入其他功能。"
+    "公司網站 NT$18,000 起，訂單管理系統 NT$68,000 起，取決於功能和規模。<a href=\"{route:pricing}\">收費頁</a>有例子和包括的內容。免費諮詢後，你會收到列明每一項的書面報價。"
    ],
    [
     "我們完全不懂技術，可以合作嗎？",
@@ -1604,18 +1371,6 @@
    ],
    "more": "看完整案例",
    "alt": "遊覽車車廂內的 Alpha AIR 乘客顯示螢幕，顯示下一站 Coventry",
-   "callouts": [
-    [
-     "乘客顯示螢幕",
-     50,
-     22
-    ],
-    [
-     "按 GPS 自動顯示下一站",
-     34,
-     78
-    ]
-   ],
    "detail": {
     "title": "Alpha AIR 公車自動報站系統｜案例｜Byteraft",
     "description": "Byteraft 為英國 IT9 開發 Alpha AIR 公車報站及乘客資訊系統：車載設備軟體、司機操作螢幕、乘客顯示螢幕及雲端車隊後台，離線時仍可自動報站。",
@@ -1986,6 +1741,91 @@
    "by": "作者：Byteraft",
    "related": "延伸閱讀"
   },
+  "pricing": {
+   "title": "收費｜公司網站、客製化系統開發及 AI 程式碼審查價錢｜Byteraft",
+   "description": "Byteraft 公開起步價：公司網站 NT$18,000 起，訂單系統 NT$68,000 起，AI 程式碼審查 NT$4,800 起，並列明包括和不包括什麼。",
+   "navLabel": "收費",
+   "short": "起步價、包括什麼、不包括什麼",
+   "h1": "收費",
+   "lede": "以下是三項常見工作的起步價，每項都附上一個實際例子。首次諮詢免費，開始之前你會收到列明每一項的書面報價。",
+   "from": "起",
+   "inc": "這個價錢包括",
+   "exc": "另外計算",
+   "cards": [
+    {
+     "id": "web",
+     "price": 18000,
+     "h": "公司網站",
+     "eg": "例子：一間服務公司的 5 頁中英文網站。",
+     "inc": [
+      "首頁、服務、關於我們等 5 頁",
+      "中文和英文版本",
+      "手機版和洽詢表單",
+      "基本 SEO 設定"
+     ],
+     "exc": [
+      "網域及代管",
+      "撰寫文案和拍攝",
+      "線上預約、付款或會員功能"
+     ],
+     "more": "了解網頁設計"
+    },
+    {
+     "id": "orders",
+     "price": 68000,
+     "h": "訂單管理系統",
+     "eg": "例子：一間有一個倉庫的批發公司，由 Excel 轉用系統。",
+     "inc": [
+      "輸入和洽詢訂單",
+      "庫存增減紀錄",
+      "列印送貨單",
+      "同事各自的登入帳號"
+     ],
+     "exc": [
+      "連接會計軟體或網店",
+      "整理和搬移大量舊資料",
+      "代管及每月維護"
+     ],
+     "more": "了解訂單管理系統"
+    },
+    {
+     "id": "aicode",
+     "price": 4800,
+     "h": "AI 程式碼審查",
+     "eg": "例子：用 AI 做好的預約系統，有登入功能和一個資料庫。",
+     "inc": [
+      "由工程師閱讀程式碼和設定",
+      "按風險排列的書面報告",
+      "每項問題的修正方法"
+     ],
+     "exc": [
+      "代為修正",
+      "代管及加設登入權限",
+      "滲透測試"
+     ],
+     "more": "了解程式碼審查"
+    }
+   ],
+   "compareH": "與其他公司比較",
+   "compareP": "我們不是最便宜的一間。下面列出幾間香港公司公開的價錢，並附上來源，方便你自己核對。",
+   "compare": "<div class=\"widget\" data-w=\"prices\"><h3>各公司公開的起步價</h3><div class=\"w-tabs\" role=\"tablist\" aria-label=\"各公司公開的起步價\" hidden><button type=\"button\" role=\"tab\" id=\"w-t-web\" aria-controls=\"w-p-web\" aria-selected=\"true\" data-tab=\"web\">公司網站</button><button type=\"button\" role=\"tab\" id=\"w-t-system\" aria-controls=\"w-p-system\" aria-selected=\"false\" data-tab=\"system\">內部系統</button><button type=\"button\" role=\"tab\" id=\"w-t-review\" aria-controls=\"w-p-review\" aria-selected=\"false\" data-tab=\"review\">檢查現有程式</button></div><div class=\"w-controls\" hidden><label class=\"w-range\" for=\"w-budget\"><span>你的預算</span><output data-out=\"budget\">NT$20,000</output><input type=\"range\" id=\"w-budget\" data-in=\"budget\" data-pre=\"NT$\" data-unit=\"\" min=\"2000\" max=\"60000\" step=\"1000\" value=\"20000\"></label><p class=\"w-msg\" role=\"status\" data-msg></p></div><div class=\"w-panel\" id=\"w-p-web\" data-panel=\"web\" data-top=\"55000\"><h4>公司網站</h4><ul class=\"w-bars\"><li data-price=\"3800\"><p class=\"w-name\"><b>HKINT</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$3,800 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:6.9%\"></i></div><p class=\"w-note\">1 至 5 頁，單一語言，包首年網域及代管。雙語方案 NT$6,800 <a href=\"https://www.twint.com.tw/web-design/\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> HKINT （在新分頁開啟）</span></a></p></li><li data-price=\"8000\"><p class=\"w-name\"><b>ADWire</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$8,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:14.5%\"></i></div><p class=\"w-note\">形象或內容網站，5 至 8 頁 <a href=\"https://www.adwire.com.tw/services/web/\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> ADWire （在新分頁開啟）</span></a></p></li><li class=\"us\" data-price=\"18000\"><p class=\"w-name\"><b>Byteraft</b><em>我們</em><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$18,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:32.7%\"></i></div><p class=\"w-note\">5 頁，中英文，手機版及洽詢表單</p></li><li data-price=\"25000\"><p class=\"w-name\"><b>Ryan Cheung</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$25,000 - 55,000</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:45.5%\"></i><i class=\"w-to\" style=\"width:54.5%\"></i></div><p class=\"w-note\">約 5 至 10 頁，含基本後台。文章列出的價錢範圍 <a href=\"https://ryancheung.me/blog/hk-website-development-budget\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> Ryan Cheung （在新分頁開啟）</span></a></p></li><li data-price=\"38000\"><p class=\"w-name\"><b>ProApp</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$38,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:69.1%\"></i></div><p class=\"w-note\">5 至 10 頁，手機版及洽詢表單，包測試與交接 <a href=\"https://proapphk.com/pricing/\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> ProApp （在新分頁開啟）</span></a></p></li></ul></div><div class=\"w-panel\" id=\"w-p-system\" data-panel=\"system\" data-top=\"250000\"><h4>內部系統</h4><ul class=\"w-bars\"><li data-price=\"50000\"><p class=\"w-name\"><b>ADWire</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$50,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:20.0%\"></i></div><p class=\"w-note\">系統專案的一般起步價，按功能清單報價 <a href=\"https://www.adwire.com.tw/services/system/\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> ADWire （在新分頁開啟）</span></a></p></li><li class=\"us\" data-price=\"68000\"><p class=\"w-name\"><b>Byteraft</b><em>我們</em><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$68,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:27.2%\"></i></div><p class=\"w-note\">一個倉庫的訂單、庫存及送貨單</p></li><li data-price=\"148000\"><p class=\"w-name\"><b>ProApp</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$148,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:59.2%\"></i></div><p class=\"w-note\">第一版：登入、基本後台及一條主要業務流程 <a href=\"https://proapphk.com/pricing/\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> ProApp （在新分頁開啟）</span></a></p></li><li data-price=\"250000\"><p class=\"w-name\"><b>Ryan Cheung</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$250,000 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:100.0%\"></i></div><p class=\"w-note\">SaaS 系統或多角色後台。文章列出的起步價 <a href=\"https://ryancheung.me/blog/hk-website-development-budget\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> Ryan Cheung （在新分頁開啟）</span></a></p></li></ul></div><div class=\"w-panel\" id=\"w-p-review\" data-panel=\"review\" data-top=\"9800\"><h4>檢查現有程式</h4><ul class=\"w-bars\"><li class=\"us\" data-price=\"4800\"><p class=\"w-name\"><b>Byteraft</b><em>我們</em><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$4,800 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:49.0%\"></i></div><p class=\"w-note\">有登入及一個資料庫的小型系統，附書面報告</p></li><li data-price=\"9800\"><p class=\"w-name\"><b>ProApp</b><span class=\"w-over\" hidden>超出預算</span></p><p class=\"w-price\">NT$9,800 起</p><div class=\"w-track\" aria-hidden=\"true\"><i style=\"width:100.0%\"></i></div><p class=\"w-note\">技術評估：小型系統，最多兩條主要流程 <a href=\"https://proapphk.com/pricing/\" target=\"_blank\" rel=\"noopener\">資料來源<span class=\"sr-only\"> ProApp （在新分頁開啟）</span></a></p></li></ul></div><p class=\"w-foot\">各公司網頁所列價錢，於2026 年 12 月 23 日查閱。每間公司包括的內容不同，不能只比較數字，最新收費以各公司報價為準。</p><script type=\"application/json\" data-w-strings>{\"fit\":\"{n} 間的起步價在預算之內\"}</script></div>",
+   "more": "閱讀：做網站或系統要多少錢？",
+   "faqH": "有關收費的問題",
+   "faq": [
+    [
+     "為什麼寫「起」？",
+     "因為頁數、功能和需要連接的軟體都會影響工作量。以上例子的範圍就是起步價包括的內容，超出的部分會在報價內逐項列明。"
+    ],
+    [
+     "其他服務為什麼沒有價錢？",
+     "手機 App、AI 導入、教育訓練和 IT 維護的差別較大，一個起步價很容易令人誤會。首次諮詢後，我們會提供書面報價。"
+    ],
+    [
+     "程式碼的版權是否要另外付費？",
+     "不用。為你開發的程式碼在付清款項後歸你所有，已包括在價錢內。開放原始碼套件仍按各自的授權條款使用。"
+    ]
+   ]
+  },
   "faq": {
    "title": "常見問題｜網站、App、客製化系統開發及 AI 服務｜Byteraft",
    "description": "有關 Byteraft 的常見問題：首次聯絡要準備什麼、如何報價和付款、中途可否修改、如何驗收和交接、代管維護，以及資料保密。",
@@ -2023,8 +1863,8 @@
      "h": "報價及付款",
      "items": [
       [
-       "為什麼網站沒有列出價錢？",
-       "同樣是一個網站或系統，功能和規模不同，費用可以相差很遠。我們會先了解需要，再提供列明每一項的書面報價，讓你逐項取捨。"
+       "大概要多少錢？",
+       "公司網站 NT$18,000 起，訂單管理系統 NT$68,000 起，AI 程式碼審查 NT$4,800 起。<a href=\"{route:pricing}\">收費頁</a>列明每個價錢包括什麼。其他服務會在首次諮詢後報價。"
       ],
       [
        "報價之後會加價嗎？",
@@ -2126,7 +1966,7 @@
      "{email}"
     ]
    ],
-   "body": "<h2>網站內容</h2><p>本網站介紹我們的服務和一般資訊，不構成要約、專業意見或法律意見。我們會盡力確保內容準確，但不保證內容完整、最新或沒有錯誤。Blog 文章中的價錢和法規以文章所示日期為準，作決定前請向有關公司或機構查證。</p><h2>報價及合約</h2><p>首次諮詢和提交洽詢不會令雙方建立服務合約。服務範圍、費用、付款、驗收、維護、保密和知識產權安排，以雙方確認的書面報價或合約為準。如與本網站內容不一致，以合約為準。</p><h2>知識產權</h2><p>除另有說明外，本網站的文字、圖片、設計和程式碼屬 Byteraft Limited 所有。你可以分享網頁連結或引述少量內容並註明出處；如要複製或作商業用途，請先取得書面同意。案例和文章中提及的公司名稱、產品名稱和商標，屬各自的擁有人所有，提及不代表對方認可我們的服務。本網站使用的 Wix Madefor 和 Noto Sans CJK 字型，按 SIL Open Font License 授權使用。</p><h2>外部連結</h2><p>本網站可能連結至其他公司的網站。我們不負責這些網站的內容、收費或隱私做法。</p><h2>責任</h2><p>在法律容許的範圍內，我們不會就因依賴本網站的一般資訊而引致的損失承擔責任。本條款並不排除或限制法律不容許排除或限制的責任，也不影響雙方已簽署的合約。</p><h2>個人資料</h2><p>請參閱<a href=\"{route:privacy}\">隱私政策</a>。</p><h2>適用法律</h2><p>本條款受香港特別行政區法律管轄，並按其詮釋。</p><h2>更新及洽詢</h2><p>我們可能不時更新本條款，並在本頁列明更新日期。如有疑問，請來信至 {email}。</p>"
+   "body": "<h2>網站內容</h2><p>本網站介紹我們的服務和一般資訊，不構成要約、專業意見或法律意見。我們會盡力確保內容準確，但不保證內容完整、最新或沒有錯誤。Blog 文章中的價錢和法規以文章所示日期為準，作決定前請向有關公司或機構查證。</p><h2>報價及合約</h2><p>首次諮詢和提交洽詢不會令雙方建立服務合約。服務範圍、費用、付款、驗收、維護、保密和知識產權安排，以雙方確認的書面報價或合約為準。如與本網站內容不一致，以合約為準。</p><h2>知識產權</h2><p>除另有說明外，本網站的文字、圖片、設計和程式碼屬 Byteraft Limited 所有。你可以分享網頁連結或引述少量內容並註明出處；如要複製或作商業用途，請先取得書面同意。案例和文章中提及的公司名稱、產品名稱和商標，屬各自的擁有人所有，提及不代表對方認可我們的服務。本網站使用的 Wix Madefor 和 Noto Sans CJK 字型，按 SIL Open Font License 授權使用。</p><p>街景和工作場景照片來自 Unsplash（經 Wikimedia Commons）及 StockSnap，以 CC0 釋出，並非我們的員工、辦公室或客戶。Alpha AIR 的照片除外。</p><h2>外部連結</h2><p>本網站可能連結至其他公司的網站。我們不負責這些網站的內容、收費或隱私做法。</p><h2>責任</h2><p>在法律容許的範圍內，我們不會就因依賴本網站的一般資訊而引致的損失承擔責任。本條款並不排除或限制法律不容許排除或限制的責任，也不影響雙方已簽署的合約。</p><h2>個人資料</h2><p>請參閱<a href=\"{route:privacy}\">隱私政策</a>。</p><h2>適用法律</h2><p>本條款受香港特別行政區法律管轄，並按其詮釋。</p><h2>更新及洽詢</h2><p>我們可能不時更新本條款，並在本頁列明更新日期。如有疑問，請來信至 {email}。</p>"
   },
   "partners": {
    "title": "承辦商技術合作｜軟體及 AI 開發分判 香港｜Byteraft",

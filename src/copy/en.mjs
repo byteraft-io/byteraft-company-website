@@ -1,4 +1,7 @@
 // English copy. Same structure as zh-hant.mjs.
+import { photoAlts } from '../photos.mjs';
+import { OUR_PRICES, priceCompare } from '../posts/widgets.mjs';
+
 export default {
   org: {
     description: 'Byteraft Limited is a Hong Kong software company providing web design, app and system development, AI solutions, AI training and IT support for SMEs, social enterprises and NGOs.',
@@ -35,13 +38,13 @@ export default {
         extra: [
           {
             h: 'How is web design priced?',
-            p: 'We do not sell fixed packages, because every company needs different pages and features. After the first consultation we send a written quote that lists every item.',
+            p: 'A 5-page company website in Chinese and English starts at HK$18,000. Every company needs different pages and features, so after the first consultation we send a written quote that lists every item.',
             list: [['Pages and languages', 'More pages and languages take longer to design and build'], ['Features', 'Booking, shop or member areas need extra development'], ['Content', 'Provided by you, or written with our help'], ['After launch', 'Whether you need hosting, backups and maintenance']],
           },
         ],
         faqH: 'Web design questions',
         faq: [
-          ['How much does a website cost?', 'It depends on the number of pages, languages and features. After a free consultation we send a written quote that lists every item. If budget is tight, we suggest launching the most important pages first and adding more later.'],
+          ['How much does a website cost?', 'From HK$18,000 for 5 pages in Chinese and English, with a mobile layout and enquiry form. The final cost depends on pages and features; see <a href="{route:pricing}">pricing</a>. If budget is tight, launch the most important pages first.'],
           ['How long does a company website take?', 'It depends on the number of pages and whether the content is ready. The quote includes a timeline, usually in four stages: content, design, build and launch.'],
           ['We have no copy or photos. Can you help?', 'Yes. We can write the website content from the information you give us and suggest which photos to take.'],
           ['Who owns the website and domain?', 'You do. The domain is registered in your company name and the website files are handed over when the project ends.'],
@@ -215,7 +218,7 @@ export default {
           },
           {
             h: 'How we quote', p: 'The first consultation is free. Charges start only after you accept a written quote.',
-            list: [['Review', 'One-off fee, based on code size and features'], ['Fixes', 'Quoted separately after the review'], ['Hosting', 'Monthly fee, based on usage and support'], ['Login control', 'Setup fee plus monthly hosting']],
+            list: [['Review', 'One-off fee, from HK$4,800 for a small system'], ['Fixes', 'Quoted separately after the review'], ['Hosting', 'Monthly fee, based on usage and support'], ['Login control', 'Setup fee plus monthly hosting']],
           },
           { h: 'It works, but it is slow?', body: '<p>We can find out why and fix it. Common causes include too many database queries, oversized images and repeated AI calls. See <a href="{route:speed}">app and website performance</a>.</p>' },
         ],
@@ -269,7 +272,7 @@ export default {
           ['Can you move our old orders and customers across?', 'Yes, from Excel or an old system. We suggest moving customers, products and open orders, and keeping very old records in their original files.'],
           ['Will it disrupt the business while you build it?', 'You keep using your current method. Before launch we run real orders through the new system and switch only when the results match.'],
           ['Does it work on a phone?', 'Yes. Warehouse and delivery staff usually use phones, while managers and accounts use computers, so we design the screens separately.'],
-          ['How much does it cost and how long does it take?', 'It depends on your order process, the types of user and how much software it connects to. The first consultation is free, and the written quote lists each feature with its time and cost.'],
+          ['How much does it cost and how long does it take?', 'From HK$68,000, for example orders, stock and delivery notes for one warehouse; see <a href="{route:pricing}">pricing</a>. The final cost and time depend on your process and the software it connects to, and the written quote lists each item.'],
         ],
         related: ['systems', 'crmguide', 'support'],
       },
@@ -404,26 +407,10 @@ export default {
     },
   },
 
-  art: {
-    speed: {
-      title: 'Before and after', meta: 'Example figures',
-      items: [['Open home page', '4.8 → 1.6 s', 'ok'], ['Search orders', '3.2 → 0.4 s', 'ok'], ['Export report', 'In progress', 'wait']],
-      next: 'Each action is measured the same way',
-    },
-    review: {
-      title: 'Review report', meta: '4 findings',
-      items: [['API key visible in the browser', 'High', 'new'], ['Users can read other people’s orders', 'High', 'new'], ['Package with a known security hole', 'Medium', 'wait'], ['No size limit on uploads', 'Low', 'ok']],
-      next: 'Ready to launch once the two high risks are fixed',
-    },
-    apps: { brand: 'Your Company', hello: 'Hello, Ms Chan', points: ['Member points', '1,280'], next: ['Next booking', 'Saturday 14:00'], actions: ['Book', 'Orders', 'Offers'], note: ['Order shipped', '#1041 arrives tomorrow'] },
-    web: { done: 'Booking confirmed', when: 'Saturday 14:00, confirmation text sent' },
-    ai: ['Are you open on Saturday?', 'Yes, from 10 am to 4 pm. Would you like to book a time?'],
-    training: { title: 'Workshop: AI for everyday paperwork', items: ['What AI can and cannot do', 'Practice with your documents', 'Privacy and data safety', 'Build team templates'] },
-    support: [['Website', 'Running'], ['Last backup', 'Today 03:00'], ['SSL certificate', '74 days left'], ['Security updates', 'Done']],
-    systems: { kpis: [['Orders today', '18'], ['To ship', '6'], ['Low stock', '3']], rows: [['#1042 Mr Chan', 'Paid', 'ok'], ['#1041 Good Living Ltd', 'To ship', 'wait'], ['#1040 Ms Lee', 'New', 'new']] },
-  },
 
+  photos: photoAlts('en'),
   home: {
+    pricesH: 'Starting prices', pricesP: 'See the price before you decide to talk to us. You get a written, itemised quote before any work starts.', pricesMore: 'See what is included', blogH: 'From the blog', blogMore: 'All articles',
     title: 'Web Design, Apps, AI and IT Support for Hong Kong SMEs | Byteraft',
     description: 'Byteraft provides web design, app and system development, AI solutions, AI training and IT support for Hong Kong SMEs and social enterprises. One team from planning and design to build and ongoing maintenance. Free first consultation.',
     h1: 'No IT department?<br>We can be <span class="nw"><em>your IT team</em>.</span>',
@@ -431,18 +418,8 @@ export default {
     seeWork: 'See our work',
     notes: ['Free first consultation', 'Written, itemised quotes', 'You own the code and data'],
     bench: {
-      label: 'Example screens', demoTag: 'Example screen',
-      tabs: { web: 'Website', sys: 'System', ai: 'AI service', ops: 'IT care' },
-      caps: {
-        web: '<b>Website</b>: customers read about your services and book on their phone.',
-        sys: '<b>System</b>: orders and stock on one screen.',
-        ai: '<b>AI customer service</b>: answers from your information, hands harder questions to staff.',
-        ops: '<b>IT care</b>: backups, updates and monitoring, with someone responsible.',
-      },
-      web: { url: 'www.yourcompany.hk', brand: 'Your Company', links: ['Services', 'Prices', 'Contact'], h: 'Book online in a minute', p: 'Pick a service and a time, and get a confirmation straight away.', cta: 'Book now', day: 'Choose a time: Saturday', full: 'Full', slots: [['10:00', ''], ['11:30', 'full'], ['14:00', 'on'], ['15:30', '']] },
+      demoTag: 'Example screen',
       sys: { url: 'admin.yourcompany.hk', brand: 'Your Company', menu: ['Orders', 'Stock', 'Customers', 'Reports'], kpis: [['Orders today', '18'], ['To ship', '6'], ['Low stock', '3']], cols: ['Order', 'Customer', 'Amount', 'Status'], rows: [['#1042', 'Mr Chan', 'HK$1,280', 'ok', 'Paid'], ['#1041', 'Good Living Ltd', 'HK$6,450', 'wait', 'To ship'], ['#1040', 'Ms Lee', 'HK$860', 'new', 'New'], ['#1039', 'Ming Tak Centre', 'HK$3,200', 'ok', 'Done']] },
-      ai: { url: 'Customer enquiries', chat: [['in', 'Are you open on Saturday?', ''], ['out', 'Yes, from 10 am to 4 pm. Would you like to book a time?', 'AI assistant · source: opening hours'], ['in', 'Yes, 2 pm please.', ''], ['out', 'Saturday 2 pm is held for you. A confirmation text is on its way.', 'AI assistant']], sourcesTitle: 'Sources the AI uses', sources: ['price-list.pdf', 'opening-hours.docx', 'faq.xlsx'], handoff: 'Pass to a colleague' },
-      ops: { url: 'System status', cards: [['Website', 'Running', true], ['Last backup', 'Today 03:00', false], ['SSL certificate', '74 days left', false], ['Security updates', 'Done', true]], chart: 'Visitors, last 14 days', logTitle: 'Recent work', log: [['Database backup completed', 'Today 03:00'], ['SSL certificate renewed', '8 Dec'], ['System updated to latest version', '5 Dec']] },
     },
     start: {
       h: 'Where are you now?', items: [
@@ -486,7 +463,7 @@ export default {
     ],
     faqH: 'Common questions',
     faq: [
-      ['How much does a website or system cost?', 'It depends on the features and scale. After a free consultation we send a written quote listing each feature, the timeline and the cost. If budget is tight, we suggest building the most important part first and adding the rest later.'],
+      ['How much does a website or system cost?', 'Company websites start at HK$18,000 and order management systems at HK$68,000, depending on features and scale. The <a href="{route:pricing}">pricing page</a> has examples and what they include. After a free consultation you get a written, itemised quote.'],
       ['We know nothing about technology. Can we still work with you?', 'Yes. We explain everything in plain language; you only need to tell us how the work is done and where the time goes.'],
       ['What happens if something goes wrong after launch?', 'We provide maintenance and support, including hosting, backups, security updates and troubleshooting. The exact scope is written into the maintenance agreement.'],
       ['Can we hire you for just one part?', 'Yes. For example only a website, only AI training, or only maintenance of an existing system.'],
@@ -517,7 +494,6 @@ export default {
       points: ['Announces stops even with no mobile signal', 'Drivers handle diversions and cancellations on a touch screen', 'Operators manage every vehicle and route online', 'IT9 runs it on its own services and sells it to other operators under its own brand'],
       more: 'Read the case study',
       alt: 'Alpha AIR passenger screen inside a coach, showing the next stop, Coventry',
-      callouts: [['Passenger screen', 50, 22], ['Next stop updates from GPS', 34, 78]],
       detail: {
         title: 'Alpha AIR Bus Next-Stop Announcement System | Case Study | Byteraft',
         description: 'Byteraft built Alpha AIR for IT9 in the UK: on-board device software, driver console, passenger screens and a cloud fleet dashboard that announces stops even offline.',
@@ -648,6 +624,23 @@ export default {
       navLabel: 'Blog', h1: 'Blog', lede: 'For people who have to make the decision but do not work in IT.',
       published: 'Published', updated: 'Updated', read: 'Read the article', by: 'By Byteraft', related: 'Read next',
     },
+    pricing: {
+      title: 'Pricing | Websites, Order Systems and AI Code Review | Byteraft', description: 'Starting prices from Byteraft in Hong Kong: websites from HK$18,000, order systems from HK$68,000 and AI code review from HK$4,800, with what is and is not included.',
+      navLabel: 'Pricing', short: 'Starting prices and what they include', h1: 'Pricing', lede: 'Starting prices for three common jobs, each with an example. The first consultation is free, and you get a written, itemised quote before any work starts.',
+      from: 'from', inc: 'Included at this price', exc: 'Charged separately',
+      cards: [
+        { id: 'web', price: OUR_PRICES.web, h: 'Company website', eg: 'Example: a 5-page site in Chinese and English for a service company.', inc: ['5 pages, such as home, services and about', 'Chinese and English versions', 'Mobile layout and enquiry form', 'Basic SEO setup'], exc: ['Domain and hosting', 'Copywriting and photography', 'Online booking, payment or membership'], more: 'About website design' },
+        { id: 'orders', price: OUR_PRICES.system, h: 'Order management system', eg: 'Example: a wholesaler with one warehouse moving off Excel.', inc: ['Enter and look up orders', 'Stock in and out', 'Printed delivery notes', 'A login for each colleague'], exc: ['Links to accounting software or an online shop', 'Cleaning and moving large amounts of old data', 'Hosting and monthly maintenance'], more: 'About order systems' },
+        { id: 'aicode', price: OUR_PRICES.review, h: 'AI code review', eg: 'Example: a booking system built with AI, with a login and one database.', inc: ['An engineer reads the code and settings', 'A written report ordered by risk', 'How to fix each problem'], exc: ['Making the fixes', 'Hosting and login control', 'Penetration testing'], more: 'About code review' },
+      ],
+      compareH: 'How we compare', compareP: 'We are not the cheapest. These are prices other Hong Kong firms publish, with sources so you can check them yourself.', compare: priceCompare('en'), more: 'Read: how much does a website or system cost?',
+      faqH: 'Questions about pricing',
+      faq: [
+        ['Why does it say "from"?', 'The number of pages, the features and the software to connect all change the amount of work. Each example shows what the starting price covers. Anything beyond it is listed item by item in your quote.'],
+        ['Why are other services not priced?', 'Mobile apps, AI solutions, training and IT support vary too much for one starting price to be useful. We send a written quote after the first consultation.'],
+        ['Do I pay extra to own the code?', 'No. Code we write for you is yours once it is paid for, and that is included in the price. Open-source packages keep their own licences.'],
+      ],
+    },
     faq: {
       title: 'FAQ | Websites, Apps, Systems and AI Services | Byteraft', description: 'Common questions about working with Byteraft: what to prepare, quotes and payment, changes during a project, acceptance and handover, hosting and confidentiality.',
       navLabel: 'FAQ', short: 'Pricing, process, handover and confidentiality', h1: 'Frequently asked questions', lede: 'What clients usually want to know before starting. If your question is not here, email {email}.',
@@ -660,7 +653,7 @@ export default {
           ['Do you ever turn projects down?', 'Yes. If existing software already does the job, the timing will not work or it is not something we are good at, we tell you during the consultation.'],
         ] },
         { id: 'price', h: 'Quotes and payment', items: [
-          ['Why are there no prices on the site?', 'Two websites or systems can differ a lot in cost depending on features and size. We find out what you need first, then send a written quote listing each item so you can decide what to keep.'],
+          ['Roughly how much does it cost?', 'Company websites start at HK$18,000, order management systems at HK$68,000 and AI code reviews at HK$4,800. The <a href="{route:pricing}">pricing page</a> shows what each price covers. Other services are quoted after the first consultation.'],
           ['Will the price go up after you quote?', 'Work within the quoted scope is charged as quoted. If you want to add features or change the scope, we send a written quote first and start only after you accept it.'],
           ['How do payments work?', 'In stages set out in the quote or contract. Each stage states what is delivered and when payment is due.'],
           ['What will I pay for besides development?', 'Often a domain name, cloud server, SMS, payment platform fees, AI usage, and App Store or Google Play developer accounts. The quote lists the ones your project needs.'],
@@ -689,7 +682,7 @@ export default {
       navLabel: 'Terms', short: 'Site content, contracts and governing law', h1: 'Website terms of use', lede: 'These terms cover your use of this website. Actual services are governed by the quote or contract both sides sign.',
       updated: 'Last updated: December 2026',
       facts: [['Company', 'Byteraft Limited'], ['Registered in', 'Hong Kong'], ['Contact', '{email}']],
-      body: '<h2>Content</h2><p>This website describes our services and gives general information. It is not an offer, professional advice or legal advice. We try to keep it accurate but do not guarantee that it is complete, current or free of errors. Prices and rules mentioned in blog articles are correct as of the date shown, so please check with the company or authority concerned before making a decision.</p><h2>Quotes and contracts</h2><p>A consultation or enquiry does not create a contract for services. Scope, fees, payment, acceptance, maintenance, confidentiality and intellectual property are governed by the written quote or contract agreed by both sides, which takes priority over anything on this website.</p><h2>Intellectual property</h2><p>Unless stated otherwise, the text, images, design and code on this website belong to Byteraft Limited. You may share links or quote short passages with credit. Please get our written consent before copying the content or using it commercially. Company names, product names and trade marks mentioned in case studies and articles belong to their owners, and mentioning them does not mean they endorse us. The Wix Madefor and Noto Sans CJK fonts are used under the SIL Open Font License.</p><h2>External links</h2><p>We may link to websites run by others. We are not responsible for their content, prices or privacy practices.</p><h2>Liability</h2><p>To the extent the law allows, we are not liable for loss caused by relying on the general information on this website. Nothing in these terms excludes or limits liability that cannot be excluded or limited by law, or affects a contract both sides have signed.</p><h2>Personal data</h2><p>See our <a href="{route:privacy}">privacy policy</a>.</p><h2>Governing law</h2><p>These terms are governed by the laws of the Hong Kong Special Administrative Region.</p><h2>Changes and questions</h2><p>We may update these terms and will show the date on this page. Email {email} with any questions.</p>',
+      body: '<h2>Content</h2><p>This website describes our services and gives general information. It is not an offer, professional advice or legal advice. We try to keep it accurate but do not guarantee that it is complete, current or free of errors. Prices and rules mentioned in blog articles are correct as of the date shown, so please check with the company or authority concerned before making a decision.</p><h2>Quotes and contracts</h2><p>A consultation or enquiry does not create a contract for services. Scope, fees, payment, acceptance, maintenance, confidentiality and intellectual property are governed by the written quote or contract agreed by both sides, which takes priority over anything on this website.</p><h2>Intellectual property</h2><p>Unless stated otherwise, the text, images, design and code on this website belong to Byteraft Limited. You may share links or quote short passages with credit. Please get our written consent before copying the content or using it commercially. Company names, product names and trade marks mentioned in case studies and articles belong to their owners, and mentioning them does not mean they endorse us. The Wix Madefor and Noto Sans CJK fonts are used under the SIL Open Font License.</p><p>The street and workplace photos come from Unsplash (through Wikimedia Commons) and StockSnap under CC0. They do not show our staff, office or clients. The Alpha AIR photos are our own project.</p><h2>External links</h2><p>We may link to websites run by others. We are not responsible for their content, prices or privacy practices.</p><h2>Liability</h2><p>To the extent the law allows, we are not liable for loss caused by relying on the general information on this website. Nothing in these terms excludes or limits liability that cannot be excluded or limited by law, or affects a contract both sides have signed.</p><h2>Personal data</h2><p>See our <a href="{route:privacy}">privacy policy</a>.</p><h2>Governing law</h2><p>These terms are governed by the laws of the Hong Kong Special Administrative Region.</p><h2>Changes and questions</h2><p>We may update these terms and will show the date on this page. Email {email} with any questions.</p>',
     },
     partners: {
       title: 'IT Subcontractor Hong Kong | Software and AI Development | Byteraft', description: 'Byteraft takes on software development as a subcontractor to Hong Kong IT contractors: document AI, APIs and integration, web systems and mobile apps, with written scope, dates and acceptance criteria.',
