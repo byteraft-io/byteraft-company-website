@@ -127,7 +127,7 @@ export function render(t, x) {
   const links = (p) => p.replace(/\{(\w+)\}/g, (_, r) => href(k, r));
   const body = `<section class="ltop"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name}</li></ol></nav>
 <h1>${t.name}<small>${lines(t.line)}</small></h1>
-<div class="raft">${raft({ len: 640, across: 1328, poles: [252, 492], thick: 30 })}${raft({ flat: true, len: 374, across: 528, poles: [18, 338], thick: 13 })}<ol>${t.raft.map(([h, p], i) => `<li><b class="lt" aria-hidden="true">${LETTERS[i]}</b><h2>${h}</h2><p>${br(p)}</p></li>`).join('')}</ol></div></section>
+<div class="raft">${raft({ len: 640, across: 1328, poles: [248, 500], thick: 30 })}${raft({ flat: true, len: 374, across: 528, poles: [18, 338], thick: 13 })}<ol>${t.raft.map(([h, p], i) => `<li><b class="lt" aria-hidden="true">${LETTERS[i]}</b><h2>${h}</h2><p>${br(p)}</p></li>`).join('')}</ol></div></section>
 <p class="lhead"><b>${COMPANY}</b><span>${t.place}</span>${['phone', 'br', 'address'].filter((f) => own[f]).map((f) => `<span>${t.labels[f]} ${esc(own[f])}</span>`).join('')}<a href="mailto:${EMAIL}">${EMAIL}</a></p>
 <section class="letter"><div class="lb"><p>${L.to}</p>${L.p.map((p) => `<p>${links(p)}</p>`).join('')}<p class="by">${k === 'en' ? `${L.end}<br><b class="d">${COMPANY}</b>` : `<b class="d">${COMPANY}</b>　${L.end}`}</p></div>
 <div class="nm"><h2>${t.story.h}</h2><p>${t.story.p[0]}</p><p class="bits" aria-hidden="true">${[...t.story.bits].map((b) => `<i>${b}</i>`).join('')}</p><p class="cap">${t.story.cap}</p>${t.story.p.slice(1).map((p) => `<p>${p}</p>`).join('')}</div></section>
