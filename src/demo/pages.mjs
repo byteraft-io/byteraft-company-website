@@ -55,7 +55,7 @@ export function about(c) {
   return { ...t, body: `${opening('about', { h1: t.h1, lead: t.lead })}
 ${run(c, `<section class="story"><p class="big r9">${big(t.line)}</p><div class="words">${para(t.p)}</div></section>
 <section class="check"><div class="words"><h2>${lines(k.h)}</h2><p>${esc(k.p)}</p></div>
-<ol role="list">${k.steps.map(([h, p], i) => `<li>${step(i)}<h3>${h}</h3><p>${esc(p)}</p></li>`).join('')}</ol><p class="after r9">${esc(k.after)}</p></section>
+<ol role="list">${k.steps.map(([h, p], i) => `<li>${step(i)}<h3>${h}</h3><p>${esc(p)}</p></li>`).join('')}</ol><p class="after r9">${lines(k.after)}</p></section>
 `)}
 ${call(c)}` };
 }

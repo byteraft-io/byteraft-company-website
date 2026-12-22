@@ -84,9 +84,9 @@
 /* sent: the room is at 24 degrees, so the last line and the heat are gone */
 .sent .top,.sent .hero{background:var(--ice)}
 .sent .top [aria-current],.sent .top nav a:hover,.sent .lang:hover{background:var(--hot)}
-.after,.sent .air,.sent .mark,.sent .fig{opacity:0}
-.after{stroke:var(--deep)}
-.sent .after{opacity:1}
+.cool,.sent .air,.sent .mark,.sent .fig{opacity:0}
+.cool{stroke:var(--deep)}
+.sent .cool{opacity:1}
 @media (prefers-reduced-motion:no-preference){
 .p-contact .top,.p-contact .hero{transition:background-color 1.4s}
 .p-contact .air,.p-contact .mark,.p-contact .fig{transition:opacity 1.4s}
@@ -353,4 +353,17 @@ form .note{margin-top:12px;font-size:16px;line-height:1.5}
 .p-home .say .btn{display:inline-block;font-size:26px}
 .p-home .say .tel{display:inline;margin-left:18px;font-size:22px}
 .say .tel .num{margin-left:.1em;font-size:2em;line-height:1;vertical-align:-.08em}
+}
+/* high-contrast colours of the visitor's own system: plain drawings take them on, shapes made of colour alone get an edge,
+   and where words and drawing belong together both keep their colours */
+@media (forced-colors:active){
+.hero svg,.kinds svg,.repair svg{--ice:CanvasText;--hot:Canvas;--ink:CanvasText}
+.f-dead h3 span{-webkit-text-stroke:0}
+.kinds input:checked~svg{--ice:Highlight;--hot:Canvas}
+.kinds input:checked~span::before{forced-color-adjust:none;border-color:Highlight;background:Highlight}
+.btn,.lang,.jump a,.top [aria-current]{border:2px solid}
+.field select{-webkit-appearance:auto;appearance:auto;background-image:none}
+.unit,.area,.check,.fig-opening,.fig-rooms,.fig-year{forced-color-adjust:none}
+.fig-opening{background:var(--deep)}
+.fig-year{background:var(--ink)}
 }

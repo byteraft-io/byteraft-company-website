@@ -73,7 +73,7 @@ export function hero(name, view) {
   const s = SCENES[name], v = s[view], wide = view === 'wide'; const L = LINES[`${name}-${view}`] || [];
   const size = wide ? 24 : 13, x = wide ? 64 : 340, label = (x, y, c) => figure(`${24 + s.lines}°`, x, y, size, c), top = L.at(-1) || 'M0 0', { w } = label(0, 0);
   const foot = Math.min(edge(top, x), edge(top, x + w)) - size * .46;
-  return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}${v.after ? v.after.art.replace('"fig"', '"fig after"') : ''}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/>${wide ? '' : label(x, foot, 'kl mark').svg}</svg>${wide ? `<svg class="mark wide" style="--y:${n(v.ground - foot)}" viewBox="0 0 ${n(w)} ${size}" aria-hidden="true" focusable="false">${label(0, size).svg}</svg>` : ''}`;
+  return `<svg class="art ${view}" viewBox="0 0 ${v.w} ${v.ground}" aria-hidden="true" focusable="false"><g class="i air">${L.map((d) => `<path d="${d}"/>`).join('')}</g>${v.art}${v.after ? v.after.art.replace('"fig"', '"fig cool"') : ''}<path class="i" d="M-3000 ${v.ground - .5}H5000v60H-3000z"/>${wide ? '' : label(x, foot, 'kl mark').svg}</svg>${wide ? `<svg class="mark wide" style="--y:${n(v.ground - foot)}" viewBox="0 0 ${n(w)} ${size}" aria-hidden="true" focusable="false">${label(0, size).svg}</svg>` : ''}`;
 }
 export function map(view, alt, names) {
   const m = MAP[view], L = LINES[`map-${view}`] || [], at = (x, y) => [n(m.x + x * m.s), n(m.y + y * m.s)]; const size = view === 'wide' ? 38 : 21;

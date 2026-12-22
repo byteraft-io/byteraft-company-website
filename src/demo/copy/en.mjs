@@ -50,7 +50,7 @@ export default {
     p: ['The person who answers the phone is a technician, and so is the person who comes round. That way the first call is enough to talk through the fault and roughly what it will cost.', 'Sometimes we open a unit and find something nobody could have seen when we quoted. We stop, show you the part, tell you what it adds to the price, and carry on only if you agree. The old parts stay with you until you decide what to do with them.', 'If the same fault comes back within thirty days, so do we, at no charge.'],
     check: { h: 'Before you call,|check three things', p: 'When an air conditioner stops cooling or won’t start, you can sometimes fix it yourself. Begin at the breaker and follow the line to the drain pipe. It takes about five minutes.',
       steps: [['Breaker', 'Open the fuse box and look for the switch marked for the air conditioner. If it has dropped, push it up once. If it drops again, leave it and call us.'], ['Filter', 'Switch off, open the panel, take the filter out and hold it up to the light. If no light comes through, rinse it under the tap and let it dry before you put it back.'], ['Drain pipe', 'Run the unit for half an hour, then look at the end of the pipe outside. If the pipe is dry but the unit is dripping, the pipe is blocked.']],
-      after: 'All three fine and the room’s still warm? Then it’s time to call.', alt: 'One line runs from the breaker, through the filter of the air conditioner, to the dripping end of the pipe outside.' },
+      after: 'All three fine and the room’s still warm?|Then it’s time to call.', alt: 'One line runs from the breaker, through the filter of the air conditioner, to the dripping end of the pipe outside.' },
   },
 
   contact: {
