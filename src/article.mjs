@@ -14,7 +14,8 @@ export function article(p, { t, k, L, c, posts, art, cover, alternates }) {
   const topic = t.topics[p.topic]; const title = nobr(p.title);
   if (k !== 'en') { for (const [s, max] of [[p.title, 9.6], ...[...p.body.matchAll(/<h([23])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => [m[2], m[1] === '2' ? 12.2 : 16])]) for (const [x, n] of pieces(s)) if (n > max && k === 'zh-Hant') console.warn(`! article ${p.no}: too long for a phone line, add a | : ${x}`); }
   const share = `/assets/share/blog-${p.slug}-${L.key.toLowerCase()}.png`;
-  const next = p.more.map((n) => posts.find((x) => x.no === n)).filter((x) => x && !x.soon);
+  // what to read next: the ones chosen for this article, then others for the same reader, as far as they are written
+  const live = posts.filter((x) => !x.soon && x.no !== p.no); const next = [...new Set([...p.more.map((n) => live.find((x) => x.no === n)), ...live.filter((x) => x.reader === p.reader)].filter(Boolean))].slice(0, 3);
   const services = p.services.map((id) => `<li><a href="${href(k, id)}"><strong>${c.svc[id] ? c.svc[id][0] : c.nav[id]}</strong>${priceKey[id] ? price(c, k, PRICES[priceKey[id]]) : ''}<span aria-hidden="true">→</span></a></li>`).join('');
   const [askH, askP] = t.ask[p.reader];
   const pic = cover(p.no); const paper = (/fill="(#[0-9a-f]+)"/.exec(pic) || [])[1] || '#fff'; const long = pieces(p.title).reduce((n, [, w]) => n + w, 0) > (k === 'en' ? 32 : 27);
@@ -32,7 +33,7 @@ ${rest}
 <footer class="asrc"><h2>${t.sources}</h2><ol class="n">${sources}</ol></footer></div>
 </article>
 <section class="aend"><div class="ask1"><h2>${br(askH)}</h2><p>${askP}</p></div><div class="ask2"><h2 class="lab">${t.service}</h2><ul>${services}</ul></div>${cta(c.ui.cta, href(k, 'contact'))}</section>
-${next.length ? `<section class="anext"><h2>${t.next}</h2><ul>${next.map((x) => `<li>${cover(x.no)}<a href="${href(k, 'blog')}${x.slug}/"><b class="no">${no(x.no)}</b><h3>${titled(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;
+${next.length ? `<section class="anext n${next.length}"><h2>${t.next}</h2><ul>${next.map((x) => `<li>${cover(x.no)}<a href="${href(k, 'blog')}${x.slug}/"><b class="no">${no(x.no)}</b><h3>${titled(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;
   const ld = [{
     '@type': 'BlogPosting', '@id': ORIGIN + url + '#article', headline: title, description: p.description, image: [ORIGIN + share], datePublished: p.published, dateModified: p.checked, inLanguage: L.html, articleSection: topic[1],
     author: { '@type': 'Organization', '@id': ORIGIN + '/#org', name: 'Byteraft', url: ORIGIN + '/' }, publisher: { '@id': ORIGIN + '/#org' }, mainEntityOfPage: ORIGIN + url, isPartOf: { '@id': ORIGIN + href(k, 'blog') + '#blog' },
