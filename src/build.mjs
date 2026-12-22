@@ -32,10 +32,10 @@ const fonts = fontBook(ROOT);
 const later = (html) => { const m = /data-enquiry='([^']*)'/.exec(html); if (!m) return ''; const d = JSON.parse(m[1].replace(/&#39;/g, "'"));
   return `<b>${d.ready}${d.sending}${d.sent}${d.failed}${d.errName}${d.errEmail}${d.errMessage}${d.edit}</b><p>${d.readyP}${d.sentP}${d.failedP}${d.none}</p><p class="sys">${d.copy}${d.copied}${d.gmail}${d.outlook}${d.mail}${d.sending}</p>`; };
 const only = process.argv[2] && process.argv[2].split(','); const listed = []; let count = 0;
-const page = (L, c, p, at, route, css, js) => {
+const page = (L, c, p, at, route, css, js, file = 'index.html') => {
   const inner = `${header(c, L, route, p)}\n<main id="main">\n${p.body}\n</main>\n${footer(c, L, route, p)}`;
   const f = fonts.page(L.key, inner + later(inner) + (p.fonts || '')); f.css += css.map((n) => min(read(`css/${n}.css`))).join('') + min(p.css || '');
-  write(at + 'index.html', `${head(c, L, route, p, { ...f, version })}\n<body class="${p.paper || 'white'} p-${route}">\n${inner}\n${['site', ...js].map((s) => `<script src="/assets/${s}.js?v=${version}" defer></script>`).join('\n')}\n</body>\n</html>\n`);
+  write(at + file, `${head(c, L, route, p, { ...f, version })}\n<body class="${p.paper || 'white'} p-${route}">\n${inner}\n${['site', ...js].map((s) => `<script src="/assets/${s}.js?v=${version}" defer></script>`).join('\n')}\n</body>\n</html>\n`);
   if (!p.noindex) listed.push({ url: p.url ? ORIGIN + p.url : abs(L.key, route), hash: createHash('sha256').update(p.title + p.description + p.body).digest('hex').slice(0, 10), alts: hreflangs(L.key, route, p) }); count++;
 };
 for (const L of LANGS) {
@@ -44,10 +44,10 @@ for (const L of LANGS) {
   const posts = postsIn(k); const cover = (no) => coverOf(no, k);
   for (const P of pages) {
     if (only && !only.includes(P.name)) continue;
-    if (!P.copy[k] && !(k === 'zh-Hans' && P.copy['zh-Hant'])) continue; if (!hasRoute(k, P.route)) continue;
+    if (!P.copy[k] && !(k === 'zh-Hans' && P.copy['zh-Hant'])) continue; if (P.file ? k !== 'zh-Hant' : !hasRoute(k, P.route)) continue;
     if (P.ready && !P.ready.includes(k)) continue;
     newPage(); const p = P.render(words(P.name, k), { k, L, c, F, posts, cover });
-    page(L, c, p, L.prefix + ROUTES[P.route], P.route, P.css || [], [...(p.form ? ['form'] : []), ...(P.js || [])]);
+    page(L, c, p, P.file ? '' : L.prefix + ROUTES[P.route], P.route, P.css || [], [...(p.form ? ['form'] : []), ...(P.js || [])], P.file);
   }
   if (only && !only.includes('posts')) continue;
   for (const x of posts) {

@@ -70,6 +70,9 @@ export const hasRoute = (key, route) => (route in ROUTES) && (lang(key).site ===
 export const href = (key, route) => { const [r, hash] = route.split('#'); return '/' + lang(key).prefix + ROUTES[r] + (hash ? '#' + hash : ''); };
 export const abs = (key, route) => ORIGIN + href(key, route);
 
+/* Pages whose top is a photograph: their share picture is a JPEG, all others are PNG drawings (make-images.mjs). */
+export const PHOTO_TOPS = ['work', 'alpha'];
+
 // The services menu: what the visitor wants, the service, then the special case of that service.
 export const MENU = [
   { id: 'new', items: [{ id: 'web', price: 'web' }, { id: 'systems', kids: [{ id: 'orders', price: 'system' }] }, { id: 'apps' }] },

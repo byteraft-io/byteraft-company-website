@@ -1,5 +1,5 @@
 // The parts every page has: <head>, the stub (header) with its two menus, the counterfoil (footer), the phone bar.
-import { ORIGIN, EMAIL, COMPANY, COMPANY_ZH, LEGAL, LANGS, OWNER, PRICES, MENU, TW_SERVICES, money, lang, href, abs, hasRoute } from './config.mjs';
+import { ORIGIN, EMAIL, COMPANY, COMPANY_ZH, LEGAL, LANGS, OWNER, PHOTO_TOPS, PRICES, MENU, TW_SERVICES, money, lang, href, abs, hasRoute } from './config.mjs';
 import { esc, strip, br, nobr } from './lib/html.mjs';
 import { tick } from './lib/pen.mjs';
 
@@ -35,7 +35,7 @@ export function head(t, L, route, p, { css, preload, version }) {
   const graph = [orgLd(t, L), { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'Byteraft', publisher: { '@id': ORIGIN + '/#org' }, inLanguage: L.html }];
   if (p.crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: p.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: strip(c.label), item: c.route ? abs(L.key, c.route) : url })) });
   graph.push(...(p.ld || []));
-  const share = p.share || `/assets/share/${route}-${L.key.toLowerCase()}.png`;
+  const share = p.share || `/assets/share/${p.noindex ? 'home' : route}-${L.key.toLowerCase()}.${PHOTO_TOPS.includes(route) ? 'jpg' : 'png'}`;
   // Old addresses such as /?lang=en still work.
   const old = route === 'home' && L.key === 'zh-Hant' ? `<script>(function(){var m=/[?&]lang=([^&]+)/.exec(location.search);if(!m)return;var v=decodeURIComponent(m[1]).toLowerCase();if(v==='en'||v==='zh-hans')location.replace('/'+v+'/'+location.hash)})()</script>\n` : '';
   return `<!DOCTYPE html>
@@ -46,8 +46,7 @@ export function head(t, L, route, p, { css, preload, version }) {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <meta name="robots" content="${p.noindex ? 'noindex' : 'max-image-preview:large'}">
-<link rel="canonical" href="${url}">
-${alts.length ? alts.join('\n') + '\n' : ''}<meta name="theme-color" content="${PAPER[p.paper || 'white']}">
+${p.noindex ? '' : `<link rel="canonical" href="${url}">\n`}${alts.length ? alts.join('\n') + '\n' : ''}<meta name="theme-color" content="${PAPER[p.paper || 'white']}">
 <meta property="og:type" content="${p.article ? 'article' : 'website'}">
 ${p.article ? `<meta property="article:published_time" content="${p.article.date}">\n<meta property="article:modified_time" content="${p.article.checked}">\n` : ''}<meta property="og:site_name" content="Byteraft">
 <meta property="og:url" content="${url}">
