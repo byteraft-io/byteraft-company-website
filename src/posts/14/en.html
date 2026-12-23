@@ -1,0 +1,73 @@
+---
+title: Website maintenance fees|in Hong Kong:|what the bill should prove
+seo: Website maintenance fees in Hong Kong: what to check | Byteraft
+description: A maintenance bill should show backups, updates, monitoring and renewals, each with a date. Fixes for PHP 8.2, behind many sites, end on 31 December 2026.
+short: Which lines need a date, and which to question first
+ask: Paying for upkeep|you can't see?
+askp: Send us the site's address, the lines on your last maintenance bill and any records that came with it. The first consultation is free.
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>A website maintenance bill should cover backups, updates, monitoring and renewals, and each of them should come with a date or a record. The site itself won't tell you whether the work was done, because a well-kept site looks the same as a neglected one until something breaks. New pages, new text and new features are a different job, and it's fair to be charged for them separately.</p>
+<p>Three lines deserve a question before you pay. An SSL certificate can be free, a .com.hk domain name costs HK$200 (about US$26) a year at the registrar HKDNR, and getting into Google costs nothing.</p>
+<h2 id="bill">Seven lines, three with proof</h2>
+<p>This bill is invented, and its amounts say nothing about market prices. A renovation firm has been charged HK$8,800 (about US$1,130) for 2026, with hosting billed separately.</p>
+{{fig:bill}}
+<p>Lines 1, 2 and 7 came with something to check, so HK$5,700 can be paid. The other HK$3,100 needs an answer first.</p>
+<p>Monitoring means software that opens the site every few minutes and raises an alarm when it doesn't load. UptimeRobot does that every five minutes on its free plan, for business sites too. Your money pays for a person who acts on the alarm, so ask for the list of stoppages. If the site never went down, the list should say zero.</p>
+<p>The yearly SSL line is out of date. The certificate behind the https in your address used to last up to 398 days. One issued since 15 March 2026 can't run longer than 200 days. The limit drops to 100 on 15 March 2027 and to 47 on 15 March 2029, and by then a site will need at least eight a year, which is a job for software.</p>
+<p>Let's Encrypt, a nonprofit, issues certificates for nothing, and a hosting plan may include them: Hostinger's cheapest one for WordPress does, along with a weekly backup. Ask who issued yours, whether anybody paid for it and when it ends. A paid certificate that vouches for your company's identity should come with an invoice. Looking after a free one is an admin fee, and the bill should call it that.</p>
+<p>The domain is billed at HK$600 when the registrar charges HK$200. The other HK$400 is a handling fee, which is fine if the bill says so. Line 6, search engine registration, can go. Google says most pages in its results were found automatically, without anybody submitting them, and that it doesn't take payment for a higher ranking.</p>
+<p>Line 7, six hours of content changes, is clearly written, but it isn't maintenance. If visitors can see a difference afterwards, it was a change, and changes should be billed by the hour or by the job, with dates. Settle in the contract what happens to hours you don't use.</p>
+<p>When a supplier can't find last year's proof, don't rush to switch. Agree that records will come with every bill from now on, and get other quotes if there's still nothing after three months.</p>
+<h2 id="php">Three PHP updates to ask about</h2>
+<p>WordPress runs on PHP, software that sits on the hosting company's server. WordPress normally installs its own security updates, but it can't update PHP. On 21 October 2026 PHP fixed two holes that let an attacker run code on a server without logging in, and WordPress told site owners to update PHP immediately. More security releases followed on 19 November and 17 December.</p>
+<p>Ask when each of the three reached your site and which version it runs now. That should be 8.3 or newer. The PHP project stops fixing 8.2 on 31 December 2026, and about half of all WordPress sites still run that version or something older, according to WordPress.org. Anybody with an administrator login can find the number under Tools, Site Health, Info, Server.</p>
+<p>Leaving 8.2 means testing every page and perhaps replacing old plugins (add-ons such as an enquiry form), so a separate quote is reasonable. The warning that it's due belongs to maintenance, and it should reach you before the fixes stop. Some software vendors keep patching old versions themselves. If your host relies on one of them, get that in writing.</p>
+<p>We draw the line in the same place in our own <a href="/en/it-support/">IT support and maintenance</a>. You get a monthly record of what was done, what went wrong and what you have to decide, with a quote attached when old software needs an upgrade. The fee depends on the number of sites or systems, the scope and how fast we have to respond. We don't publish a figure.</p>
+<h2 id="ask">What to ask for, and how often</h2>
+<p>These intervals are our recommendation for a company site that doesn't change much. If you take orders online every day, back up more often.</p>
+<table>
+<thead><tr><th scope="col">Job</th><th scope="col">How often</th><th scope="col">Proof</th></tr></thead>
+<tbody>
+<tr><th scope="row">Backup</th><td>Daily, with a copy kept away from the hosting company</td><td>Date of the latest copy, and where it is</td></tr>
+<tr><th scope="row">Trial restore</th><td>Every three months</td><td>Dated screenshot of the restored site</td></tr>
+<tr><th scope="row">Software updates</th><td>Monthly, and the same day for emergency fixes</td><td>Date, and the version before and after</td></tr>
+<tr><th scope="row">Monitoring</th><td>Automatic check every five minutes, response time in the contract</td><td>When each stoppage began and ended, or a zero</td></tr>
+<tr><th scope="row">Enquiry form test</th><td>Monthly</td><td>The test message in your own inbox</td></tr>
+<tr><th scope="row">Domain, hosting and certificate</th><td>Checked monthly, renewed a month ahead</td><td>The new end date</td></tr>
+<tr><th scope="row">Old logins</th><td>Closed the day somebody leaves</td><td>List of who can log in</td></tr>
+</tbody>
+</table>
+<p>WordPress can update plugins automatically once somebody switches that on for each one, and it then sends an email after every attempt, including the ones that fail. Ask for those emails to be forwarded to you. Some other proof you can find without a password:</p>
+<ul>
+<li>Domain: ICANN's free look-up shows when a .com name ends. For .hk and .com.hk, ask for the registrar's receipt.</li>
+<li>Certificate: in Chrome, click the icon left of the address, choose "Connection is secure" and open the certificate. If it's a free one, the end date should have moved when you look again in two months.</li>
+<li>Strange pages: search Google for site: followed directly by your address, as in site:example.com. Pages in Japanese selling fake brands are a known sign of a hacked site.</li>
+</ul>
+<h2 id="no-contract">Some sites don't need a contract</h2>
+<p>Wix and Squarespace include hosting and certificates in the subscription, and Wix says it updates sites automatically and leaves you no server to maintain. Most of what remains is changing text, so pay for that when you need it. The same goes for a few fixed pages with nothing like WordPress behind them, as long as the hosting company renews the certificate automatically.</p>
+<p>You'd still have to test the enquiry form every month, keep your own copy of the words and pictures, and pay for the domain on time. With a .com name the registrar must remind you about a month and about a week before it ends. Once it has lapsed the domain stops working, and email on the same domain can stop with it, so give the registrar a contact address on a different domain.</p>
+<!-- sources -->
+<li><a href="https://www.php.net/supported-versions.php">PHP: Supported Versions</a>: security fixes for 8.2 end on 31 December 2026, read 23 December 2026</li>
+<li><a href="https://www.php.net/archive/2026.php">PHP: News Archive 2026</a>: the emergency fix of 21 October, the security releases of 19 November and 17 December, vendors that patch old versions, read 23 December 2026</li>
+<li><a href="https://wordpress.org/news/2026/10/critical-php-security-release/">WordPress News: Critical PHP Security Release</a>: no WordPress update fixes these holes, and where to find the PHP version, published 21 October 2026, read 23 December 2026</li>
+<li><a href="https://wordpress.org/about/requirements/">WordPress.org: Requirements</a>: PHP 8.3 or greater recommended, read 23 December 2026</li>
+<li><a href="https://wordpress.org/about/stats/">WordPress.org: Statistics</a>: 51.1% of WordPress sites on PHP 8.2 or older, read 23 December 2026</li>
+<li><a href="https://wordpress.org/documentation/article/updating-wordpress/">WordPress.org: Updating WordPress</a>: security updates of WordPress itself are automatic, read 23 December 2026</li>
+<li><a href="https://wordpress.org/documentation/article/plugins-themes-auto-updates/">WordPress.org: Plugin and themes auto-updates</a>: switched on plugin by plugin, emails after each attempt, read 23 December 2026</li>
+<li><a href="https://cabforum.org/working-groups/server/baseline-requirements/requirements/">CA/Browser Forum: Baseline Requirements</a>: section 6.3.2, longest life of a certificate, 398, 200, 100 and 47 days, read 23 December 2026</li>
+<li><a href="https://letsencrypt.org/docs/faq/">Let's Encrypt: FAQ</a>: nonprofit, no charge, 90-day certificates renewed every 60 days, hosts may add a small admin fee, read 23 December 2026</li>
+<li><a href="https://www.hostinger.com/wordpress-hosting">Hostinger: Hosting for WordPress</a>: weekly backups and certificates in the Premium plan, read 23 December 2026</li>
+<li><a href="https://uptimerobot.com/pricing/">UptimeRobot Pricing</a>: free plan, five-minute checks, commercial sites allowed, read 23 December 2026</li>
+<li><a href="https://www.hkdnr.hk/zho/change-zho/feeschedule/">HKDNR fee schedule (in Chinese)</a>: .com.hk, one year, new or renewed, HK$200, read 23 December 2026</li>
+<li><a href="https://developers.google.com/search/docs/fundamentals/how-search-works">Google Search Central: How Google Search works</a>: pages are found automatically, no payment for ranking, read 23 December 2026</li>
+<li><a href="https://lookup.icann.org/en">ICANN Lookup</a>: free look-up of a domain name's dates, read 23 December 2026</li>
+<li><a href="https://www.icann.org/en/contracted-parties/consensus-policies/expired-registration-recovery-policy/expired-registration-recovery-policy-28-02-2013-en">ICANN: Expired Registration Recovery Policy</a>: two reminders before the end, the domain stops working afterwards, read 23 December 2026</li>
+<li><a href="https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site">Google Search Central: site: search operator</a>: lists the pages Google has of a site, helps to find spam on it, read 23 December 2026</li>
+<li><a href="https://web.dev/articles/fix-the-japanese-keyword-hack">web.dev: Fix the Japanese keyword hack</a>: Japanese pages that sell fake brands, read 23 December 2026</li>
+<li><a href="https://www.wix.com/trust-center/faq">Wix Trust Center: FAQ</a>: no server maintenance for users, read 23 December 2026</li>
+<li><a href="https://www.wix.com/free/web-hosting">Wix: Free Web Hosting</a>: hosting included, automatic updates, read 23 December 2026</li>
+<li><a href="https://support.wix.com/en/article/about-ssl-and-https">Wix Help Center: About HTTPS and SSL</a>: certificate at no extra cost, read 23 December 2026</li>
+<li><a href="https://support.squarespace.com/hc/en-us/articles/207155658-Is-hosting-included">Squarespace Help Center: Is hosting included?</a>: hosting in every plan, read 23 December 2026</li>
+<li><a href="https://support.squarespace.com/hc/en-us/articles/205815898-Check-your-domain-s-SSL-certificate-status-and-settings">Squarespace Help Center: SSL certificate status and settings</a>: free and automatic, read 23 December 2026</li>

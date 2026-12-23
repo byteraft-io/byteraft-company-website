@@ -19,7 +19,7 @@ export const POSTS = [
   { no: 11, n: 11, slug: 'booking-system-comparison', topic: 'talk', reader: 'owner', services: ['web', 'systems'], more: [13, 10, 26] },
   { no: 12, n: 20, slug: 'ai-chat-handover', topic: 'talk', reader: 'owner', services: ['ai'], more: [10, 17, 18] },
   { no: 13, n: 8, slug: 'wix-wordpress-or-custom-website', topic: 'site', reader: 'owner', services: ['web'], more: [1, 15, 14] },
-  { no: 14, slug: 'website-maintenance-checklist', topic: 'site', reader: 'owner', services: ['support'], more: [15, 13, 1] },
+  { no: 14, n: 21, slug: 'website-maintenance-checklist', topic: 'site', reader: 'owner', services: ['support'], more: [15, 13, 1] },
   { no: 15, slug: 'domain-hosting-email-ownership', topic: 'site', reader: 'owner', services: ['support'], more: [14, 13, 27] },
   { no: 16, slug: 'hosting-vercel-cloudflare-aws', topic: 'site', reader: 'tech', services: ['support', 'aicode'], more: [24, 28, 32] },
   { no: 17, n: 9, slug: 'ai-tools-hong-kong-companies', topic: 'office', reader: 'owner', services: ['training'], more: [18, 12, 21] },

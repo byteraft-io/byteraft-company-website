@@ -15,6 +15,7 @@ export const WORDS = {
   11: { 'zh-Hant': ['同一部機', '訂給兩個人？'], en: ['One machine,', 'booked', 'twice?'] },
   12: { 'zh-Hant': ['找不到', '真人客服？'], en: ['Is anyone', 'human', 'in there?'] },
   13: { 'zh-Hant': ['Wix', 'WordPress', '還是找人做？'], en: ['Wix', 'WordPress', 'or a studio?'] },
+  14: { 'zh-Hant': ['HK$8,800，', '證據呢？'], en: ['HK$8,800', 'for what?'] },
   17: { 'zh-Hant': ['香港公司', '正式用得到'], en: ['Open to', 'Hong Kong', 'companies'] },
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
   22: { 'zh-Hant': ['資料庫', '在誰手上？'], en: ['Whose', 'database', 'is it?'] },
