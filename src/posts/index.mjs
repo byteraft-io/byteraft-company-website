@@ -37,7 +37,7 @@ export const POSTS = [
   { no: 29, slug: 'accounting-software-comparison', topic: 'books', reader: 'owner', services: ['systems'], more: [30, 31, 6] },
   { no: 30, n: 26, slug: 'quotation-to-invoice', topic: 'books', reader: 'owner', services: ['orders'], more: [29, 7, 2] },
   { no: 31, slug: 'sme-erp-comparison', topic: 'books', reader: 'owner', services: ['systems', 'orders'], more: [2, 29, 3] },
-  { no: 32, slug: 'website-redesign-seo-checklist', topic: 'site', reader: 'tech', services: ['web'], more: [28, 16, 19] },
+  { no: 32, n: 30, slug: 'website-redesign-seo-checklist', topic: 'site', reader: 'tech', services: ['web'], more: [28, 16, 19] },
 ];
 // The top of the blog's front page: the first of these that is published stands with its cover, up to three more under it.
 // Both lists always show the same number, so the page looks finished with two articles and with thirty-two.

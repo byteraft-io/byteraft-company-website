@@ -564,6 +564,18 @@
    "checked": "2026-12-23",
    "body": "<p>一张发票上的资料，近九成在报价单上已经填过一次。以一份拍摄工作为例，发票上新的只有编号、日期和到期日，收据上新的也只有四格。其余的应该由同一份文件带过去，不必在 Word 和 Excel 之间逐格再抄。</p>\n<p>可以先<a href=\"/files/quotation-invoice-zh.xlsx\">下载报价单、发票和收据模板</a>（Excel 文件，繁体中文，免费），客户、项目和金额在“输入”一页填一次，就会自动出现在三张单据上，打印或者另存 PDF 都可以。由一位同事开单、每份工作最多分三期收款，用这份模板就可以；两个人要同时开单，或者老板想随时知道全公司还有多少钱没收，就要改用开单软件。</p>\n<h2 id=\"typed\">每张单据|要填的资料</h2>\n<p>先填好自己公司的名称、地址、电话和付款方法，删去范例，另存为空白模板，以后每份工作复制一份，用报价单编号做文件名。报价单最费工夫，客户资料、每个项目的数量和单价、折扣和条款都在这一步填好。订金和尾款各占几成也要在报价时填，“付款安排”会印在报价单上，客户签署之前就知道分几次付。</p>\n{{fig:papers}}\n<p>客户答应之后，填发票的三格新资料，在“发票”一页的橙色格输入 1，印出来就是订金发票；尾款那一张输入 2。收据要等钱到了才开，届时填收款日期、金额、方法和收据编号，再到“收据”一页打印。三张单据上的字都不要直接修改，要改就回到“输入”。</p>\n<h2 id=\"invoice\">香港的发票|应该写什么</h2>\n<p>香港并没有征收增值税或销售税，发票不用加税项一行，外地模板上写着 VAT 或 GST 的位置可以删去。至于发票要写什么，税务局在《保存业务记录须知》列出了最少应有的资料。表内注明“我们建议”的四项不在须知之内，用意是方便催收尾款，也免得日后起争议。</p>\n<table>\n<thead><tr><th scope=\"col\">资料</th><th scope=\"col\">出处</th><th scope=\"col\">用处</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">发票编号</th><td>税务局</td><td>顺序编号，漏开或重复都看得出；客户转账时也有号码可写</td></tr>\n<tr><th scope=\"row\">发出日期|和交易日期</th><td>税务局</td><td>到期日从发出日期起算；交易日期是做工作的那一天，会计入账时要用</td></tr>\n<tr><th scope=\"row\">客户的|姓名和地址</th><td>税务局</td><td>抬头写错，对方的会计可能要求重开，付款便要再等</td></tr>\n<tr><th scope=\"row\">自己公司的|名称和地址</th><td>税务局、公司注册处</td><td>有限公司要写注册名称，中文名或英文名写一个就可以，只印品牌名并不足够</td></tr>\n<tr><th scope=\"row\">项目、数量、|价格和总额</th><td>税务局</td><td>客户说某一项没有讲过，可以逐行核对</td></tr>\n<tr><th scope=\"row\">到期日</th><td>我们建议</td><td>写明哪一天之前要付，过期催款才有根据</td></tr>\n<tr><th scope=\"row\">报价单编号</th><td>我们建议</td><td>对价格有争议，可以翻看客户签过的那一份</td></tr>\n<tr><th scope=\"row\">先前已收|和尚欠</th><td>我们建议</td><td>客户看得到订金已经计算在内，付清这一张之后还欠多少</td></tr>\n<tr><th scope=\"row\">付款方法</th><td>我们建议</td><td>账户号码和支票抬头都在同一张纸上，客户不用再问</td></tr>\n</tbody>\n</table>\n<p><small>税务局的须知 1995 年 8 月印发，至今仍在该局网站提供，上列资料见“销货发票”一节。注册名称的规定见公司注册处网页，打印本和电子文件同样适用。</small></p>\n<p>模板的“工作日期”会在发票上印成交易日期，报价时未定可以留空，开发票之前才补上。收据要写的较少，按须知的说法，每张都要印上公司名称，最好顺序编号并留有副本。</p>\n<h2 id=\"deposit\">订金和尾款|合起来等于总额</h2>\n<p>分期之前要先扣折扣。范例的四个项目共 HK$9,400，减去 HK$400 之后总额是 HK$9,000，订金和尾款各占 50%，两张发票都是 HK$4,500。每张发票同时印出全份工作的总额和这一张应付的数目，客户的会计不用翻看上一张，也算得出两张合起来是多少。</p>\n<p>分三期的工作，最后一张不要按百分比计算，应该用总额减去之前各张。HK$10,000 分三期，每期 33.33% 是 HK$3,333，三张加起来少收了 HK$1。模板的最后一张会自动收余下的全数，就算三期都填 33.33%，第三张也会是 HK$3,334。</p>\n<p>接家居装修的话还要留意，消费者委员会建议消费者分四期付款，第一期订金不超过总额的 40%。模板最多只分三期，可以把范例的 50% 改为 40%、40% 和 20%；客户坚持分四期的话，这份模板便不合用。</p>\n<h2 id=\"number\">三张单据|共用一个号码</h2>\n<p>范例的报价单是 Q-1023，两张发票是 INV-1023-1 和 INV-1023-2，收据是 R-1023-1，中间的 1023 从头到尾不变。文件名、邮件和 WhatsApp 消息都写上这个号码，客户拿着任何一张单据打电话来，同事搜索一次就找到整份工作。请客户转账时也写上 1023，钱到了便认得出是哪份工作，怎样对账可以参考<a href=\"/blog/online-payment-reconciliation/\">网店收款比较</a>。</p>\n<p>这样编号有一个后果：报价单不一定张张成交，发票号码便会跳过几个。税务局的须知说发票应该顺序编号，会计师如果要求一张接一张，发票编号就照会计师的顺序填。模板的发票和收据都印有报价单编号，两套号码仍然对得上。</p>\n<h2 id=\"limits\">这份文件|做不到的事</h2>\n<p>范例的文件看得出演示公司还欠 HK$4,500，却看不出全公司还有多少钱没收，因为一个文件只记一份工作，要逐个打开来加。文件也没有客户名单，单据要自己发给客户，一张发票只记得一次收款，两个人不可以同时修改，做账仍然要交给会计师。</p>\n<p>要不要改用开单软件，打开存放文件的文件夹就数得到。收齐钱的文件移到另一处，余下的便是未收清的工作，每星期要逐个打开看一次。漏看一个，就有一笔尾款没有人追收。未收清的文件过了二十个，我们认为已经很容易看漏，应该改用软件；需要开单的同事多于一位，也应该转。卖货的公司则要用<a href=\"/blog/whatsapp-excel-orders/\">订单及库存电子表格</a>，不要逐张单开文件。</p>\n<p>开单软件不一定要付钱。Zoho Invoice 官网写明免费，报价单经客户接受可以自动转成发票，单据上会印有 Zoho 的字样。上限是两位用户和每年 500 张发票，即每月约四十张；这些都只读自官网，没有实际试用。人数或单量再多，可以参考 <a href=\"/blog/odoo-zoho-custom-cost/\">Odoo 和 Zoho 的三年开支</a>。</p>\n<p>定制系统很难单靠省下打字的时间回本，因为用免费文件，要打的字已经省了一半以上。要计算的是开单之后的工夫：以每月三十份工作计，每份再抄到师傅的工程表和买料清单，每处十分钟，一个月就是十小时。有这样的时长，而现成软件又接不上，才值得找人报价。</p>\n<p>我们的<a href=\"/order-management-system/\">订单管理系统</a>为有仓库的批发公司而设，报价单、发票，以及记录订金、尾款和逾期未付款项，都不在起步价之内，要另外报价。做工程或设计的公司没有仓库，应该由<a href=\"/custom-systems/\">量身定制系统</a>一页看起。</p>\n<h2 id=\"extras\">加做的工作|另开一份报价单</h2>\n<p>客户答应报价之后才改价，先看发票开了没有。一张都没开，就把文件另存新版本，编号改成 Q-1023-2，请客户重新确认，旧文件保留；报价单尾的数字是版本，发票尾的数字才是第几张。订金发票已经发了出去，原来的文件便不要再动，因为模板的每张发票都由总额算出来。</p>\n<p>客户多要一条 HK$1,000 的短版，在原来的文件加一行，总额便变成 HK$10,000，订金发票也由 HK$4,500 变成 HK$5,000。客户手上那一张仍然写着 HK$4,500，两边从此对不上。加做的部分应该用另一个文件开报价单和发票，编号用 Q-1023A 和 INV-1023A-1，原来两张发票加起来便仍然是 HK$9,000。</p>\n<p>减价或者取消项目也一样，已经发出的发票不要再改。税务局的须知提到客户退货时要发贷项通知单（credit note），作为修改销售记录的根据；服务减价用哪种文件、怎样入账，要由会计师决定，我们不是会计师。</p>\n<p>现场口头答应的加做，同样要先有编号。装修期间业主说“顺便加多个插座”，动工之前先发一份编号加了 A 的报价单，写清楚做什么、收多少、哪一天完工，等对方回复确认。消费者委员会给消费者的建议也是这样，后加工序要在报价单列明之后才可以动工。</p>",
    "sources": "<li><a href=\"https://www.ird.gov.hk/chi/pdf/c_51c_pam.pdf\">税务局《保存业务记录须知》</a>：发票最少应有的资料、收据和贷项通知单，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.fstb.gov.hk/tb/tc/business/general/prevailing-tax-policy.htm\">财经事务及库务局：现行的税务政策</a>：香港并没有征收增值税或销售税，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.cr.gov.hk/tc/faq/companies-ordinance/disclose-company-name-liability.htm\">公司注册处：披露公司名称及是否有限公司的常见问题</a>：发票和收据要述明注册名称，中文或英文名称均可，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.consumer.org.hk/tc/press-release/529-quotation-details-for-renovation\">消费者委员会：家居装修报价实试</a>：分四期付款，第一期订金不超过总额的 40%，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.consumer.org.hk/tc/shopping-guide/tips/2020-tips-renovation\">消费者委员会：装修报价单要识睇</a>：后加工序在报价单列明后才可进行，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.zoho.com/invoice/pricing/\">Zoho Invoice 价目</a>：免费，两位用户，每年 500 张发票，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.zoho.com/invoice/\">Zoho Invoice 产品页</a>：报价单经客户接受后可自动转成发票，2026 年 12 月 23 日查阅</li>"
+  },
+  "32": {
+   "title": "网站改版 SEO|交接清单：|逐个核对|旧网址去了哪一页",
+   "seo": "网站改版 SEO 清单：301 重定向、hreflang、上线检查 | Byteraft",
+   "description": "改版后九个旧网址最后都响应 200，七个却不合格。附重定向清单样本、可以直接执行的核对程序、nginx 和 Apache 的陷阱，以及一页交接表，写明由谁负责、凭什么证明。",
+   "short": "九个旧网址都答 200，七个不合格",
+   "ask": "新版快要上线，|旧网址未核对？",
+   "askp": "写下网址、大约有多少页、网站用什么做成，以及打算哪一日换上新版。首次咨询免费。",
+   "published": "2026-12-23",
+   "checked": "2026-12-23",
+   "body": "<p>九个旧网址在改版之后全部打得开，最后一律响应 200，其中七个却不合格：有的跳到首页，有的去了产品总表，有的到了正确的一页，用的却是临时重定向（302）。这是我们用一家虚构小店的网站测试所得。上线当天只查网页打不打得开，七个错误全部会过关，所以要拿着旧网址清单，逐个核对最后到达的是不是指定的一页。</p>\n<p>容易遗失的还有两样：每页的标题和描述，以及各语言版本之间互相指向的 hreflang 标记。三样都要在旧网站关闭之前逐页抄下。做完这份 SEO 清单也保证不了排名，Google 说明网站有重大改动时，排名可能短暂波动；能够逐个核实的，是旧链接仍然打开应有的一页。</p>\n{{fig:letterboxes}}\n<h2 id=\"only-200\">200 只代表|有网页响应</h2>\n<p>测试的旧网址包括 <code>/about.html</code> 和 <code>/products.php?id=12</code>，新版改用 <code>/about/</code>，每件产品也各有自己的网址。服务器是 nginx 1.30.8，配置故意留下容易犯的错：只写两条重定向规则，找不到的网址一律送回首页。以下是核对程序输出的五个结果，依次是判断、第一个状态码、重定向次数、最后的状态码和到达的网址，箭头之后是旧网址，主机名称已删去。</p>\n<pre><code>FAIL  302  1 200 /about/\n  &lt;- /about.html\nFAIL  301  1 200 /products/?id=12\n  &lt;- /products.php?id=12\nok  301  1 200 /products/\n  &lt;- /products.php\nFAIL  301  1 200 /\n  &lt;- /en/about.html\nFAIL  301  1 200 /\n  &lt;- /news/2023-summer-sale/</code></pre>\n<p>第一个到达的网页没有错，错在 302。nginx 的改写规则以 <code>redirect</code> 结尾，送出的是临时重定向，写 <code>permanent</code> 才是 301。访客看不出分别，Google 的处理却不同：永久重定向之后，搜索结果会显示新网址，临时重定向则继续显示旧的。</p>\n<p>跳到首页的更难察觉，因为访问日志（access log）上只有 301，看不到 404。Google 的迁移指南提醒，不要把大量旧网址送到首页这类不相关的网页，否则可能当作 soft 404，即状态码正常、内容却等于找不到。已经删去而没有接替的内容，应该响应 404 或 410，Google 对两者一视同仁。</p>\n<h2 id=\"one-list\">清单只写一次，|服务器直接读取</h2>\n<p>清单有两栏，旧网址在前，新网址在后，不要标题行，没有接替的填 410。问号后面的部分要照抄，因为 <code>?id=12</code> 和 <code>?id=15</code> 是两件商品。中文网址由浏览器复制出来会变成一串百分号，照样贴上。以下摘录七行：</p>\n<pre><code>/about.html,/about/\n/contact,/contact/\n/products.php?id=12,/products/thermos/\n/products.php,/products/\n/en/about.html,/en/about/\n/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/,/news/\n/news/2023-summer-sale/,410</code></pre>\n<p>清单一经批准，就不必再手动逐条录入服务器。用 nginx 的话，一行命令便能转成对照表：</p>\n<pre><code>awk -F, '{print $1, $2 \";\"}' \\\n  list.csv > redirects.map</code></pre>\n<p>配置文件里的 <code>map</code> 先用完整网址查表，查不到才删去问号后面的部分再查一次，旧邮件内附有 <code>utm_source</code> 的链接因此仍然有效。http 和 https、有和没有 www，四个入口都交给同一个 <code>server</code>，旧链接便可以一次到达。</p>\n<pre><code>map_hash_bucket_size 256;\nmap $request_uri $path {\n  \"~^(?&lt;p&gt;[^?]*)\" $p;\n}\nmap $path $by_path {\n  default \"\";\n  include /etc/nginx/redirects.map;\n}\nmap $request_uri $new {\n  default $by_path;\n  include /etc/nginx/redirects.map;\n}\n# 放在 server 之内，其余配置从略\nif ($new = 410) { return 410; }\nif ($new) {\n  return 301 https://www.shop.test$new;\n}</code></pre>\n<p>换上这套配置，九个网址全部合格。经 http、没有 www 的旧链接打开 <code>/about.html</code>，原先要跳转三次，现在一次到达。从未存在过的网址也响应 404，不再跳到首页。代价是 utm 参数不会带到新网址，附有 utm 的单个产品的链接也只会到达产品总表。</p>\n<h2 id=\"check\">上线当天的|核对程序</h2>\n<p>以下程序向每个旧网址发出两次请求，第一次不跟随重定向，第二次一直跟到最后。第一个响应是 301、只跳转一次、最后响应 200，而且停下的网址与清单相同，才输出 ok。清单写明 410 的，第一个响应就要是 410。</p>\n<pre><code>#!/bin/sh\nfrom=$2\nto=${3:-$2}\ntr -d '\\r' &lt; \"$1\" |\nwhile IFS=, read -r old new ||\n  [ -n \"$old\" ]; do\n  first=$(curl -so /dev/null \\\n    -w '%{http_code}' \"$from$old\")\n  last=$(curl -sLo /dev/null \\\n    --max-redirs 10 \\\n    -w '%{num_redirects} %{http_code} %{url_effective}' \\\n    \"$from$old\")\n  r=FAIL\n  [ \"$first $last\" = \\\n    \"301 1 200 $to$new\" ] &amp;&amp; r=ok\n  [ \"$first\" = \"$new\" ] &amp;&amp; r=ok\n  echo \"$r  $first  $last  &lt;- $old\"\ndone</code></pre>\n<p>保存为 <code>check.sh</code>，在 Linux 这样执行：</p>\n<pre><code>sh check.sh list.csv \\\n  https://www.shop.test</code></pre>\n<p>输出的行数要与清单相同，而且没有一行 FAIL。旧宣传单和名片上的网址未必有 https 或 www，所以其余三个入口也要各执行一次。这时第二个参数换成 <code>http://shop.test</code> 之类，第三个填正式网址。Google 建议直接转到最终网址，做不到也最好不超过三次，因此这三个入口跳转了两次虽然会输出 FAIL，终点正确便可接受。</p>\n<p>程序只认网址，新页上写的是不是同一件商品，要由熟悉内容的同事打开来看。测试在我们自己的电脑上做，中间没有 CDN；Google 怎样处理重定向，全部引自官方说明。</p>\n<h2 id=\"traps\">Apache 跳转不停，|nginx 不肯启动</h2>\n<p>同一份清单在 Apache 2.4.72 的 <code>.htaccess</code> 逐行写成 <code>Redirect</code>，九个之中五个不合格，最严重的是看来最简单的一行：</p>\n<pre><code>Redirect 301 /contact /contact/</code></pre>\n<p>按 Apache 的文档，<code>/contact</code> 之下的网址会一并跳走，余下的部分还会接到新网址后面。<code>/contact/</code> 于是又符合同一条规则，变成 <code>/contact//</code>，核对程序跟到第十次仍未停下，访客则只会看到浏览器的错误页。</p>\n<p>其余四个错误来自两条规则。<code>Redirect</code> 看不到问号后面的部分，写了 <code>?id=12</code> 的一行永远用不上。Apache 又会先把网址解码才比较，百分号编码因此对不上，要直接写汉字。改用 <code>RewriteRule</code> 之后，九个全部合格：</p>\n<pre><code>RewriteEngine On\nRewriteCond %{QUERY_STRING} (^|&amp;)id=12(&amp;|$)\nRewriteRule ^products\\.php$ /products/thermos/? [R=301,L]\nRewriteRule ^contact$ /contact/ [R=301,L]\nRewriteRule ^最新消息/$ /news/ [R=301,L]</code></pre>\n<p>nginx 则在清单加入一个长的中文网址之后拒绝启动：</p>\n<pre><code>[emerg] could not build map_hash,\nyou should increase\nmap_hash_bucket_size: 64</code></pre>\n<p>一个汉字编码后占九个字符，<code>/最新消息/中秋节送货安排/</code> 全长 102 个，超出这部电脑默认的 64。上文配置的第一行 <code>map_hash_bucket_size 256;</code> 就是为此而加。<code>nginx -t</code> 在重新启动之前已经会指出这个错误，每次更新清单都应该先执行。</p>\n<h2 id=\"same-addresses\">不改网址的改版</h2>\n<p>本站 12 月 23 日也换了设计，旧版 sitemap 的 82 个网址全部保留，重定向清单因此是空白的。当晚向正式网站逐个查询，82 个都直接响应 200。设计可以全部重做而网址原封不动，供应商提出更改网址，应该先问有什么好处。</p>\n<p>改了的是文字。用程序逐页比较新旧两版，82 页之中有 62 页换了标题，76 页换了描述，canonical 和 hreflang 则一个也没有变。没有人决定更改、却套上了新模板默认文字的页面，靠这样的对照表才找得到。</p>\n<p>网址一旦更改，hreflang 就要同步更新。两页互相指向，Google 才会采用这个标记；中文版换了网址，英文版仍然指向旧的，这一对就不再成立。</p>\n<h2 id=\"handover\">改版交接表</h2>\n<p>每一项写上负责人和完成日期，全部齐备才好停用旧网站的托管。</p>\n<table>\n<thead><tr><th>交接内容</th><th>由谁负责</th><th>合格证据</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">旧网址|清单</th><td>公司的 IT 或现任供应商</td><td>sitemap、服务器日志和 Search Console 的网址都已并入，包括图片和 PDF</td></tr>\n<tr><th scope=\"row\">新网址</th><td>负责内容的同事</td><td>每个旧网址都有接替的一页，或者写明 410</td></tr>\n<tr><th scope=\"row\">重定向配置</th><td>新供应商</td><td>正式入口没有一行 FAIL，其余三个入口终点正确</td></tr>\n<tr><th scope=\"row\">标题|和描述</th><td>负责内容的同事</td><td>新旧两版逐页对照，每处改动都有人确认</td></tr>\n<tr><th scope=\"row\">语言版本</th><td>新供应商</td><td>每页的 hreflang 都用新网址，列出自己和其他全部版本</td></tr>\n<tr><th scope=\"row\">测试期间|的封锁</th><td>新供应商</td><td>正式网站没有 noindex，robots.txt 没有挡住整个网站</td></tr>\n<tr><th scope=\"row\">上线之后</th><td>公司的 IT</td><td>新 sitemap 已在 Search Console 提交，服务器日志中的 404 已逐个查明</td></tr>\n</tbody>\n</table>\n<h2 id=\"platforms\">Wix、Shopify|和 WordPress|设置重定向的位置</h2>\n<p>平台托管的网站用不着 nginx 或 <code>.htaccess</code>，清单和核对程序却仍然适用。按各家的说明页，设置的位置如下：</p>\n<ul>\n<li>Wix：在网站管理后台打开 SEO &amp; GEO 里的 URL Redirect Manager（以英文界面为准），只适用于已接上自己域名的网站。</li>\n<li>Shopify：依次打开 Content、Menus 和 URL redirects（以英文界面为准），只对已经打不开的旧网址有效，带问号的网址未必可靠。</li>\n<li>WordPress：WordPress.com 的说明建议安装插件，例如 Redirection。</li>\n<li>只送出固定文件的托管服务：在旧网址留一页 0 秒的 meta refresh，Google 视为永久重定向。本站的 <code>/privacy.html</code> 就是这样，服务器响应的仍是 200，核对程序会输出 FAIL。</li>\n</ul>\n<p>清单不长、同事自己能设置好的，不必为此另找供应商。连设计和内容都要重做的公司，我们的<a href=\"/web-design/\">网页设计</a>服务会先检查现有的内容、网址和搜索排名，再建议哪些保留、哪些修改。</p>\n<h2 id=\"one-year\">重定向至少|保留一年</h2>\n<p>Google 建议重定向保留得越久越好，一般至少一年。清单应该与网站的代码放在一起，日后再换供应商也不会遗失。</p>\n<p>连域名也一起换的公司，还要在 Search Console 使用“地址更改工具”。工具只为更换域名或子域名而设，同一个域名之内改路径、由 http 转 https、加减 www 都用不着。Google 又建议旧域名至少再续费一年，以免落入别人手中，所以要先确定<a href=\"/blog/domain-hosting-email-ownership/\">域名在公司的账户</a>。换域名的同时重做内容，Google 估计很可能流失部分流量，两件事应该分开做。</p>\n<p>一年之后想删除重定向，先在服务器日志查一次还有没有人经旧网址进来。仍然有人用的，就留着。</p>",
+   "sources": "<li><a href=\"https://developers.google.com/search/docs/crawling-indexing/301-redirects\">Google：Redirects and Google Search</a>：永久和临时重定向在搜索结果的分别，0 秒 meta refresh，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes\">Google：Site moves with URL changes</a>：新旧网址对照、不要全部送回首页、重定向次数、至少保留一年、排名波动，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/crawling/docs/troubleshooting/http-status-codes\">Google：HTTP status codes</a>：404 和 410 的处理，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/search/docs/specialty/international/localized-versions\">Google：Localized versions of your pages</a>：hreflang 要互相指向并包括自己，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/webmasters/answer/9370220?hl=zh-Hant\">Search Console 说明：地址更改工具</a>：哪些情况适用，旧域名续费和重做内容的提醒，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://nginx.org/en/docs/http/ngx_http_rewrite_module.html\">nginx：ngx_http_rewrite_module</a>：redirect 是 302，permanent 是 301，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://nginx.org/en/docs/http/ngx_http_map_module.html\">nginx：ngx_http_map_module</a>：map 和 map_hash_bucket_size，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://httpd.apache.org/docs/2.4/mod/mod_alias.html\">Apache：mod_alias</a>：Redirect 匹配网址开头并接上余下部分，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html\">Apache：mod_rewrite</a>：RewriteRule 匹配解码后的网址，问号后面的部分用 RewriteCond，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.wix.com/zh-hant/article/setting-up-a-301-redirect-for-a-page-on-your-site\">Wix 说明中心：为网站页面设置 301 重新导向</a>：输入位置和域名条件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.shopify.com/zh-TW/manual/online-store/menus-and-links/url-redirect\">Shopify 说明中心：建立与管理网址重新导向</a>：输入位置和限制，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.com/zh-tw/support/domains/site-redirect/\">WordPress.com 支持：页面与文章重新导向</a>：建议使用插件，2026 年 12 月 23 日查阅</li>"
   }
  },
  "art": {
@@ -2475,6 +2487,68 @@
      "cap": "取自可下载的模板，演示公司和金额均为虚构。自己公司的抬头只填一次，没有计算在内。"
     }
    }
+  },
+  "32": {
+   "figs": {
+    "letterboxes": {
+     "h": "九封信全部送到，|五个信箱却是空的",
+     "p": "每封信是一个旧网址，|每个信箱是新网站的一页",
+     "q1": "只问“打得开吗”",
+     "a1": "九个都是 200",
+     "q2": "再问“去对了地方吗”",
+     "a2": "合格的只有两个",
+     "tmp": "临时",
+     "b": [
+      [
+       "首页",
+       "xxxx",
+       "四封，|全部送错"
+      ],
+      [
+       "产品总表",
+       "oxx",
+       "三封，|两封送错"
+      ],
+      [
+       "关于我们",
+       "t",
+       "送对了，|但用 302"
+      ],
+      [
+       "联系我们",
+       "o",
+       "送对了"
+      ],
+      [
+       "保温瓶",
+       "",
+       "没有信"
+      ],
+      [
+       "咖啡杯",
+       "",
+       "没有信"
+      ],
+      [
+       "英文版|关于我们",
+       "",
+       "没有信"
+      ],
+      [
+       "最新消息",
+       "",
+       "没有信"
+      ],
+      [
+       "中秋节|送货安排",
+       "",
+       "没有信"
+      ]
+     ],
+     "foot": "首页的四封之中，三封属于空着的信箱，另一封的网页已经删去，应该退回（410）。产品总表多出的两封，属于保温瓶和咖啡杯。",
+     "alt": "九封信代表九个旧网址。只问打不打得开，九个都是 200。再看信箱：首页收到四封，全部送错；产品总表收到三封，两封送错；关于我们的一封用了临时重定向；联系我们的一封正确；保温瓶、咖啡杯、英文版关于我们、最新消息和中秋节送货安排的信箱是空的。合格的只有两个。"
+    }
+   }
   }
  },
  "covers": {
@@ -2598,6 +2672,10 @@
    "报价单",
    "打过的字，",
    "不用再打"
+  ],
+  "32": [
+   "九个 200，",
+   "七个错"
   ]
  },
  "about": {

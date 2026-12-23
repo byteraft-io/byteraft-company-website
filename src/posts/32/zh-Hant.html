@@ -1,0 +1,142 @@
+---
+title: 網站改版 SEO|交接清單：|逐個核對|舊網址去了哪一頁
+seo: 網站改版 SEO 清單：301 轉址、hreflang、上線檢查 | Byteraft
+description: 改版後九個舊網址最後都回應 200，七個卻不合格。附轉址清單樣本、可以直接執行的核對程式、nginx 和 Apache 的陷阱，以及一頁交接表，寫明由誰負責、憑甚麼證明。
+short: 九個舊網址都答 200，七個不合格
+ask: 新版快要上線，|舊網址未核對？
+askp: 寫下網址、大約有多少頁、網站用甚麼做成，以及打算哪一日換上新版。首次諮詢免費。
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>九個舊網址在改版之後全部打得開，最後一律回應 200，其中七個卻不合格：有的跳到首頁，有的去了產品總表，有的到了正確的一頁，用的卻是臨時轉址（302）。這是我們用一間虛構小店的網站測試所得。上線當日只查網頁打不打得開，七個錯誤全部會過關，所以要拿着舊網址清單，逐個核對最後到達的是不是指定的一頁。</p>
+<p>容易遺失的還有兩樣：每頁的標題和描述，以及各語言版本之間互相指向的 hreflang 標記。三樣都要在舊網站關閉之前逐頁抄下。做齊這份 SEO 清單也保證不了排名，Google 說明網站有重大改動時，排名可能短暫波動；能夠逐個核實的，是舊連結仍然打開應有的一頁。</p>
+{{fig:letterboxes}}
+<h2 id="only-200">200 只代表|有網頁回應</h2>
+<p>測試的舊網址包括 <code>/about.html</code> 和 <code>/products.php?id=12</code>，新版改用 <code>/about/</code>，每件產品也各有自己的網址。伺服器是 nginx 1.30.8，設定故意留下容易犯的錯：只寫兩條轉址規則，找不到的網址一律送回首頁。以下是核對程式印出的五個結果，依次是判斷、第一個狀態碼、轉址次數、最後的狀態碼和到達的網址，箭嘴之後是舊網址，主機名稱已刪去。</p>
+<pre><code>FAIL  302  1 200 /about/
+  &lt;- /about.html
+FAIL  301  1 200 /products/?id=12
+  &lt;- /products.php?id=12
+ok  301  1 200 /products/
+  &lt;- /products.php
+FAIL  301  1 200 /
+  &lt;- /en/about.html
+FAIL  301  1 200 /
+  &lt;- /news/2023-summer-sale/</code></pre>
+<p>第一個到達的網頁沒有錯，錯在 302。nginx 的改寫規則以 <code>redirect</code> 結尾，送出的是臨時轉址，寫 <code>permanent</code> 才是 301。訪客看不出分別，Google 的處理卻不同：永久轉址之後，搜尋結果會顯示新網址，臨時轉址則繼續顯示舊的。</p>
+<p>跳到首頁的更難察覺，因為存取紀錄（access log）上只有 301，看不到 404。Google 的搬遷指引提醒，不要把大量舊網址送到首頁這類不相關的網頁，否則可能當作 soft 404，即狀態碼正常、內容卻等於找不到。已經刪去而沒有接替的內容，應該回應 404 或 410，Google 對兩者一視同仁。</p>
+<h2 id="one-list">清單只寫一次，|伺服器直接讀取</h2>
+<p>清單有兩欄，舊網址在前，新網址在後，不要標題列，沒有接替的填 410。問號後面的部分要照抄，因為 <code>?id=12</code> 和 <code>?id=15</code> 是兩件貨品。中文網址由瀏覽器複製出來會變成一串百分號，照樣貼上。以下節錄七行：</p>
+<pre><code>/about.html,/about/
+/contact,/contact/
+/products.php?id=12,/products/thermos/
+/products.php,/products/
+/en/about.html,/en/about/
+/%E6%9C%80%E6%96%B0%E6%B6%88%E6%81%AF/,/news/
+/news/2023-summer-sale/,410</code></pre>
+<p>清單一經批准，就不必再用人手逐條輸入伺服器。用 nginx 的話，一行指令便轉成對照表：</p>
+<pre><code>awk -F, '{print $1, $2 ";"}' \
+  list.csv > redirects.map</code></pre>
+<p>設定檔內的 <code>map</code> 先用完整網址查表，查不到才刪去問號後面的部分再查一次，舊電郵內附有 <code>utm_source</code> 的連結因此仍然有效。http 和 https、有和沒有 www，四個門口都交給同一個 <code>server</code>，舊連結便可以一次到達。</p>
+<pre><code>map_hash_bucket_size 256;
+map $request_uri $path {
+  "~^(?&lt;p&gt;[^?]*)" $p;
+}
+map $path $by_path {
+  default "";
+  include /etc/nginx/redirects.map;
+}
+map $request_uri $new {
+  default $by_path;
+  include /etc/nginx/redirects.map;
+}
+# 放在 server 之內，其餘設定從略
+if ($new = 410) { return 410; }
+if ($new) {
+  return 301 https://www.shop.test$new;
+}</code></pre>
+<p>換上這套設定，九個網址全部合格。經 http、沒有 www 的舊連結打開 <code>/about.html</code>，原先要轉三次，現在一次到達。從未存在過的網址也回應 404，不再跳到首頁。代價是 utm 參數不會帶到新網址，附有 utm 的單件產品連結亦只會到達產品總表。</p>
+<h2 id="check">上線當日的|核對程式</h2>
+<p>以下程式向每個舊網址發出兩次請求，第一次不跟隨轉址，第二次一直跟到最後。第一個回應是 301、只轉一次、最後回應 200，而且停下的網址與清單相同，才印出 ok。清單寫明 410 的，第一個回應就要是 410。</p>
+<pre><code>#!/bin/sh
+from=$2
+to=${3:-$2}
+tr -d '\r' &lt; "$1" |
+while IFS=, read -r old new ||
+  [ -n "$old" ]; do
+  first=$(curl -so /dev/null \
+    -w '%{http_code}' "$from$old")
+  last=$(curl -sLo /dev/null \
+    --max-redirs 10 \
+    -w '%{num_redirects} %{http_code} %{url_effective}' \
+    "$from$old")
+  r=FAIL
+  [ "$first $last" = \
+    "301 1 200 $to$new" ] &amp;&amp; r=ok
+  [ "$first" = "$new" ] &amp;&amp; r=ok
+  echo "$r  $first  $last  &lt;- $old"
+done</code></pre>
+<p>存成 <code>check.sh</code>，在 Linux 這樣執行：</p>
+<pre><code>sh check.sh list.csv \
+  https://www.shop.test</code></pre>
+<p>印出的行數要與清單相同，而且沒有一行 FAIL。舊單張和名片上的網址未必有 https 或 www，所以其餘三個門口也要各執行一次。這時第二個參數換成 <code>http://shop.test</code> 之類，第三個填正式網址。Google 建議直接轉到最終網址，做不到也最好不超過三次，因此這三個門口轉了兩次雖然會印出 FAIL，終點正確便可接受。</p>
+<p>程式只認網址，新頁上寫的是不是同一件貨品，要由熟悉內容的同事打開來看。測試在我們自己的電腦上做，中間沒有 CDN；Google 怎樣處理轉址，全部引自官方說明。</p>
+<h2 id="traps">Apache 轉不停，|nginx 不肯啟動</h2>
+<p>同一份清單在 Apache 2.4.72 的 <code>.htaccess</code> 逐行寫成 <code>Redirect</code>，九個之中五個不合格，最嚴重的是看來最簡單的一行：</p>
+<pre><code>Redirect 301 /contact /contact/</code></pre>
+<p>按 Apache 的文件，<code>/contact</code> 之下的網址會一併轉走，餘下的部分還會接到新網址後面。<code>/contact/</code> 於是又符合同一條規則，變成 <code>/contact//</code>，核對程式跟到第十次仍未停下，訪客則只會看到瀏覽器的錯誤頁。</p>
+<p>其餘四個錯處來自兩條規矩。<code>Redirect</code> 看不到問號後面的部分，寫了 <code>?id=12</code> 的一行永遠用不上。Apache 又會先把網址解碼才比較，百分號編碼因此對不上，要直接寫中文字。改用 <code>RewriteRule</code> 之後，九個全部合格：</p>
+<pre><code>RewriteEngine On
+RewriteCond %{QUERY_STRING} (^|&amp;)id=12(&amp;|$)
+RewriteRule ^products\.php$ /products/thermos/? [R=301,L]
+RewriteRule ^contact$ /contact/ [R=301,L]
+RewriteRule ^最新消息/$ /news/ [R=301,L]</code></pre>
+<p>nginx 則在清單加入一個長的中文網址之後拒絕啟動：</p>
+<pre><code>[emerg] could not build map_hash,
+you should increase
+map_hash_bucket_size: 64</code></pre>
+<p>一個中文字編碼後佔九個字元，<code>/最新消息/中秋節送貨安排/</code> 全長 102 個，超出這部電腦預設的 64。上文設定的第一行 <code>map_hash_bucket_size 256;</code> 就是為此而加。<code>nginx -t</code> 在重新啟動之前已經會指出這個錯誤，每次更新清單都應該先執行。</p>
+<h2 id="same-addresses">不改網址的改版</h2>
+<p>本站 12 月 23 日也換了設計，舊版 sitemap 的 82 個網址全部保留，轉址清單因此是空白的。當晚向正式網站逐個查詢，82 個都直接回應 200。設計可以全部重做而網址原封不動，供應商提出更改網址，應該先問有甚麼好處。</p>
+<p>改了的是文字。用程式逐頁比較新舊兩版，82 頁之中有 62 頁換了標題，76 頁換了描述，canonical 和 hreflang 則一個也沒有變。沒有人決定更改、卻套上了新範本預設文字的頁面，靠這樣的對照表才找得到。</p>
+<p>網址一旦更改，hreflang 就要同步更新。兩頁互相指向，Google 才會採用這個標記；中文版換了網址，英文版仍然指向舊的，這一對就不再成立。</p>
+<h2 id="handover">改版交接表</h2>
+<p>每一項寫上負責人和完成日期，全部齊備才好停用舊網站的寄存。</p>
+<table>
+<thead><tr><th>交接內容</th><th>由誰負責</th><th>合格證據</th></tr></thead>
+<tbody>
+<tr><th scope="row">舊網址|清單</th><td>公司的 IT 或現任供應商</td><td>sitemap、伺服器紀錄和 Search Console 的網址都已併入，包括圖片和 PDF</td></tr>
+<tr><th scope="row">新網址</th><td>負責內容的同事</td><td>每個舊網址都有接替的一頁，或者寫明 410</td></tr>
+<tr><th scope="row">轉址設定</th><td>新供應商</td><td>正式門口沒有一行 FAIL，其餘三個門口終點正確</td></tr>
+<tr><th scope="row">標題|和描述</th><td>負責內容的同事</td><td>新舊兩版逐頁對照，每處改動都有人確認</td></tr>
+<tr><th scope="row">語言版本</th><td>新供應商</td><td>每頁的 hreflang 都用新網址，列出自己和其他全部版本</td></tr>
+<tr><th scope="row">測試期間|的封鎖</th><td>新供應商</td><td>正式網站沒有 noindex，robots.txt 沒有擋住整個網站</td></tr>
+<tr><th scope="row">上線之後</th><td>公司的 IT</td><td>新 sitemap 已在 Search Console 提交，伺服器紀錄中的 404 已逐個查明</td></tr>
+</tbody>
+</table>
+<h2 id="platforms">Wix、Shopify|和 WordPress|輸入轉址的位置</h2>
+<p>平台代管的網站用不着 nginx 或 <code>.htaccess</code>，清單和核對程式卻仍然適用。按各家的說明頁，輸入的地方如下：</p>
+<ul>
+<li>Wix：在網站管理介面的「SEO 與 GEO」打開「網址重新導向管理員」，只適用於已接上自己域名的網站。</li>
+<li>Shopify：在「內容」的「選單」打開「網址重新導向」，只對已經打不開的舊網址有效，帶問號的網址未必可靠。</li>
+<li>WordPress：WordPress.com 的說明建議安裝外掛，例如 Redirection。</li>
+<li>只送出固定檔案的寄存服務：在舊網址留一頁 0 秒的 meta refresh，Google 視為永久轉址。本站的 <code>/privacy.html</code> 就是這樣，伺服器回應的仍是 200，核對程式會印出 FAIL。</li>
+</ul>
+<p>清單不長、同事自己輸入得到的，不必為此另找供應商。連設計和內容都要重做的公司，我們的<a href="/web-design/">網頁設計</a>服務會先檢查現有的內容、網址和搜尋排名，再建議哪些保留、哪些修改。</p>
+<h2 id="one-year">轉址最少|保留一年</h2>
+<p>Google 建議轉址保留得愈久愈好，一般最少一年。清單應該與網站的程式碼放在一起，日後再換供應商也不會遺失。</p>
+<p>連域名也一起換的公司，還要在 Search Console 使用「網址變更工具」。工具只為更換域名或子域名而設，同一個域名之內改路徑、由 http 轉 https、加減 www 都用不着。Google 又建議舊域名最少再續費一年，以免落入別人手中，所以要先確定<a href="/blog/domain-hosting-email-ownership/">域名在公司的帳戶</a>。換域名的同時重做內容，Google 估計很可能流失部分流量，兩件事應該分開做。</p>
+<p>一年之後想刪除轉址，先在伺服器紀錄查一次還有沒有人經舊網址進來。仍然有人用的，就留着。</p>
+<!-- sources -->
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">Google：Redirects and Google Search</a>：永久和臨時轉址在搜尋結果的分別，0 秒 meta refresh，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google：Site moves with URL changes</a>：新舊網址對照、不要全部送回首頁、轉址次數、最少保留一年、排名波動，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes">Google：HTTP status codes</a>：404 和 410 的處理，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google：Localized versions of your pages</a>：hreflang 要互相指向並包括自己，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.google.com/webmasters/answer/9370220?hl=zh-Hant">Search Console 說明：網址變更工具</a>：哪些情況適用，舊域名續費和重做內容的提醒，2026 年 12 月 23 日查閱</li>
+<li><a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html">nginx：ngx_http_rewrite_module</a>：redirect 是 302，permanent 是 301，2026 年 12 月 23 日查閱</li>
+<li><a href="https://nginx.org/en/docs/http/ngx_http_map_module.html">nginx：ngx_http_map_module</a>：map 和 map_hash_bucket_size，2026 年 12 月 23 日查閱</li>
+<li><a href="https://httpd.apache.org/docs/2.4/mod/mod_alias.html">Apache：mod_alias</a>：Redirect 比對網址開頭並接上餘下部分，2026 年 12 月 23 日查閱</li>
+<li><a href="https://httpd.apache.org/docs/2.4/mod/mod_rewrite.html">Apache：mod_rewrite</a>：RewriteRule 比對解碼後的網址，問號後面的部分用 RewriteCond，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.wix.com/zh-hant/article/setting-up-a-301-redirect-for-a-page-on-your-site">Wix 說明中心：為網站頁面設定 301 重新導向</a>：輸入位置和域名條件，2026 年 12 月 23 日查閱</li>
+<li><a href="https://help.shopify.com/zh-TW/manual/online-store/menus-and-links/url-redirect">Shopify 說明中心：建立與管理網址重新導向</a>：輸入位置和限制，2026 年 12 月 23 日查閱</li>
+<li><a href="https://wordpress.com/zh-tw/support/domains/site-redirect/">WordPress.com 支援：頁面與文章重新導向</a>：建議使用外掛，2026 年 12 月 23 日查閱</li>
