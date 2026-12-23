@@ -10,11 +10,12 @@ checked: 2026-12-23
 ---
 <p>FPS, Hong Kong's instant bank transfer, is the cheapest way for a shop to be paid and the slowest to match. HSBC, Hang Seng and Bank of China (Hong Kong) charge a company account nothing to receive it. But unless the customer types an order number, somebody has to work out from a name, an amount and a time which order the money belongs to.</p>
 <p>Cards are the reverse: about HK$16 (about US$2) on a HK$400 order, and the website marks the order as paid by itself. PayMe, HSBC's payment app, costs 1.2% and lets the shop attach its own order number before the customer pays.</p>
-<p>You can also pay a service about 1.5% to confirm FPS payments for you. Whether that's worth it depends on the size of your orders, and the number of payments makes no difference. At three minutes a check, done by somebody on Hong Kong's median wage, orders of around HK$100 are cheaper to hand over. Above about HK$290 (about US$37), it costs less to check them yourself.</p>
+<p>You can also pay a service to confirm FPS payments for you. Airwallex has no monthly fee and takes 1.5% plus HK$2. A shop already on a yearly SHOPLINE plan pays 1.5%. Whether that's worth it depends on the size of your orders, and the number of payments makes no difference. At three minutes a check, done by somebody on Hong Kong's median wage, orders of around HK$100 are cheaper to hand over. Above about HK$150 (about US$19), or HK$290 on SHOPLINE, it costs less to check them yourself.</p>
 <h2 id="hour-saved">What an hour saved costs</h2>
-<p>Take a shop with 300 FPS payments a month of HK$400 each, and three minutes to check one. That's 15 hours. Sending them all through a service at 1.5% costs HK$1,800 (about US$230), so every hour saved costs HK$120 (about US$15). With 30 payments a month the hours and the fee both fall by 90%, and an hour still costs HK$120.</p>
-<p>Hong Kong's median wage is HK$85.7 an hour and the minimum wage is HK$43.1, so this shop is better off matching by hand. Small orders change the answer. Below about HK$140, the 1.5% is less than three minutes at the minimum wage. From there to HK$290 it depends on what you pay the person who does the checking. A fixed charge on top, such as Airwallex's HK$2 a payment, lowers both lines.</p>
-<p>The number of payments only matters when there's a monthly fee to cover. SHOPLINE's cheapest web shop plan is HK$499 a month, billed yearly, with 0.8% of sales on top of the 1.5%. Rented for the matching alone, and at the median wage, it pays for itself from about 250 payments a month if orders average HK$100. At HK$200 an order it never does.</p>
+<p>Take a shop with 300 FPS payments a month of HK$400 each, and three minutes to check one. That's 15 hours. Sending them all through Airwallex costs HK$8 a payment, or HK$2,400 (about US$310), so every hour saved costs HK$160 (about US$21). With 30 payments a month the hours and the fee both fall by 90%, and an hour still costs HK$160.</p>
+<p>Hong Kong's median wage is HK$85.7 an hour and the minimum wage is HK$43.1, so this shop is better off matching by hand. Small orders change the answer. Below about HK$150 it depends on what you pay the person who does the checking: at HK$100 an order, an hour saved costs HK$70.</p>
+<p>A shop already on a yearly SHOPLINE plan doesn't pay the HK$2. Its hour costs HK$120 instead of HK$160, and the line moves up to about HK$290. Below about HK$140, the 1.5% is less than three minutes at the minimum wage, so let the service do it.</p>
+<p>The number of payments only matters when there's a monthly fee to cover. SHOPLINE's cheapest web shop plan is HK$499 a month, billed yearly, with 0.8% of sales on top of the 1.5%. Rented for the matching alone, with orders of HK$100, it beats checking by hand from about 250 payments a month, and Airwallex from about 420. At HK$200 an order it never beats checking by hand.</p>
 <p>Pay for the service without doing the sum if customers expect what they bought at once, as with e-tickets or online courses: nobody is checking the bank account at midnight. The same goes for stock you have only a few of. An order that waits an hour for confirmation can mean the same piece is promised twice.</p>
 <p>If you don't know your own minutes per check, time ten of them tonight and divide by ten.</p>
 {{calc}}
@@ -25,11 +26,11 @@ checked: 2026-12-23
 <tr><th scope="row">FPS, direct</th><td>Free</td><td>HK$0</td><td>At once</td></tr>
 <tr><th scope="row">PayMe, app</th><td>1.2%</td><td>HK$4.80</td><td>At once</td></tr>
 <tr><th scope="row">PayMe, website</th><td>1.5%</td><td>HK$6</td><td>At once</td></tr>
-<tr><th scope="row">FPS, service</th><td>1.5%</td><td>HK$6</td><td>Paid out the next working day. Some banks take one or two more</td></tr>
+<tr><th scope="row">FPS, service</th><td>1.5%, or 1.5% + HK$2</td><td>HK$6 or HK$8</td><td>Paid out the next working day. Some banks take one or two more</td></tr>
 <tr><th scope="row">Card, website</th><td>3.4% + HK$2.35</td><td>About HK$16</td><td>About 7 days</td></tr>
 </tbody>
 </table>
-<p><small>Direct FPS means a transfer to a company account, at the tariffs of HSBC, Hang Seng and Bank of China (Hong Kong). The service is SHOPLINE Payments. The card is a local one at Stripe's Hong Kong rate, and foreign cards cost 0.5% more. Prices read on 23 December 2026. Monthly platform fees are left out.</small></p>
+<p><small>Direct FPS means a transfer to a company account, at the tariffs of HSBC, Hang Seng and Bank of China (Hong Kong). The service at 1.5% is SHOPLINE Payments, open only to shops on its yearly plans. The one with HK$2 on top is Airwallex. The card is a local one at Stripe's Hong Kong rate, and foreign cards cost 0.5% more. Prices read on 23 December 2026. Monthly platform fees are left out.</small></p>
 <p>A code your bank makes for merchants can cost money where a plain transfer doesn't. Hang Seng's app-based one is currently HK$1 for payments up to HK$500, and it holds an amount but no order number.</p>
 <p>Stripe takes cards, Alipay and WeChat Pay in Hong Kong. FPS, PayMe and Octopus, the stored-value card, are missing from both its price list and its documentation, so those payments land in another account and are matched by hand. Card money from Stripe reaches your bank as one sum for many orders, with the fees already taken off. Look for a single order in Stripe's records, because the bank statement won't show it.</p>
 <h2 id="order-number">The order number decides how long matching takes</h2>
@@ -38,7 +39,8 @@ checked: 2026-12-23
 <li><b>PayMe link.</b> In PayMe for Business, enter the amount, then your own reference number, and send the one-time link on WhatsApp. You can search for the number later. You need HSBC's business internet banking. A fixed PayMe code carries no number at all.</li>
 <li><b>FPS bill code.</b> The Hong Kong Monetary Authority's common QR code standard has a field for a bill number, but your bank decides whether you can fill it. Hang Seng's bill collection service does it from an uploaded list of numbers and amounts. Codes in bulk are for selected customers only, and the fee is agreed with the bank.</li>
 <li><b>Stripe payment link.</b> An order number can be added to the end of the link.</li>
-<li><b>Odd cents.</b> Ask for HK$399.36 on order 1036. The last two digits of the amount are the last two digits of the order number, so one look finds the order. You give away HK$1 at most, against HK$6 for the service. A customer who rounds it up to HK$400 still has to be asked.</li>
+<li><b>Airwallex payment link.</b> This one takes FPS. The customer scans a code and sees Airwallex (Hong Kong) Limited as the recipient, so say so beforehand.</li>
+<li><b>Odd cents.</b> Ask for HK$399.36 on order 1036. The last two digits of the amount are the last two digits of the order number, so one look finds the order. You give away HK$1 at most, against HK$6 to HK$8 for a service. A customer who rounds it up to HK$400 still has to be asked.</li>
 </ul>
 <p>Match on the number first and the amount second, and mark an order as paid only when both agree. The time narrows the search but proves nothing.</p>
 {{fig:match}}
@@ -71,7 +73,9 @@ checked: 2026-12-23
 <li><a href="https://support.shoplineapp.com/hc/zh-tw/articles/29802439534745">SHOPLINE: FPS payment settings (in Chinese)</a>: a paid order is marked as paid by itself, read 23 December 2026</li>
 <li><a href="https://shopline.hk/about/pricing">SHOPLINE Hong Kong: prices (in Chinese)</a>: the cheapest plan, billed yearly, and 0.8% of sales, read 23 December 2026</li>
 <li><a href="https://www.airwallex.com/en-hk/terms/fee-schedule">Airwallex Hong Kong: Fee schedule</a>: HK$2 more for each local payment, read 23 December 2026</li>
-<li><a href="https://www.airwallex.com/docs/payments/payment-methods/apac/fps">Airwallex Docs: FPS</a>: FPS payments can't be disputed, read 23 December 2026</li>
+<li><a href="https://www.airwallex.com/en-hk/online-payments-capability">Airwallex Hong Kong: Online payments capability</a>: 1.5% for FPS and PayMe, read 23 December 2026</li>
+<li><a href="https://www.airwallex.com/en-hk/pricing">Airwallex Hong Kong: Pricing</a>: no monthly fee on the Explore plan, read 23 December 2026</li>
+<li><a href="https://www.airwallex.com/docs/payments/payment-methods/apac/fps">Airwallex Docs: FPS</a>: FPS payments can't be disputed, paid out the next business day, payment links, the name customers see, read 23 December 2026</li>
 <li><a href="https://www.hkma.gov.hk/eng/key-functions/international-financial-centre/financial-market-infrastructure/faster-payment-system-fps/">HKMA: Faster Payment System</a>: runs round the clock, funds available almost immediately, read 23 December 2026</li>
 <li><a href="https://www.hkma.gov.hk/media/chi/doc/key-functions/financial-infrastructure/infrastructure/retail-payment-initiatives/Common_QR_Code_Specification.pdf">HKMA: Common QR Code Specification for Retail Payments in Hong Kong</a>: fields for an amount and a bill number, read 23 December 2026</li>
 <li><a href="https://www.hsbc.com.hk/zh-hk/campaigns/fps/faq/">HSBC: FPS questions, personal banking (in Chinese)</a>: the recipient sees the payer's full name and message, read 23 December 2026</li>

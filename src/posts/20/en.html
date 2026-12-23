@@ -1,19 +1,22 @@
 ---
 title: Adding AI to your system:|model APIs a Hong Kong|company can use
 seo: AI APIs in Hong Kong: which you can use, and the cost | Byteraft
-description: Qwen, Amazon Nova and Gemini on Google Cloud are open to Hong Kong companies; OpenAI's API and Claude aren't. 3,000 requests cost HK$9 to HK$37.
+description: Qwen, Amazon Nova and Gemini on Google Cloud are open to Hong Kong companies; OpenAI's API and Claude aren't. 3,000 requests cost HK$2 to HK$37.
 short: Reserve the highest possible cost before each model call
 ask: AI feature planned,|model not chosen?
 askp: Tell us what the system does now, which step you'd hand to AI, roughly how many requests a month, and whether the text contains personal data. The first consultation is free.
 published: 2026-12-23
 checked: 2026-12-23
 ---
-<p>A Hong Kong company can officially use Qwen on Alibaba Cloud, Gemini on Google Cloud and Amazon Nova. The country lists of OpenAI and Claude leave Hong Kong out. Summarising 3,000 customer enquiries a month costs about HK$9 to HK$37 (US$1 to US$5), so settle where the text may be sent before you compare prices.</p>
+<p>A Hong Kong company can officially use Qwen on Alibaba Cloud, Gemini on Google Cloud and Amazon Nova. The country lists of OpenAI and Claude leave Hong Kong out. Summarising 3,000 customer enquiries a month costs about HK$2 to HK$37 (under US$5), depending on the model, so settle where the text may be sent before you compare prices.</p>
 <p>The bill that hurts comes from repetition. A program that gets an answer in the wrong format may ask again, with no limit on retries, all weekend. At 10 calls a second, 48 hours comes to about HK$4,900 (US$630) at Qwen's Hong Kong price. A daily cap stops that, provided it holds the money before the call.</p>
 
 <h2 id="cap">A daily cap that holds</h2>
 <p>One common way to write a cap is to check today's spending, let the call through if there's room, and add the cost when the answer arrives. That's <code>add_after</code> below. When a batch job or a second server sends hundreds of requests at once, they all check before the first answer is back, see zero, and go.</p>
-<p>Hotels solve this with a hold on your card: the most the stay could cost, settled later at the real figure. <code>reserve_first</code> does the same in one <code>UPDATE</code>. The database handles those one at a time, so a request that would break the cap changes no row and never reaches the model. The table <code>cap</code> has a single row, and <code>used</code> starts at 0, in billionths of a US dollar. You need Python 3.12 or later, because older versions have no <code>autocommit</code> argument.</p>
+<p>Hotels solve this with a hold on your card: the most the stay could cost, settled later at the real figure. <code>reserve_first</code> does the same in one <code>UPDATE</code>. The database handles those one at a time, so a request that would break the cap changes no row and never reaches the model. The table <code>cap</code> has a single row, and <code>used</code> starts at 0, in billionths of a US dollar. Create it in <code>cap.db</code> first:</p>
+<pre><code>CREATE TABLE cap (used INTEGER NOT NULL);
+INSERT INTO cap VALUES (0);</code></pre>
+<p>You need Python 3.12 or later, because older versions have no <code>autocommit</code> argument.</p>
 <pre><code>import json, sqlite3, urllib.request
 from contextlib import closing
 
@@ -61,7 +64,7 @@ version         sent  refused  bill US$   ledger
 add_after       1000        0    0.3238   0.3238
 reserve_first    306      694    0.0991   0.0991</code></pre>
 <p><code>add_after</code> refused nothing and spent more than three times the cap. <code>reserve_first</code> let 96 requests go at the first moment, then more as answers came back and the unused part of each hold was released. It finished at 99% of the cap. With 200 requests both bills were identical, so an ordinary test won't show the fault.</p>
-<p>A real system needs the model name, an API key and a few additions:</p>
+<p>A real system needs the model name, an API key, the header <code>Content-Type: application/json</code> and a few additions:</p>
 <ul>
 <li><b>Input size.</b> The hold counts the bytes of the request instead of its tokens, because a token is at least one byte. That's safe for text, but not for links to images or files.</li>
 <li><b>Thinking.</b> If the model's thinking mode is on, limit it and add the limit to the hold.</li>
@@ -73,7 +76,7 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 
 <h2 id="cost">What each option costs</h2>
 <table>
-<thead><tr><th scope="col">Option</th><th scope="col">Hong Kong company</th><th scope="col">Text processed in</th><th scope="col">1,000 requests</th></tr></thead>
+<thead><tr><th scope="col">Option</th><th scope="col">Hong Kong company</th><th scope="col">Text processed in</th><th scope="col">Cost per 1,000 requests</th></tr></thead>
 <tbody>
 <tr><th scope="row">Azure, GPT-6 Luna</th><td>Azure yes, the model: ask Microsoft</td><td>Any Azure region</td><td>US$0.30<br>about HK$2.3</td></tr>
 <tr><th scope="row">Alibaba Cloud, Qwen3.8 Flash</th><td>Yes, with a Hong Kong region</td><td>Hong Kong, if you set it</td><td>US$0.37<br>about HK$2.9</td></tr>
@@ -87,6 +90,8 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 </tbody>
 </table>
 <p><small>Official pages read on 23 December 2026, standard pay-as-you-go prices, no accounts opened. A request is 1,500 tokens in and 300 out. For Qwen in Hong Kong that's 1.5 x US$0.15 + 0.3 x US$0.47 = US$0.366 per 1,000. US$1 = HK$7.8.</small></p>
+<p>The table has each maker's newer small model, and the same price lists carry cheaper ones. For 1,000 requests, Amazon's older Nova Lite costs about HK$1.5 and can stay within Tokyo; Qwen3.7 Flash costs about HK$0.6, but may run in any region. If your own enquiries come back with good answers, there's no need to pay more. For work that can wait, AWS and Google charge half price in batches.</p>
+<p>Check the maker's retirement list before you build on a cheap model, because price pages lag behind. Google's still shows Gemini 2.5 Flash-Lite, whose retirement date was 20 October 2026. Alibaba Cloud retires Qwen3.5 Flash on 1 March 2027.</p>
 <p>Chinese text doesn't cost the same everywhere, even at the same price per token. We counted one 68-character delivery enquiry: 49 tokens for Qwen3.8-27B, 57 for gpt-oss-20b, 71 for Mistral Small 4. In English it was 59 for all three. Colloquial Cantonese added 7% to 18%, so count your own text before you choose on price.</p>
 <p>The table leaves out thinking mode, which is on by default in Qwen3.8 Flash and DeepSeek V4.1 Flash. Alibaba Cloud bills it as output and says it's over 60% of the output of Qwen3.7 Plus. Try summaries and field extraction with it off first.</p>
 <p>DeepSeek's price is for weekdays, 09:00 to 12:00 and 14:00 to 18:00 Hong Kong time. It's half outside those hours, so leave batch work for the evening.</p>
@@ -100,7 +105,7 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <p>Only Alibaba Cloud's page offers to keep the model's work in Hong Kong, and choosing its Hong Kong region isn't enough. The region decides where requests arrive and are stored. A second setting, the service deployment scope, decides where the model runs: pick Hong Kong (China) when you create the workspace. Global is about 22% cheaper and may send the text elsewhere.</p>
 <p>The product terms still allow processing wherever Alibaba Cloud or its subcontractors have facilities. If a contract says the data can't leave Hong Kong, ask for written confirmation.</p>
 {{fig:one-enquiry}}
-<p>A summary doesn't need to know who the customer is. Swap the name, telephone and order number for placeholders, keep the matching list in your own database, and put the real values back into the answer. Anyone else mentioned in the text will still be sent. When the job is to read a name and address off an order, hiding them isn't possible, so use the Hong Kong setting or run a model yourself.</p>
+<p>A summary doesn't need to know who the customer is. Swap the name, telephone and order number for placeholders, keep the matching list in your own database, and put the real values back into the answer. If the text mentions somebody who isn't in your records, that name still goes out. When the job is to read a name and address off an order, hiding them isn't possible, so use the Hong Kong setting or run a model yourself.</p>
 <p>AWS Bedrock has a retention mode called <code>none</code>. Alibaba Cloud says it never trains on customer data and that it stores data from calls, but not for how long. DeepSeek stores data in mainland China and trains on it unless you opt out.</p>
 <p>Under Hong Kong's privacy law (Cap. 486, principles 2 and 4), a company using a data processor, here or abroad, must make sure by contract or other means that personal data isn't kept too long or exposed. We read that as covering a model provider that handles customer enquiries. The Privacy Commissioner's 2024 model framework for AI asks companies that buy it in to start with a risk assessment.</p>
 
@@ -110,7 +115,7 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <h2 id="switch">Make the model easy to change</h2>
 <p>Keep the model name, base URL, prices, longest answer and daily cap in a settings file. Alibaba Cloud and DeepSeek both accept requests in OpenAI's format, so a switch is mostly those lines, plus each provider's own parameters.</p>
 <p>A team with its own developers can add all this without outside help. Our <a href="/en/ai-solutions/">AI work</a> starts with a quote for a trial of one task, which names the model and says whether its maker officially supports Hong Kong. Usage is billed to your own account.</p>
-<p>Either way, keep the enquiries and correct answers from the trial, with personal data removed. Run them again before any switch, and change the setting only if the new model gets at least as many right.</p>
+<p>Either way, keep the enquiries and correct answers from the trial, with personal data removed. A new model gets the same set, and you change the setting only if it answers at least as many correctly.</p>
 <!-- sources -->
 <li><a href="https://developers.openai.com/api/docs/supported-countries">OpenAI: Supported countries and territories</a>: Hong Kong isn't listed, and what use outside the list can lead to, read 23 December 2026</li>
 <li><a href="https://www.anthropic.com/legal/supported-regions">Anthropic: Supported Regions Policy</a>: in force since 12 November, covers cloud platforms and resellers, read 23 December 2026</li>
@@ -120,6 +125,7 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <li><a href="https://docs.cloud.google.com/billing/docs/resources/currency">Google Cloud: billing currencies</a>: Hong Kong is billed in Hong Kong dollars, read 23 December 2026</li>
 <li><a href="https://docs.cloud.google.com/gemini/platform/resources/locations">Google Cloud: Deployments and endpoints</a>: which models each region has, read 23 December 2026</li>
 <li><a href="https://cloud.google.com/model-garden/pricing">Google Cloud: Gemini platform model pricing</a>: price of Gemini 3.5 Flash-Lite, read 23 December 2026</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/model-versions">Google Cloud: Model versions and lifecycle</a>: retirement date of Gemini 2.5 Flash-Lite, read 23 December 2026</li>
 <li><a href="https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention">Google Cloud: Gemini platform and zero data retention</a>: cache period, no training, read 23 December 2026</li>
 <li><a href="https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring">Google Cloud: Abuse monitoring</a>: suspected misuse kept for up to 90 days, read 23 December 2026</li>
 <li><a href="https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0003p/">Microsoft Azure: Pay-as-you-go</a>: Hong Kong is among the places that can subscribe, read 23 December 2026</li>
@@ -128,10 +134,12 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <li><a href="https://en.tmtpost.com/news/7146146">TMTPOST: Microsoft Continues to Offer AI Services in Hong Kong</a>: quotes the statement of Microsoft's Hong Kong office, 27 June 2024, read 23 December 2026</li>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html">AWS: Nova 2 Lite</a>: requests from Tokyo are processed in Tokyo and Osaka, read 23 December 2026</li>
 <li><a href="https://docs.aws.amazon.com/general/latest/gr/bedrock.html">AWS: Amazon Bedrock endpoints and quotas</a>: no Hong Kong region, read 23 December 2026</li>
-<li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/ap-northeast-1/index.json">AWS: Amazon Bedrock price file for Tokyo</a>: price of Nova 2 Lite, read 23 December 2026</li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html">AWS: Nova Lite</a>: can run in the Tokyo region alone, still active, read 23 December 2026</li>
+<li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/ap-northeast-1/index.json">AWS: Amazon Bedrock price file for Tokyo</a>: prices of Nova 2 Lite and Nova Lite, batches at half price, read 23 December 2026</li>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html">AWS: Data retention</a>: the retention mode none, read 23 December 2026</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/regions/">Alibaba Cloud: Region and service deployment scope</a>: the Hong Kong region and where the model runs, read 23 December 2026</li>
-<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Alibaba Cloud: Model invocation price</a>: both prices of Qwen3.8 Flash in the Hong Kong region, read 23 December 2026</li>
+<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Alibaba Cloud: Model invocation price</a>: both prices of Qwen3.8 Flash in the Hong Kong region, price of Qwen3.7 Flash, read 23 December 2026</li>
+<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-depreciation">Alibaba Cloud: Notes on the model offline mechanism</a>: Qwen3.5 Flash goes on 1 March 2027, read 23 December 2026</li>
 <li><a href="https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0">Alibaba Cloud: Product Terms of Service</a>: clause 4.48, places of processing, read 23 December 2026</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/privacy-notice">Alibaba Cloud: Security certifications and privacy</a>: no training, call data is stored, read 23 December 2026</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/deep-thinking">Alibaba Cloud: Deep thinking</a>: models with thinking on by default, how it's billed, read 23 December 2026</li>

@@ -12,7 +12,7 @@ checked: 2026-12-23
 <p>What catches people out is who can see the data afterwards. When we moved a small Supabase booking app to plain Postgres, any user could read all 1,200 bookings once the restore had finally run without an error. So make a trial move on a copy, and log in as two customers, before you set a date.</p>
 
 <h2 id="trial-move">21 errors were the easy part</h2>
-<p>On 23 December 2026 we moved the bookings of an invented physiotherapy clinic, 700 for one user and 500 for another, from Supabase's Postgres 17.6 to plain Postgres 17.12. It ran on our own computer and didn't cover uploaded files, scheduled jobs, Edge Functions, Google logins or any real host.</p>
+<p>On 23 December 2026 we moved made-up bookings, 700 for one user and 500 for another, from Supabase's Postgres 17.6 to plain Postgres 17.12. If you're moving to Supabase instead, you can skip to <a href="#to-supabase">those commands</a>. It ran on our own computer and didn't cover uploaded files, scheduled jobs, Edge Functions, Google logins or any real host.</p>
 <p>The export ended with exit code 0, which only means that a file was written. Four lines of the restore, shortened:</p>
 <pre><code>$ pg_dump --schema=public \
     --format=custom \
@@ -40,6 +40,10 @@ select nullif(current_setting(
   'request.jwt.claim.sub', true
 ), '')::uuid
 $$;</code></pre>
+<p>The role that owns the new database should run this. If an administrator's role does, give the owner (here <code>site</code>) two more rights, or the restore stops at <code>permission denied for schema auth</code>:</p>
+<pre><code>grant usage on schema auth to site;
+grant references on auth.users
+  to site;</code></pre>
 <p>With the users' ids and email addresses copied in, the same file restored completely. We then read the bookings as an app would.</p>
 <table>
 <thead><tr><th scope="col">App's role</th><th scope="col">Can read</th></tr></thead>
@@ -69,7 +73,28 @@ commit;</code></pre>
 <li><b>A colleague's Supabase account:</b> add them to the company's organisation, then have them transfer the project as its Owner. Data, address and API keys stay the same.</li>
 <li><b>Lovable's built-in database:</b> this one has to be exported and restored.</li>
 </ul>
-<p>Lovable supports moves to Supabase only, hosted by Supabase or by you. A project in the company's name is the shortest route, since the login system and the roles come with it. Run the migration files from your repository in order, then load only the data, using <code>pg_restore</code> from PostgreSQL 16 or newer. Don't add <code>--clean</code> to get past a conflict: it drops the tables you're restoring. You get one export every 24 hours, so hold the trial on another day.</p>
+<p>Lovable supports moves to Supabase only, hosted by Supabase or by you. A project in the company's name is the shortest route, since the login system and the roles come with it. For live use take the Pro plan: a free project is paused after a week without use, holds at most 500 MB and gets no daily backup. You get one export every 24 hours, so hold the trial on another day.</p>
+
+<h2 id="to-supabase">From Lovable's export to your own Supabase</h2>
+<p>In the new project, run the migration files from your repository in order. That creates the tables and rules. Lovable's export holds the whole database, including parts the project already has, so pick out only the app's data and the user accounts, using <code>pg_restore</code> from PostgreSQL 16 or newer:</p>
+<pre><code>pg_restore --list export.backup |
+  grep -e 'TABLE DATA public ' \
+    -e 'SEQUENCE SET public ' \
+    -e 'DATA auth users ' \
+    -e 'DATA auth identities ' \
+  &gt; list.txt
+
+pg_restore --data-only \
+  --use-list=list.txt \
+  --file=data.sql export.backup
+
+psql --single-transaction \
+  -v ON_ERROR_STOP=1 \
+  -c 'SET session_replication_role
+      = replica' \
+  -f data.sql "$NEW_DB_URL"</code></pre>
+<p>The <code>SET</code> line switches triggers off while the data goes in, as Supabase's own restore guide does. Many apps have a trigger that adds a row to <code>profiles</code> for every new user. When we loaded the data straight from <code>pg_restore</code>, that trigger got there first with empty rows, and the real ones were refused. Both customers' phone numbers were gone, and counting rows wouldn't have shown it, because the number was right.</p>
+<p>With the commands above, both phone numbers and all 1,200 bookings arrived, the old passwords worked, and a customer who signed up afterwards got a profile. We ran this between two copies of Supabase's Postgres 17.6 image, with an export we made ourselves, not one downloaded from Lovable. If a migration file fills in some rows, such as a price list, delete them first, or the restore stops at the duplicates. Don't add <code>--clean</code> to get past a conflict: it drops the tables you're restoring.</p>
 
 <h2 id="accounts">Accounts in the company's name</h2>
 <table>
@@ -78,7 +103,7 @@ commit;</code></pre>
 <tr><th scope="row">GitHub</th><td>Code, migration files</td><td>Start the app from it on another computer</td></tr>
 <tr><th scope="row">Hosting</th><td>The running app</td><td>Deploy a copy to a temporary address</td></tr>
 <tr><th scope="row">Domain</th><td>DNS records</td><td>Write down every record, then lower the TTL</td></tr>
-<tr><th scope="row">Database</th><td>Tables, users, files</td><td>For an export, open two empty ones, one for the trial</td></tr>
+<tr><th scope="row">Database</th><td>Tables, users, files</td><td>For an export, open two empty ones, one for the trial. Put the live one on a paid plan (Supabase Pro, US$25 a month, about HK$195)</td></tr>
 <tr><th scope="row">Google Cloud</th><td>The OAuth client for Google login</td><td>Add the new callback address, keep the old one</td></tr>
 <tr><th scope="row">Email service</th><td>Sign-up and password emails</td><td>Verify your domain, get the SMTP settings</td></tr>
 <tr><th scope="row">Other services</th><td>Keys for payments, SMS, AI</td><td>List where each key and webhook is used</td></tr>
@@ -92,7 +117,7 @@ commit;</code></pre>
 
 <h2 id="left-out">What an export leaves out</h2>
 <ul>
-<li><b>Passwords</b> are bcrypt hashes in the <code>auth</code> schema, so an export of <code>public</code> misses them. Lovable's full export has them, though newer apps may need a separate one from the Users page. In our test the copied hashes accepted the old passwords and refused wrong ones. Customers only have to log in again.</li>
+<li><b>Passwords</b> are bcrypt hashes in the <code>auth</code> schema, so an export of <code>public</code> misses them. Lovable's full export has them, though apps created since 13 May 2026 may need a separate one from the Users page. In our test the copied hashes accepted the old passwords and refused wrong ones. Customers only have to log in again.</li>
 <li><b>Google login</b> fails with <code>redirect_uri_mismatch</code> until the new callback address is in your OAuth client. A change can take a few hours, so make it the day before. Lovable uses its own Google credentials by default, and you'll need yours. We haven't tested whether a returning Google user is matched to the old account: try it in the trial.</li>
 <li><b>Email</b> from Supabase's built-in service reaches only your project team, two messages an hour. Customers won't get password resets until your own SMTP is set up.</li>
 <li><b>Files</b> have to be downloaded and uploaded separately. A database backup only lists them.</li>
@@ -112,7 +137,7 @@ commit;</code></pre>
 <li><b>Connect the new database.</b> Change the address and key in the environment variables, then build and deploy again. Both are written into the page at build time.</li>
 <li><b>Try it.</b> At the temporary address, log in as two users, add a record, upload a file and reset a password. Then take down the notice and start the jobs.</li>
 </ol>
-<p>The first statement closes the old database to the app. The second opens it again if you have to go back:</p>
+<p>The first statement stops the app from reading or writing the tables. Uploads and password changes don't go through <code>public</code> and still work, so look for new files once more before you pause the old database. The second statement opens the tables again if you have to go back:</p>
 <pre><code>revoke usage on schema public
   from public, anon,
   authenticated, service_role;
@@ -150,7 +175,7 @@ supabase db dump \
   -x storage.buckets_vectors \
   -x storage.vector_indexes</code></pre>
 <p>Keep a copy outside Supabase, because deleting a project deletes its backups too.</p>
-<p>If somebody in the company can read RLS policies, you can do all of this yourselves. If nobody can, our <a href="/en/ai-code-review/">AI code review</a> starts at HK$4,800 (about US$615) for a booking system with a login and one database. You get a written report, highest risk first, with a fix for each item. Making the fixes and penetration testing aren't included. Once the high-risk problems are fixed we can <a href="/en/ai-code-review/#hosting">host the app</a>, quoted by usage and scope.</p>
+<p>If somebody in the company can read RLS policies, you can do all of this yourselves. If nobody can, start with our <a href="/en/ai-code-review/">AI code review</a>, from HK$4,800 (about US$615); the page lists what it covers and what it doesn't. Once the high-risk problems are fixed we can <a href="/en/ai-code-review/#hosting">host the app</a>, quoted by usage and scope.</p>
 <p>Leave the old database paused for now. Unpublish the <code>lovable.app</code> address, which still shows your last version, and replace every API key the old site used. Removing the database in Lovable also deletes its backups, users, files and stored exports, for good. Before you press that button, have the export on a company computer, restored once into an empty database.</p>
 <!-- sources -->
 <li><a href="https://docs.lovable.dev/tips-tricks/external-deployment-hosting">Lovable Docs: Deploy and migrate your Lovable app to your own hosting</a>: downloading the code, moving in two parts, migration files and data, AI features, stopping writes, the old address, read 23 December 2026</li>
@@ -165,7 +190,8 @@ supabase db dump \
 <li><a href="https://support.bolt.new/integrations/git">Bolt Help: GitHub for version control</a>: code synced to GitHub, read 23 December 2026</li>
 <li><a href="https://v0.app/docs/github">v0 Docs: GitHub</a> and <a href="https://v0.app/docs/databases">Databases</a>: who owns the repository, and databases opened through Vercel, read 23 December 2026</li>
 <li><a href="https://vercel.com/docs/integrations/install-an-integration/product-integration">Vercel: Add a Native Integration</a>: uninstalling an integration removes its databases and their data, read 23 December 2026</li>
-<li><a href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore">Supabase Docs: Backup and Restore using the CLI</a>: the three files, and what has to move separately, read 23 December 2026</li>
+<li><a href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore">Supabase Docs: Backup and Restore using the CLI</a>: the three files, switching triggers off for the restore, and what has to move separately, read 23 December 2026</li>
+<li><a href="https://supabase.com/pricing">Supabase: Pricing</a>: the Pro plan and the limits of a free project, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/reference/cli/supabase-db-dump">Supabase CLI: supabase db dump</a>: the --remote option, and default privileges after a restore, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/platform/project-transfer">Supabase Docs: Transfer a project</a>: moving a project to another organisation with its data, address and keys, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/troubleshooting/migrating-auth-users-between-projects">Supabase: Migrating Auth Users Between Supabase Projects</a>: hashed passwords can move, users log in again, read 23 December 2026</li>

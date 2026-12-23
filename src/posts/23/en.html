@@ -28,7 +28,7 @@ order by 1;
 ------------+-----------+------------
  bookings   | t         | t
 (1 row)</code></pre>
-<p>A <code>t</code> means strangers can reach the table, and it shouldn't hold real customer data until that changes. A row showing <code>f | f</code> is closed to requests without a login, but the query doesn't look at what logged-in users hold, so fix it too. The pass is zero rows.</p>
+<p>A <code>t</code> means strangers can reach the table, and it shouldn't hold real customer data until that changes. A row showing <code>f | f</code> is closed to requests without a login, but the query doesn't look at what logged-in users hold, so fix it too. Zero rows is a pass.</p>
 <p>The Dashboard's <a href="https://supabase.com/docs/guides/database/database-advisors">Security Advisor</a> reports the same condition as <code>0013_rls_disabled_in_public</code>. Tables created through the Dashboard have RLS on by default, says <a href="https://supabase.com/docs/guides/api/securing-your-api">Securing your API</a>. Tables created in SQL don't, and a migration written by an AI tool is SQL: RLS is on only if it contains <code>enable row level security</code>.</p>
 
 <h2 id="proof">With RLS off, the public key alone read four bookings</h2>
@@ -41,7 +41,7 @@ HTTP 200
 {"id":2,"name":"陳大文","phone":"0000 1111","item":"運動創傷"}
 {"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
 {"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre>
-<p>With the same key a POST returned 201 and a DELETE returned 200: an outsider could add a fake booking or remove a real one.</p>
+<p>With the same key, a POST carrying a <code>user_id</code> read this way returned 201 and a DELETE returned 200, so an outsider could add a fake booking or remove a real one. Both requests had the header <code>Prefer: return=representation</code>; without it, a successful DELETE answers 204.</p>
 <p>The test ran in Docker on supabase/postgres 17.6.1.136, supabase/gotrue v2.200.0 and PostgREST 14.18, the versions in Supabase's self-hosting <code>docker-compose.yml</code> on 23 December 2026. The public key was a JWT with the role <code>anon</code>, signed with a test secret, which is what a legacy anon key is. We tested no hosted project, no new-style publishable key and no Dashboard. Anything said about those comes from Supabase's docs.</p>
 <p>The <a href="https://supabase.com/docs/guides/api/api-keys">API keys page</a> says a publishable key maps to <code>anon</code> and goes in the <code>apikey</code> header only. Our local PostgREST reads only <code>Authorization</code>, so the test sends both. On a real project, delete the <code>Authorization</code> line unless it carries a logged-in user's JWT.</p>
 
@@ -112,7 +112,7 @@ HTTP 401
 on public.bookings for select
 to authenticated
 using ( true );</code></pre>
-<p>Patient B read all four bookings, and so could anyone who signs up. It's harder to spot than no RLS at all: the request without a login still returns <code>[]</code>, and a front end that filters by <code>user_id</code> shows each user only their own rows. Test it by sending a second account's JWT straight to the API.</p>
+<p>Patient B read all four bookings, and so could anyone who signs up. It's harder to spot than no RLS at all: the request without a login still returns <code>[]</code>, and a front end that filters by <code>user_id</code> shows each user only their own rows. Test it by sending a second account's JWT straight to the API. The Security Advisor won't mention it: its check 0024 for policies that are always true skips <code>select</code> on purpose, because public tables use it.</p>
 
 <h3 id="silent-writes">A blocked update or delete looks like a success</h3>
 <pre><code>$ curl -s -X PATCH "$API/bookings?id=eq.1" \
@@ -169,24 +169,37 @@ HTTP 200
 <h2 id="checklist">Five checks to run on your own project</h2>
 <p>These suit an app with a few tables, each with an owner column such as <code>user_id</code>. Its developer or founder can run all five with the SQL Editor, a terminal and two test accounts, without hiring anyone. Passing means the faults shown above are absent, and no more than that. The checks don't cover staff and customer roles, rows shared between several people, database functions or <a href="https://supabase.com/docs/guides/storage/security/access-control">Storage</a>, which has its own policies and which we didn't test.</p>
 <p>For an account's JWT, log in to the app in a browser, open the developer tools' Network tab, find a request to <code>/rest/v1</code> and copy its <code>Authorization</code> header.</p>
+<p>Check 1 uses these two commands. The Dashboard shows the address and the key under Connect, or under Settings, API Keys. Replace the words in angle brackets, brackets included. The POST sends an empty row, to see whether a stranger gets as far as writing:</p>
+<pre><code>API=https://&lt;project-ref&gt;.supabase.co/rest/v1
+KEY=&lt;publishable key&gt;
+
+curl "$API/&lt;table&gt;?select=*&amp;limit=1" \
+  -H "apikey: $KEY"
+
+curl -i -X POST "$API/&lt;table&gt;" \
+  -H "apikey: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'</code></pre>
+<p>Postgres checks grants and RLS before it looks for empty columns. If the POST gets error 23502, a required column left empty, the request had already passed the access check, and that's as much a fail as a 201.</p>
 <table>
 <thead>
 <tr><th scope="col">Check</th><th scope="col">How</th><th scope="col">Pass</th><th scope="col">Fail, and what to do</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">1. No login</th><td>GET each table that holds rows, publishable key in the <code>apikey</code> header only</td><td>Error 42501 or <code>[]</code></td><td>Private rows come back: enable RLS, revoke <code>anon</code>'s grants</td></tr>
+<tr><th scope="row">1. No login</th><td>Run both commands on each table that holds rows, with the publishable key only</td><td>GET: error 42501 or <code>[]</code>. POST: error 42501</td><td>Private rows come back, or POST gets 23502 or 201: enable RLS and revoke <code>anon</code>'s grants. After a 201, delete the test row</td></tr>
 <tr><th scope="row">2. Tables without RLS</th><td>Run the query at the top</td><td>0 rows</td><td>Any table listed: enable RLS, then write policies</td></tr>
 <tr><th scope="row">3. Second account reads</th><td>Query the same table with account B's JWT</td><td>Only B's rows</td><td>A's rows appear: the policy doesn't compare <code>auth.uid()</code></td></tr>
 <tr><th scope="row">4. Second account writes</th><td>B inserts with A's <code>user_id</code>. B updates a row of A's with <code>Prefer: return=representation</code></td><td>Insert gets 42501. Update returns <code>[]</code>, row unchanged</td><td>Insert succeeds, or A's row changes: add the comparison</td></tr>
 <tr><th scope="row">5. Views and metadata</th><td>Repeat checks 1 and 3 on every view. Read the Security Advisor</td><td>Views return what tables return. No 0010 or 0015</td><td>Extra rows: set <code>security_invoker</code>. Policy reads <code>user_metadata</code>: use <code>app_metadata</code></td></tr>
 </tbody>
 </table>
-<p><small>Byteraft's <a href="/en/ai-code-review/">AI code review</a> starts at HK$4,800 (about US$615 at US$1 = HK$7.8) for a booking system built with AI tools, with login and one database. An engineer reads the code and settings and writes a report ordered by risk, with a way to fix each item. It doesn't include doing the fixes and isn't a penetration test.</small></p>
+<p><small>If you'd like an engineer to read the whole app, code and settings, see Byteraft's <a href="/en/ai-code-review/">AI code review</a>, from HK$4,800 (about US$615). The page lists what it covers and what it doesn't.</small></p>
 <!-- sources -->
 <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase Docs: Row Level Security</a>: tables without RLS are readable and writable by any role with a grant, the four kinds of policy, using and with check, auth.uid(), views, user_metadata, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/api/api-keys">Supabase Docs: API keys</a>: publishable and secret keys replace the anon and service_role keys, the Postgres role each maps to, the apikey header, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/api/securing-your-api">Supabase Docs: Securing your API</a>: grants and RLS as two layers, default privileges on new tables in public, RLS on by default for Dashboard tables, the 42501 hint, read 23 December 2026</li>
 <li><a href="https://github.com/orgs/supabase/discussions/45329">Supabase GitHub Discussion #45329</a>: the announcement of 28 April 2026 that new tables are no longer exposed to the Data API by default, and its timetable, read 23 December 2026</li>
-<li><a href="https://supabase.com/docs/guides/database/database-advisors">Supabase Docs: Advisors</a>: Security Advisor checks 0010, 0013 and 0015, read 23 December 2026</li>
+<li><a href="https://supabase.com/docs/guides/database/database-advisors">Supabase Docs: Advisors</a>: Security Advisor checks 0010, 0013, 0015 and 0024, read 23 December 2026</li>
+<li><a href="https://github.com/supabase/splinter/blob/main/lints/0024_rls_policy_always_true.sql">supabase/splinter: 0024_rls_policy_always_true.sql</a>: check 0024 leaves out select policies, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/storage/security/access-control">Supabase Docs: Control access to Storage files</a>: Storage access is set by policies on storage.objects, read 23 December 2026</li>
 <li><a href="https://github.com/supabase/supabase/blob/master/docker/docker-compose.yml">supabase/supabase: docker/docker-compose.yml</a>: the versions of the three images tested, and the privileges.sql it mounts, read 23 December 2026</li>

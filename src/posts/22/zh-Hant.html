@@ -8,10 +8,10 @@ askp: 寫下 App 用哪個工具做、資料庫在誰的帳戶，以及會儲存
 published: 2026-12-23
 checked: 2026-12-23
 ---
-<p>無論用 Lovable、Bolt 還是 v0，寫出來的程式碼按條款都屬於公司，也可以由第一天起同步到公司自己的 GitHub（存放程式碼的網上倉庫）。三者的分別在資料庫：Bolt 可以把它連同客戶資料過戶到公司名下，Lovable 要匯出後由工程師還原。v0 則一開始就把資料庫開設在公司的 Vercel 帳戶。</p>
-<p>已經寫好 App 的公司不用為此轉換工具，只是用 Bolt 的要升級到付費計劃，用 Lovable 的要預留工程師的費用。尚未動工、又沒有工程師的，反而較適合選 Lovable：免費計劃已經可以接上公司自己的資料庫帳戶，只要在輸入第一句要求之前接好，日後便不用還原。它自帶的保安檢查也不另收費。v0 則適合本來就用 Vercel 寄存網站的公司。</p>
+<p>無論用 Lovable、Bolt 還是 v0，寫出來的程式碼按條款都屬於用戶自己的公司，也可以由第一天起同步到公司的 GitHub（存放程式碼的網上倉庫）。三者的分別在資料庫：Bolt 可以把它連同客戶資料過戶到公司名下，Lovable 要匯出後由工程師還原。v0 則一開始就把資料庫開設在公司的 Vercel 帳戶。</p>
+<p>已經寫好 App 的公司不用為此轉換工具，只是用 Bolt 的要升級到付費計劃，用 Lovable 的要預留工程師的費用。尚未動工、又沒有工程師的，反而較適合選 Lovable：免費計劃已經可以接上公司自己的資料庫帳戶，只要在輸入第一句要求之前接好，日後便不用還原。它的月費不按人數計算，自帶的保安檢查也不另收費。v0 則適合本來就用 Vercel 寄存網站的公司。</p>
 
-<h2 id="accounts">先看每一部分|放在誰的帳戶</h2>
+<h2 id="accounts">每一部分|放在誰的帳戶</h2>
 <p>一個 App 除了程式碼，還有資料庫、用戶的登入帳戶、上載的檔案、域名和寄存（讓 App 全日運行的伺服器）。按三家公司 2026 年 12 月 23 日的說明文件，就算接上了 GitHub 和公司的域名，Lovable 和 Bolt 預設仍然保管其餘四部分。v0 的四部分則放在公司名下的 Vercel 帳戶，不過 Vercel 正是 v0 的開發商。</p>
 
 {{fig:whose-account}}
@@ -30,13 +30,14 @@ checked: 2026-12-23
 </tbody>
 </table>
 
-<p>三個工具的程式碼都可以放到別處運行。Lovable 較新的 App 要選可以執行伺服器程式的寄存服務，只能存放網頁的並不適用。v0 的後台程式預設在美國華盛頓運行，如果客人都在香港，可以在 Vercel 改選香港機房。</p>
+<p>三個工具的程式碼都可以放到別處運行。Lovable 由 2026 年 5 月 13 日起開設的 App，多數改用 TanStack Start 寫成，要選可以執行伺服器程式的寄存服務，只能存放網頁的並不適用。不清楚自己的 App 屬於哪一種，在項目的對話框問 Lovable 就可以。</p>
+<p>v0 的後台程式預設在美國華盛頓運行，應該在 Vercel 改到資料庫所在的地區。資料庫在新加坡的話，程式也選新加坡，不是香港，原因見<a href="/blog/hosting-vercel-cloudflare-aws/#region">寄存比較</a>。</p>
 
 <h2 id="database">Bolt 可以過戶，|Lovable 要還原</h2>
 <p>一間補習社的報名 App 要搬家，程式碼遺失了還可以重寫，家長的電話和繳費紀錄卻補不回來，所以工夫主要花在資料庫。Bolt 的做法最直接：先把項目接上公司的 Supabase 帳戶，再在資料庫設定的 Advanced 一頁按 Claim，資料庫便連同原有資料轉到公司名下。過戶限 Pro 和 Teams 計劃，之後不能轉回 Bolt。</p>
 <p>接上之前要看清楚帳戶。一個 Bolt 帳戶只可以連接一個 Supabase 機構（organization），之後不能更改，如果當初接上的是同事的私人帳戶，資料庫便會過戶到那裏。不過戶的話，說明文件只教人把個別資料表存成 CSV，沒有提到怎樣匯出整個資料庫或用戶的密碼。</p>
-<p>Lovable 的資料庫每 24 小時可以完整匯出一次，檔案屬 PostgreSQL 備份格式，要用 <code>pg_restore</code> 指令還原。用戶帳戶也在裏面，密碼以雜湊值（只能核對、不能倒推原文的亂碼）保存，因此還原到公司的 Supabase 之後，用戶不用重設密碼，只須重新登入。不過 Lovable 的說明文件也寫明，搬遷後台是開發人員的工作。</p>
-<p>較新的 App 或會用上另一種用戶帳戶，登入頁由 Lovable 代管，現正分批推出。這類帳戶要在 Users 一頁另外匯出，如果新系統讀不到匯出的名單，用戶便要重設密碼。</p>
+<p>Lovable 的資料庫每 24 小時可以完整匯出一次，檔案屬 PostgreSQL 備份格式，要用 <code>pg_restore</code> 指令還原。用戶帳戶也在裏面，密碼只保存雜湊值（由密碼算出的一串字元，可以核對，不能倒推原文），因此還原到公司的 Supabase 之後，用戶不用重設密碼，只須重新登入。不過 Lovable 的說明文件也寫明，搬遷後台是開發人員的工作。</p>
+<p>用 TanStack Start 寫成的 App 或會用上另一種用戶帳戶，登入頁由 Lovable 代管，現正分批推出。這類帳戶要在 Users 一頁另外匯出，如果新系統讀不到匯出的名單，用戶便要重設密碼。</p>
 <p>v0 本身沒有資料庫，App 要儲存資料時，它會在公司的 Vercel 帳戶開設 Neon 或 Supabase 等外間服務。兩者的分別要到離開 Vercel 時才看得出：Supabase 的項目可以整個轉到公司自己的 Supabase 帳戶，Neon 則沒有過戶方法，只能把資料複製到新的資料庫。</p>
 
 <h2 id="left-behind">平台代辦的功能|搬不走</h2>
@@ -45,19 +46,21 @@ checked: 2026-12-23
 
 <h2 id="terms">條款把程式碼|交給公司</h2>
 <p>三家公司的寫法不同，結果一樣。Lovable 的條款訂明，用戶擁有自己建立的項目和 AI 輸出的內容；Bolt 的母公司 StackBlitz 和 v0 的開發商 Vercel，則把自己在 AI 輸出內容上的權利轉讓給用戶。</p>
+<p>內容會怎樣使用，則各有分別。三家的條款都容許用部分客戶的內容訓練 AI。Lovable 和 Bolt 任何計劃都可以在帳戶設定關閉，只有 Bolt 的 Forge 模式例外。用 Bolt 的 Free 或 Pro 計劃而沒有關閉，由 2026 年 10 月 7 日起輸入的要求和經 AI 處理的程式碼，可以在除去身份資料之後製成數據集，收費授權給其他公司，已經交出的不會收回。Teams 計劃不在此限。v0 的價目頁由每人每月 US$100 的 Business 計劃起才列明預設不作訓練。</p>
 <p>三家的條款和說明文件都沒有列出支援地區，也沒有限制香港用戶的字句，只要求遵守制裁法例。Vercel 另外註明，它的 AI 產品由美國營運，不保證適合在其他地方使用。</p>
 <p>對香港公司影響較大的是資料種類。Lovable 的標準條款不容許處理政府發出的識別號碼、付款卡資料和醫療資料，連用它建立的 App 也包括在內，所以要客人填身份證號碼的表格，不應該放在標準計劃的 App。Vercel 則不准把這類資料輸入 v0 的對話。</p>
 <p>至於項目本身，三個工具現時都預設不公開，Lovable 更在 2026 年 4 月 22 日取消了公開項目。要留意的例外有兩個：Bolt 的舊項目如果曾經開放給所有知道連結的人，設定至今仍然有效；v0 團隊帳戶的新對話，則預設全隊都可以修改。</p>
 
 <h2 id="price">正式使用，|每月 US$50 起</h2>
-<p>三個工具都有免費計劃，但 Lovable 和 Bolt 要付費才可以接上公司的域名，v0 的免費計劃每日只限七個訊息。如果資料庫放在公司帳戶，又想繼續用工具修改 App，三者的起步月費同樣是 US$50（約 HK$390，以 US$1 兌 HK$7.8 計算），只有 v0 的資料庫費用要另外計算。</p>
+<p>三個工具都有免費計劃，但 Lovable 和 Bolt 要付費才可以接上公司的域名，v0 的免費計劃每日只限七個訊息。資料庫放在公司帳戶、又想繼續用工具修改 App 的話，只有一位同事使用時，Lovable 和 Bolt 每月都是 US$50（約 HK$390，以 US$1 兌 HK$7.8 計算），v0 是 US$75（約 HK$585）。</p>
+<p>三位同事一起修改，差別便大得多。Lovable 不按人數收費，仍然是 US$50。Bolt 的 Teams 計劃按人收費，合共 US$115（約 HK$900）；留在 Pro 計劃也可以邀請同事，但各人要用自己帳戶的 tokens。v0 由 US$135（約 HK$1,050）起，每多一位可以發布的同事，Vercel 另收 US$20。</p>
 
 <table>
 <thead><tr><th scope="col">工具</th><th scope="col">工具月費</th><th scope="col">額度計算甚麼</th><th scope="col">公司帳戶月費</th></tr></thead>
 <tbody>
-<tr><th scope="row">Lovable</th><td>Pro：US$25（約 HK$195）</td><td>credits：與 AI 對話、App 日常運行和 App 內的 AI 功能，都由同一結餘扣除</td><td>Supabase Pro：US$25（約 HK$195）</td></tr>
-<tr><th scope="row">Bolt</th><td>Pro：US$25（約 HK$195）</td><td>tokens：AI 閱讀和修改檔案的工作量，項目愈大用得愈快</td><td>Supabase Pro：US$25（約 HK$195）</td></tr>
-<tr><th scope="row">v0</th><td>Plus：US$30（約 HK$235）</td><td>credits：預付金額，按 AI 讀入和輸出的字量扣除</td><td>Vercel Pro：US$20（約 HK$155），資料庫另計</td></tr>
+<tr><th scope="row">Lovable</th><td>Pro：US$25（約 HK$195），不限人數</td><td>credits：與 AI 對話、App 日常運行和 App 內的 AI 功能，都由同一結餘扣除</td><td>Supabase Pro：US$25（約 HK$195）</td></tr>
+<tr><th scope="row">Bolt</th><td>Pro：US$25（約 HK$195）<br>Teams：每人 US$30（約 HK$235）</td><td>tokens：AI 閱讀和修改檔案的工作量，項目愈大用得愈快</td><td>Supabase Pro：US$25（約 HK$195）</td></tr>
+<tr><th scope="row">v0</th><td>Plus：每人 US$30（約 HK$235）</td><td>credits：預付金額，按 AI 讀入和輸出的字量扣除</td><td>Vercel Pro：US$20（約 HK$155），包一位可以發布的同事<br>Supabase Pro：US$25（約 HK$195）</td></tr>
 </tbody>
 </table>
 
@@ -71,7 +74,7 @@ checked: 2026-12-23
 <tbody>
 <tr><th scope="row">沒有登入，|直接打開店員頁</th><td>會查</td><td>會查</td><td>會查</td></tr>
 <tr><th scope="row">更改網址的號碼，|看到別人的預約</th><td>會查</td><td>會查</td><td>會查</td></tr>
-<tr><th scope="row">預約過去的日期，|或同一時段約兩次</th><td>沒有提及</td><td>只提到重複領取一類</td><td>沒有提及</td></tr>
+<tr><th scope="row">預約過去的日期，|或同一時段約兩次</th><td>沒有提及</td><td>只提到一次性項目重複領取</td><td>沒有提及</td></tr>
 <tr><th scope="row">在姓名欄|輸入 HTML 程式碼</th><td>會查</td><td>會查</td><td>會查</td></tr>
 <tr><th scope="row">錯誤畫面|露出系統資料</th><td>沒有提及</td><td>會查錯誤訊息有沒有私人資料</td><td>沒有提及</td></tr>
 <tr><th scope="row">連續十次|輸錯密碼</th><td>可以擋機械人，沒有提到鎖帳戶</td><td>沒有提及</td><td>沒有提及</td></tr>
@@ -85,18 +88,18 @@ checked: 2026-12-23
 <h2 id="setup">先開公司帳戶，|再輸入第一句要求</h2>
 <p>只供同事試用、沒有客戶資料的 App，留在工具內置的資料庫便足夠。打算給客人使用的，按這個次序開始，日後要搬會容易得多：</p>
 <ol>
-<li>用公司電郵開設工具的帳戶，並以公司信用卡付款，避免項目留在某位同事的私人帳戶。</li>
+<li>用公司電郵開設工具的帳戶，並以公司信用卡付款，避免項目留在某位同事的私人帳戶。用 Lovable 或 Bolt 的，同日在帳戶設定關閉「用內容訓練 AI」一項。</li>
 <li>在 GitHub 開設機構帳戶（organization），免費版已經可以開不限數目的私人倉庫。擁有者最少設兩位，有同事離職也不影響。</li>
 <li>開設資料庫帳戶。用 Lovable 或 Bolt 的開 Supabase，地區可以選新加坡或東京，現時沒有香港；用 v0 的開 Vercel 團隊帳戶，資料庫選 Supabase，日後較易轉走。</li>
 <li>直接向域名註冊商購買域名，登記人填公司名稱。</li>
 <li>輸入第一句要求之前先選好資料庫。Lovable 和 Bolt 都是在首頁對話框按 +，再選 Supabase，Bolt 要先升級到付費計劃。項目開設之後，當日便接上 GitHub。</li>
 </ol>
-<p>已經寫好的 App，今天就可以先接上 GitHub，資料庫再分開處理。Bolt 升級後按 Claim 過戶，然後用舊密碼試一次登入；Lovable 先匯出資料庫和檔案，交給工程師還原，試過登入才把域名指向新的寄存。v0 的項目如果開在同事的個人帳戶，可以把對話連同 Vercel 項目轉到公司的團隊帳戶。</p>
+<p>已經寫好的 App，今天就可以先接上 GitHub：Lovable 在 More 之下選 Developer，再選 Git；Bolt 按右上角的 GitHub 圖示；v0 在項目選單打開 Settings，再選 GitHub。</p>
+<p>資料庫分開處理。Bolt 升級後按 Claim 過戶，然後用舊密碼試一次登入。Lovable 先把程式碼和域名搬到新的寄存，最後匯出資料庫和檔案，交給工程師還原，逐步做法見<a href="/blog/move-ai-app-to-own-hosting/">搬遷步驟</a>。v0 的項目如果開在同事的個人帳戶，可以把對話連同 Vercel 項目轉到公司的團隊帳戶。</p>
 
 <h2 id="stop-paying">停付月費，|App 不會即日消失</h2>
-<p>Lovable 和 Bolt 在付費期完結後都會轉為免費計劃，已經發布的 App 和接上的域名繼續運作。Bolt 這時改用免費流量，整個帳戶每月 10 GB 或 333,333 次請求，用完便停到下個月，而且不能再把新版本發布到公司的域名。Lovable 的網頁寄存不收費，但內置資料庫運行要用 credits，免費計劃每月只有 20 個。</p>
+<p>Lovable 和 Bolt 在付費期完結後都會轉為免費計劃，已經發布的 App 和接上的域名繼續運作。Bolt 這時改用免費流量，整個帳戶每月 10 GB 或 333,333 次請求，用完便停到下個月，而且不能再把新版本發布到公司的域名。Lovable 的網頁寄存不收費，但內置資料庫運行要用 credits，免費計劃每月只有 20 個。用完之後資料庫便會暫停，資料仍然保留，恢復運行之前卻不能匯出。三個工具的資料，都應該趁付費期內匯出一次。</p>
 <p>v0 的說明文件只交代未用的每月 credits 會取消，沒有寫已發布的 App 會怎樣。由於 App 是公司 Vercel 帳戶內的項目，要繼續付款的是 Vercel Pro。</p>
-<p>取消訂閱之前應該先匯出一次資料，三個工具都一樣。Lovable 尤其不能等：credits 用完而資料庫暫停之後，資料仍然保留，但恢復運行之前不能匯出。</p>
 <!-- sources -->
 <li><a href="https://lovable.dev/pricing">Lovable Pricing</a>：Pro 計劃月費，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/introduction/subscription-plans">Lovable Docs：Subscription plans</a>：各計劃的 Git 同步、自訂域名和每月免費 credits，2026 年 12 月 23 日查閱</li>
@@ -105,17 +108,18 @@ checked: 2026-12-23
 <li><a href="https://docs.lovable.dev/features/database-backups">Lovable Docs：Back up, restore, and export your project’s database</a>：匯出檔的內容和還原方法，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/integrations/supabase">Lovable Docs：Connect to Supabase</a>：改用自己的 Supabase 的條件，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership">Lovable Docs：Host your Lovable app yourself</a>：可以搬走的部分、經 Lovable 運行的功能，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/features/projects/overview#newer-and-older-app-stacks">Lovable Docs：Newer and older app stacks</a>：2026 年 5 月 13 日起的 App 用 TanStack Start，怎樣分辨，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/features/custom-domain-buy">Lovable Docs：Buy a domain through Lovable</a>：60 日後可以轉出域名，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/features/project-visibility">Lovable Docs：Control project access</a>：公開項目在 2026 年 4 月 22 日取消，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/features/security">Lovable Docs：Security overview</a>：自動檢查的範圍和時間，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/features/captcha">Lovable Docs：CAPTCHA</a>：登入頁怎樣擋機械人，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/introduction/manage-subscription">Lovable Docs：Change or cancel your subscription</a>：取消訂閱後 App 繼續運作，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/introduction/out-of-credits">Lovable Docs：Low credit balance and out-of-credits recovery</a>：資料庫暫停後不能匯出，2026 年 12 月 23 日查閱</li>
-<li><a href="https://lovable.dev/terms">Lovable Terms &amp; Conditions</a>：項目和 AI 輸出的擁有權、不准處理的資料，2026 年 12 月 23 日查閱</li>
+<li><a href="https://lovable.dev/terms">Lovable Terms &amp; Conditions</a>：項目和 AI 輸出的擁有權、不准處理的資料、用客戶資料訓練 AI 和退出方法，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/introduction/faq">Lovable Docs：FAQ</a>：資料限制包括用它建立的 App，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.lovable.dev/features/authentication-users">Lovable Docs：Manage your app’s users</a>：新式用戶帳戶另外匯出，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/release-notes">Bolt Help：Release notes</a>：2026 年 12 月 14 日起新資料表預設不公開，2026 年 12 月 23 日查閱</li>
-<li><a href="https://bolt.new/pricing">Bolt Plans &amp; pricing</a>：Pro 計劃月費，2026 年 12 月 23 日查閱</li>
+<li><a href="https://bolt.new/pricing">Bolt Plans &amp; pricing</a>：Pro 和 Teams 計劃的月費，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/account/tokens">Bolt Help：Tokens</a>：tokens 計算甚麼，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/integrations/git">Bolt Help：GitHub for version control</a>：程式碼自動同步到 GitHub，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/integrations/supabase">Bolt Help：Supabase for databases</a>：Claim 過戶、只可以連接一個機構，2026 年 12 月 23 日查閱</li>
@@ -125,10 +129,10 @@ checked: 2026-12-23
 <li><a href="https://support.bolt.new/bolt-cloud/hosting">Bolt Help：Host your Bolt project</a>：轉為免費計劃後域名繼續運作，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/account/billing">Bolt Help：Billing</a>：免費計劃的流量上限，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/integrations/netlify">Bolt Help：Netlify for hosting</a>：寄存在自己的 Netlify 帳戶，2026 年 12 月 23 日查閱</li>
-<li><a href="https://support.bolt.new/collaboration/sharing">Bolt Help：Share your project</a>：項目預設不公開、舊連結設定，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.bolt.new/collaboration/sharing">Bolt Help：Share your project</a>：項目預設不公開、舊連結設定、同事用自己帳戶的 tokens，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.bolt.new/building/security">Bolt Help：Check your project’s security</a>：security audit 的範圍和計劃，2026 年 12 月 23 日查閱</li>
-<li><a href="https://stackblitz.com/terms-of-service">StackBlitz Terms of Service</a>：AI 輸出的權利轉讓給用戶，2026 年 12 月 23 日查閱</li>
-<li><a href="https://v0.app/pricing">v0 Pricing</a>：Free 和 Plus 計劃的月費和限制，2026 年 12 月 23 日查閱</li>
+<li><a href="https://stackblitz.com/terms-of-service">StackBlitz Terms of Service</a>：AI 輸出的權利轉讓給用戶，第 3.5 條的 AI 訓練和數據集授權，2026 年 12 月 23 日查閱</li>
+<li><a href="https://v0.app/pricing">v0 Pricing</a>：Free 和 Plus 計劃的月費和限制、Business 計劃預設不作訓練，2026 年 12 月 23 日查閱</li>
 <li><a href="https://v0.app/docs/pricing">v0 Docs：Pricing</a>：credits 計算甚麼、轉為免費計劃後的 credits，2026 年 12 月 23 日查閱</li>
 <li><a href="https://v0.app/docs/github">v0 Docs：GitHub</a>：同步到公司的 GitHub，2026 年 12 月 23 日查閱</li>
 <li><a href="https://v0.app/docs/databases">v0 Docs：Databases</a>：Neon、Supabase 和 Blob，2026 年 12 月 23 日查閱</li>
@@ -136,9 +140,9 @@ checked: 2026-12-23
 <li><a href="https://v0.app/docs/account">v0 Docs：Account</a>：把對話連同 Vercel 項目轉到團隊帳戶，2026 年 12 月 23 日查閱</li>
 <li><a href="https://v0.app/docs/sharing">v0 Docs：Sharing</a>：個人和團隊對話的預設權限，2026 年 12 月 23 日查閱</li>
 <li><a href="https://v0.app/docs/security-check">v0 Docs：DeepSec</a>：檢查的範圍、時間和收費，2026 年 12 月 23 日查閱</li>
-<li><a href="https://vercel.com/legal/terms">Vercel Terms of Service</a>：Hobby 計劃只限非商業用途，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/legal/terms">Vercel Terms of Service</a>：Hobby 計劃只限非商業用途、哪些計劃的內容會用來訓練 AI，2026 年 12 月 23 日查閱</li>
 <li><a href="https://vercel.com/legal/ai-product-terms">Vercel AI Product Terms</a>：AI 輸出的權利、營運地區、不准輸入的資料，2026 年 12 月 23 日查閱</li>
-<li><a href="https://vercel.com/docs/plans/pro-plan">Vercel Docs：Vercel Pro Plan</a>：Vercel Pro 月費，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/plans/pro-plan">Vercel Docs：Vercel Pro Plan</a>：Vercel Pro 月費和每多一位的收費，2026 年 12 月 23 日查閱</li>
 <li><a href="https://vercel.com/docs/regions">Vercel Docs：Global network and regions</a>：香港機房和預設地區，2026 年 12 月 23 日查閱</li>
 <li><a href="https://neon.com/docs/guides/vercel-managed-integration">Neon Docs：Connecting with the Vercel-Managed Integration</a>：不能過戶、只能複製資料，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/platform/project-transfer/vercel-marketplace">Supabase Docs：Transfer a Vercel-managed project</a>：由 Vercel 轉到公司的 Supabase，2026 年 12 月 23 日查閱</li>

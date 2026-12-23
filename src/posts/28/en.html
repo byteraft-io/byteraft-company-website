@@ -8,7 +8,7 @@ checked: 2026-12-23
 ask: Slow site, and nobody|can say why?
 askp: Tell us the slowest page or action, roughly how many seconds it takes, and what the site was built with. The first consultation is free.
 ---
-<p>Cutting 119 KiB from the heading font on our old home page made its main picture appear 0.15 seconds sooner. Cutting 67 KiB from the picture itself made it appear 0.75 seconds sooner. If people say your website is slow, find out which file they're waiting for before you change anything.</p>
+<p>Cutting 119 KiB from the heading font on our old home page made its main picture appear 0.15 seconds sooner. Cutting 67 KiB from the picture itself made it appear 0.75 seconds sooner. If people say your website is slow, find out which file they're waiting for before you change anything. Without installing a thing, you can type the address into <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> and read the Lighthouse report it makes.</p>
 <p>A speed score won't tell you that. Lighthouse, Google's free testing tool, gave the page 94 out of 100, in the green, while the same report timed the picture at 3.1 seconds. Google's limit for a good page is 2.5. When we relaunched the site this month, all five pages we measured got lighter, and two of them got slower.</p>
 
 <h2 id="one-change">One change at a time</h2>
@@ -34,20 +34,20 @@ askp: Tell us the slowest page or action, roughly how many seconds it takes, and
 <p>By the same formula LCP could drift to about 3.6 seconds with the total still a green 90. Use the score to notice that something has got worse. To decide what to change, read LCP in seconds and look at the item the report names.</p>
 
 <h2 id="commands">The commands we used</h2>
-<p>Two runs on the same page can disagree. <a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md">The Lighthouse documentation</a> says the middle of five is twice as stable as a single run, and tells you never to run two at once on one machine. You'll need Node.js 22 or later, Chrome and jq. The last line prints the middle LCP in milliseconds.</p>
+<p>Two runs on the same page can disagree. <a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md">The Lighthouse documentation</a> says the middle of five is twice as stable as a single run, and tells you never to run two at once on one machine. You'll need Node.js 22.19 or later, Chrome and jq. The last line prints the middle LCP in milliseconds.</p>
 <pre><code>for i in 1 2 3 4 5; do
   npx --yes lighthouse@13.9.1 https://example.com/ \
     --only-categories=performance \
     --output=json --output=html \
-    --output-path=./run-$i \
+    --output-path=./before-$i \
     --chrome-flags="--headless" --quiet
 done
 jq '.audits
   ["largest-contentful-paint"]
   .numericValue' \
-  run-*.report.json |
+  before-*.report.json |
   sort -n | sed -n 3p</code></pre>
-<p>Keep the version number, because the weights change between versions. The test plays a mid-range phone: processor four times slower, 1.6 Mbps, 150 ms a round trip. We measured on 23 December 2026, one computer serving the old and the new site in turn.</p>
+<p>When you measure again after a change, replace both "before" with "after", or the new reports overwrite the old ones. Keep the version number, because the weights change between versions. The test plays a mid-range phone: processor four times slower, 1.6 Mbps, 150 ms a round trip. We measured on 23 December 2026, one computer serving the old and the new site in turn.</p>
 <p>By default Lighthouse loads the page at full speed and calculates what a slow line would have done. Add --throttling-method=devtools and the line really is slowed. The first method gave our old home page 3.08 seconds, a fail, and the second 2.34, a pass. <a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md">Both are approximations</a>. Don't mix their figures, and when a difference is small, check that both point the same way.</p>
 <p>Use the second method to see where the time goes. The report splits LCP into four parts, but by default they come from the full-speed load, which had our photo downloading in 4 ms. With the line slowed it was 1.7 seconds, 73% of the LCP.</p>
 
@@ -102,7 +102,7 @@ Execution Time: 8.152 ms
 Index Scan using orders_customer_created
   on orders (... rows=20 loops=1)
 Execution Time: 0.023 ms</code></pre>
-<p>To find 74 orders it read all 400,000. That took only 8 ms because the whole table was in memory, but a page that runs the statement a hundred times takes 0.8 seconds. EXPLAIN ANALYZE really runs the statement, so wrap an UPDATE or DELETE in a transaction and roll it back.</p>
+<p>To find 74 orders it read all 400,000. PostgreSQL can share such a read between several processes. We'd switched that off, so loops is 1; if yours says loops=3, multiply the rows by three. It took only 8 ms because the whole table was in memory, but a page that runs the statement a hundred times takes 0.8 seconds. EXPLAIN ANALYZE really runs the statement, so wrap an UPDATE or DELETE in a transaction and roll it back.</p>
 
 <h2 id="target">Agree the target in seconds</h2>
 <p>Our page times are laboratory figures, with no distance between server and visitor. <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> shows what Chrome users got over the last 28 days, as the time that 75% of visits stayed within. Google's 2.5 seconds is meant for that figure. Pages with few visitors have no data, and iPhone users aren't counted at all. If your site is within 2.5 seconds for LCP, 200 ms for INP and 0.1 for CLS there, don't pay anyone to make it faster.</p>

@@ -6,8 +6,8 @@ export default {
     h1: 'Blog', sub: '收費比較、選購指南和檢查清單',
     lede: '每篇文章只寫給一類讀者。老闆和經理看的，不用技術詞語；IT 同事和開發者看的，附程式碼和測試結果。',
     first: { owner: '老闆和經理，|由這裏看起', tech: 'IT 同事和開發者，|由這裏看起' },
-    who: { owner: '老闆、經理', tech: 'IT、開發' },
-    topics: { cost: ['價錢', '買現成，還是訂造'], shop: ['網店', '網上生意和存貨'], talk: ['客服', 'WhatsApp、預約和自動回覆'], site: ['網站', '建站、保養和搬遷'], office: ['用 AI', '在公司用 AI'], made: ['安全', '用 AI 寫好的系統，|公開之前'], apps: ['App', 'App 開發和網站速度'], books: ['會計', '會計、單據和 ERP'] },
+    who: { owner: '老闆、經理', tech: 'IT、開發', built: '用 AI 寫了 App 的公司', web: '管理網站的同事', job: '項目經理' },
+    topics: { cost: ['價錢', '買現成，還是訂造'], shop: ['網店', '網上生意和存貨'], talk: ['客服', 'WhatsApp、預約和自動回覆'], site: ['網站', '建站、速度、保養和搬遷'], office: ['用 AI', '在公司用 AI'], made: ['安全', '用 AI 寫好的系統，|公開之前'], apps: ['App', '開發、收費和上架'], books: ['會計', '會計、單據和 ERP'], jobs: ['外判', '找分判商，驗收系統'] },
     files: { name: '免費範本', line: 'Excel 檔案，|毋須登記', list: [
       { no: 30, art: 'papers', title: '報價單、|發票和收據', line: '客戶和銀碼打一次，三張單據自己填好。', who: '裝修、設計、活動、維修' },
       { no: 7, art: 'sheet', title: '訂單、存貨|和客戶名單', line: '每日的訂單記在同一份檔案，送貨單由它印出來。', who: '批發、零售' }] },
@@ -20,8 +20,8 @@ export default {
     h1: 'Blog', sub: 'Comparisons, costs and checklists',
     lede: 'Each article is written for one reader. Owners and managers get no technical words. IT people and developers get the code and the test results.',
     first: { owner: 'Owners and managers:|start here', tech: 'IT people and developers:|start here' },
-    who: { owner: 'Owners', tech: 'Technical' },
-    topics: { cost: ['Prices', 'Buy it or have it built'], shop: ['Selling', 'Online shops and stock'], talk: ['Replies', 'WhatsApp, bookings and automatic answers'], site: ['Websites', 'Building, moving and looking after one'], office: ['Using AI', 'AI in the office'], made: ['Security', 'Before an AI-built system goes live'], apps: ['Apps', 'Building apps, and speed'], books: ['Accounting', 'Accounts, paperwork and ERP'] },
+    who: { owner: 'Owners', tech: 'Technical', built: 'Companies with an AI-built app', web: 'Whoever runs the website', job: 'Project managers' },
+    topics: { cost: ['Prices', 'Buy it or have it built'], shop: ['Selling', 'Online shops and stock'], talk: ['Replies', 'WhatsApp, bookings and automatic answers'], site: ['Websites', 'Building, moving and keeping one fast'], office: ['Using AI', 'AI in the office'], made: ['Security', 'Before an AI-built system goes live'], apps: ['Apps', 'Building one, and what it costs'], books: ['Accounting', 'Accounts, paperwork and ERP'], jobs: ['Projects', 'Subcontractors and acceptance'] },
     files: { name: 'Free templates', line: 'Excel files,|no sign-up', list: [
       { no: 30, art: 'papers', title: 'Quotation, invoice|and receipt', line: 'Type the customer and the prices once. All three papers fill themselves in.', who: 'Firms that work by the job' },
       { no: 7, art: 'sheet', title: 'Orders, stock|and customers', line: 'One file for the day’s orders, and the delivery notes print from it.', who: 'Shops and wholesalers' }] },

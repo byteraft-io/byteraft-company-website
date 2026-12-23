@@ -9,7 +9,7 @@ published: 2026-12-23
 checked: 2026-12-23
 ---
 <p>An app you build with Lovable, Bolt or v0 is yours, and its code can sit in your own GitHub account (an online store for code) from the first day. The database is what ties you down: Bolt will sign it over to you on a paid plan, Lovable gives you an export that an engineer has to restore, and v0 sets it up in your own Vercel account to begin with.</p>
-<p>That's no reason to change tools if your app already works. If you haven't started and there's no engineer in the company, choose Lovable, but connect a database account of your own before you type the first prompt. You can do that on the free plan, nobody has to restore anything later, and Lovable's security checks cost nothing extra. v0 suits a company whose website is already on Vercel, the firm that makes v0.</p>
+<p>That's no reason to change tools if your app already works. If you haven't started and there's no engineer in the company, choose Lovable, but connect a database account of your own before you type the first prompt. You can do that on the free plan, nobody has to restore anything later, and Lovable charges nothing extra for its security checks or for more colleagues. v0 suits a company whose website is already on Vercel, the firm that makes v0.</p>
 
 <h2 id="accounts">Who holds what</h2>
 <p>Besides its code, an app has a database, its users' logins, the files they upload, a domain and hosting (the server it runs on). With GitHub and your own domain connected, this is who holds each part, going by the makers' documentation on 23 December 2026.</p>
@@ -30,17 +30,19 @@ checked: 2026-12-23
 </tbody>
 </table>
 
-<p>Code from all three will run on another host. Newer Lovable apps need one that runs server code, so static hosting won't do. v0 apps run theirs in Washington by default; if your customers are here, change that to Vercel's Hong Kong region.</p>
+<p>Code from all three will run on another host. Most Lovable apps created since 13 May 2026 are built on TanStack Start and need a host that runs server code, so static hosting won't do. If you don't know which kind yours is, ask Lovable in the project chat.</p>
+<p>v0 apps run their server code in Washington by default. Change that in Vercel to <a href="/en/blog/hosting-vercel-cloudflare-aws/#code-near-database">the region your database is in</a>. If the database is in Singapore, choose Singapore for the code as well, not Hong Kong.</p>
 
 <h2 id="database">Getting the database out</h2>
 <p>Lost code can be written again. A tutorial centre can't rewrite its list of parents, phone numbers and fees paid, so this is the part to plan for.</p>
 <p>In Bolt, connect your Supabase account, open the database settings, go to Advanced and press Claim. The database moves across with its data. You need the Pro or Teams plan, and it can't go back to Bolt afterwards. Check whose Supabase account it is before you connect, because a Bolt account links to one Supabase organisation and you can't change it later. Without Claim, the documentation only shows how to save rows of a table as CSV or JSON.</p>
-<p>Lovable exports the whole database, once every 24 hours. User accounts are in the file, with passwords as hashes (scrambled so that they can be checked but not read), so people keep their passwords and only have to log in again. It's a PostgreSQL backup, loaded with <code>pg_restore</code>, and Lovable itself says that "moving a backend is developer work". It's also rolling out a newer kind of account, with sign-in pages it runs for you. Those are exported separately, and if your new system can't load them, people have to reset their passwords.</p>
+<p>Lovable exports the whole database, once every 24 hours. User accounts are in the file, with passwords as hashes (scrambled so that they can be checked but not read), so people keep their passwords and only have to log in again. It's a PostgreSQL backup, loaded with <code>pg_restore</code>, and Lovable itself says that "moving a backend is developer work". For TanStack Start apps it's also rolling out a newer kind of account, with sign-in pages it runs for you. Those are exported separately, and if your new system can't load them, people have to reset their passwords.</p>
 <p>v0 has no database of its own. It opens one at a service such as Neon or Supabase, inside your Vercel account. Choose Supabase if you may leave Vercel one day: that project can be transferred to your own Supabase account, while a Neon database has to be copied into a new one.</p>
 <p>Some things don't come along. AI features, connectors to other services and system e-mail in a Lovable app run through Lovable, so each needs a replacement, and the keys for payment and other services aren't in the export. Addresses ending in lovable.app, bolt.host or vercel.app stay with the platform. Put your own domain on the name cards and QR codes from the start.</p>
 
 <h2 id="cost">US$50 a month, and what happens when you cancel</h2>
-<p>With the database in your own account, each of the three starts at US$50 a month (about HK$390 at US$1 = HK$7.8). Lovable Pro and Bolt Pro cost US$25 (about HK$195), and Supabase Pro another US$25. v0 Plus is US$30 (about HK$235) and Vercel Pro US$20 (about HK$155), with the database on top.</p>
+<p>With the database in your own account and one person making changes, Lovable or Bolt costs US$50 a month (about HK$390 at US$1 = HK$7.8): US$25 for the Pro plan and US$25 for Supabase Pro. v0 comes to US$75 (about HK$585), because Plus is US$30 and Vercel Pro another US$20 on top of the database.</p>
+<p>With three colleagues the gap is wider. Lovable doesn't count users and stays at US$50. Bolt's Teams plan is US$30 a person, so US$115 in all (about HK$900). You can also invite colleagues to a project on Pro, but each of them uses the tokens of their own account. v0 starts at US$135 (about HK$1,050), and every further colleague who may publish adds US$20 at Vercel.</p>
 <p>The free plans won't do for customers. Supabase pauses a free project after a week without use and starts daily backups only on Pro, and Vercel's free plan, Hobby, is for personal and non-commercial use.</p>
 <p>Lovable's credits pay for chatting with the AI, running the app and any AI features in it. Bolt's tokens measure the AI's work, and a bigger project uses more of them per message. v0's credits are money paid in advance, spent on the text the AI reads and writes.</p>
 <p>If you cancel, Lovable and Bolt move you to the free plan at the end of the period, and your site stays up on your domain. Bolt won't publish new versions to that domain any more, and once your account has used 10 GB of traffic or 333,333 requests its sites are offline for the rest of the month. Lovable's built-in database then has 20 free credits a month to run on. Once they're gone it pauses, and you can't export it until it runs again, so export before you cancel.</p>
@@ -49,7 +51,9 @@ checked: 2026-12-23
 <h2 id="small-print">Small print that matters in Hong Kong</h2>
 <p>Identity card numbers come first. Lovable's standard terms don't allow government identifiers, payment card data or health information, and that includes the apps you build with it, so a form that asks for an HKID number doesn't belong there. Vercel bans the same kind of data from what you type into v0.</p>
 <p>None of the three publishes a list of supported places, and we found nothing in their terms that excludes Hong Kong. Vercel adds that its AI products are run from the United States and doesn't promise that they're suitable or available elsewhere.</p>
-<p>On ownership, Lovable's terms say that your projects and the AI's output are yours, while StackBlitz (Bolt's parent company) and Vercel assign you their rights in the output. New projects are private in all three. Check your old Bolt projects, though: one that was open to anyone with the link stays open until you turn that off. In a v0 team, new chats can be edited by everybody in it.</p>
+<p>On ownership, Lovable's terms say that your projects and the AI's output are yours, while StackBlitz (Bolt's parent company) and Vercel assign you their rights in the output.</p>
+<p>What they may do with your content is another matter. All three have terms that let them train AI on at least some customers' content. In Lovable and Bolt you can switch that off in the account settings on any plan, except in Bolt's Forge mode. If you leave it on in Bolt's Free or Pro plan, the prompts you type and the code its AI works on since 7 October 2026 can also be licensed to other companies for money, once whatever identifies you has been removed. Data already handed over isn't called back. Teams accounts are exempt. v0's price page promises "training opt-out by default" only from the Business plan, at US$100 a person.</p>
+<p>New projects are private in all three. Check your old Bolt projects, though: one that was open to anyone with the link stays open until you turn that off. In a v0 team, new chats can be edited by everybody in it.</p>
 
 <h2 id="checks">The built-in checks cover part of the job</h2>
 <p>Anybody can do these six checks in a browser before the first customer arrives. "Yes" means that the maker's documentation names this kind of problem. We haven't tested it, and no tool finds every case.</p>
@@ -73,13 +77,14 @@ checked: 2026-12-23
 <h2 id="setup">Before the first prompt</h2>
 <p>An app that only colleagues try out, with no customer data in it, can stay on the built-in database. For anything customers will use, open the accounts first:</p>
 <ol>
-<li>Sign up for the tool with a company e-mail address and pay with the company's card.</li>
+<li>Sign up for the tool with a company e-mail address and pay with the company's card. In Lovable or Bolt, switch off AI training in the account settings the same day.</li>
 <li>Create a free organisation on GitHub with at least two owners, so that the code stays when somebody leaves.</li>
 <li>For Lovable or Bolt, open a Supabase account in the company's name. Singapore and Tokyo are among its regions, Hong Kong isn't. For v0, open a Vercel team.</li>
 <li>Buy the domain from a registrar, in the company's name. One bought inside Lovable or Bolt can't move to another registrar for 60 days.</li>
 <li>Choose the database as you create the project: press + in the prompt box and pick Supabase. Bolt needs a paid plan for that. Connect GitHub the same day.</li>
 </ol>
-<p>If your app is already live, connect GitHub today and deal with the database next: Claim in Bolt, then try one login with an old password; an export and a restore in Lovable. In v0, check that the project belongs to the company's team. A chat in a colleague's own account can be transferred together with its Vercel project. Keep the old version running until somebody has logged in to the new one with an old password.</p>
+<p>If your app is already live, connect GitHub today. In Lovable it's under More, Developer, Git; in Bolt it's the GitHub icon at the top right; in v0, open Settings from the project menu and choose GitHub.</p>
+<p>The database comes later. In Bolt, press Claim and then try one login with an old password. With Lovable, move the code and the domain to the new host first, and the database and files last; our guide to <a href="/en/blog/move-ai-app-to-own-hosting/">moving an AI-built app</a> has the steps. In v0, check that the project belongs to the company's team. A chat in a colleague's own account can be transferred together with its Vercel project. Keep the old version running until somebody has logged in to the new one with an old password.</p>
 <!-- sources -->
 <li><a href="https://lovable.dev/pricing">Lovable Pricing</a>: monthly fee of the Pro plan, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/introduction/subscription-plans">Lovable Docs: Subscription plans</a>: Git sync, own domain and free monthly credits by plan, read 23 December 2026</li>
@@ -87,17 +92,18 @@ checked: 2026-12-23
 <li><a href="https://docs.lovable.dev/integrations/supabase">Lovable Docs: Connect to Supabase</a>: using your own Supabase account, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/features/database-backups">Lovable Docs: Back up, restore, and export your project's database</a>: what the export contains and how to restore it, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership">Lovable Docs: Host your Lovable app yourself</a>: what can move and what runs through Lovable, read 23 December 2026</li>
+<li><a href="https://docs.lovable.dev/features/projects/overview#newer-and-older-app-stacks">Lovable Docs: Newer and older app stacks</a>: TanStack Start since 13 May 2026 and how to tell, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/features/custom-domain-buy">Lovable Docs: Buy a domain through Lovable</a>: moving a domain after 60 days, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/features/project-visibility">Lovable Docs: Control project access</a>: who can see a project, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/features/security">Lovable Docs: Security overview</a>: what is checked, when and at what price, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/features/captcha">Lovable Docs: CAPTCHA</a>: how sign-in pages keep bots out, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/introduction/manage-subscription">Lovable Docs: Change or cancel your subscription</a>: published apps after cancelling, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/introduction/out-of-credits">Lovable Docs: Low credit balance and out-of-credits recovery</a>: no export from a paused database, read 23 December 2026</li>
-<li><a href="https://lovable.dev/terms">Lovable Terms &amp; Conditions</a>: ownership of projects and AI output, read 23 December 2026</li>
+<li><a href="https://lovable.dev/terms">Lovable Terms &amp; Conditions</a>: ownership of projects and AI output, training on customer data and how to refuse, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/introduction/faq">Lovable Docs: FAQ</a>: data that isn't allowed, also in the apps you build, read 23 December 2026</li>
 <li><a href="https://docs.lovable.dev/features/authentication-users">Lovable Docs: Manage your app's users</a>: separate export of the newer accounts, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/release-notes">Bolt Help: Release notes</a>: new tables private by default from 14 December 2026, read 23 December 2026</li>
-<li><a href="https://bolt.new/pricing">Bolt Plans &amp; pricing</a>: monthly fee of the Pro plan, read 23 December 2026</li>
+<li><a href="https://bolt.new/pricing">Bolt Plans &amp; pricing</a>: monthly fees of Pro and Teams, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/account/tokens">Bolt Help: Tokens</a>: what tokens measure, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/account/billing">Bolt Help: Billing</a>: limits of free hosting, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/integrations/git">Bolt Help: GitHub for version control</a>: automatic copy of the code to GitHub, read 23 December 2026</li>
@@ -107,10 +113,10 @@ checked: 2026-12-23
 <li><a href="https://support.bolt.new/bolt-cloud/domains/purchase">Bolt Help: Purchase a domain through Bolt</a>: moving a domain after 60 days, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/bolt-cloud/hosting">Bolt Help: Host your Bolt project</a>: sites and domains after downgrading, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/integrations/netlify">Bolt Help: Netlify for hosting</a>: hosting in your own Netlify account, read 23 December 2026</li>
-<li><a href="https://support.bolt.new/collaboration/sharing">Bolt Help: Share your project</a>: who can open a project, old open links, read 23 December 2026</li>
+<li><a href="https://support.bolt.new/collaboration/sharing">Bolt Help: Share your project</a>: who can open a project, old open links, whose tokens are used, read 23 December 2026</li>
 <li><a href="https://support.bolt.new/building/security">Bolt Help: Check your project's security</a>: what the audit covers and on which plan, read 23 December 2026</li>
-<li><a href="https://stackblitz.com/terms-of-service">StackBlitz Terms of Service</a>: rights in the AI output, read 23 December 2026</li>
-<li><a href="https://v0.app/pricing">v0 Pricing</a>: Free and Plus plans, read 23 December 2026</li>
+<li><a href="https://stackblitz.com/terms-of-service">StackBlitz Terms of Service</a>: rights in the AI output, and AI training and data licensing in section 3.5, read 23 December 2026</li>
+<li><a href="https://v0.app/pricing">v0 Pricing</a>: Free and Plus plans, training opt-out from Business, read 23 December 2026</li>
 <li><a href="https://v0.app/docs/pricing">v0 Docs: Pricing</a>: what credits pay for, read 23 December 2026</li>
 <li><a href="https://v0.app/docs/github">v0 Docs: GitHub</a>: the repository in your own account, read 23 December 2026</li>
 <li><a href="https://v0.app/docs/databases">v0 Docs: Databases</a>: Neon, Supabase and Blob, read 23 December 2026</li>
@@ -118,9 +124,9 @@ checked: 2026-12-23
 <li><a href="https://v0.app/docs/account">v0 Docs: Account</a>: transferring a chat with its Vercel project, read 23 December 2026</li>
 <li><a href="https://v0.app/docs/sharing">v0 Docs: Sharing</a>: who can see and edit chats, read 23 December 2026</li>
 <li><a href="https://v0.app/docs/security-check">v0 Docs: DeepSec</a>: what is checked, when and at what price, read 23 December 2026</li>
-<li><a href="https://vercel.com/legal/terms">Vercel Terms of Service</a>: Hobby is for non-commercial use, read 23 December 2026</li>
+<li><a href="https://vercel.com/legal/terms">Vercel Terms of Service</a>: Hobby is for non-commercial use, and whose content trains AI, read 23 December 2026</li>
 <li><a href="https://vercel.com/legal/ai-product-terms">Vercel AI Product Terms</a>: rights in the output, place of operation, data you may not enter, read 23 December 2026</li>
-<li><a href="https://vercel.com/docs/plans/pro-plan">Vercel Docs: Vercel Pro Plan</a>: monthly fee, read 23 December 2026</li>
+<li><a href="https://vercel.com/docs/plans/pro-plan">Vercel Docs: Vercel Pro Plan</a>: monthly fee and what each further seat costs, read 23 December 2026</li>
 <li><a href="https://vercel.com/docs/regions">Vercel Docs: Global network and regions</a>: Washington as default, Hong Kong as a choice, read 23 December 2026</li>
 <li><a href="https://neon.com/docs/guides/vercel-managed-integration">Neon Docs: Connecting with the Vercel-Managed Integration</a>: no transfer, only a copy, read 23 December 2026</li>
 <li><a href="https://supabase.com/docs/guides/platform/project-transfer/vercel-marketplace">Supabase Docs: Transfer a Vercel-managed project</a>: moving from Vercel to your own Supabase account, read 23 December 2026</li>

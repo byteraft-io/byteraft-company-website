@@ -8,7 +8,7 @@ askp: Tell us what the site or system is built with, which region its database i
 published: 2026-12-23
 checked: 2026-12-23
 ---
-<p>Put a company website with fixed pages on Cloudflare: the free plan is enough. If you have a Next.js application and nobody to look after a server, use Vercel Pro, from US$20 (about HK$155) a month. AWS's Hong Kong region is for contracts that keep data in the city, or for software that needs a whole server. If most of your visitors are in mainland China, an ordinary account with any of the three is the wrong choice.</p>
+<p>Put a company website with fixed pages on Cloudflare: the free plan covers the traffic. If you have a Next.js application and nobody to look after a server, use Vercel Pro, from US$20 (about HK$155) a month. AWS's Hong Kong region is for contracts that keep data in the city, or for software that needs a whole server. If most of your visitors are in mainland China, an ordinary account with any of the three is the wrong choice.</p>
 <p>Vercel needs one change before launch. A new project runs its server code in Washington, D.C., even if every visitor is in Hong Kong. Move it to the region your database is in, which may not be Hong Kong either.</p>
 <table>
 <thead><tr><th scope="col">Host</th><th scope="col">Code runs in</th><th scope="col">To change it</th><th scope="col">Database</th></tr></thead>
@@ -31,11 +31,12 @@ checked: 2026-12-23
 <p>On Cloudflare, name the region yourself. The automatic option, Smart Placement, needs steady traffic from several places, so it may never act on a system that's used only in Hong Kong. The region below is AWS Singapore, which Neon and Supabase both use:</p>
 <pre><code>[placement]
 region = "aws:ap-southeast-1"</code></pre>
+<p>If you use D1, don't copy that line. D1 has no region to name, only a rough hint you give when you create the database. When a page needs several queries, send them together with batch().</p>
 <p>After you deploy, read the headers of a response that had to run code. The home page won't do, because the edge may have answered it.</p>
 <pre><code>curl -s -o /dev/null -D - \
   https://example.com/api/health \
   | grep -iE 'x-vercel-id|cf-placement'</code></pre>
-<p>On Vercel, x-vercel-id lists the regions the request passed through and the one that ran the function. If it says iad1, your code is still in Washington. On Cloudflare, cf-placement says remote-SIN once the Worker runs near Singapore, and local-HKG while it stays in Hong Kong.</p>
+<p>On Vercel, x-vercel-id starts with something like hkg1::iad1::, where the first code is the region that received the request and the second is the one that ran your code. If the second is iad1, your code is still in Washington. A single code means the edge answered by itself, so try an address that has to run code. On Cloudflare, cf-placement says remote-SIN once the Worker runs near Singapore, and local-HKG while it stays in Hong Kong.</p>
 
 <h2 id="monthly-cost">US$5 to US$46 a month for a small system</h2>
 <p>Both cases are invented, with the same assumptions for every host. One person deploys, and the domain, DNS, email and staff time are left out.</p>
@@ -52,8 +53,10 @@ region = "aws:ap-southeast-1"</code></pre>
 <tr><th scope="row">System: total</th><td>US$45<br>about HK$350</td><td>US$5<br>about HK$40</td><td>US$46.14<br>about HK$360</td></tr>
 </tbody>
 </table>
-<p>On Vercel that's the Pro plan, with Supabase Pro in Singapore. On Cloudflare the website uses the free plan and the system uses Workers Paid with D1. On AWS the website sits in S3 behind CloudFront. The system there has a t4g.small server (2 GB of memory) and a db.t4g.micro PostgreSQL database, each with a 20 GB disk, plus a public IPv4 address, for 730 hours and with no standby. Lightsail, AWS's cheaper service, runs in Hong Kong too: a server with 2 GB of memory and a database with 1 GB of memory cost a fixed US$27 (about HK$210).</p>
-<p>Cloudflare's US$5 has a condition. The system must be written for Workers and for D1, which uses SQLite's SQL and stops at 10 GB per database. Keep PostgreSQL and you add Supabase, which makes it US$30 (about HK$235). To run Next.js there, Cloudflare recommends vinext, its own reimplementation of the Next.js API. It's still in beta, so run npx vinext check first. Vercel maintains Next.js and needs no extra setup, so an existing Next.js system is less work there.</p>
+<p>On Vercel that's the Pro plan, with Supabase Pro in Singapore. On Cloudflare the website uses the free plan and the system uses Workers Paid with D1. On AWS the website sits in S3 behind CloudFront. The system there has a t4g.small server (2 GB of memory) and a db.t4g.micro PostgreSQL database, each with a 20 GB disk, plus a public IPv4 address, for 730 hours and with no standby.</p>
+<p>Two parts can be cheaper. Neon charges by use, and the database usually costs between US$9 and US$21 a month there. For a system used only in office hours the Vercel column then comes to about US$29 (about HK$225). Neon goes to sleep after five idle minutes, so the next request has to wait for it to wake up, and by default you can restore only one day back, or up to seven if you change it.</p>
+<p>AWS's Lightsail runs in Hong Kong too. A server with 2 GB of memory is US$12 a month and the cheapest database US$15, but that database isn't encrypted. For customers' data take the one at US$30, which makes US$42 (about HK$330), only about US$4 less than EC2 with RDS.</p>
+<p>Cloudflare's US$5 has a condition. The system must be written for Workers and for D1, which uses SQLite's SQL and stops at 10 GB per database. Keep PostgreSQL and you add Supabase, which makes it US$30 (about HK$235), or Neon, for about US$14 to US$26 in all. To run Next.js there, Cloudflare recommends vinext, its own reimplementation of the Next.js API. It's still in beta, so run npx vinext check first. Vercel maintains Next.js and needs no extra setup, so an existing Next.js system is less work there.</p>
 <p>Vercel's free plan isn't in the table because its terms allow only personal or non-commercial use. They also let Vercel train AI on your content unless you opt out. Cloudflare's terms don't rule out business use, but its price page describes the free plan as being for personal or hobby projects that aren't business-critical, and a site on free services may not collect card details.</p>
 <p>Vercel Pro includes 1 TB and 1,000,000 requests a month through Flat Rate CDN (check under Billing that it's on). One busy day costs nothing extra, and steady growth moves you up a tier for US$20 more. Cloudflare doesn't charge for data sent. A server in AWS Hong Kong sends 100 GB free and then costs US$0.12 a GB, so 500 GB comes to US$48 (about HK$375). With CloudFront in front, the first 1 TB a month is free.</p>
 <p>Running code is billed separately, against US$20 of credit on Vercel Pro. This example uses about US$4. Vercel sends a notice at 75% of the credit. For spending beyond it, new customers start with a US$200 budget, but reaching that stops nothing. For a hard stop, turn on Pause production deployments under Spend Management. On AWS you set up the alert yourself, in AWS Budgets.</p>
@@ -83,9 +86,10 @@ region = "aws:ap-southeast-1"</code></pre>
 <li><a href="https://vercel.com/docs/frameworks/full-stack/nextjs">Vercel: Next.js on Vercel</a>: who maintains Next.js and how it deploys, read 23 December 2026</li>
 <li><a href="https://neon.com/docs/introduction/regions">Neon: Regions</a> and <a href="https://supabase.com/docs/guides/platform/regions">Supabase: Available regions</a>: the lists, and that the region can't be changed, read 23 December 2026</li>
 <li><a href="https://supabase.com/pricing">Supabase: Pricing</a>: price and disk of the Pro plan, read 23 December 2026</li>
+<li><a href="https://neon.com/docs/introduction/plans">Neon: Plans</a>: rates of the Launch plan, going to sleep and restoring, read 23 December 2026</li>
 <li><a href="https://developers.cloudflare.com/workers/platform/pricing/">Cloudflare: Workers Pricing</a>: Workers, D1 and static files, read 23 December 2026</li>
 <li><a href="https://developers.cloudflare.com/workers/configuration/placement/">Cloudflare: Placement</a>: where a Worker runs, how to move it, cf-placement, read 23 December 2026</li>
-<li><a href="https://developers.cloudflare.com/d1/configuration/data-location/">Cloudflare: D1 Data location</a> and <a href="https://developers.cloudflare.com/d1/platform/limits/">D1 Limits</a>: location hints and the size limit, read 23 December 2026</li>
+<li><a href="https://developers.cloudflare.com/d1/configuration/data-location/">Cloudflare: D1 Data location</a> and <a href="https://developers.cloudflare.com/d1/platform/limits/">D1 Limits</a>: location hints, the size limit and batch(), read 23 December 2026</li>
 <li><a href="https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/">Cloudflare: Next.js</a>: vinext and its beta status, read 23 December 2026</li>
 <li><a href="https://developers.cloudflare.com/china-network/">Cloudflare: China Network</a>: operator, who can buy it, ICP, read 23 December 2026</li>
 <li><a href="https://developers.cloudflare.com/china-network/concepts/icp/">Cloudflare: Internet Content Provider (ICP)</a>: filing, licence and who can apply, read 23 December 2026</li>
@@ -94,7 +98,8 @@ region = "aws:ap-southeast-1"</code></pre>
 <li><a href="https://vercel.com/docs/functions/runtimes">Vercel: Runtimes</a> and <a href="https://developers.cloudflare.com/workers/languages/">Cloudflare: Languages</a>: the official languages, read 23 December 2026</li>
 <li><a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html">AWS: Enable or disable AWS Regions</a>: how to enable Hong Kong and how long it takes, read 23 December 2026</li>
 <li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-east-1/index.csv">AWS: public price list for Hong Kong</a>: EC2 rates; RDS and data transfer are in files of the same series, read 23 December 2026</li>
-<li><a href="https://aws.amazon.com/lightsail/pricing/">AWS: Lightsail pricing</a> and <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/compare-options-choose-lightsail-instance-image.html">instance images</a>: fixed monthly prices and the WordPress image, read 23 December 2026</li>
+<li><a href="https://aws.amazon.com/lightsail/pricing/">AWS: Lightsail pricing</a> and <a href="https://docs.aws.amazon.com/lightsail/latest/userguide/compare-options-choose-lightsail-instance-image.html">instance images</a>: fixed monthly prices, which databases are encrypted and the WordPress image, read 23 December 2026</li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.Encryption.html">AWS: Encrypting Amazon RDS resources</a>: which classes can't be encrypted, read 23 December 2026</li>
 <li><a href="https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/">AWS: CloudFront pay-as-you-go pricing</a>: the free 1 TB a month, read 23 December 2026</li>
 <li><a href="https://aws.amazon.com/compliance/data-privacy-faq/">AWS: Data Privacy FAQ</a>: content stays in the chosen region, read 23 December 2026</li>
 <li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS: Shared Responsibility Model</a>: who patches what, read 23 December 2026</li>

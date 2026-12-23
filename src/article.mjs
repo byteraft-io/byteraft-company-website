@@ -22,7 +22,7 @@ export function article(p, { t, k, L, c, posts, art, alternates }) {
   const long = pieces(p.title).reduce((n, [, w]) => n + w, 0) > (k === 'en' ? 34 : 30); const cut = body.indexOf('<h2'); const lead = body.slice(0, cut), rest = body.slice(cut);
   const fact = (a, b) => `<div><dt>${a}</dt><dd>${b}</dd></div>`;
   const html = `<article class="art ${p.reader}"><header class="top ahead"><div class="w"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li><a href="${href(k, 'blog')}">Blog</a></li><li><a href="${href(k, 'blog')}#${p.topic}">${topic[0]}</a></li></ol></nav>
-<h1${long ? ' class="long"' : ''}>${br(p.title)}</h1><dl class="afacts">${fact(t.published, `<time datetime="${p.published}">${day(p.published, k)}</time>`)}${fact(t.checked, `<time datetime="${p.checked}">${day(p.checked, k)}</time>`)}${fact(t.reader, t.who[p.reader])}</dl></div></header>
+<h1${long ? ' class="long"' : ''}>${br(p.title)}</h1><dl class="afacts">${fact(t.published, `<time datetime="${p.published}">${day(p.published, k)}</time>`)}${fact(t.checked, `<time datetime="${p.checked}">${day(p.checked, k)}</time>`)}${fact(t.reader, t.who[p.who || p.reader])}</dl></div></header>
 <div class="wt t0 ab"><div class="w ag">${toc.length > 3 ? `<nav class="toc" aria-labelledby="toc"><div><p class="b" id="toc">${t.toc}</p><ol>${toc.map(([id, s]) => `<li><a href="#${id}">${s}</a></li>`).join('')}</ol></div></nav>` : ''}
 <div class="txt lead1">
 ${lead}</div>

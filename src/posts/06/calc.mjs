@@ -7,7 +7,7 @@ export function sums({ orders: n, amount: A, card: c, payme, minutes: m }) {
   const p = Math.min(payme, 10 - c), f = 10 - c - p; const [Nf, Np, Nc] = [f, p, c].map((x) => (n * x) / 10); const N = Nf + Np;
   const H = tenth((N * m) / 60), Hf = tenth((Nf * m) / 60); const Fp = near(Np * A * .012), Fc = near(Nc * (A * .034 + 2.35)); // PayMe's phone app 1.2%; Stripe, local card 3.4% + HK$2.35
   return { f, p, c, n, N, H, rows: [[Nf, 0, Hf], [Np, Fp, tenth(H - Hf)], [Nc, Fc, 0]], F: Fp + Fc,
-    X: near(Nf * A * .015 + Np * A * .003), R: N ? Math.floor(((f * .015 + p * .003) * A) / (((f + p) * m) / 60) + .5) : 0 }; // a service takes 1.5% of an FPS payment, 0.3% more than PayMe's app
+    X: near(Nf * (A * .015 + 2) + Np * (A * .003 + 2)), R: N ? Math.floor(((f * .015 + p * .003) * A + (f + p) * 2) / (((f + p) * m) / 60) + .5) : 0 }; // Airwallex: 1.5% + HK$2 a payment, FPS or PayMe; PayMe's app already takes 1.2%
 }
 export function result(v, W) {
   const s = sums(v); const num = (x) => x.toLocaleString('en-US'), money = (x) => (x ? W.about : '{x}').replace('{x}', `HK$${num(x)}`), hours = (h) => (h === 1 ? W.hour : W.hours).replace('{h}', num(h));

@@ -1,17 +1,17 @@
 ---
 title: 系統加入 AI 功能：|香港可以正式用的|模型 API、收費|和支出上限
 seo: AI API 收費比較：香港公司可用的模型 API | Byteraft
-description: 香港公司可以正式使用 Qwen、Amazon Nova 和 Google Cloud 的 Gemini，OpenAI 和 Claude 的名單沒有香港。每月 3,000 宗查詢約 HK$9 至 HK$37。
+description: 香港公司可以正式使用 Qwen、Amazon Nova 和 Google Cloud 的 Gemini，OpenAI 和 Claude 的名單沒有香港。每月 3,000 宗查詢約 HK$2 至 HK$37。
 short: 先預留最高費用才呼叫模型，守住每日上限
 ask: 想在系統加 AI，|未選定模型？
 askp: 寫下系統現時做甚麼、想由 AI 代做哪一步、每月大約多少宗，以及內容有沒有客人的個人資料。首次諮詢免費。
 published: 2026-12-23
 checked: 2026-12-23
 ---
-<p>香港註冊的公司可以正式使用 Alibaba Cloud（阿里雲）的 Qwen、Google Cloud 上的 Gemini 和 Amazon Nova，OpenAI 和 Claude 的官方名單則沒有香港。每月替 3,000 宗查詢各寫一段摘要，模型費約 HK$9 至 HK$37。這個差額不足以左右選擇，應該先決定文字可以送到哪裏，再選模型。</p>
+<p>香港註冊的公司可以正式使用 Alibaba Cloud（阿里雲）的 Qwen、Google Cloud 上的 Gemini 和 Amazon Nova，OpenAI 和 Claude 的官方名單則沒有香港。每月替 3,000 宗查詢各寫一段摘要，模型費約 HK$2 至 HK$37，視乎選哪一個模型。省下的只是幾十元，應該先決定文字可以送到哪裏，再選模型。</p>
 <p>令這張細帳單失控的，是重複發出的請求。程式收到格式不合的答案就再問一次，又沒有訂明最多幾次，以每秒 10 次由星期六凌晨運行到星期日深夜，按 Qwen 在香港的價錢也要約 HK$4,900。防止的方法是每次呼叫之前先預留最高費用，收到答案才改為實數。</p>
 <table>
-<thead><tr><th scope="col">來源</th><th scope="col">香港</th><th scope="col">處理地點</th><th scope="col">1,000 次</th></tr></thead>
+<thead><tr><th scope="col">來源</th><th scope="col">香港</th><th scope="col">處理地點</th><th scope="col">每 1,000 次|的費用</th></tr></thead>
 <tbody>
 <tr><th scope="row">Alibaba Cloud|Qwen3.8 Flash</th><td>可以，設有香港區</td><td>香港，或者不限地區</td><td>US$0.37<br>約 HK$2.9</td></tr>
 <tr><th scope="row">Google Cloud|Gemini 3.5 Flash-Lite</th><td>可以，以港元結帳</td><td>全球端點，不限地區</td><td>US$1.20<br>約 HK$9.4</td></tr>
@@ -35,7 +35,7 @@ checked: 2026-12-23
 <h2 id="in-hong-kong">只有一家寫明|可以留在香港</h2>
 <p>表內只有 Alibaba Cloud 的 Model Studio 可以把模型限定在香港運行，但單是選了香港區並不足夠。地區決定由哪裏接收請求和儲存資料，模型在哪裏運行則看另一項設定，叫 service deployment scope，在 Workspaces 頁建立工作空間時選擇。</p>
 <p>選 Hong Kong (China)，模型只在香港運行。選 Global，同一個模型便宜約兩成，文字卻可以送到其他地區。產品條款第 4.48 條仍然保留一句，資料可能在 Alibaba Cloud 或分判商設有設施的國家處理。合約訂明資料不可以離開香港的公司，要請對方書面確認這項設定的效力。</p>
-<p>其餘各家都要離開香港。Google 在香港區只有 embedding 模型，生成文字的要用東京、新加坡等地，或者全球端點。Azure 的模型地區表沒有香港所在的 East Asia，Bedrock 也沒有香港區。DeepSeek 的私隱政策寫明，資料存放在中國內地，並會用來改良和訓練模型，用戶有權拒絕。</p>
+<p>用其餘各家的模型，文字都要離開香港。Google 在香港區只有 embedding 模型，生成文字的要用東京、新加坡等地，或者全球端點。Azure 的模型地區表沒有香港所在的 East Asia，Bedrock 也沒有香港區。DeepSeek 的私隱政策寫明，資料存放在中國內地，並會用來改良和訓練模型，用戶有權拒絕。</p>
 
 <h2 id="cost">每月模型費|不足 HK$40</h2>
 <p>以下是表內六個模型每 1,000 次的算式，合共輸入 150 萬個 token、輸出 30 萬個，單價是每 100 萬個 token 的美元價。每月 3,000 宗是結果的三倍，最貴的 Nova 2 Lite 也只是約 HK$37。</p>
@@ -45,20 +45,25 @@ Nova 2 Lite       1.5 x 0.396 + 0.3 x 3.311 = 1.587
 DeepSeek V4.1 F   1.5 x 0.300 + 0.3 x 1.200 = 0.810
 Mistral Small 4   1.5 x 0.150 + 0.3 x 0.600 = 0.405
 GPT-6 Luna        1.5 x 0.100 + 0.3 x 0.500 = 0.300</code></pre>
-<p>單價相同，中文的帳單也可以不同，因為各家把文字切成 token 的方法不一樣。我們用公開的 tokenizer 數過一段 68 個字、想改期送貨的查詢：Qwen3.8-27B 計 49 個 token，gpt-oss-20b 計 57 個，Mistral Small 4 計 71 個。譯成英文，三家都是 59 個；改用口語廣東話，比書面中文再多 7% 至 18%。取價之前，應該拿公司自己的中文文字數一次。</p>
+<p>表內每家只列較新的小型模型，同一份價目表上還有較便宜的。同樣 1,000 次，AWS 較早推出的 Nova Lite 約 HK$1.5，可以只在東京運行；不限地區的 Qwen3.7 Flash 約 HK$0.6。用公司自己的查詢試過，答案合用，就不必付較高的價錢。可以等的工作，AWS 和 Google 的批次處理都是半價。</p>
+<p>舊型號會停用，價目頁卻未必反映。Google 的價目頁仍然列出 Gemini 2.5 Flash-Lite，但它的停用日期是 2026 年 10 月 20 日；Alibaba Cloud 的 Qwen3.5 Flash 則在 2027 年 3 月 1 日停用。寫入程式之前，要到官方的停用名單查一次。</p>
+<p>單價相同，中文的帳單也可以不同，因為各家把文字切成 token 的方法不一樣。我們用公開的 tokenizer 數過一段 68 個字、想改期送貨的查詢：Qwen3.8-27B 計 49 個 token，gpt-oss-20b 計 57 個，Mistral Small 4 計 71 個。譯成英文，三家都是 59 個；改用口語廣東話，比書面中文再多 7% 至 18%。估算費用之前，應該拿公司自己的中文文字數一次。</p>
 <p>思考模式會把輸出拉長，以上算式沒有計算在內。Qwen3.8 Flash 和 DeepSeek V4.1 Flash 都預設開啟，Alibaba Cloud 寫明思考的文字按輸出收費，在 Qwen3.7 Plus 佔輸出超過六成。摘要和抽取欄位這類工作，可以先關掉思考試一次，答案合用就不必付這筆錢。</p>
 <p>DeepSeek 的繁忙時段是平日 9 時至 12 時和 14 時至 18 時，價錢是其他時間的兩倍，正好是香港的辦公時間。可以等的批次工作，留到放工之後才發出。</p>
 
 <h2 id="leaves">送出之前|先拿走的資料</h2>
 {{fig:one-enquiry}}
-<p>摘要一宗查詢，模型毋須知道客人是誰。程式先按客戶紀錄找出姓名和訂單編號，按八位數字找出電話，全部換成代號，對照表留在公司的資料庫，答案回來才換回去。內文提到的其他人不在紀錄內，仍然會送出。</p>
+<p>摘要一宗查詢，模型毋須知道客人是誰。程式先按客戶紀錄找出姓名和訂單編號，按八位數字找出電話，全部換成代號，對照表留在公司的資料庫，答案回來才換回去。內文如果提到不在紀錄內的人，他們的名字仍然會送出。</p>
 <p>由訂單抄出收件人和地址的功能做不到這一步，因為要抄的正是個人資料。這類工作較適合限定在香港處理，或者自己運行模型。</p>
 <p>圖中的 Google Cloud 列明兩個期限：Gemini 的快取最多 24 小時；系統懷疑違規的，送出的文字最多保留 90 日。AWS Bedrock 可以把保留模式設為 none。Alibaba Cloud 承諾不用客戶資料訓練模型，也寫明會儲存呼叫所產生的資料，卻沒有列出保留多久，開戶之前要問清楚。</p>
 <p>《個人資料（私隱）條例》附表 1 的第 2 和第 4 原則訂明，公司聘用資料處理者，不論在香港或外地，都要以合約或其他方法防止資料保存過久，或者未經准許給人查閱。按我們的理解，代公司處理客人查詢的模型供應商屬於這一類。私隱專員公署 2024 年 6 月的《人工智能（AI）：個人資料保障模範框架》涵蓋採購第三方 AI 的公司，建議先評估風險，再決定人為監督的程度。</p>
 
 <h2 id="gap">查帳和扣款|之間的空隙</h2>
 <p>限制支出的常見寫法，是呼叫之前先查今日用了多少，未到上限就放行，收到答案再把費用加上去，即是以下的 add_after。批次工作、重試，或者幾部伺服器同時運行的時候，大量請求會在同一刻查帳。第一個答案還未回來，帳上仍然是零，於是全部通過。</p>
-<p>程式用到的資料表 cap 只有一列，used 記下已用的金額，由 0 開始，單位是十億分之一美元。Python 要用 3.12 或以上的版本，舊版本沒有 autocommit 這個參數。</p>
+<p>程式用到的資料表 cap 只有一列，used 記下已用的金額，由 0 開始，單位是十億分之一美元。先在 cap.db 建立：</p>
+<pre><code>CREATE TABLE cap (used INTEGER NOT NULL);
+INSERT INTO cap VALUES (0);</code></pre>
+<p>Python 要用 3.12 或以上的版本，舊版本沒有 autocommit 這個參數。</p>
 <pre><code>import json, sqlite3, urllib.request
 from contextlib import closing
 
@@ -106,7 +111,7 @@ version         sent  refused  bill US$   ledger
 add_after       1000        0    0.3238   0.3238
 reserve_first    306      694    0.0991   0.0991</code></pre>
 <p>先查後加的寫法一個也攔不住，帳單是上限的三倍多。先預留的版本在第一刻只放行 96 個，前面的答案回來、多佔的款項退回，後面的才輪得到，最後用去上限的 99%。改為 200 個請求再試，總數未到上限，兩種寫法的帳單完全一樣，所以平日的測試看不出前者有錯。</p>
-<p>搬到正式系統，除了加上模型名稱和 API key，還有幾處要補：</p>
+<p>搬到正式系統，除了加上模型名稱、API key 和 <code>Content-Type: application/json</code> 標頭，還有幾處要補：</p>
 <ul>
 <li><b>輸入</b>：most 用整個請求的位元組數代替 token 數，因為一個 token 最少佔一個位元組，我們用三個 tokenizer 核對過。請求附有圖片或檔案的連結，就不適用。</li>
 <li><b>思考</b>：思考模式開着的話，用 thinking_budget 一類的參數訂明上限，並加進 most。</li>
@@ -132,7 +137,7 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <h2 id="swap">換模型時|只改設定</h2>
 <p>名單、價錢和模型名稱都會變，Anthropic 的政策 11 月才換過版本。程式開首的 URL、IN、OUT、CAP 和 MAX_OUT，連同模型名稱，都應該搬到設定檔。Alibaba Cloud 和 DeepSeek 都支援 OpenAI 格式的 API，由一家轉到另一家，主要是改這幾行，再核對思考模式等各家自己的參數。</p>
 <p>我們的 <a href="/ai-solutions/">AI 方案</a>先為試行報價，選一項工作試做，看過結果才決定是否繼續。報價會列明採用哪個模型，以及官方是否支援香港，模型用量由客戶的帳戶直接支付。</p>
-<p>試行時用過的查詢和正確答案要留下，個人資料先刪去。換模型之前逐條重跑一次，答對的數目不比以前少，才更改設定。</p>
+<p>試行時用過的查詢和正確答案要留下，刪去個人資料，日後換模型便用同一批查詢重跑一次。答對的數目不比以前少，就可以更改設定。</p>
 <!-- sources -->
 <li><a href="https://developers.openai.com/api/docs/supported-countries">OpenAI：Supported countries and territories</a>：名單沒有香港，名單以外使用的後果，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.anthropic.com/legal/supported-regions">Anthropic：Supported Regions Policy</a>：11 月 12 日生效，名單沒有香港，包括雲端平台和轉售商，2026 年 12 月 23 日查閱</li>
@@ -142,6 +147,7 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <li><a href="https://docs.cloud.google.com/billing/docs/resources/currency">Google Cloud：帳單貨幣</a>：香港以港元結帳，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.cloud.google.com/gemini/platform/resources/locations">Google Cloud：Deployments and endpoints</a>：各地區設有的模型，2026 年 12 月 23 日查閱</li>
 <li><a href="https://cloud.google.com/model-garden/pricing">Google Cloud：Gemini platform model pricing</a>：Gemini 3.5 Flash-Lite 的單價，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/model-versions">Google Cloud：Model versions and lifecycle</a>：Gemini 2.5 Flash-Lite 的停用日期，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention">Google Cloud：Gemini platform and zero data retention</a>：快取期限、不用來訓練，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring">Google Cloud：Abuse monitoring</a>：懷疑違規的文字最多保留 90 日，2026 年 12 月 23 日查閱</li>
 <li><a href="https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0003p/">Microsoft Azure：Pay-as-you-go</a>：可以訂購的地區包括香港，2026 年 12 月 23 日查閱</li>
@@ -150,10 +156,12 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <li><a href="https://en.tmtpost.com/news/7146146">TMTPOST：Microsoft Continues to Offer AI Services in Hong Kong</a>：引述 Microsoft 香港辦事處 2024 年 6 月 27 日的聲明，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html">AWS：Nova 2 Lite</a>：由東京發出的請求在東京和大阪處理，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.aws.amazon.com/general/latest/gr/bedrock.html">AWS：Amazon Bedrock endpoints and quotas</a>：地區名單沒有香港，2026 年 12 月 23 日查閱</li>
-<li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/ap-northeast-1/index.json">AWS：Amazon Bedrock 東京區價目檔案</a>：Nova 2 Lite 的單價，2026 年 12 月 23 日查閱</li>
+<li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/ap-northeast-1/index.json">AWS：Amazon Bedrock 東京區價目檔案</a>：Nova 2 Lite 和 Nova Lite 的單價、批次處理半價，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-lite.html">AWS：Nova Lite</a>：可以只在東京區運行，仍在供應，2026 年 12 月 23 日查閱</li>
 <li><a href="https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html">AWS：Data retention</a>：保留模式 none，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/regions/">Alibaba Cloud：Region and service deployment scope</a>：香港區和模型運行的範圍，2026 年 12 月 23 日查閱</li>
-<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Alibaba Cloud：Model invocation price</a>：Qwen3.8 Flash 在香港區的兩種單價，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-pricing">Alibaba Cloud：Model invocation price</a>：Qwen3.8 Flash 在香港區的兩種單價、Qwen3.7 Flash 的單價，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.alibabacloud.com/help/en/model-studio/model-depreciation">Alibaba Cloud：Notes on the model offline mechanism</a>：Qwen3.5 Flash 在 2027 年 3 月 1 日停用，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0">Alibaba Cloud：Product Terms of Service</a>：第 4.48 條，資料處理的地點，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/privacy-notice">Alibaba Cloud：Security certifications and privacy</a>：不用來訓練、會儲存呼叫產生的資料，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/deep-thinking">Alibaba Cloud：Deep thinking</a>：預設開啟的模型、收費方法、thinking_budget，2026 年 12 月 23 日查閱</li>

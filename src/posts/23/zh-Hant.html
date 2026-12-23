@@ -6,7 +6,7 @@ short: 用一條 curl 驗證 RLS，再逐步修正
 published: 2026-12-23
 checked: 2026-12-23
 ---
-<p>Supabase 的 table 如果建在 public schema、沒有啟用 Row Level Security（RLS），而 anon role 又持有該 table 的 grant，任何人拿着前端程式碼內的 publishable key（舊稱 anon key），毋須登入就可以讀寫整個 table。</p>
+<p>用 Supabase 的 App，前端程式碼內一般都有一條公開的 key（publishable key，舊稱 anon key）。public schema 內的資料表（table）如果沒有啟用 Row Level Security（RLS），又把權限（grant）給了代表未登入訪客的 anon role，任何人拿着這條 key，毋須登入就可以讀寫整個 table。</p>
 <p>2026 年 5 月 30 日之前建立的 project，預設會自動給予這個 grant，當時建立的 table 至今仍然保留這個 grant。我們在本機用 Supabase 的 Postgres、Auth 和 PostgREST 映像重現了這個情況。一條 curl 指令讀出一間虛構物理治療中心的全部四個預約，姓名、電話和治療項目俱全，同一條 key 還可以新增和刪除紀錄。</p>
 <p>Supabase 本身沒有漏洞，<a href="https://supabase.com/docs/guides/database/postgres/row-level-security">文件</a>早已寫明把關的只有 grant 和 RLS 兩層，設定是開發一方的責任。以下按次序示範：RLS 未啟用、啟用後沒有 policy、policy 只檢查「已登入」、四條 policy 逐一比對 auth.uid()，以及四條齊備後仍然漏資料的 view 和 user_metadata，每一步都附 SQL、請求和實際輸出。</p>
 
@@ -23,7 +23,7 @@ checked: 2026-12-23
   slot timestamptz not null
 );</code></pre>
 <p>table 由 postgres role 用 SQL 建立，與在 Dashboard 的 SQL Editor 或經 migration 建立相同。user_id 的預設值是 auth.uid()，用戶新增預約時毋須自行填寫。</p>
-<p>測試在 Docker 內執行，映像是 supabase/postgres 17.6.1.136（PostgreSQL 17.6）、supabase/gotrue v2.200.0（Supabase Auth）和 PostgREST 14.18，版本取自 Supabase 供自行寄存（self-hosting）使用的 docker-compose.yml（2026 年 12 月 23 日）。</p>
+<p>測試在 Docker 內執行，映像是 supabase/postgres 17.6.1.136（PostgreSQL 17.6）、supabase/gotrue v2.200.0（Supabase Auth）和 PostgREST 14.18，版本取自 Supabase 供自行寄存（self-hosting）使用的 docker-compose.yml（2026 年 12 月 23 日）。Supabase 代管的 project、新式的 publishable key 和 Dashboard 都不在測試之內，提到的地方引自官方文件。</p>
 <p>映像本身會把 public 內新建 table 的全部權限自動 grant 給 anon、authenticated 和 service_role 三個 role，與舊 project 的預設相同。docker-compose.yml 另外掛載 privileges.sql 收回這些 grant，我們先不套用，套用後的結果見下一節。</p>
 
 <h2 id="rls-off">RLS 未啟用：|只憑公開的 key|讀到四個預約</h2>
@@ -37,7 +37,7 @@ HTTP 200
 {"id":2,"name":"陳大文","phone":"0000 1111","item":"運動創傷"}
 {"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
 {"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre>
-<p>請求沒有帶任何用戶的登入憑證，四列全部回傳。以同一條 key 發出 POST 和 DELETE，分別得到 201 和 200，外人既可以替診所加一個假預約，也可以刪走真的。</p>
+<p>請求沒有帶任何用戶的登入憑證，四列全部回傳。以同一條 key 發出 POST（填上讀到的 user_id）和 DELETE，並附上 Prefer: return=representation 標頭，分別得到 201 和 200。外人既可以替診所加一個假預約，也可以刪走真的。沒有這個標頭，DELETE 成功時的狀態碼是 204。</p>
 <p>Row Level Security 文件開首已經列明原因：exposed schema 內的 table 沒有 RLS，任何獲 grant 的 role 都可以讀寫。<a href="https://supabase.com/docs/guides/api/securing-your-api">Securing your API</a> 一頁亦指出，經 Dashboard 建立的 table 預設啟用 RLS，用 SQL Editor 或其他工具建立的要自行啟用。</p>
 <p>AI 工具寫出來的 migration 同樣是 SQL，有沒有啟用，就看那段 SQL 有沒有 enable row level security 這一句。</p>
 <p>上面的結果建基於自動 grant 這個舊有的預設。Supabase 於 2026 年 4 月 28 日<a href="https://github.com/orgs/supabase/discussions/45329">在 GitHub 公布</a>取消這個預設：新 project 由 5 月 30 日起分批採用，現有 project 的時間表是 10 月 30 日。截至 12 月 23 日，文件仍然寫明各 project 的預設因建立日期和 Data API 設定而異，是否已經全部套用，我們未能確認。</p>
@@ -72,7 +72,7 @@ order by 1;
 (1 row)</code></pre>
 <p>只要有一列出現就要處理；存放客戶資料的 table，未修正前不應放入真實資料。Dashboard 的 <a href="https://supabase.com/docs/guides/database/database-advisors">Security Advisor</a> 會把同一情況列為 0013_rls_disabled_in_public，級別是 ERROR。</p>
 
-<h2 id="no-policy">啟用 RLS|而未寫 policy：|得到空白清單，沒有錯誤</h2>
+<h2 id="no-policy">啟用 RLS|而未寫 policy|的結果</h2>
 <p>啟用只需要一句 SQL，在 Dashboard 則是 Database &gt; Policies 頁內的 Enable RLS。啟用後不加任何 policy，再發出同一個請求：</p>
 <pre><code>alter table public.bookings
   enable row level security;
@@ -84,7 +84,7 @@ HTTP 200
 []</code></pre>
 <p>狀態碼仍然是 200，內容變成空的陣列，改用病人 A 的登入憑證再查，結果一樣。table 啟用了 RLS 而沒有 policy，Postgres 一列都不會回傳，卻不會報錯。API keys 文件對兩種情況有區分：欠缺 grant 會回傳權限錯誤，policy 對不上任何列則回傳空白結果。</p>
 <p>前端收到空陣列，畫面只會顯示「沒有預約」，看上去像資料不見了。最快令畫面回復正常的方法，就是加一條讓資料重新出現的 policy，下一節的錯誤就是這樣來的。</p>
-<p>Security Advisor 在 0024_permissive_rls_policy 的說明內，把開發期間放一條暫用 policy、其後忘記修改，列為 using (true) 的成因之一。只檢查請求有沒有報錯的測試，在這個狀態下會全部通過。</p>
+<p>Security Advisor 在 0024_permissive_rls_policy 的說明內，把開發期間放一條暫用 policy、其後忘記修改，列為 using (true) 的成因之一。不過 0024 只檢查新增、修改和刪除的 policy，下一節這種 select 的 using ( true ) 不會列出，要用第二個帳戶去試。只檢查請求有沒有報錯的測試，在這個狀態下也會全部通過。</p>
 
 <h2 id="wrong-policy">policy 只檢查已登入：|病人 B 讀到|病人 A 的預約</h2>
 <p>為了讓畫面重新顯示預約，加一條只限已登入用戶讀取的 policy：</p>
@@ -104,7 +104,7 @@ HTTP 200
 <p>$TOKEN_B 是病人 B 登入後由 Auth 簽發的 JWT。to authenticated 加上 using ( true )，意思是凡已登入的用戶每一列都可以讀。任何人註冊一個帳戶，就讀得到其他病人的姓名、電話和治療項目。</p>
 <p>這個錯誤比完全沒有 RLS 更難發現，因為未登入的請求照舊得到空陣列，用上一節的 curl 再試一次，會以為已經修妥。前端的查詢如果本身帶有 user_id 的篩選，畫面上也只有自己的預約。</p>
 <p>要驗證，必須拿第二個帳戶的 JWT 直接向 API 查詢，不能只看畫面。</p>
-<p>RLS policy 寫得不足，已有編號紀錄。CVE-2025-48757 的描述是：「An insufficient database Row-Level Security policy in Lovable through 2025-04-15 allows remote unauthenticated attackers to read or write to arbitrary database tables of generated sites.」紀錄同時註明 Lovable 提出異議，理由是保護應用程式的資料屬於每個客戶自己的責任。</p>
+<p>這類錯誤早有公開的漏洞編號。CVE-2025-48757 指出，在 2025 年 4 月 15 日或之前的 Lovable，資料庫的 RLS policy 不足，未經登入的外人可以讀寫它所生成網站的任何資料表。紀錄同時註明 Lovable 提出異議，理由是保護應用程式的資料屬於每個客戶自己的責任。</p>
 
 <h2 id="owner-policies">四條 policy，|每條比對 user_id</h2>
 <p>修正分三步，次序和寫法都跟從 Supabase 文件。第一步 revoke anon 和 authenticated 的全部 grant，只把登入用戶需要的四種操作 grant 回去。</p>
@@ -190,8 +190,8 @@ using ( true );</code></pre>
 <p>測試中未登入的請求讀到兩列收費，POST 得到 401 和 42501；已登入的 B 改價，得到 403。</p>
 {{fig:who-reads-what}}
 
-<h2 id="after-done">四條 policy 齊備後|仍然漏資料的兩處</h2>
-<p>第一個位置是 view：為了讓櫃枱畫面只取部分欄位，在 public 建一個 view。</p>
+<h2 id="after-done">view 和|user_metadata</h2>
+<p>四條 policy 齊備，資料仍然可以由 view 漏出。為了讓櫃枱畫面只取部分欄位，在 public 建一個 view：</p>
 <pre><code>create view public.booking_list as
 select id, name, phone, item, slot
 from public.bookings;
@@ -243,28 +243,41 @@ HTTP 200
 <p>最後是任何 policy 都管不到的一條 key。secret key（舊稱 service_role key）對應的 service_role 帶有 bypassrls。測試用的是舊式的 service_role key，在 RLS 未啟用、四條 policy 齊備和測試結束時各查詢一次，每次都讀到全部預約，所以這條 key 只可以留在伺服器端。</p>
 
 <h2 id="checklist">在自己的 project|逐項檢查</h2>
-<p>下表適用於只有幾個 table、每個都有 user_id 這類擁有者欄位的 App。五項毋須找人代勞，用 SQL Editor、終端機和兩個測試帳戶就可以自行完成；全部通過，代表上文示範的幾種錯誤都不存在。</p>
+<p>下表適用於只有幾個 table、每個都有 user_id 這類擁有者欄位的 App。五項都用 SQL Editor、終端機和兩個測試帳戶完成；全部通過，代表上文示範的幾種錯誤都不存在。</p>
 <p>有職員和客戶之分、多人共用同一列資料，或者用到 database function 和 Storage 的 project，下表並不涵蓋；<a href="https://supabase.com/docs/guides/storage/security/access-control">Storage</a> 另有 storage.objects 上的 policy，我們沒有測試。</p>
 <p>帳戶的 JWT 毋須另外簽發：在瀏覽器登入 App，打開 DevTools 的 Network 分頁，找一個發往 /rest/v1 的請求，抄下 Authorization 標頭。任何一項不通過，在修正之前不應放入真實資料。</p>
+<p>第 1 項用以下兩條指令。網址和 key 都在 Dashboard 的 Connect，或者 Settings 的 API Keys。角括號內的字連同括號一併換走。POST 送出的是一列空白的資料，用來看外人寫不寫得進去：</p>
+<pre><code>API=https://&lt;project-ref&gt;.supabase.co/rest/v1
+KEY=&lt;publishable key&gt;
+
+curl "$API/&lt;table&gt;?select=*&amp;limit=1" \
+  -H "apikey: $KEY"
+
+curl -i -X POST "$API/&lt;table&gt;" \
+  -H "apikey: $KEY" \
+  -H "Content-Type: application/json" \
+  -d '{}'</code></pre>
+<p>Postgres 先檢查權限和 RLS，之後才檢查有沒有欄位漏填。POST 得到 23502（必填的欄位沒有填）代表權限一關已經通過，與 201 同樣不合格。</p>
 <table>
 <thead>
 <tr><th scope="col">檢查</th><th scope="col">做法</th><th scope="col">通過</th><th scope="col">不通過和處理</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">1. 未登入|讀寫</th><td>只帶 publishable key（只用 apikey 標頭），對每個有資料的 table 發 GET；公開讀取的 table 另試 POST</td><td>42501 錯誤，或空陣列 []；POST 遭拒絕</td><td>讀到不公開的資料，或 POST 得 201：啟用 RLS，收回 anon 的 grant</td></tr>
+<tr><th scope="row">1. 未登入|讀寫</th><td>對每個有資料的 table 執行上面兩條指令，只帶 publishable key</td><td>GET 得 42501 錯誤或空陣列 []；POST 得 42501</td><td>讀到不公開的資料，或 POST 得 23502、201：啟用 RLS，收回 anon 的 grant；得 201 的，要刪去試寫的一列</td></tr>
 <tr><th scope="row">2. 未啟用 RLS 的 table</th><td>執行上文的 SQL 查詢</td><td>0 列</td><td>列出任何一個 table：啟用 RLS，再寫 policy</td></tr>
 <tr><th scope="row">3. 第二個|帳戶讀取</th><td>用帳戶 B 的 JWT 查詢同一個 table</td><td>只有 B 的列</td><td>出現 A 的列：policy 沒有比對 auth.uid()</td></tr>
 <tr><th scope="row">4. 第二個|帳戶寫入</th><td>B 以 A 的 user_id insert；B update A 的一列，加 Prefer: return=representation</td><td>insert 得 42501；update 回傳 []，資料庫內該列不變</td><td>insert 成功，或 A 的列有變動：policy 補上比對</td></tr>
 <tr><th scope="row">5. view 和 metadata</th><td>對每個 view 重複第 1 和第 3 項；查看 Security Advisor</td><td>view 的結果與 table 一致；沒有 0010 和 0015</td><td>view 多回傳了列：設 security_invoker；policy 依賴 user_metadata：改用 app_metadata</td></tr>
 </tbody>
 </table>
-<p><small>Byteraft 的 <a href="/ai-code-review/">AI 程式碼審查</a>收費 HK$4,800 起，以用 AI 工具建立、有登入功能和一個資料庫的預約系統為準。工程師閱讀程式碼和設定，按風險排序寫成報告，逐項列出修正方法。不包括代為修正，也不是滲透測試。</small></p>
+<p><small>想有工程師把整個 App 的程式碼和設定讀一次，可以看 Byteraft 的 <a href="/ai-code-review/">AI 程式碼審查</a>，由 HK$4,800 起，包括和不包括的工作都列在該頁。</small></p>
 <!-- sources -->
 <li><a href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase Docs：Row Level Security</a>：沒有 RLS 的 table 可供獲 grant 的 role 讀寫、四類 policy 的寫法、using 與 with check、auth.uid()、view、user_metadata 及 index，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/api/api-keys">Supabase Docs：API keys</a>：publishable key 和 secret key 取代 anon 和 service_role key、各自對應的 Postgres role、apikey 標頭，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/api/securing-your-api">Supabase Docs：Securing your API</a>：grant 與 RLS 兩層、public 內新 table 的預設權限、經 Dashboard 建立的 table 預設啟用 RLS、42501 的 hint，2026 年 12 月 23 日查閱</li>
 <li><a href="https://github.com/orgs/supabase/discussions/45329">Supabase GitHub Discussion #45329</a>：2026 年 4 月 28 日公布新 table 不再自動開放給 Data API 及其時間表，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/database/database-advisors">Supabase Docs：Advisors</a>：Security Advisor 的 0010、0013、0015、0024 各項檢查及級別，2026 年 12 月 23 日查閱</li>
+<li><a href="https://github.com/supabase/splinter/blob/main/lints/0024_rls_policy_always_true.sql">supabase/splinter：0024_rls_policy_always_true.sql</a>：0024 不檢查 select 的 policy，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/database/postgres/roles">Supabase Docs：Postgres Roles</a>：Dashboard 內的查詢以 postgres role 執行，2026 年 12 月 23 日查閱</li>
 <li><a href="https://supabase.com/docs/guides/storage/security/access-control">Supabase Docs：Control access to Storage files</a>：Storage 的權限由 storage.objects 的 policy 控制，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.cve.org/CVERecord?id=CVE-2025-48757">CVE-2025-48757</a>：CVE 紀錄原文及 Lovable 的異議，2025 年 5 月 30 日公布，2026 年 12 月 23 日查閱</li>
