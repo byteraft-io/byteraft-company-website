@@ -37,11 +37,13 @@ export const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q
 export const rows = ({ k, posts }, nos, n = 4) => { const own = nos.map((no) => posts.find((x) => x.no === no)).filter((x) => x && !x.soon).slice(0, n); return own.length ? `<ul class="bl">${own.map((x) => `<li><a href="${href(k, 'blog')}${x.slug}/"><em>${x.topicName}</em><div><h3>${br(x.title)}</h3><p>${x.short}</p></div>${ar}</a></li>`).join('')}</ul>` : ''; };
 
 /* ---------- the enquiry form ---------- */
+/** Puts the promised reply time (config.mjs, OWNER.reply) into a sentence that says we reply by email. */
+export const soon = (k, s) => { const r = OWNER.reply[k]; return r ? s.replace('以電郵回覆', `在${r}內以電郵回覆`).replace('以邮件回复', `在${r}内以邮件回复`).replace('reply by email', `reply by email within ${r}`) : s; };
 /** Without a sending address the finished enquiry is shown with four ways to send it; see form.js. The form has no address of
     its own: method="dialog" outside a dialog does nothing, so nothing typed ever ends up in the page address, and a mailto:
     action would count as mixed content on https. Without scripts the email address stands there instead. */
 export function enquiry(k, { T, text = {}, names, services = MENU.flatMap(flat).map((x) => x.id), on = '', level = 'h2', after = '' }) {
-  const f = { ...T, ...text }; const soon = OWNER.reply[k]; if (soon) f.p = f.p.replace('以電郵回覆', `在${soon}內以電郵回覆`).replace('以邮件回复', `在${soon}内以邮件回复`).replace('reply by email', `reply by email within ${soon}`);
+  const f = { ...T, ...text }; f.p = soon(k, f.p); f.sentP = soon(k, f.sentP);
   const opt = `<small class="r">${f.optional}</small>`;
   const field = (id, label, control) => `<div class="fd"><label class="b" for="f-${id}">${label}</label>${control}<p class="err" id="f-${id}-err" hidden></p></div>`;
   const input = (id, type, extra) => `<input id="f-${id}" name="${id}" type="${type}" aria-describedby="f-${id}-err" ${extra}>`;

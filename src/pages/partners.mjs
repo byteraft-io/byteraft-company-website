@@ -16,7 +16,8 @@ export const copy = {
     facts: { price: { h: '價錢', how: '看過範圍，書面報價', p: '協議訂明每個里程碑的交付內容、驗收準則和付款日期。' }, rows: [
       ['合作對象', 'IT 承辦商和系統整合商。工作要有明確範圍，可以是整個系統或一個模組。'],
       ['參與階段', '投標前或中標後。投標前可以提供技術方案、工作量估算和示範。'],
-      ['保密', '可以先簽保密協議，再交換文件。簽署之前，請勿傳送限閱或機密標書。']] },
+      ['保密', '可以先簽保密協議，再交換文件。簽署之前，請勿傳送限閱或機密標書。'],
+      ['程式碼', '協議和所需的保密協議簽妥之後，可以由第一日起在你的程式碼庫開發。每個里程碑驗收並付款後，便交接該部分的程式碼。']] },
     kinds: { h: '整個系統，|或者一個模組', list: [
       ['文件處理 AI', '從表格、PDF 和掃描文件抽取資料，並讓人手覆核結果，做法見 <a class="tx" href="{ai}">AI 方案</a>。'],
       ['AI 功能', '在新系統或現有系統加入搜尋、摘要、分類或問答，並按指定的部署環境設計。'],
@@ -40,9 +41,9 @@ export const copy = {
       ['主合約不准分判，|可以合作嗎？', '不可以由我們分判。部分標書禁止分判，部分則要事先取得客戶書面同意，所以請先核對標書條款。我們不會在未經批准的情況下參與。'],
       ['你們可以|協助準備標書嗎？', '可以。我們可以撰寫技術方案中由我們負責的部分、估算工作量和準備示範。標書上只會列出我們真實的項目和實際參與的人員。'],
       ['我們的客戶會知道|Byteraft 參與嗎？', '由你決定如何介紹我們，但如果標書或合約要求披露分判商，就必須如實披露。'],
-      ['程式碼屬於誰？', '付款後，按協議交予你或你的客戶，連同技術文件。使用的開源組件會另外列明。'],
+      ['程式碼屬於誰？', '每個里程碑驗收並付款後，該部分便按協議交予你或你的客戶，連同技術文件。使用的開源組件會另外列明。'],
     ],
-    form: { h: '把項目範圍|告訴我們', p: '請寫下需要開發的部分、截標或開工日期，以及分判是否獲准。我們會以電郵回覆是否適合承接。', message: '項目範圍及日期', hint: '例如：需要一個文件抽取模組，1 月中截標，標書容許分判。', errMessage: '請簡單描述項目範圍。', subject: '承辦商合作查詢' },
+    form: { h: '把項目範圍|告訴我們', p: '請寫下需要開發的部分、截標或開工日期，以及分判是否獲准。我們會以電郵回覆，說明是否適合承接，或者還需要甚麼資料。', message: '項目範圍及日期', hint: '例如：需要一個文件抽取模組，1 月中截標，標書容許分判。', errMessage: '請簡單描述項目範圍。', subject: '承辦商合作查詢' },
     end: '不適合的項目，我們會直接說明。公司的做事方式見', endLink: '關於我們',
   },
   en: {
@@ -53,7 +54,8 @@ export const copy = {
     facts: { price: { h: 'Price', how: 'A written quote, once we have seen the scope', p: 'The agreement sets out what each milestone delivers, how it is accepted and when it is paid.' }, rows: [
       ['Who for', 'IT contractors and system integrators, for work with a defined scope: a whole system or a single module.'],
       ['When', 'Before the bid or after the award. Before the bid we can supply the technical write-up, an effort estimate and a demo.'],
-      ['NDA', 'We can sign one before you share documents. Until then, please do not send restricted tender papers.']] },
+      ['NDA', 'We can sign one before you share documents. Until then, please do not send restricted tender papers.'],
+      ['Code', 'Once the agreement and any NDA are signed, we can work in your repository from day one. Each milestone is handed over once it is accepted and paid for.']] },
     kinds: { h: 'A whole system,|or one module', list: [
       ['Document AI', 'Extract data from forms, PDFs and scans, with a step for people to check the results. See <a class="tx" href="{ai}">AI solutions</a>.'],
       ['AI features', 'Search, summaries, classification or question answering in a new or existing system, designed for the hosting environment you specify.'],
@@ -77,9 +79,9 @@ export const copy = {
       ['The main contract bans subcontracting.|Can we still work together?', 'Not as your subcontractor. Some tenders ban subcontracting and others need the client’s written consent first, so please check the terms. We do not take part without the required approval.'],
       ['Can you help with the bid?', 'Yes. We can write the technical sections for our part, estimate the effort and prepare a demo. We only put forward real projects and the people who will actually do the work.'],
       ['Will our client know|Byteraft is involved?', 'You decide how to introduce us. If the tender or contract requires subcontractors to be disclosed, we must be disclosed.'],
-      ['Who owns the source code?', 'Once paid for, it goes to you or your client as agreed, with technical documentation. Open-source components are listed separately.'],
+      ['Who owns the source code?', 'Once a milestone is accepted and paid for, its code goes to you or your client as agreed, with technical documentation. Open-source components are listed separately.'],
     ],
-    form: { h: 'Tell us|the scope', p: 'Which part needs building, the closing or start date, and whether subcontracting is allowed. We reply by email to say whether it suits us.', message: 'Project scope and dates', hint: 'For example: we need a document extraction module, the tender closes in mid-January and subcontracting is allowed.', errMessage: 'Please describe the project scope briefly.', subject: 'Contractor enquiry' },
+    form: { h: 'Tell us|the scope', p: 'Which part needs building, the closing or start date, and whether subcontracting is allowed. We reply by email and say whether it suits us or what else we need to know.', message: 'Project scope and dates', hint: 'For example: we need a document extraction module, the tender closes in mid-January and subcontracting is allowed.', errMessage: 'Please describe the project scope briefly.', subject: 'Contractor enquiry' },
     end: 'If it is not a fit, we will say so. How we work is on the page', endLink: 'About us',
   },
 };
