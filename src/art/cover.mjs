@@ -5,6 +5,7 @@ export const WORDS = {
   1: { 'zh-Hant': ['HK$3,800', '至 80,000'], en: ['HK$3,800', 'to 80,000'] },
   2: { 'zh-Hant': ['Odoo', 'Zoho', '訂造？'], en: ['Odoo', 'Zoho', 'Custom?'] },
   3: { 'zh-Hant': ['買 CRM', '還是訂造？'], en: ['Buy a CRM', 'or build it?'] },
+  5: { 'zh-Hant': ['Shopify', '還是', 'SHOPLINE？'], en: ['Shopify', 'or', 'SHOPLINE?'] },
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
   21: { 'zh-Hant': ['上線前', '6 項檢查'], en: ['6 checks', 'before', 'launch'] },
   23: { 'zh-Hant': ['誰讀到', '這一列？'], en: ['Who can', 'read this', 'row?'] },

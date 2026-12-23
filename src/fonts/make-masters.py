@@ -28,7 +28,8 @@ def codec(name, rows, cols):
     return out
 BIG5 = codec('big5', range(0xA4, 0xC7), list(range(0x40, 0x7F)) + list(range(0xA1, 0xFF)))  # the 5,401 common characters
 GB = codec('gb2312', range(0xB0, 0xD8), range(0xA1, 0xFF))                                   # the 3,755 common characters
-HK = set('裏着衞綫麪麵峯羣牀啲嘅咗喺佢嗰冇俾嚟唔咁哋嘢睇攞搵晒噉吖啦喇㗎啱掂揸揀孖邨埗涌滘舖汎癌焗飩雲吞杧菓仔咭冚諗瞓爭')
+HK = set('裏着衞綫麪麵峯羣牀啲嘅咗喺佢嗰冇俾嚟唔咁哋嘢睇攞搵晒噉吖啦喇㗎啱掂揸揀孖邨埗涌滘舖汎癌焗飩雲吞杧菓仔咭冚諗瞓爭'
+         '滙囉咩咪啖啩喎喐喼嗌嗱嗮嘈嘥噃噏噚嚿囖埞屙嬲孻廁慳戇扽抌拎拃挼掟掹揈揼搣搲摷撳撻攰枱梘氹煲燶甩畀瘀瞌砵碌窿笪篋紥綑罅脷腍膶臊艔衰褸詏豉踎蹺躝軚醃鈎鎅閂靚餸骹髀鰂鱲鷄鹹黐栢鏍邏滷燉籮')
 PUNCT = set('，。、；：？！「」『』（）《》〈〉…·　｜％＋－＝／×→←↑↓№')
 LATIN = {chr(c) for c in range(0x20, 0x7F)} | set('\u00a0’‘“”–—…·•×÷−éà©±°½£€¥™')
 WIDE = set('“”‘’')  # Simplified Chinese writes its quotation marks as wide as a character

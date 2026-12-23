@@ -10,7 +10,7 @@ export const POSTS = [
   { no: 2, n: 2, slug: 'odoo-zoho-custom-cost', topic: 'cost', reader: 'owner', services: ['orders', 'pricing'], more: [31, 7, 3] },
   { no: 3, n: 3, slug: 'crm-or-custom-system', topic: 'cost', reader: 'owner', services: ['systems'], more: [9, 2, 11] },
   { no: 4, slug: 'software-subcontract-questions', topic: 'cost', reader: 'tech', services: ['partners'], more: [19, 32, 20] },
-  { no: 5, slug: 'shopify-or-shopline', topic: 'shop', reader: 'owner', services: ['web', 'orders'], more: [6, 8, 13] },
+  { no: 5, n: 7, slug: 'shopify-or-shopline', topic: 'shop', reader: 'owner', services: ['web', 'orders'], more: [6, 8, 13] },
   { no: 6, slug: 'online-payment-reconciliation', topic: 'shop', reader: 'owner', services: ['orders'], more: [5, 30, 29] },
   { no: 7, slug: 'whatsapp-excel-orders', topic: 'shop', reader: 'owner', services: ['orders'], more: [8, 2, 30] },
   { no: 8, slug: 'shop-online-stock-mismatch', topic: 'shop', reader: 'owner', services: ['orders'], more: [7, 5, 6] },
