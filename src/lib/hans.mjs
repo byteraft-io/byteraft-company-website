@@ -21,10 +21,13 @@ const ENQUIRY = [
   [/(?<=送出|发出|提交|网站|这次|想|都可以|就可以|合作|常见|客户的|你的|客人|WhatsApp |Odoo |Zoho |分类|最近的|真实|公司|请在)查询/g, '咨询'],
 ];
 
+// words that need a look at what stands beside them
+const NEAR = [[/(?<!铁路)接驳(?!巴士|公交)/g, '连接']];
+
 export function toHans(obj, root) {
   const cache = join(root, 'src/copy/zh-hans.generated.json');
   const run = spawnSync('opencc', ['-c', 'hk2s.json'], { input: JSON.stringify(obj, null, 1), maxBuffer: 1 << 28 });
   if (run.status !== 0) { console.warn('! opencc not found: using the last Simplified Chinese text'); return JSON.parse(readFileSync(cache, 'utf8')); }
-  let s = run.stdout.toString(); for (const [a, b] of WORDS) s = s.split(a).join(b); for (const [a, b] of ENQUIRY) s = s.replace(a, b);
+  let s = run.stdout.toString(); for (const [a, b] of WORDS) s = s.split(a).join(b); for (const [a, b] of [...ENQUIRY, ...NEAR]) s = s.replace(a, b);
   const out = JSON.parse(s); writeFileSync(cache, JSON.stringify(out, null, 1) + '\n'); return out;
 }

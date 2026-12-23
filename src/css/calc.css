@@ -10,5 +10,5 @@
 @media(max-width:860px){
 .txt .calc{margin-left:calc(-1*var(--m));margin-right:calc(-1*var(--m))}.txt .calc h3{padding:.5em var(--m);font-size:calc(26*var(--u))}
 .cf{display:block;padding:.7em var(--m) .8em}.cst{margin-top:.5em}.cpk{display:block;clear:both;padding-top:.35em}
-.calc thead th,.calc tbody th{padding-left:var(--m)}.calc tbody th{line-height:1.45}.calc td,.calc thead th+th{padding-right:var(--m)}.calc td{font-size:calc(26*var(--u))}.csay,.cnote{padding-left:var(--m);padding-right:var(--m)}
+.calc thead th,.calc tbody th{padding-left:var(--m)}.calc tbody th{line-height:1.45}.calc td,.calc thead th+th{padding-right:var(--m)}.calc td{font-size:calc(26*var(--u))}.calc td:lang(en){font-size:calc(22.5*var(--u))}.csay,.cnote{padding-left:var(--m);padding-right:var(--m)}
 }
