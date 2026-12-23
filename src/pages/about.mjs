@@ -101,6 +101,42 @@ export const copy = {
     people: 'The people you will meet',
     end: 'The first consultation is free. Decide after you have the written quote.', rel: 'IT contractors and system integrators', relTo: 'How we take on software and AI subcontracts',
   },
+  'zh-TW': {
+    title: '關於我們｜Byteraft Limited 與台灣分公司｜軟體外包開發團隊',
+    description: 'Byteraft Limited 是香港註冊的軟體公司，在台灣設有分公司。團隊涵蓋前端、後端、APP 與 DevOps，提供軟體外包開發與新創專用的月費制外包，由台灣分公司簽約並開立統一發票。',
+    name: '關於我們', line: '一個專案的八部分工作，|由同一個團隊負責',
+    raft: [
+      ['設計', '畫面和流程，|先給你試用'], ['前端', '網站和|後台的畫面'], ['手機 APP', 'iOS、Android|上架和更新'], ['後端', '伺服器、資料庫|和其他系統'],
+      ['AI', '客服、文件|和資料核對'], ['設備整合', 'GPS、螢幕、|音響等設備'], ['雲端', '自動化部署、|備份和監控'], ['維護', '更新、支援|和後續改進'],
+    ],
+    place: '香港公司，台灣分公司', labels: { phone: '電話', br: '商業登記號碼', address: '地址' },
+    letter: {
+      to: '您好：',
+      p: [
+        '找人外包軟體，最擔心兩件事：不清楚錢花在哪裡，以及做的人以後失去聯絡。這封信說明我們怎麼處理這兩件事。',
+        'Byteraft Limited 是香港註冊的軟體公司，在台灣設有分公司。台灣客戶直接和台灣分公司簽約、付款，取得統一發票，帳務處理和一般台灣廠商一樣。',
+        '錢花在哪裡，看你選哪一種合作方式。<a class="tx" href="{outsource}">軟體外包開發</a>有書面報價，每項功能、時程和費用分開列明，想增加功能，我們會先另外報價，你確認後才進行。<a class="tx" href="{startup}">新創專用外包</a>每月固定費用，1 個月前通知就能終止。',
+        '合作期間，每週有一次視訊會議。平常用 Slack、LINE 或 Email 聯絡，我們會在 1 個工作天內回覆。',
+        '至於以後，程式碼、資料和帳號都歸你，連同文件一併交接。你可以繼續請我們維護，可以自己管理，也可以交給另一家公司。',
+        '想看我們做過的系統，可以看為英國 IT9 開發的 <a class="tx" href="{alpha}">Alpha AIR</a>，它在公車上自動報出下一站。如果現成的軟體已經夠用，我們會建議你買現成的。',
+      ],
+      end: '敬上',
+    },
+    story: { h: '名字的由來', p: ['byte 是電腦資料的基本單位，由八個 0 或 1 組成。', 'raft 是木筏：很多細小而可靠的部分綁在一起，即使其中一部分出現問題，整體仍然可以安全運作。這也是我們開發系統的方式。', 'Byteraft 剛好有八個字母，所以上面的木筏有八根木頭。'], bits: '01000010', cap: '電腦就是這樣記下字母 B' },
+    terms: {
+      h: '合約裡會寫的|六件事', p: '合約的條款常常字小又難懂。最重要的六條，先用大字放在這裡。',
+      list: [
+        ['先寫清楚', '範圍和費用寫在報價裡。變更範圍之前，先有新的書面報價。'],
+        ['不勉強', '方案不適合你，或現成的軟體已經足夠，我們會直接告訴你。'],
+        ['保密', '需要先看內部文件或程式碼，可以在交換資料前簽保密協議（NDA）。'],
+        ['客戶資料', '未經客戶同意，我們不會把客戶系統內的個人資料輸入第三方 AI 工具。'],
+        ['保固', '保固期間和範圍寫在合約裡，不符合驗收條件的錯誤依合約修正。'],
+        ['著作權', '原始碼和著作權依合約約定歸你所有，並寫明著作財產權移轉的時間。'],
+      ],
+    },
+    people: '你會見到的人',
+    end: '首次諮詢免費。收到書面報價或方案之後，再決定要不要開始。', rel: '兩種合作方式', also: ['outsource', 'startup'],
+  },
   'zh-Hans': { letter: { to: '您好：', end: '敬上' }, steps: { h: '五个步骤，|三次由你点头' } },
 };
 
@@ -132,10 +168,10 @@ export function render(t, x) {
 <section class="letter"><div class="lb"><p>${L.to}</p>${L.p.map((p) => `<p>${links(p)}</p>`).join('')}<p class="by">${k === 'en' ? `${L.end}<br><b class="d">${COMPANY}</b>` : `<b class="d">${COMPANY}</b>　${L.end}`}</p></div>
 <div class="nm"><h2>${t.story.h}</h2><p>${t.story.p[0]}</p><p class="bits" aria-hidden="true">${[...t.story.bits].map((b) => `<i>${b}</i>`).join('')}</p><p class="cap">${t.story.cap}</p>${t.story.p.slice(1).map((p) => `<p>${p}</p>`).join('')}</div></section>
 ${OWNER.people.length ? `<section class="ppl"><h2>${t.people}</h2><ul>${OWNER.people.map((q) => `<li>${q.photo ? `<img src="/assets/${q.photo}" alt="" loading="lazy">` : ''}<h3>${esc(q.name[k] || q.name['zh-Hant'])}</h3><p>${esc(q.role[k] || q.role['zh-Hant'])}</p></li>`).join('')}</ul></section>` : ''}
-<section class="steps"><h2>${titled(s.h)}</h2><table><colgroup><col class="c1"><col class="c2"><col><col class="c4"><col class="c5"></colgroup><thead><tr><th class="d" scope="col" colspan="2">${s.cols[0]}</th><th class="d" scope="col">${s.cols[1]}</th><th class="d" scope="col">${s.cols[2]}</th><th class="d" scope="col">${s.cols[3]}</th></tr></thead><tbody>${s.rows.map(([h, p, get, ok], i) => `<tr id="step-${i + 1}"><td class="nn" aria-hidden="true">${i + 1}</td><th class="d" scope="row">${h}</th><td class="do">${p}</td><td class="get"><small class="on1" aria-hidden="true">${s.cols[2]}</small>${get}</td><td class="ok${ok ? ' on' : ''}">${ok ? `<div><span class="box">${tick()}</span><b class="d">${ok}</b></div>` : ''}</td></tr>`).join('')}</tbody></table></section>
-<section class="terms"><div class="tt"><h2>${titled(m.h)}</h2><p>${m.p}</p></div><ol>${m.list.map(([h, p], i) => `<li><span class="n1" aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
+${s ? `<section class="steps"><h2>${titled(s.h)}</h2><table><colgroup><col class="c1"><col class="c2"><col><col class="c4"><col class="c5"></colgroup><thead><tr><th class="d" scope="col" colspan="2">${s.cols[0]}</th><th class="d" scope="col">${s.cols[1]}</th><th class="d" scope="col">${s.cols[2]}</th><th class="d" scope="col">${s.cols[3]}</th></tr></thead><tbody>${s.rows.map(([h, p, get, ok], i) => `<tr id="step-${i + 1}"><td class="nn" aria-hidden="true">${i + 1}</td><th class="d" scope="row">${h}</th><td class="do">${p}</td><td class="get"><small class="on1" aria-hidden="true">${s.cols[2]}</small>${get}</td><td class="ok${ok ? ' on' : ''}">${ok ? `<div><span class="box">${tick()}</span><b class="d">${ok}</b></div>` : ''}</td></tr>`).join('')}</tbody></table></section>` : ''}
+<section class="terms${s ? '' : ' first'}"><div class="tt"><h2>${titled(m.h)}</h2><p>${m.p}</p></div><ol>${m.list.map(([h, p], i) => `<li><span class="n1" aria-hidden="true">${i + 1}</span><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol></section>
 ${strip(t.end, c.ui.cta, href(k, 'contact'))}
-<p class="wrel"><span>${t.rel}</span><a class="tx d" href="${href(k, 'partners')}">${t.relTo}</a></p>`;
+<p class="wrel"><span>${t.rel}</span>${t.also ? t.also.map((id) => `<a class="tx d" href="${href(k, id)}">${c.svc[id][0]}</a>`).join('') : `<a class="tx d" href="${href(k, 'partners')}">${t.relTo}</a>`}</p>`;
   return { title: t.title, description: t.description, paper: 'white', body, crumbs: crumbs(x, [], t.name), ld: [{ '@type': 'AboutPage', name: t.title, about: { '@id': 'https://www.byteraft.io/#org' } }] };
 }
-export const ready = ['zh-Hant', 'en', 'zh-Hans'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans', 'zh-TW'];

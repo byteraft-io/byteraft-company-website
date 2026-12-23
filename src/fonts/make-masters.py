@@ -3,7 +3,7 @@
 The build then takes a few hundred characters from the masters for each page (see fonts.py). Run it again only to
 change a weight or to add characters that no master has:
 
-  uv run --with 'fonttools[woff]' python src/fonts/make-masters.py <folder with the original fonts>
+  uv run --with 'fonttools[woff]' python src/fonts/make-masters.py <folder with the original fonts> [names of masters, or all]
 
 Originals, all under the SIL Open Font License 1.1:
   ChironSungHK.ttf, ChironHeiHK.ttf, OldStandard-*.ttf, CourierPrime-Bold.ttf   github.com/google/fonts (ofl/...)
@@ -19,6 +19,7 @@ from fontTools.varLib import instancer
 HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
 ORIG = sys.argv[1] if len(sys.argv) > 1 else '.'
+ONLY = sys.argv[2:]
 NOTO = '/usr/share/fonts/noto-cjk/'
 
 def codec(name, rows, cols):
@@ -46,9 +47,9 @@ JOBS = [  # file, original, face in a collection, weight to fix, characters, new
     ('std-400', 'OldStandard-Regular.ttf', None, None, LATIN, None),
     ('std-700', 'OldStandard-Bold.ttf', None, None, LATIN, None),
     ('print-700', 'CourierPrime-Bold.ttf', None, None, LATIN, None),
-    ('serif-tc-900', NOTO + 'NotoSerifCJK-Black.ttc', 'Noto Serif CJK TC', None, BIG5 | PUNCT, None),
-    ('serif-tc-600', NOTO + 'NotoSerifCJK-SemiBold.ttc', 'Noto Serif CJK TC', None, BIG5 | PUNCT, None),
-    ('sans-tc-700', NOTO + 'NotoSansCJK-Bold.ttc', 'Noto Sans CJK TC', None, BIG5 | PUNCT | LATIN, None),
+    ('serif-tc-900', NOTO + 'NotoSerifCJK-Black.ttc', 'Noto Serif CJK TC', None, BIG5 | PUNCT | used, None),
+    ('serif-tc-600', NOTO + 'NotoSerifCJK-SemiBold.ttc', 'Noto Serif CJK TC', None, BIG5 | PUNCT | used, None),
+    ('sans-tc-700', NOTO + 'NotoSansCJK-Bold.ttc', 'Noto Sans CJK TC', None, BIG5 | PUNCT | LATIN | used, None),
     ('serif-sc-900', NOTO + 'NotoSerifCJK-Black.ttc', 'Noto Serif CJK SC', None, GB | PUNCT | used, None),
     ('serif-sc-600', NOTO + 'NotoSerifCJK-SemiBold.ttc', 'Noto Serif CJK SC', None, GB | PUNCT | used, None),
     ('sans-sc-700', NOTO + 'NotoSansCJK-Bold.ttc', 'Noto Sans CJK SC', None, GB | PUNCT | LATIN | used, None),
@@ -82,4 +83,4 @@ def run(job):
 
 if __name__ == '__main__':
     with ProcessPoolExecutor(13) as ex:
-        for r in ex.map(run, JOBS): print(r, flush=True)
+        for r in ex.map(run, [j for j in JOBS if not ONLY or j[0] in ONLY]): print(r, flush=True)
