@@ -10,7 +10,7 @@ export const marked = (text, marks) => { let out = '', i = 0; for (const [a, b, 
 /** The delivery day in words. In the printed example there is no real date, only the word the customer used. */
 export function when(o, w, date) {
   if (!o.day && !o.part) return w.noday; const part = o.part ? w[o.part] : '';
-  if (date) return put(w.date, { d: date.getDate(), m: w.months ? w.months[date.getMonth()] : date.getMonth() + 1, w: w.week[date.getDay()], p: part }).trim();
+  if (date) return put(w.date, { d: date.getDate(), m: w.months ? w.months[date.getMonth()] : date.getMonth() + 1, w: w.week[date.getDay()], p: part }).trim().replace(/,$/, '');
   return put(w.plain, { d: o.day && 'add' in o.day ? w.days[o.day.add] : o.day && 'week' in o.day ? w.on + w.week[o.day.week] : '', p: part }).trim();
 }
 

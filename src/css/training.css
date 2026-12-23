@@ -24,3 +24,15 @@
 .pl1{display:block;padding:calc(20*var(--u)) var(--m) calc(16*var(--u))}.pl1 h2{font-size:calc(46*var(--u));margin:calc(4*var(--u)) 0 calc(10*var(--u))}.plan thead{display:none}.plan table,.plan tbody{display:block}.plan tbody tr{display:grid;grid-template-columns:calc(92*var(--u)) 1fr;padding:calc(8*var(--u)) var(--m) calc(10*var(--u))}.plan tbody :is(td,th),.plan :is(td,th):first-child{padding:0;width:auto}.plan .tm{font-size:calc(31*var(--u));line-height:1.2;grid-row:1/3}.plan tbody th{font-size:calc(21*var(--u))}.plan .rest :is(td,th){padding:0}.plan .rest .tm{font-size:calc(20*var(--u))}.plan .rest th{font-size:calc(17*var(--u))}.plan .rest td:last-child{display:none}
 .hand{display:block}.hd1{padding:calc(20*var(--u)) var(--m) calc(16*var(--u))}.hd1 .ttl{font-size:calc(18*var(--u))}.hd1 h2{font-size:calc(45*var(--u));margin:calc(10*var(--u)) 0}.hand>div+div,.hand>div:last-child{border-left:0;border-top:var(--rule) solid;padding:calc(10*var(--u)) var(--m) calc(6*var(--u))}.hand h3{font-size:calc(40*var(--u));margin-bottom:calc(4*var(--u))}.hand li{grid-template-columns:calc(26*var(--u)) 1fr;gap:calc(12*var(--u));padding:calc(8*var(--u)) 0}.hand .box{font-size:calc(25*var(--u))}
 }
+/* English: the second line keeps its two lines beside the name; handwriting is a little smaller because the lines are longer */
+.ttop h1:lang(en) small{width:auto;white-space:nowrap;font-size:calc(40*var(--u))}
+.sa:lang(en) .say .pen{font-size:calc(66*var(--u));margin-bottom:0}.sa:lang(en) .say{margin-bottom:calc(16*var(--u))}.say:lang(en) .pen{display:block;margin-right:0}.sb:lang(en) .say .pen{font-size:calc(50*var(--u))}.red1:lang(en) .pen{font-size:calc(42*var(--u))}.red1:lang(en){gap:calc(22*var(--u))}
+.plan tbody th:lang(en){font-size:calc(26*var(--u))}.plan .rest th:lang(en){font-size:calc(22*var(--u))}
+.hd1:lang(en) h2{font-size:calc(56*var(--u))}
+@media(max-width:860px){
+.ttop h1:lang(en) small{font-size:calc(21.4*var(--u));margin-top:calc(6*var(--u))}
+.wh:lang(en){font-size:calc(17.5*var(--u));gap:calc(10*var(--u));white-space:nowrap}.wh:lang(en) .ttl{font-size:calc(15*var(--u));letter-spacing:.04em}.wh:lang(en) b{font-size:calc(14*var(--u))}
+.sa:lang(en) .say .pen{font-size:calc(38*var(--u))}.sa:lang(en) .say{margin-bottom:calc(6*var(--u))}.sb:lang(en) .say .pen{font-size:calc(25*var(--u))}.red1:lang(en) .pen{font-size:calc(32*var(--u))}
+.plan tbody th:lang(en){font-size:calc(20*var(--u));line-height:1.25}.plan .rest th:lang(en){font-size:calc(17*var(--u))}.plan tbody td:last-child:lang(en){font-size:max(13px,calc(14.5*var(--u)));margin-top:calc(3*var(--u))}
+.hd1:lang(en) h2{font-size:calc(42*var(--u))}
+}

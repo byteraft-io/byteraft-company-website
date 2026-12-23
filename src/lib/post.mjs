@@ -7,7 +7,7 @@ import { br, strip } from './html.mjs';
 
 /** Printed quotation marks for the straight ones in English text; tags and code stay as they are. */
 const quotes = (html) => { let code = 0; return html.split(/(<[^>]+>)/).map((s) => { if (s[0] === '<') { if (/^<(pre|code)\b/.test(s)) code++; if (/^<\/(pre|code)>/.test(s)) code--; return s; }
-  return code ? s : s.replace(/(\w|[.,;:!?)])'/g, '$1’').replace(/'/g, '‘').replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”'); }).join(''); };
+  return code ? s : s.replace(/'(?=(?:s|re|ll|ve|t|d|m)\b)/g, '’').replace(/(\w|[.,;:!?)])'/g, '$1’').replace(/'/g, '‘').replace(/(^|[\s(\[])"/g, '$1“').replace(/"/g, '”'); }).join(''); };
 
 export function readPost(dir, no, key) {
   const f = join(dir, String(no).padStart(2, '0'), key + '.html'); if (!existsSync(f)) return null;
@@ -34,7 +34,8 @@ export function postParts(p, key, art, label) {
     const cells = [...s.slice(s.indexOf('<tbody')).matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => wide(m[1]));
     if (heads.length > 2 && cells.filter((w) => w > 11).length * 4 >= cells.length) {
       const rows = s.replace(/<tr>([\s\S]*?)<\/tr>/g, (tr, r) => { let i = -1; return tr.includes('<td') ? `<tr>${r.replace(/<t([hd])\b/g, (x, h) => { i++; return h === 'd' ? `<td data-h="${heads[i].replace(/"/g, '&quot;')}"` : x; }).replace(/(<td\b[^>]*>)([\s\S]*?)(<\/td>)/g, '$1<span>$2</span>$3')}</tr>` : tr; });
-      return `<div class="tw words c${heads.length}"><table>${rows}</table></div>`; }
+      const word = Math.max(0, ...heads.slice(1).flatMap((h) => (h.match(/[A-Za-z]+/g) || []).map((w) => w.length))); // a label is never cut inside a word
+      return `<div class="tw words c${heads.length}"${key !== 'en' && word > 6 ? ` style="--lab:${(word * .64 + .2).toFixed(1)}em"` : ''}><table>${rows}</table></div>`; }
     return `<div class="tw c${heads.length}" tabindex="0" role="region" aria-label="${label.table} ${n}${heads[0] ? `：${heads[0]}` : ''}"><table>${s}</table></div>`; });
   body = body.replace(/<pre>([\s\S]*?)<\/pre>/g, (_, s) => `<div class="print"><pre tabindex="0" role="region" aria-label="${label.code}">${s}</pre></div>`);
   body = body.replace(/\{\{fig:([\w-]+)\}\}/g, (_, name) => { const f = art && art.fig(name); if (!f) throw new Error(`article ${p.no}: no drawing "${name}"`); return f; });

@@ -42,16 +42,48 @@ export const copy = {
     read: '相關文章',
     form: { hint: '例如：訂單系統每次搜尋要等五六秒，月底多人一起用時更慢，想知道問題在哪裏。' },
   },
+  en: {
+    title: 'App and Website Performance Optimisation Hong Kong | Byteraft',
+    description: 'For a slow website, app or internal system: we time each action, find whether the database, pictures, code or server is at fault, and quote measuring first.',
+    name: 'App speed tuning', h1: 'App and website|speed tuning', line: 'It does everything,|just too slowly', size: [100, 45],
+    lede: 'With little data the system is fast. As business grows it gets slower and slower.|Find where it is slow first. It need not all be rebuilt.',
+    card: { title: 'Time card', job: 'Search for one order', total: (n) => `Total ${n} s`, sec: 's', parts: ['Connection', 'Server', 'Database query', 'Render'], late: 'too long', says: 'Sample time card. Searching for one order takes 5.8 seconds in all: connection 0.1 s, server 0.2 s, database query 5.1 s, rendering 0.4 s.' },
+    out: ['Slow part: database query', '5.1 s, 88%'], small: 'Measure first, then decide what to change', link: 'See a sample measurement report',
+    facts: { price: { h: 'Price', how: 'Measuring quoted first', p: 'The first quote covers the measuring and the report. You see the results, then decide whether to fix anything. The fixes get a separate written quote.' }, rows: [
+      ['You get', 'How long each action takes, where the time goes, how to fix it, and how big each change is. After the fixes, everything is measured again the same way.'],
+      ['We need', 'Access to the code and the servers, and the two or three actions that try your staff’s patience most.'],
+      ['Time', 'Depends on the size of the system, and whether the problem lies in the code, the database or another company’s service.']] },
+    report: { h: 'Four&nbsp;actions&nbsp;measured,|three&nbsp;need&nbsp;changing', p: 'This is a measurement report for a trading company’s order system. All the figures are made up. Items that need no change are written down too.', cols: ['Action', 'Measured', 'Target', 'Cause', 'Fix'], sec: 's', rows: [
+      ['Search orders', '5.8', 'Under 1 s', 'Reads all 40,000 orders every time', 'Add an index, show the latest month first', 1],
+      ['Home page on a phone', '4.1', 'Under 2.5 s', 'Three pictures, 6 MB in all', 'Compress the pictures, load by screen size', 1],
+      ['AI drafts a reply', '9.2', 'First sentence within 3 s', 'Sends the whole conversation every time', 'Send less, and stream the reply as it is written', 1],
+      ['Save an order', '0.3', 'Under 1 s', 'No problem', 'No change needed', 0]] },
+    own: { h: 'Our own home page,|measured too', p: 'This website has just been redesigned. The old home page had five pictures, 445&nbsp;KB in pictures alone. The new one keeps a single picture, and its fonts carry only the characters the page uses.', rows: ['Before', 'After'], sec: 's', get: (o) => `${o.kb} KB, ${o.pics} picture${o.pics === 1 ? '' : 's'}`, limit: 'Google recommends under 2.5 s', open: 'Open the home page and try it', note: 'Time until the main content appears (Largest Contentful Paint). Measured with Google Lighthouse in its mobile mode on the same computer, three runs each, median taken, 23 December 2026. ', src: 'Thresholds at web.dev' },
+    look: { h: 'What else we check', rows: [['Pages', 'Whether pictures, fonts and script files are too big, and whether anything loads that is never used'], ['Server', 'Which requests are slowest, and whether they can run in parallel or be cached'], ['Mobile app', 'Start-up time, smooth scrolling, memory use'], ['Concurrent users', 'The expected number simulated in a test environment, to see what breaks first'], ['The bill', 'Whether cloud and AI services are called twice and paid for with nothing to show']] },
+    faqH: 'Before we start,|clients&nbsp;ask', faqMore: 'All questions',
+    faq: [
+      ['Can we just move to a faster&nbsp;server?', 'Sometimes, and it may be the cheapest way. But if the problem is in the code or the database, the system soon slows down again after the upgrade, and the monthly fee goes up. Measuring shows which to choose.'],
+      ['Can you guarantee how much faster it will&nbsp;be?', 'Not before measuring. Once the measuring is done, the quote states the target and how it will be accepted. If some part is limited by a third-party service, we say so beforehand.'],
+      ['Our system was not written with AI. Can&nbsp;you&nbsp;still&nbsp;help?', 'Yes. Websites, apps and internal systems built by another company or by former staff are all fine, as long as the code and server access can be obtained. If security is the worry, see <a class="tx" href="{aicode}">AI code review</a>.'],
+      ['Does the system have to stop during the&nbsp;work?', 'Most of the work is done in a test environment first. If an update needs a short stop, the time is agreed with you, and the functions stay the same.'],
+    ],
+    read: 'Related articles',
+    form: { hint: 'For example: every search in our order system takes five or six seconds, and it is slower at month-end when many people use it. We want to know where the problem is.' },
+  },
+  // Simplified: the generated copy cannot carry functions, so the two that build a line from numbers are given here
+  'zh-Hans': { card: { total: (n) => `合计 ${n} 秒` }, own: { get: (o) => `下载 ${o.kb} KB，相片 ${o.pics} 张` } },
 };
 
 const pct = (n, all) => (n / all * 100).toFixed(2) + '%';
+// English: each part of a heading keeps its own line
+const ln = (s) => s.split('|').map((y) => `<span class="hl">${y}</span>`).join(' ');
 export function render(t, x) {
   const { k, c, F } = x; const f = F.form; const d = t.card; const r = t.report; const o = t.own; const faqs = t.faq.map(([q, v]) => [q, v.replace('{aicode}', href(k, 'aicode'))]);
   let from = 0;
   const lanes = PARTS.map((s, i) => { const at = from; from += s; return `<p class="ln l${i}" style="--f:${pct(at, ALL)};--t:${pct(s, ALL - at)}"><i class="bar1"></i><span><b>${d.parts[i]}</b> <em>${s.toFixed(1)}<small> ${d.sec}</small></em></span></p>`; }).join('');
   const body = `<section class="top ctop"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name}</li></ol><b class="smp">${c.ui.sample}</b></nav>
 <div class="card1" role="img" aria-label="${d.says}"><p class="ct"><span class="ttl">${d.title}</span><b>${d.job}</b><b>${d.total(ALL)}</b></p><p class="ax">${[0, 1, 2, 3, 4, 5].map((n) => `<i style="--n:${(n / ALL).toFixed(4)}">${n}</i>`).join('')}</p>${lanes}<svg class="rg" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path class="rl" d="M88 8C60 -3 14 6 7 36C1 62 32 77 68 74C102 71 117 52 111 30C105 9 74 1 42 8"/></svg>${pen(d.late, { cls: 'r' })}</div>
-<h1 style="--d:126;--p:63"><span>${br(t.h1)}</span><small>${br(t.line)}</small></h1></section>
+<h1 style="--d:${(t.size || [126])[0]};--p:${(t.size || [0, 63])[1]}"><span>${k === 'en' ? ln(t.h1) : br(t.h1)}</span>${k === 'en' ? ' ' : ''}<small>${k === 'en' ? ln(t.line) : br(t.line)}</small></h1></section>
 <a class="res sys" href="#report"><b>${t.out[0]}</b><b>${t.out[1]}</b><small>${t.small}</small><span class="sr">${t.link}</span></a>
 ${strip(br(t.lede), c.ui.cta)}
 ${facts(x, t.facts)}
@@ -68,4 +100,4 @@ ${reading(x, t.read, [28, 23, 16])}
 ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form, on: ['unsure'] })}`;
   return { title: t.title, description: t.description, paper: 'yellow', form: true, body, crumbs: crumbs(x, [], t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'App and website performance optimisation', url: abs(k, 'speed') }), faqLd(faqs)] };
 }
-export const ready = ['zh-Hant'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans'];

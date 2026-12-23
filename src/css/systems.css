@@ -32,3 +32,15 @@
 .sheet1{display:block}.sheet1 header{padding:calc(9*var(--u)) var(--m);gap:calc(12*var(--u))}.sheet1 .nm{font-size:calc(27*var(--u))}.sheet1 .no{font-size:calc(27*var(--u))}.sheet1 .ttl{letter-spacing:.1em}.sheet1>div,.sheet1>.now{border:0;border-bottom:var(--hair) solid;padding:calc(14*var(--u)) var(--m) calc(14*var(--u))}.sheet1 .lab{font-size:calc(17.5*var(--u));margin-bottom:calc(8*var(--u))}.now .pen{font-size:calc(39*var(--u));margin-bottom:calc(8*var(--u))}.then li{grid-template-columns:calc(34*var(--u)) 1fr}.tests li{grid-template-columns:calc(28*var(--u)) 1fr}.tests .box{font-size:calc(26*var(--u))}
 .sheet1 dl{display:block;border-top:0}.sheet1 dl>div{padding:calc(10*var(--u)) var(--m);gap:calc(16*var(--u))}.sheet1 dl>div+div{border-left:0;border-top:var(--hair) solid}.sheet1 dd .pen{font-size:calc(46*var(--u))}
 }
+/* English: the name runs down the page turned on its side, like the spine of a ledger; longer labels get smaller type */
+.sl h1:lang(en){grid-template-columns:calc(116*var(--u)) 1fr}.vt:lang(en){font-family:var(--ming);font-size:calc(86*var(--u));letter-spacing:-.02em;white-space:nowrap;margin-left:calc(-8*var(--u))}
+.sl h1 small:lang(en){font-size:calc(43*var(--u));padding-top:calc(6*var(--u))}.sl .lede:lang(en){left:calc(160*var(--u));top:calc(196*var(--u))}.sl .cta:lang(en){left:calc(160*var(--u))}
+.after:lang(en) b{font-size:calc(42*var(--u))}.after:lang(en) small,.sl h1 small:lang(en){text-wrap:balance}
+.ways2 tbody th:lang(en){font-size:calc(27*var(--u));width:calc(178*var(--u))}.was .pen:lang(en){font-size:calc(50*var(--u));white-space:nowrap}
+.ph1 h2:lang(en){font-size:calc(70*var(--u))}.now .pen:lang(en){font-size:calc(46*var(--u));white-space:nowrap}
+@media(max-width:860px){
+.sl h1:lang(en){display:block}.vt:lang(en){font-size:calc(49*var(--u));margin-left:calc(-2*var(--u))}.sl h1 small:lang(en){font-size:calc(25*var(--u))}
+.after:lang(en){flex-direction:column;align-items:flex-start;justify-content:center;gap:calc(2*var(--u))}.after:lang(en) b{font-size:calc(26*var(--u))}
+.ways2 tbody tr:lang(en){grid-template-columns:calc(112*var(--u)) 1fr}.ways2 tbody th:lang(en){font-size:calc(21*var(--u));width:auto}.was .pen:lang(en){font-size:calc(36*var(--u))}
+.ph1 h2:lang(en){font-size:calc(38*var(--u))}.now .pen:lang(en){font-size:calc(37*var(--u))}.sheet1 header:lang(en){flex-wrap:wrap;row-gap:0}.sheet1 header:lang(en) .ttl{flex-basis:100%}
+}

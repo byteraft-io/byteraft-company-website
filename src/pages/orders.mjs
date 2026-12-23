@@ -67,6 +67,67 @@ export const copy = {
     read: '相關文章', who: '系統由哪些人開發、怎樣分階段進行，見', whoLink: '關於我們',
     form: { hint: '例如：批發食品，每日約 40 張單，由 WhatsApp 和電話落單，現在抄到 Excel。' },
   },
+  en: {
+    title: 'Order Management System Hong Kong | From HK$68,000 | Byteraft',
+    description: 'An order system built around how you take orders: WhatsApp, email and online shop orders in one place, stock updated, delivery notes printed. From HK$68,000.',
+    name: 'Order management', line: 'A system that follows an order|from message to payment', size: [150, 42], doc: ['Delivery note', '送貨單'],
+    lede: 'Orders arrive by WhatsApp, phone, email and the online shop, and one colleague ends up copying every one into Excel. We build the system around the way your company takes orders, so sales, the warehouse and accounts all work from the same record.',
+    set: { w: ['White', 'Sales'], k: ['Pink', 'Accounts'], y: ['Yellow', 'Warehouse'], line: ['Lemon tea', '6 ctn', '468'], q: '6? 8?', aria: 'Sample order in three copies. The same handwritten line, lemon tea, 6 cartons, 468 dollars, is clear on the white copy and fainter on the pink. On the yellow copy nobody can tell whether it says 6 or 8.', sys: ['System', 'One record'], out: ['Lemon tea 250ml', '6 cartons', 'HK$468'], small: ['Order entered', '18 cartons left'], link: 'In the system all three departments read the same line clearly. Try the demo' },
+    facts: { price: { h: 'Price', key: 'system', p: 'Example: a wholesaler with one warehouse, moving from Excel to a system.' }, rows: [
+      ['You get', 'Order entry and lookup, stock records, delivery notes and a login for each member of staff, with all the source code and a user guide.'],
+      ['We need', 'Your last ten orders (remove the customer details first if you wish), the Excel file and delivery note you use now, and who takes orders, picks goods and collects payment. No specification needed.'],
+      ['Time', 'Depends on how many steps the workflow has, which software it must connect to, and how much old data there is and how tidy. The written quote comes with a timetable.']] },
+    demo: {
+      h: 'One message in,|three papers out', p: 'Rewrite the message the way your own customers write. The order, the stock and the three papers change at once. The goods, prices and stock are made up, and nothing you type is sent or stored.',
+      label: 'Customer’s message', edit: 'You can edit it', pick: 'Choose an example', noscript: 'The demo needs JavaScript before it can respond to changes. Below is a finished example.',
+      key: ['Understood', 'Ask the customer'], order: 'Order', to: 'Deliver', last: 'Last time', cols: ['In the message', 'Item', 'Quantity', 'Amount', 'Stock'], total: 'Total',
+      note: 'The demo uses simple rules and knows the common names of six items. A real system works from your own product list and customer records, and still hands anything it cannot read to a member of staff. The starting price covers orders keyed in by staff. Having the system read messages first is an extra.',
+      own: 'Put in your own goods', ownP: 'After you rename an item, write the same name in the message. Separate the other names with commas.', ownCols: ['Item', 'Other names', 'Unit', 'Price', 'Stock', 'Reorder at'],
+      samples: [
+        { tab: 'Plain', no: '1043', who: 'Demo Store', text: 'Morning! 6 ctn lemon tea, ten ctn instant noodles,\nrice 5 bags. Tomorrow afternoon please.\nDon\'t forget the sugar from last time' },
+        { tab: 'Usual, changed', no: '1044', who: 'Sample Café', last: LAST, text: 'Same as last time, but make it 30 lemon tea\nand no evaporated milk. Friday morning ok?' },
+        { tab: 'Mixed', no: '1045', who: 'Trial Kitchen', text: 'Hi 2箱檸檬茶, rice x8,\nand half a dozen cooking oil.\nDeliver to the new shop, thanks' },
+      ],
+      goods: { lemon: ['Lemon tea', '250ml packs', 'carton', 'cartons'], noodle: ['Instant noodles', '30 packs a carton', 'carton', 'cartons'], rice: ['Rice', '5 kg a bag', 'bag', 'bags'], sugar: ['Sugar', '1 kg a bag', 'bag', 'bags'], milk: ['Evaporated milk', '410 g a tin', 'tin', 'tins'], oil: ['Cooking oil', '5 litres a tin', 'tin', 'tins'] },
+      w: {
+        quote: ['“', '”'], gap: ' ', plural: true, more: 'plus one', less: 'minus one', qty: 'quantity', missing: 'No quantity given', short: '{q} short', usual: 'Same as last time', changed: 'Changed in message', last: 'Last order', unread: 'System cannot read this.|Passed to a colleague', settled: 'Settled',
+        empty: 'The demo knows none of the goods in this message. Try “6 cartons lemon tea, 5 bags rice”.', nothing: 'No items yet', noday: 'Not set', am: 'morning', pm: 'afternoon', days: ['Today', 'Tomorrow', 'In two days', 'In three days'], on: '', week: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], plain: '{d} {p}', date: '{w} {d} {m}, {p}',
+        months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+        total: 'Total', bill: 'Order no.', client: 'Customer', paid: 'Paid', due: 'Balance due', left: 'Left', low: 'Reorder', wait: 'On hold', lack: 'Short of stock', lacks: 'Items short of stock: {n}. Cannot ship', go: 'Ready to ship', sample: 'Sample', count: 'Lines: {n}', pieces: '{n} pieces', pieceOne: '{n} piece', papers: [['Delivery note', 'Customer'], ['Receivable', 'Accounts'], ['Picking list', 'Warehouse']],
+        live: 'Order updated. Items: {n}. Total: HK${t}. Questions for the customer: {q}.', openOne: '{n} question to ask', openMany: '{n} questions to ask', clear: 'All settled. Ready to ship',
+      },
+    },
+    scope: {
+      h: ['HK$68,000 includes', 'Add when needed, quoted&nbsp;separately'],
+      yes: [['Order entry and lookup', 'Staff key in orders and find them by customer or order number.'], ['Stock', 'Updated when an order is entered and when goods go out. Every movement is on record.'], ['Delivery notes', 'Printed straight from the order. Nothing is typed twice.'], ['Logins', 'Each member of staff signs in with their own account.']],
+      more: [['Reading messages', 'As in the demo above. Staff confirm before the order is opened.'], ['Customer prices, quotes','Prices by customer tier or by quantity.'], ['Part deliveries, sign-off', 'How much went out each time, and who signed for it.'], ['Invoices and payments', 'Deposits, balances and overdue amounts on record.'], ['Accounts or web shop link','Depends on whether the other side offers an interface.'], ['Moving a lot of old data', 'We tidy it first, then check it with you.'], ['Hosting and maintenance', 'Backups, updates and day-to-day support, for a monthly fee.']],
+      more2: 'Full details on the pricing page',
+    },
+    ready: { h: 'If the online shop is your only channel, use its own order tools first', p: 'A custom system is worth considering once you have wholesale prices or part deliveries, or orders coming in by WhatsApp, phone and online shop at the same time. We have written a separate comparison of what ready-made software and a custom system cost over three years.', more: 'Odoo, Zoho and custom: three years of costs' },
+    faqH: 'Before we build,|clients ask', faqMore: 'All questions',
+    faq: [
+      ['Customers still want to order by WhatsApp. Is&nbsp;that&nbsp;possible?', 'Yes. Customers send messages as before and your staff enter the order in the system. If the orders follow a fixed format, automatic reading can be added, but a member of staff still confirms every order.'],
+      ['Can old orders and customer records move&nbsp;across?', 'They can be imported from Excel or an older system. We suggest moving only customers, products and unfinished orders, and leaving older records in their original files to look up when needed.'],
+      ['Will the changeover disrupt&nbsp;business?', 'During development you carry on as before. Before launch we run real orders through the system and the old method side by side, and switch only once the results match.'],
+      ['Can warehouse and delivery staff use&nbsp;their&nbsp;phones?', 'Yes. Warehouse and delivery staff usually work on phones, while managers and accounts use computers, so the two sets of screens are designed separately.'],
+    ],
+    read: 'Related articles', who: 'Who builds the system and how the stages run: see ', whoLink: 'About us',
+    form: { hint: 'For example: we wholesale food, take about 40 orders a day by WhatsApp and phone, and copy them into Excel.' },
+  },
+  // Simplified: the handwriting font has no 柠, so the three copies show another line of the same price list (6 × 82 = 492,
+  // stock 40 − 6 = 34). The messages are written as a Mainland customer would write them.
+  'zh-Hans': {
+    set: { line: { 0: '方便面', 2: '492' }, aria: '样本三联单。同一行手写的方便面 6 箱 492 元，白单清楚，红单变淡，黄单已经看不清是 6 还是 8。', out: { 0: '方便面', 2: 'HK$492' }, small: { 1: '库存余 34 箱' } },
+    demo: {
+      samples: {
+        0: { text: '早上好，\n柠檬茶6箱，方便面十箱，\n大米要5包，明天下午送。\n上次欠的砂糖记得带上' },
+        1: { text: '照旧，不过柠檬茶改30箱，\n淡奶先不要，星期五上午能送吗？' },
+        2: { text: 'Hi，2箱柠檬茶，rice x8，\n另外食油半打。送到新店，谢谢' },
+      },
+      goods: { noodle: { 0: '方便面' }, rice: { 0: '大米' } },
+      w: { empty: '消息内没有认得的货品。可以试试“柠檬茶6箱，大米5包”。' },
+    },
+  },
 };
 
 const set = (t, k) => {
@@ -103,7 +164,7 @@ const later = (d) => { const w = d.w; const s = [...Object.values(w).flat(2).fil
 export function render(t, x) {
   const { k, c, F } = x; const trail = [['systems', c.svc.systems[0]]]; const s = t.scope; const f = F.form;
   const item = (on) => ([h, p]) => `<li${on ? ' class="on"' : ''}><span class="box">${on ? tick() : ''}</span><h3>${h}</h3><p>${p}</p></li>`;
-  const body = `${top(x, { trail, name: t.name, line: t.line, size: t.size, doc: t.doc, no: '001043' })}
+  const body = `${top(x, { trail, name: t.name, line: t.line, size: t.size, doc: t.doc, no: '001043', two: k === 'en' })}
 ${strip(t.lede, c.ui.cta)}
 ${set(t, k)}
 ${facts(x, t.facts)}
@@ -116,4 +177,4 @@ ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t
   return { title: t.title, description: t.description, paper: 'white', form: true, body, fonts: later(t.demo), crumbs: crumbs(x, trail, t.name),
     ld: [serviceLd(x, { name: t.name.replace('|', ''), description: t.description, type: 'Order management system development', key: 'system', url: abs(k, 'orders') }), faqLd(t.faq)] };
 }
-export const ready = ['zh-Hant'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans'];

@@ -34,3 +34,19 @@
 .nt{padding-bottom:calc(24*var(--u));font-size:max(13.5px,calc(14*var(--u)))}
 .more1 h2{font-size:calc(34*var(--u));padding:calc(22*var(--u)) var(--m) calc(12*var(--u))}.more1 dl{display:block}.more1 dl>div,.more1 dl>div:first-child{padding:calc(9*var(--u)) var(--m);border-left:0;display:grid;grid-template-columns:calc(108*var(--u)) 1fr;align-items:baseline}.more1 dl>div+div{border-left:0;border-top:var(--hair) solid}.more1 dt{font-size:calc(19*var(--u));margin:0}
 }
+/* English: heading parts keep their own lines; longer words get smaller type in the same boxes */
+.hl{display:block;white-space:nowrap}.ctop h1:lang(en)>span{width:auto}.ctop h1:lang(en) small{width:auto;font-size:calc(46*var(--u))}
+.l2:lang(en) b{font-size:calc(60*var(--u))}.card1:lang(en)>.pen{font-size:calc(66*var(--u));top:calc(192*var(--u))}
+.res:lang(en) b{font-size:calc(36*var(--u))}
+.mrep tbody th:lang(en){font-size:calc(28*var(--u))}.mrep .got:lang(en) b{font-size:calc(78*var(--u))}.mr1:lang(en) h2{font-size:calc(62*var(--u))}
+.ow1:lang(en) h2{font-size:calc(66*var(--u))}.rc:lang(en) em{left:calc(410*var(--u))}.is:lang(en) em,.is:lang(en) u{left:calc(540*var(--u))}
+.more1:lang(en) dt{font-size:calc(26*var(--u))}
+@media(max-width:860px){
+.ctop h1:lang(en) small{font-size:calc(23*var(--u));margin-top:calc(6*var(--u))}.ctop h1:lang(en) small .hl{display:inline}
+.ct:lang(en){white-space:nowrap;gap:calc(10*var(--u))}.ct:lang(en) .ttl{font-size:calc(14.5*var(--u));letter-spacing:.04em}.ct:lang(en) b{font-size:calc(14.5*var(--u))}
+.l2:lang(en) b{font-size:calc(20*var(--u))}.l2:lang(en) em{font-size:calc(54*var(--u))}.card1:lang(en)>.pen{font-size:calc(33*var(--u));top:calc(131*var(--u))}
+.res:lang(en) b{font-size:calc(21*var(--u))}
+.mrep tbody th:lang(en){font-size:calc(23*var(--u))}.mrep .got:lang(en) b{font-size:calc(52*var(--u))}.mr1:lang(en) h2{font-size:calc(34*var(--u))}.mrep td[data-h]:lang(en){grid-template-columns:calc(62*var(--u)) 1fr}
+.ow1:lang(en) h2{font-size:calc(40*var(--u))}.rc:lang(en) b{font-size:calc(45*var(--u));top:calc(12*var(--u))}.rc:lang(en) em,.is:lang(en) em{left:auto}
+.more1:lang(en) dl>div,.more1:lang(en) dl>div:first-child{display:block}.more1:lang(en) dt{font-size:calc(20*var(--u))}
+}

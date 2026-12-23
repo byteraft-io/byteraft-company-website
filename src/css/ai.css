@@ -30,3 +30,18 @@
 .slip1{display:block}.sl1{padding:calc(24*var(--u)) var(--m) calc(18*var(--u))}.sl1 h2{font-size:calc(43*var(--u));margin-bottom:calc(10*var(--u))}.rc{border-left:0;border-top:var(--rule) solid}.rd{border-left:0}.rd dl{padding:calc(12*var(--u)) var(--m)}.rd dl>div{grid-template-columns:calc(64*var(--u)) 1fr;padding:calc(3*var(--u)) 0}.rd dd{font-size:calc(22*var(--u))}.dbt{grid-template-columns:calc(64*var(--u)) 1fr;padding:calc(8*var(--u)) var(--m) calc(12*var(--u))}.dbt .pen{font-size:calc(42*var(--u))}
 .oth{padding:calc(24*var(--u)) var(--m) calc(10*var(--u))}.oth h2{font-size:calc(36*var(--u));margin-bottom:calc(12*var(--u))}.oth dl{columns:1}.oth dl>div{display:block;padding:calc(10*var(--u)) 0 calc(12*var(--u))}.oth dt{font-size:calc(21*var(--u))}
 }
+/* English: the line goes under the name; the count is kept in strokes of five; the answers are longer, so their column is wider */
+.pad1 h1:lang(en){display:block}.pad1 h1:lang(en) small{display:block;width:auto;font-size:calc(44*var(--u));margin:calc(6*var(--u)) 0 0 calc(8*var(--u))}.pad1 h1:lang(en) .ln{display:inline}
+.pad1>ul li:lang(en){grid-template-columns:calc(410*var(--u)) 1fr calc(560*var(--u))}.pad1>ul li:lang(en)>.pen{font-size:calc(88*var(--u))}.pad1>ul li:lang(en)>.cnt1{gap:calc(20*var(--u))}.gt1{height:calc(66*var(--u));width:auto;overflow:visible}
+.pad1>ul li:lang(en) b{font-size:calc(29*var(--u))}.hum:lang(en) .pen{font-size:calc(58*var(--u))}
+.th1:lang(en) h2{font-size:calc(44*var(--u))}.rec1 td:lang(en) .pen{font-size:calc(44*var(--u))}.score:lang(en) dt{line-height:1.25}
+.sl1:lang(en) h2{font-size:calc(46*var(--u))}.rd:lang(en) dd{font-size:calc(31*var(--u))}.dbt:lang(en) .pen{font-size:calc(52*var(--u))}
+.oth:lang(en) dl>div{grid-template-columns:calc(250*var(--u)) 1fr}
+@media(max-width:860px){
+.pad1 h1:lang(en) small{font-size:calc(25*var(--u));margin:calc(7*var(--u)) 0 0 calc(3*var(--u))}.pad1 h1:lang(en) .ln{display:block}
+.pad1>ul li:lang(en){grid-template-columns:1fr 1fr}.pad1>ul li:lang(en)>.pen{font-size:calc(42*var(--u))}.pad1>ul li:lang(en)>.cnt1{gap:calc(10*var(--u))}.gt1{height:calc(32*var(--u))}
+.pad1>ul li:lang(en) b{font-size:calc(18*var(--u))}.pad1>ul li:lang(en)>span:last-child{flex-direction:column;align-items:flex-start;justify-content:center;padding-block:calc(6*var(--u)) calc(7*var(--u))}.hum:lang(en) .pen{font-size:calc(36*var(--u))}
+.th1:lang(en) h2{font-size:calc(41*var(--u))}.rec1 td:lang(en) .pen{font-size:calc(36*var(--u))}
+.sl1:lang(en) h2{font-size:calc(38*var(--u))}.rd:lang(en) dd{font-size:calc(21*var(--u))}.dbt:lang(en) .pen{font-size:calc(40*var(--u))}
+.oth:lang(en) dl>div{display:block}.rd:lang(en) dl>div,.dbt:lang(en){grid-template-columns:calc(76*var(--u)) 1fr}.rec1 td:first-child:lang(en){font-family:var(--ming);font-size:1.1em;margin-bottom:calc(2*var(--u))}
+}

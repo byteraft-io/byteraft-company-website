@@ -30,17 +30,45 @@ export const copy = {
     read: '相關文章',
     form: { hint: '例如：我們是一間維修公司，現在只有 Facebook 專頁，想做中英文網站讓客人查詢。' },
   },
+  en: {
+    title: 'Web Design Hong Kong | Company Websites from HK$18,000 | Byteraft',
+    description: 'Company websites for Hong Kong businesses: five pages in Chinese and English, a phone layout and an enquiry form, from HK$18,000. The domain and files are yours.',
+    name: 'Web design', line: 'A company website|your customers can follow', size: [148, 73],
+    lede: 'Many customers look you up on their phone before they decide whether to get in touch. We set out your services, prices and contact details clearly, so they can enquire or book as soon as they have read the page.',
+    book: { title: 'Bookings', day: 'Sat 26/12', rows: [['10:00', 'Mrs Chan, cut'], ['10:30', 'Mr Wong', 'to 2pm'], ['11:00', 'Ms Lee', 'Mr Cheung']], q: '?', aria: 'Sample appointment book. Ten o’clock: Mrs Chan, haircut. Half past ten: Mr Wong, crossed out and moved to two o’clock. Eleven o’clock: two names in one slot, Ms Lee and Mr Cheung.', out: [['11:00', 'Ms Lee'], ['11:30', 'Mr Cheung']], small: 'Customers pick a time online. Both get a confirmation.', link: 'Open the sample website' },
+    facts: { price: { h: 'Price', key: 'web', p: 'Example: a five-page site in Chinese and English for a service company, with a phone layout and an enquiry form.' }, rows: [
+      ['You get', 'The design, a five-page site in Chinese and English, every file, and a domain registered in your company’s name.'],
+      ['We need', 'Your services, prices and contact details. If you have an old site, leaflets or photos, send them along.'],
+      ['Time', 'Depends on the number of pages, and on whether the text and photos are ready. The written quote comes with a timetable.']] },
+    faqH: 'Before we start,|clients ask', faqMore: 'All questions',
+    faq: [
+      ['We have no text or photos. Can&nbsp;you&nbsp;help?', 'Yes. We write the text from the information you give us and list the photos that need to be taken. This part is quoted separately, by length.'],
+      ['Who owns the site and&nbsp;the&nbsp;domain?', 'You do. The domain is registered in your company’s name, and every file of the site is handed to you once it is paid for. You can take it to another company later.'],
+      ['Can you promise first&nbsp;place&nbsp;on&nbsp;Google?', 'Nobody can promise a search ranking. We get the technical setup and the structure of the content right, so that Google can understand your site. The ranking also depends on your competitors and on what you publish.'],
+      ['We already have a site. Can&nbsp;you&nbsp;just&nbsp;redo&nbsp;it?', 'Yes. We first check the existing content, page addresses and search rankings, then recommend what to keep and what to change.'],
+    ],
+    read: 'Related articles',
+    form: { hint: 'For example: we are a repair company with only a Facebook page, and we want a site in Chinese and English so that customers can enquire.' },
+  },
+  // the handwriting font has no 陈, 张 or 发
+  'zh-Hans': { book: { rows: { 0: { 1: '王太 洗剪' }, 2: { 2: '何生' } }, out: { 1: { 1: '何生' } }, aria: '样本预约簿。十点王太洗剪；十点半黄生的预约划掉，改到两点；十一点写了李小姐和何生两个人。' } },
 };
 
 const D = (x, y, size, s, o = '') => `<text class="d" x="${x}" y="${y}" font-size="${size}"${o}>${s}</text>`;
+// The handwriting's sizes and places, on the wide page (w) and on the phone's (p): size of row 1, size of row 2, its
+// crossing-out, where the note starts and its size, then row 3: size, where the second name starts and its size, the "?".
+const HAND = {
+  zh: { w: [98, 98, 'M174 262C230 248 290 270 372 252', 398, 66, 82, 422, 76], p: [64, 62, 'M108 173C140 165 182 179 232 167', 246, 46, 54, 262, 50, 352, 60] },
+  en: { w: [88, 84, 'M174 262C230 248 300 270 396 252', 424, 62, 70, 356, 62], p: [54, 54, 'M108 173C140 165 190 179 248 167', 266, 42, 46, 218, 40, 358, 52] },
+};
 const book = (t, k) => {
-  const [a, b, c] = t.rows; const E = ' text-anchor="end"';
+  const g = HAND[k === 'en' ? 'en' : 'zh']; const [a, b, c] = t.rows; const E = ' text-anchor="end"';
   const wide = `<svg class="wide" viewBox="0 0 634 446" aria-hidden="true">${D(28, 43, 27, t.title, ' letter-spacing="8"')}${D(606, 42, 24, t.day, E)}<path class="L" d="M0 62H634"/><path class="l" d="M0 190H634M0 318H634M150 62V446M156 62V446"/>
-${D(28, 143, 42, a[0])}${D(28, 271, 42, b[0])}${D(28, 399, 42, c[0])}${p(182, 160, 98, a[1])}${p(180, 288, 98, b[1])}<path class="bl" style="stroke-width:5.5" d="M174 262C230 248 290 270 372 252"/>${p(398, 284, 66, b[2])}
-${p(176, 412, 82, c[1])}${p(422, 412, 76, c[2])}<path class="rl" style="stroke-width:5.5" d="M180 432C290 422 400 438 560 426"/>${p(574, 418, 92, t.q, { cls: 'r' })}</svg>`;
+${D(28, 143, 42, a[0])}${D(28, 271, 42, b[0])}${D(28, 399, 42, c[0])}${p(182, 160, g.w[0], a[1])}${p(180, 288, g.w[1], b[1])}<path class="bl" style="stroke-width:5.5" d="${g.w[2]}"/>${p(g.w[3], 284, g.w[4], b[2])}
+${p(176, 412, g.w[5], c[1])}${p(g.w[6], 412, g.w[7], c[2])}<path class="rl" style="stroke-width:5.5" d="M180 432C290 422 400 438 560 426"/>${p(574, 418, 92, t.q, { cls: 'r' })}</svg>`;
   const phone = `<svg class="phone" viewBox="0 0 390 292" aria-hidden="true">${D(18, 28, 19, t.title, ' letter-spacing="5"')}${D(372, 27, 17, t.day, E)}<path class="L" d="M0 41H390"/><path class="l" d="M0 125H390M0 209H390M94 41V292M98 41V292"/>
-${D(18, 95, 26, a[0])}${D(18, 179, 26, b[0])}${D(18, 262, 26, c[0])}${p(112, 106, 64, a[1])}${p(112, 189, 62, b[1])}<path class="bl" d="M108 173C140 165 182 179 232 167"/>${p(246, 187, 46, b[2])}
-${p(110, 270, 54, c[1])}${p(262, 270, 50, c[2])}<path class="rl" d="M112 282C190 276 260 286 348 278"/>${p(352, 274, 60, t.q, { cls: 'r' })}</svg>`;
+${D(18, 95, 26, a[0])}${D(18, 179, 26, b[0])}${D(18, 262, 26, c[0])}${p(112, 106, g.p[0], a[1])}${p(112, 189, g.p[1], b[1])}<path class="bl" d="${g.p[2]}"/>${p(g.p[3], 187, g.p[4], b[2])}
+${p(110, 270, g.p[5], c[1])}${p(g.p[6], 270, g.p[7], c[2])}<path class="rl" d="M112 282C190 276 260 286 348 278"/>${p(g.p[8], 274, g.p[9], t.q, { cls: 'r' })}</svg>`;
   return `<div class="book"><div role="img" aria-label="${t.aria}">${wide}${phone}</div><a class="conf sys" href="#demo">${t.out.map(([h, n]) => `<b>${h}<i>${n}</i></b>`).join('')}<small>${kp(t.small)}</small><span class="sr">${t.link}</span></a></div>`;
 };
 
@@ -54,4 +82,4 @@ ${reading(x, t.read, [1, 13, 32])}
 ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form, on: ['web'] })}`;
   return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Web design', key: 'web', url: abs(k, 'web') }), faqLd(t.faq)] };
 }
-export const ready = ['zh-Hant'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans'];

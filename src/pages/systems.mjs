@@ -40,18 +40,55 @@ export const copy = {
     read: '相關文章', partner: 'IT 承辦商想把系統的其中一部分分判出來，見', partnerLink: '承辦商合作',
     form: { hint: '例如：診所預約由兩位姑娘接電話寫在簿上，經常撞時間，想讓客人自己選。' },
   },
+  en: {
+    title: 'Custom Software Hong Kong | Booking, Stock and CRM Systems | Byteraft',
+    description: 'Custom systems built around how your company works: booking, stock, customers, approvals and reports. Quoted in writing by workflow. The code is yours.',
+    name: 'Custom systems', line: 'Start with the job|that takes longest',
+    lede: 'Ready-made software expects your company to work its way. A custom system follows the way you work now, so staff pick it up quickly and the data sits in one place.',
+    card: { title: 'Stock card', item: 'Evaporated milk (tins)', cols: ['Date', 'In', 'Out', 'Balance', 'By'], rows: [['3/12', '48', '', '60', 'Ming'], ['5/12', '', '6', '54', 'Ling'], ['9/12', '', '12', '27', '']], q: '?', short: 'should be 42', aria: 'Sample stock card for evaporated milk. 3 December: 48 tins in, balance 60. 5 December: 6 out, balance 54. 9 December: 12 out, and the balance says 27 when it should be 42. Nobody put their name to it.', out: ['Evaporated milk 42 tins', 'Every movement carries a time and a name'], link: 'See an example of a custom system' },
+    facts: { price: { h: 'Price', how: 'Quoted by workflow', p: 'It depends on how many workflows are built, how many kinds of user there are, which software must be connected and how much old data there is. For reference: <a class="tx" href="{orders}">order management from HK${system}</a>.' }, rows: [
+      ['You get', 'Screen designs you can try, a system accepted workflow by workflow, all the source code, a user guide and training for your staff.'],
+      ['We need', 'One colleague who knows the workflow well, and samples of the forms, Excel files and paperwork you use now (customer details can be removed first).'],
+      ['Time', 'Depends on the number of workflows, the software to connect and how quickly you confirm the screens. The written quote comes with a timetable.']] },
+    old: { h: 'Same job,|two&nbsp;ways', cols: ['Now', 'With a system'], rows: [
+      ['Bookings', 'ring to book', 'Customers choose the service and the time themselves. The system sends the confirmation and a reminder.'],
+      ['Stock', 'month-end box count', 'Goods in and goods out change the count at once, with a warning when stock runs low.'],
+      ['Customers', 'quotes on old phone', 'Each customer’s enquiries, quotes and purchases are kept together, so a colleague can take over without starting again.'],
+      ['Approvals', 'leave form lost', 'Leave, expenses and purchases are requested and approved on a phone, and every step is recorded.'],
+      ['Reports', 'copy from 3 Excels', 'Every department’s figures on one screen, with the reports produced automatically.'],
+      ['Accounts', 'same bill in twice', 'Linked to your accounting software, online shop or Google Sheets, so nothing is entered twice.']], more: 'Try the order demo' },
+    page: { h: 'Before work starts,|you&nbsp;see&nbsp;this&nbsp;page', p: 'Each workflow is written up on one page: how it is done now, what it becomes, and what counts as finished. We start building only after you have signed it, and at the end the same page is used to accept the work item by item. This one is a sample.', title: 'Workflow sheet', no: '0017', now: 'Now', then: 'Becomes', test: 'Finished when', out: 'Not included', who: 'Used by', sign: 'Client’s signature', by: 'K. Ho',
+      name: 'Restocking', old: ['Mgr counts every night,', 'shortages go on paper,', 'phones order next day.'], steps: ['When something is sold or taken for use, the system deducts it at once.', 'Items below their reorder level go onto a list automatically.', 'The manager checks the quantities and presses confirm.', 'The system emails the purchase order to the supplier.'],
+      tests: ['Sell one tin of evaporated milk and the balance drops by one.', 'When the balance falls below 20 tins, evaporated milk appears on the list.', 'Until the manager confirms, no purchase order is sent.'], users: 'Manager, storekeeper', not: 'Barcode scanners, the supplier’s system' },
+    faqH: 'Before we build,|clients ask', faqMore: 'All questions',
+    faq: [
+      ['Is custom much dearer than buying&nbsp;software?', 'It usually costs more to build, but there is no monthly fee per user and no bending your work to fit a workflow that does not suit. If ready-made software is enough, we will tell you to use it.'],
+      ['Our staff are not good with computers. Will&nbsp;they&nbsp;cope?', 'The screens are designed around what your staff actually do, and use the words they use every day. They try the designs before anything is built, and we train them at your office at launch.'],
+      ['Where does the system run, and&nbsp;is&nbsp;it&nbsp;safe?', 'Usually on a cloud server, with access controls, encrypted connections and regular backups. If you need it, the system can run on your own company server instead.'],
+      ['Can our old data move into the&nbsp;new&nbsp;system?', 'Yes. We tidy and convert the data from your Excel files or old system, and check it with you before launch.'],
+    ],
+    read: 'Related articles', partner: 'IT contractors who want to subcontract part of a system: see ', partnerLink: 'For contractors',
+    form: { hint: 'For example: two nurses take clinic bookings by phone and write them in a book. Slots often clash, and we want patients to choose their own.' },
+  },
+  // Simplified: lines the handwriting font can write (it has no 电, 话, 报, 请, 纸, 见, 张, 单, 两, 长, 货); an email is 发送, not 寄出
+  'zh-Hans': {
+    old: { rows: { 0: { 1: '打来留位' }, 2: { 1: '价目在旧手机' }, 3: { 1: '假条找不到' }, 5: { 1: '同一份要入二次' } } },
+    page: { old: ['每晚逐一清点，', '欠的写在本子上，', '第二天打去叫人送。'], tests: { 2: '店长未确认，订货单不会发送。' } },
+  },
 };
 
 const D = (x, y, size, s, o = '') => `<text class="d" x="${x}" y="${y}" font-size="${size}"${o}>${s}</text>`; const MID = ' text-anchor="middle"';
-const card = (t) => {
-  const [a, b, c] = t.rows; const col = t.cols;
+// who handled it: one character in Chinese, a short name in English, so its place and size differ ([x, size] wide, then phone)
+const BY = { zh: [738, 84, 334, 50], en: [716, 58, 327, 33] };
+const card = (t, k) => {
+  const [a, b, c] = t.rows; const col = t.cols; const by = BY[k === 'en' ? 'en' : 'zh'];
   const wide = `<svg class="wide" viewBox="0 0 850 478" aria-hidden="true">${D(30, 44, 28, t.title, ' letter-spacing="8"')}${D(820, 43, 25, t.item, ' text-anchor="end"')}<path class="L" d="M0 64H850"/><path class="l" d="M0 112H850M0 234H850M0 356H850M210 64V478M368 64V478M526 64V478M700 64V478"/>
 ${[[105, 0], [289, 1], [447, 2], [613, 3], [775, 4]].map(([x, i]) => D(x, 97, 25, col[i], MID + ' letter-spacing="3"')).join('')}
-${p(36, 205, 92, a[0])}${p(244, 205, 92, a[1])}${p(566, 205, 92, a[3])}${p(738, 204, 84, a[4])}${p(36, 327, 92, b[0])}${p(424, 327, 92, b[2])}${p(566, 327, 92, b[3])}${p(738, 326, 84, b[4])}${p(36, 449, 92, c[0])}${p(400, 449, 92, c[2])}${p(556, 449, 92, c[3])}
+${p(36, 205, 92, a[0])}${p(244, 205, 92, a[1])}${p(566, 205, 92, a[3])}${p(by[0], 204, by[1], a[4])}${p(36, 327, 92, b[0])}${p(424, 327, 92, b[2])}${p(566, 327, 92, b[3])}${p(by[0], 326, by[1], b[4])}${p(36, 449, 92, c[0])}${p(400, 449, 92, c[2])}${p(556, 449, 92, c[3])}
 <path class="rl" style="stroke-width:6" d="M652 386C616 362 548 372 543 416C540 458 648 470 664 424C672 388 628 366 580 374"/>${p(716, 458, 112, t.q.replace('？', '?'), { cls: 'r' })}</svg>`;
   const phone = `<svg class="phone" viewBox="0 0 390 296" aria-hidden="true">${D(18, 28, 19, t.title, ' letter-spacing="5"')}${D(372, 27, 17, t.item, ' text-anchor="end"')}<path class="L" d="M0 41H390"/><path class="l" d="M0 71H390M0 146H390M0 221H390M124 41V296M218 41V296M322 41V296"/>
 ${[[62, 0], [171, 2], [270, 3], [356, 4]].map(([x, i]) => D(x, 62, 16.5, col[i], MID)).join('')}
-${p(18, 128, 58, a[0])}${p(242, 128, 58, a[3])}${p(334, 127, 50, a[4])}${p(18, 203, 58, b[0])}${p(154, 203, 58, b[2])}${p(242, 203, 58, b[3])}${p(334, 202, 50, b[4])}${p(18, 278, 58, c[0])}${p(142, 278, 58, c[2])}${p(238, 278, 58, c[3])}
+${p(18, 128, 58, a[0])}${p(242, 128, 58, a[3])}${p(by[2], 127, by[3], a[4])}${p(18, 203, 58, b[0])}${p(154, 203, 58, b[2])}${p(242, 203, 58, b[3])}${p(by[2], 202, by[3], b[4])}${p(18, 278, 58, c[0])}${p(142, 278, 58, c[2])}${p(238, 278, 58, c[3])}
 <path class="rl" d="M298 238C276 224 230 230 228 257C226 283 294 290 304 262C308 240 282 227 252 232"/>${p(338, 284, 70, '?', { cls: 'r' })}</svg>`;
   return `<div class="card"><div role="img" aria-label="${t.aria}">${wide}${phone}</div><a class="after sys" href="#page"><b>${t.out[0]}</b><small>${t.out[1]}</small><span class="sr">${t.link}</span></a></div>`;
 };
@@ -60,7 +97,7 @@ export function render(t, x) {
   const { k, c, F } = x; const f = F.form; const g = t.page; const o = t.old; const fill = (s) => s.replace('{orders}', href(k, 'orders')).replace('{system}', money(PRICES.system));
   const f1 = { ...t.facts, price: { ...t.facts.price, p: fill(t.facts.price.p) } };
   const body = `<div class="stop"><div class="sl"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name}</li></ol><b class="smp">${c.ui.sample}</b></nav>
-<h1><span class="vt">${t.name}</span><small>${br(t.line)}</small></h1><p class="lede">${t.lede}</p>${cta(c.ui.cta, '#enquiry', 'first')}</div>${card(t.card)}</div>
+<h1><span class="vt">${t.name}</span><small>${br(t.line)}</small></h1><p class="lede">${t.lede}</p>${cta(c.ui.cta, '#enquiry', 'first')}</div>${card(t.card, k)}</div>
 ${facts(x, f1)}
 <section class="ways2 sec"><h2>${br(o.h)}</h2><table><thead><tr><td></td><th scope="col" class="d">${o.cols[0]}</th><th scope="col" class="d">${o.cols[1]}</th></tr></thead><tbody>${o.rows.map(([h, a, b]) => `<tr><th scope="row" class="d">${h}</th><td class="was">${pen(a)}</td><td>${b}</td></tr>`).join('')}</tbody></table>${cta(o.more, href(k, 'orders#demo'))}</section>
 <section class="proc" id="page"><div class="ph1"><h2>${br(g.h)}</h2><p>${g.p}</p></div>
@@ -73,4 +110,4 @@ ${reading(x, t.read, [3, 31, 11])}
 ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form, on: ['systems'], notes: `<p class="fnote">${t.partner}<a class="tx" href="${href(k, 'partners')}">${t.partnerLink}</a>${k === 'en' ? '.' : '。'}</p>` })}`;
   return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Custom software development', url: abs(k, 'systems') }), faqLd(t.faq)] };
 }
-export const ready = ['zh-Hant'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans'];

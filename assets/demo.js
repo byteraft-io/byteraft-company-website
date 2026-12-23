@@ -39,7 +39,7 @@ const PART = [[/朝早|上晝|上昼|早上|上午|\bmorning\b|\bam\b/i, 'am'], 
 const USUAL = /照舊|照旧|老樣|老样|照上次|跟上次|same as (?:last time|usual|before)|as usual|the usual|usual order|\blast (?:time|order)\b/gi;
 const DROP = /唔要|不要|取消|毋須|不用|cancel|\bno\b|\bskip\b|\bwithout\b/i; const CHANGE = /改|轉做|转做|變|变|應該|应该|instead|make (?:it|that)|change/i;
 const UNSURE = /至|到|或|定|還是|还是|\bor\b|\bto\b|-|~/i;
-const PLAIN = /^(?:hi+|hello|hey|dear|good|你好|您好|哈囉|唔該晒?|多謝晒?|麻煩晒?|麻烦了?|謝謝|谢谢|thanks?(?: you)?|thx|please|pls|ok|唔係|不是|no|好|係|是|呀|啊|送|送貨|送货|deliver(?:y|ed)?|落單|落单|下單|下单|order|得唔得|可以嗎|可以吗|要|想要|我要|again|to|on|the|and|by|也|都|啦|吧|㗎|嘅|的|不過|不过|但係|但是|但|but|\s|[!！?？~～.,;；:：()（）-])+$/i;
+const PLAIN = /^(?:hi+|hello|hey|dear|good|你好|您好|哈囉|唔該晒?|多謝晒?|麻煩晒?|麻烦了?|謝謝|谢谢|thanks?(?: you)?|thx|please|pls|ok|唔係|不是|no|好|係|是|呀|啊|送|送貨|送货|deliver(?:y|ed)?|落單|落单|下單|下单|order|得唔得|可以嗎|可以吗|能不能|能|吗|嗎|要|想要|我要|again|to|on|the|and|by|也|都|啦|吧|㗎|嘅|的|不過|不过|但係|但是|但|but|\s|[!！?？~～.,;；:：()（）-])+$/i;
 // 陳太呀, 何生士多, This is Mrs Chan: who is writing, nothing to ask about
 const NAME = /^\s*(?:我係|我是|this is|it's|here is)?\s*(?:(?:mr|mrs|miss|ms)\.?\s+[a-z]+(?: here| from [a-z' ]+)?|[\u4e00-\u9fff]{1,5}(?:太|生|先生|太太|小姐|姐|哥|姨|伯)(?:呀|啊|士多|小廚|茶餐廳)?)\s*$/i;
 // characters that may touch a one-character product name without making it another product: 米要5包, but not 米粉 or 豉油
@@ -127,7 +127,7 @@ const marked = (text, marks) => { let out = '', i = 0; for (const [a, b, kind] o
 /** The delivery day in words. In the printed example there is no real date, only the word the customer used. */
 function when(o, w, date) {
   if (!o.day && !o.part) return w.noday; const part = o.part ? w[o.part] : '';
-  if (date) return put(w.date, { d: date.getDate(), m: w.months ? w.months[date.getMonth()] : date.getMonth() + 1, w: w.week[date.getDay()], p: part }).trim();
+  if (date) return put(w.date, { d: date.getDate(), m: w.months ? w.months[date.getMonth()] : date.getMonth() + 1, w: w.week[date.getDay()], p: part }).trim().replace(/,$/, '');
   return put(w.plain, { d: o.day && 'add' in o.day ? w.days[o.day.add] : o.day && 'week' in o.day ? w.on + w.week[o.day.week] : '', p: part }).trim();
 }
 

@@ -41,6 +41,36 @@ export const copy = {
     read: '相關文章',
     form: { hint: '例如：公司網站三年前由另一間公司開發，現在沒有人更新，也不知道有沒有備份。' },
   },
+  en: {
+    title: 'IT Support Hong Kong | Website Backups and Updates | Byteraft',
+    description: 'Website and system upkeep for Hong Kong SMEs with no IT staff: hosting, nightly backups, restore tests, security updates, a monthly record. Quoted by system.',
+    name: 'IT support', line: 'Backups, updates and monitoring,|someone in charge, and a record', size: [150, 68],
+    lede: 'A sheet filled in by hand can miss a week and nobody knows.|Once we take over, backups run automatically and a failure sends an alert.',
+    grid: { title: 'Weekly backup record', year: '2025', month: (m) => ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][m - 1], day: 'Wednesdays', missed: 'missed?', says: 'Sample weekly backup record for 2025. Of the fifty-three Wednesdays, only 19 November has no tick.',
+      out: ['Last night 03:00', 'Automatic backup done'], small: 'Last restore test: 1 December, passed', link: 'See the record you get each month' },
+    facts: { price: { h: 'Price', how: 'Quoted monthly, by&nbsp;system', p: 'It depends on how many websites or systems there are, what the upkeep covers, and how quickly a fault must be handled. The scope is written into the agreement.' }, rows: [
+      ['You get', 'A maintenance record every month, notice and handling when something goes wrong, and a list of the accounts held in your company’s name.'],
+      ['We need', 'The addresses of the websites or systems, details of your current suppliers, and one colleague who can approve changes.'],
+      ['Time', 'Depends on whether the accounts are all there, whether the code can be obtained, and where the last backup is kept.']] },
+    month: { h: 'What&nbsp;was&nbsp;done|in&nbsp;November', p: 'The record you get each month looks like this: what was done, what went wrong, and what needs your decision.', nights: 'Automatic backup at 03:00 every night. All 30 nights completed', days: 'Nightly backups in November', y: 2026, m: 11, len: 30,
+      log: [[1, 'One restore tested', 'A backup was restored to the test environment in 18 minutes, with all the data present.'], [8, 'Website down for 12&nbsp;minutes', 'Maintenance at the hosting company. Alert received at 14:05, back up at 14:17, and you were told by email.'], [17, '4 security updates', 'Tried in the test environment first, then applied to the live website.'], [24, 'Padlock renewed', 'The padlock beside the web address is now valid until 22 February.']],
+      ask: 'Your decision', askP: 'An old version of one program the website uses is no longer updated. We recommend upgrading. The quote is attached.', yes: 'Agree to upgrade', no: 'Discuss next month' },
+    keys: { h: 'Six accounts.|Who&nbsp;holds&nbsp;them&nbsp;now?', p: 'The first step in taking over is to fill in this table. Whatever is missing is recovered item by item and moved into the company’s name, so that changing supplier later does not affect you.', who: 'Held by', how: 'How to check', back: 'get back', rows: [
+      ['Domain name', 'Look up the registrant and the expiry date on the registrar’s website', 'company', 1], ['Web hosting', 'See who receives the hosting bill each month', 'old vendor', 0], ['Company email', 'See who can add and delete mailboxes', 'company', 1],
+      ['Source code', 'Ask whether a copy sits in an account that belongs to the company', 'nobody knows', 0], ['Data and backups', 'Ask where the last backup is kept', 'Ken, has left', 0], ['Payment platform', 'See which bank account the money goes into', 'company', 1]] },
+    dev: { h: 'Developers on your&nbsp;staff?', p: 'We also provide DevOps services, or support other IT companies as a subcontractor. See <a class="tx" href="{partners}">For contractors</a>.', list: [['Automated deployment', 'Testing and release through CI/CD, with fewer manual mistakes.'], ['Containers', 'Services arranged into environments that can be deployed again and again.'], ['Monitoring and logs', 'When something goes wrong, the cause and the time can be found.'], ['Cloud costs', 'Usage is checked, and resources nobody uses are switched off.']] },
+    faqH: 'Before we start,|clients&nbsp;ask', faqMore: 'All questions',
+    faq: [
+      ['Can you maintain a system you did not&nbsp;build?', 'Yes. We first check the code, the server and the accounts, write down the current state, then propose a maintenance plan.'],
+      ['How quickly are problems&nbsp;handled?', 'It is set out in the maintenance agreement, by how important the system is. A website that is down and a picture that needs changing do not get the same handling time.'],
+      ['Will moving to your server mean&nbsp;downtime?', 'The new server is set up and tested first, and only then is the domain switched over, to keep downtime as short as possible.'],
+      ['Can we manage it ourselves later&nbsp;on?', 'Yes. The code, the data and the accounts are yours in any case, and we help with the handover as the agreement says.'],
+    ],
+    read: 'Related articles',
+    form: { hint: 'For example: our website was built by another company three years ago. Nobody updates it now, and we do not know whether there is a backup.' },
+  },
+  // Simplified: lines the handwriting font can write (it has no 应 or 职)
+  'zh-Hans': { keys: { rows: { 1: { 2: '上一家公司' }, 4: { 2: '阿Ken，已走' } } } },
 };
 
 const RING = '<svg class="rg" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path class="rl" d="M88 8C60 -3 14 6 7 36C1 62 32 77 68 74C102 71 117 52 111 30C105 9 74 1 42 8"/></svg>';
@@ -49,8 +79,8 @@ export function render(t, x) {
   const cell = (mo, day) => { const miss = mo === MISS[0] && day === MISS[1]; return day ? `<i class="${miss ? 'miss' : 'on'}"><b>${day}</b>${miss ? RING + pen(g.missed, { cls: 'r' }) : tick()}</i>` : '<i class="no2"></i>'; };
   const dayOf = (n) => new Date(Date.UTC(m.y, m.m - 1, n)).getUTCDay();
   const body = `<section class="top ytop"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name.replace('|', '')}</li></ol><b class="smp">${c.ui.sample}</b></nav>
-<h1 style="--d:141;--p:92">${br(t.name)}<small>${br(t.line)}</small></h1>
-<div class="yr" role="img" aria-label="${g.says}"><p><span class="ttl">${g.title}</span><b>${g.day}</b><b>${g.year}</b></p><div class="wd">${wednesdays.map((l, i) => `<div class="mo${i > 8 ? ' late' : ''}"><b class="mh">${g.month(i + 1)}</b>${Array.from({ length: 5 }, (_, n) => cell(i + 1, l[n])).join('')}</div>`).join('')}</div></div></section>
+<h1 style="--d:${(t.size || [141])[0]};--p:${(t.size || [0, 92])[1]}">${br(t.name)}${k === 'en' ? ' ' : ''}<small>${k === 'en' ? t.line.split('|').map((s) => `<span class="ln">${s}</span>`).join(' ') : br(t.line)}</small></h1>
+<div class="yr" role="img" aria-label="${g.says}"><p><span class="ttl">${g.title}</span><b>${g.day}</b><b>${g.year}</b></p><div class="wd">${wednesdays.map((l, i) => `<div class="mo${i > 8 ? ' late' : ''}"><b class="mh">${(typeof g.month === 'function' ? g.month : copy['zh-Hant'].grid.month)(i + 1)}</b>${Array.from({ length: 5 }, (_, n) => cell(i + 1, l[n])).join('')}</div>`).join('')}</div></div></section>
 <a class="res sys" href="#record"><small>${g.out[0]}</small><b>${g.out[1]}</b><small>${g.small}</small><span class="sr">${g.link}</span></a>
 ${strip(br(t.lede), c.ui.cta)}
 ${facts(x, t.facts)}
@@ -66,4 +96,4 @@ ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t
   const name = t.name.replace('|', '');
   return { title: t.title, description: t.description, paper: 'yellow', form: true, body, crumbs: crumbs(x, [], name), ld: [serviceLd(x, { name, description: t.description, type: 'IT support', url: abs(k, 'support') }), faqLd(faqs)] };
 }
-export const ready = ['zh-Hant'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans'];

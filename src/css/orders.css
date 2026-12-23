@@ -72,3 +72,22 @@ u.q{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/200
 .scope{display:block}.scope h2,.scope .add h2{font-size:calc(38*var(--u));padding:calc(22*var(--u)) var(--m) calc(14*var(--u))}.scope .add{border-left:0;border-top:var(--rule) solid}.scope .add ul{display:flex}.scope li,.scope .add li,.scope .add li:nth-child(even){grid-template-columns:calc(34*var(--u)) 1fr;column-gap:calc(14*var(--u));padding:calc(11*var(--u)) var(--m) calc(12*var(--u));border-left:0}.scope .add li:nth-child(2){border-top:var(--hair) solid}.scope .box,.scope .add .box{font-size:calc(30*var(--u));border-width:2px}.scope h3,.scope .add h3{font-size:calc(22*var(--u))}
 .first1{display:block}.first1 h2{font-size:calc(31*var(--u));padding:calc(22*var(--u)) var(--m) calc(10*var(--u))}.first1>div{border:0;padding:0 var(--m) calc(20*var(--u))}
 }
+/* English: longer names for goods, units, papers and days */
+/* the header's spacer is also called .sp and takes the padding of the three papers: in English the header has no room for it */
+.stub .sp:lang(en){padding:0;min-height:0}
+.dh:lang(en){grid-template-columns:calc(720*var(--u)) 1fr}.dh h2:lang(en){white-space:normal}
+.ord:lang(en){--g:calc(160*var(--u)) minmax(0,1fr) max(calc(250*var(--u)),190px) calc(108*var(--u)) calc(136*var(--u));min-width:0}.ol .nm:lang(en){font-size:calc(27*var(--u));white-space:normal}.mine:lang(en){min-width:0}.qt i:lang(en){font-size:calc(20*var(--u))}
+.prs:lang(en){grid-template-columns:minmax(0,1.12fr) minmax(0,.8fr) minmax(0,1.08fr)}.ol .nm:lang(en) small{width:fit-content}.ol .unk:lang(en){grid-template-columns:calc(160*var(--u)) minmax(0,1fr) auto}.ol .unk .nm:lang(en){font-size:calc(22*var(--u));text-wrap:balance}.sp.c:lang(en) .big{font-size:1.15em}
+.ph .ttl:lang(en){font-size:calc(26*var(--u));letter-spacing:.03em;white-space:nowrap}.ph .who:lang(en){white-space:nowrap;font-size:max(13px,calc(17*var(--u)))}.stp:lang(en){font-size:calc(19*var(--u));letter-spacing:.06em}.stp.no:lang(en){font-size:calc(18*var(--u))}.ph .smp:lang(en){letter-spacing:.08em;margin-right:0;font-size:calc(20*var(--u))}
+.sp th:lang(en){white-space:nowrap;padding-right:.5em}.sp.c:lang(en) td:last-child{white-space:normal}
+.pad:lang(en) .mir,.pad:lang(en) textarea{font-size:max(17px,calc(26*var(--u)))}
+.first1 h2:lang(en),.scope h2:lang(en){text-wrap:balance}
+@media(max-width:860px){
+.p-orders .crumb li[aria-current]:lang(en){display:none}
+.cp:lang(en){grid-template-columns:max(calc(104*var(--u)),92px) calc(158*var(--u)) 1fr}.cp:lang(en) .pen{font-size:calc(45*var(--u));letter-spacing:0}.cp.s:lang(en)>b{font-size:calc(19*var(--u));white-space:normal;line-height:1.15}
+.dh:lang(en){display:block}.ol .nm:lang(en){font-size:calc(21*var(--u));white-space:normal}.ol .unk:lang(en){grid-template-columns:minmax(0,1fr) auto}.ol .unk .nm:lang(en){font-size:calc(17*var(--u))}.sp.c:lang(en) table{font-size:max(15px,calc(17*var(--u)))}.sp.c:lang(en) .big{font-size:1.15em}.sp.c:lang(en) em{margin-left:.4em}.ph .smp:lang(en){font-size:calc(17*var(--u))}
+.pad:lang(en) .mir,.pad:lang(en) textarea{font-size:max(17px,calc(20*var(--u)))}.qt i:lang(en){font-size:calc(15*var(--u));min-width:3.6em}
+.ph:lang(en){gap:calc(9*var(--u))}.ph .ttl:lang(en){font-size:calc(20*var(--u));letter-spacing:.01em}.ph .who:lang(en){font-size:calc(13.5*var(--u));padding:.1em .4em .15em}.stp:lang(en){font-size:calc(15*var(--u));letter-spacing:.03em}.stp.no:lang(en){font-size:calc(14*var(--u));letter-spacing:.02em}
+.ol li:lang(en) .nm{padding-right:calc(8*var(--u))}.sp.c:lang(en) td:last-child{padding-left:.6em}.sp.c:lang(en) .big{font-size:1.08em}
+.sp.a:lang(en) table,.sp.c:lang(en) table{font-size:max(15px,calc(16*var(--u)))}.sp.a:lang(en) tfoot td{font-size:calc(30*var(--u))}.sp.a:lang(en) tfoot th{font-size:calc(18*var(--u))}
+}

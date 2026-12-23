@@ -87,6 +87,38 @@
 
 
 }
+/* English: Latin words are longer than the Chinese they stand for, so type is set smaller where a cell is fixed */
+.head h1:lang(en){font-size:calc(106*var(--u));letter-spacing:-.02em}
+.tr:lang(en) .pen{font-size:calc(104*var(--u))}
+.v:lang(en){font:700 calc(19*var(--u))/1 var(--ming);letter-spacing:.14em}
+.rec:lang(en) span:first-child b{font-size:calc(30*var(--u));line-height:1.7}
+.note .chop:lang(en) text+text{font-size:38px;transform:translateY(-4px)}
+.q+.way:lang(en) ul{max-width:calc(380*var(--u))}
+.prices:lang(en) h2 span{transform:rotate(180deg)}
+.kids:lang(en){font-size:clamp(14px,calc(16.5*var(--u)),19px)}
+.now:lang(en) h2{font-size:calc(70*var(--u))}.way:lang(en) h3{font-size:calc(52*var(--u))}
+.prices:lang(en) h2{font-family:var(--ming);font-size:calc(64*var(--u));letter-spacing:0}
+.prices:lang(en) li h3{font-size:calc(38*var(--u))}.prices:lang(en) .amt small{margin:0 .3em 0 0}
+.cap:lang(en) h2{font-size:calc(40*var(--u));line-height:1.2}
+.cover:lang(en) h2{font-size:calc(64*var(--u));line-height:1.05}
+.spine:lang(en){font-family:var(--ming);font-size:calc(30*var(--u));letter-spacing:.02em;white-space:nowrap}
+.kids:lang(en)>span,.kids:lang(en) a{white-space:normal}.kids:lang(en) a>span{white-space:nowrap;margin-left:.5em}
+.bar:lang(en) .main{font-size:clamp(16px,calc(24*var(--u)),28px)}
+.own:lang(en) h2{font-size:calc(80*var(--u));line-height:1.04}.own:lang(en) h3{font-size:calc(56*var(--u))}
+.osign:lang(en) .smp{letter-spacing:.04em;padding-left:calc(14*var(--u));font-size:calc(21*var(--u))}
+@media(max-width:860px){
+.head h1:lang(en){font-size:calc(39*var(--u))}.head h1:lang(en)>span:first-child{white-space:nowrap}.head:lang(en) .no{font-size:calc(28*var(--u))}.head:lang(en) .ttl{letter-spacing:.08em}
+.th:lang(en),.tr:lang(en){grid-template-columns:calc(170*var(--u)) calc(104*var(--u)) 1fr}.tr:lang(en) .pen{font-size:calc(45*var(--u))}
+.rec:lang(en){grid-template-columns:calc(258*var(--u)) 1fr}.rec:lang(en) span:first-child b{font-size:calc(22*var(--u));line-height:1.5}
+.prices:lang(en) .amt{font-size:calc(62*var(--u))}.bar:lang(en) .main{font-size:calc(16.5*var(--u))}
+.now:lang(en) h2{font-size:calc(40*var(--u))}.way:lang(en) h3{font-size:calc(28*var(--u))}
+.prices:lang(en) h2{font-size:calc(44*var(--u))}.prices:lang(en) h2 span{transform:none}.q+.way:lang(en) ul{max-width:none}.prices:lang(en) li h3{font-size:calc(23*var(--u))}
+.kids:lang(en){font-size:max(12px,calc(13.5*var(--u)))}.kids:lang(en) a{flex-wrap:nowrap}.kids:lang(en) a>span{margin-left:.4em}.is-systems .kids:lang(en) a{flex-wrap:wrap}.is-systems .kids:lang(en) a>span{margin-left:0}
+.cap:lang(en) h2{font-size:calc(30*var(--u))}
+.cover:lang(en) h2{font-size:calc(47*var(--u))}.cover:lang(en) h2 wbr{display:none}
+.spine:lang(en){font-size:calc(25*var(--u));white-space:normal}
+.own:lang(en) h2{font-size:calc(42*var(--u))}.own:lang(en) h3{font-size:calc(28*var(--u))}
+}
 /* the one moving moment: a line is written, then the system picks it up. It runs once; the finished state is the default */
 @media(prefers-reduced-motion:no-preference){
 .on>span .pen i{animation:w .2s steps(6) backwards}.on>span:nth-child(1) i:nth-child(1){animation-delay:.5s}.on>span:nth-child(1) i:nth-child(2){animation-delay:.75s}.on>span:nth-child(1) i:nth-child(3){animation-delay:1s}.on>span:nth-child(2) i:nth-child(1){animation-delay:1.35s}.on>span:nth-child(2) i:nth-child(2){animation-delay:1.55s}

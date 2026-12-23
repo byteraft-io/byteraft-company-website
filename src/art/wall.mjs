@@ -12,7 +12,29 @@ export const words = {
     support: { title: '保養紀錄', cols: ['日期', '備份', '簽名'], rows: ['2/12', '9/12', '16/12'] },
     aicode: { title: '程式碼', note: 'main.js 第 1 頁', a: '不可寫在這裏', b: '誰都看得到？' },
   },
+  // English: a count is a number and is drawn as tally gates of five; `bal` is the short column label on the phone
+  en: {
+    web: { title: 'Bookings', note: 'Sat 26/12', rows: [['10:00', 'Chan, cut'], ['10:30', 'Wong', 'now 2pm'], ['11:00', 'Ms Lee', '+ Yip']], q: '?' },
+    systems: { title: 'Stock card', note: 'Evap. milk', cols: ['Date', 'In', 'Out', 'Balance'], bal: 'Bal', short: 'short 15' },
+    apps: { title: 'Stamps', note: '10 for a free drink', mark: 'TEA', add: '+1', memo: 'forgot card', memo2: '+2' },
+    ai: { title: 'Messages', note: 'asked today', rows: [['open when?', 15], ['parking?', 13], ['how much?', 16]] },
+    training: { title: 'Worksheet', note: 'notice by AI', bad: 'write notice', why: 'short', good: ['to parents, 20/1', 'in 100 words'] },
+    support: { title: 'Upkeep log', cols: ['Date', 'Backup', 'Signed'], rows: ['2/12', '9/12', '16/12'] },
+    aicode: { title: 'Code', note: 'main.js page 1', a: 'not in the code', b: 'open to all?' },
+  },
+  // Simplified is written by hand here, in words the handwriting font can write (it has no 陈 发 张 补 带 开 门 车 钱 课 给 长 这 谁)
+  'zh-Hans': {
+    web: { title: '预约簿', note: '26/12 星期六', rows: [['10:00', '王太 洗剪'], ['10:30', '黄生', '改2点'], ['11:00', '李小姐', '何生']], q: '?' },
+    systems: { title: '存货卡', note: '淡奶（罐）', cols: ['日期', '入', '出', '结存'], short: '少15' },
+    apps: { title: '印花卡', note: '集齐 10 个送一杯', mark: '印', add: '加', memo: '上次忘了卡', memo2: '加二个' },
+    ai: { title: '电话留言', note: '今日问过', rows: [['几点有人', '正正正'], ['有地方停', '正正下'], ['收多少', '正正正一']] },
+    training: { title: '工作纸', note: '请 AI 写通告', bad: '写学校通告', why: '太短', good: ['告知父母，20/1', '一百字之内'] },
+    support: { title: '保养记录', cols: ['日期', '备份', '签名'], rows: ['2/12', '9/12', '16/12'] },
+    aicode: { title: '代码', note: 'main.js 第 1 页', a: '不可写在此', b: '人人看得到？' },
+  },
 };
+// A count in tally gates: four strokes and a fifth across them
+const tally = (x, y, n, h) => { const w = h * .17; let s = `<g style="stroke-width:${(h * .085).toFixed(1)}">`; for (let i = 0; i < n; i++) { const gx = x + Math.floor(i / 5) * w * 5.7; const j = i % 5; s += j < 4 ? `<path class="bl" d="M${gx + j * w + (j % 2)} ${y}L${gx + j * w - 1} ${y + h}"/>` : `<path class="bl" d="M${gx - w * .7} ${y + h * .82}L${gx + w * 3.7} ${y + h * .2}"/>`; } return s + '</g>'; };
 const D = (x, y, size, s, extra = '') => `<text class="d" x="${x}" y="${y}" font-size="${size}"${extra}>${s}</text>`;
 const T = (x, y, size, s, extra = '') => `<text x="${x}" y="${y}" font-size="${size}"${extra}>${s}</text>`;
 const END = ' text-anchor="end"'; const MID = ' text-anchor="middle"';
@@ -39,11 +61,11 @@ export const wall = {
       + `<g text-anchor="middle">${D(54, 81, 21, t.cols[0])}${D(142, 81, 21, t.cols[1])}${D(210, 81, 21, t.cols[2])}${D(299, 81, 21, t.cols[3])}</g>`
       + p(14, 150, 56, '3/12') + p(114, 150, 56, '48') + p(268, 150, 56, '60') + p(14, 224, 56, '5/12') + p(196, 224, 56, '6') + p(268, 224, 56, '54') + p(14, 298, 56, '9/12') + p(182, 298, 56, '12') + p(256, 298, 56, '27')
       + '<path class="rl" d="M314 262C288 246 246 252 244 280C242 306 314 312 322 284C326 262 298 250 272 254"/>' + p(327, 298, 54, '?', { cls: 'r' }))
-      + phone(D(14, 24, 17, t.title, ' letter-spacing="3"') + '<path class="L" d="M0 36H195"/><path class="l" d="M0 93H195M98 36V150"/>' + D(14, 72, 20, t.cols[2]) + p(50, 80, 46, '6') + D(108, 72, 20, t.cols[3].slice(-1)) + p(136, 80, 46, '54')
-        + D(14, 129, 20, t.cols[2]) + p(46, 137, 46, '12') + D(103, 129, 20, t.cols[3].slice(-1)) + p(130, 137, 43, '27') + '<path class="rl" style="stroke-width:3.2" d="M171 108C156 97 126 101 125 121C124 142 171 147 176 125C178 108 162 100 144 103"/>' + p(178, 138, 42, '?', { cls: 'r' }));
+      + phone(D(14, 24, 17, t.title, ' letter-spacing="3"') + '<path class="L" d="M0 36H195"/><path class="l" d="M0 93H195M98 36V150"/>' + D(14, 72, t.bal ? 13 : 20, t.cols[2]) + p(50, 80, 46, '6') + D(108, 72, t.bal ? 13 : 20, t.bal || t.cols[3].slice(-1)) + p(136, 80, 46, '54')
+        + D(14, 129, t.bal ? 13 : 20, t.cols[2]) + p(46, 137, 46, '12') + D(t.bal ? 100 : 103, 129, t.bal ? 13 : 20, t.bal || t.cols[3].slice(-1)) + p(130, 137, 43, '27') + '<path class="rl" style="stroke-width:3.2" d="M171 108C156 97 126 101 125 121C124 142 171 147 176 125C178 108 162 100 144 103"/>' + p(178, 138, 42, '?', { cls: 'r' }));
   },
   apps(t) {
-    const stamp = (x, y, r) => `<circle class="l" cx="${x}" cy="${y}" r="${r}"/><circle cx="${x + 2}" cy="${y - 2}" r="${r * .88}" fill="#cf0a1e"/><text class="d inv" x="${x + 2}" y="${y - 2 + r * .4}" font-size="${r * 1.12}"${MID}>${t.mark}</text>`;
+    const stamp = (x, y, r) => `<circle class="l" cx="${x}" cy="${y}" r="${r}"/><circle cx="${x + 2}" cy="${y - 2}" r="${r * .88}" fill="#cf0a1e"/><text class="d inv" x="${x + 2}" y="${y - 2 + r * (t.mark.length > 1 ? .2 : .4)}" font-size="${r * (t.mark.length > 1 ? .56 : 1.12)}"${MID}>${t.mark}</text>`;
     const empty = (x, y, r) => `<circle class="l" cx="${x}" cy="${y}" r="${r}"/>`;
     return wide(308, D(18, 37, 24, t.title, ' letter-spacing="5"') + D(292, 35, 17, t.note, END) + '<path class="L" d="M0 54H308"/>'
       + stamp(58, 106, 42) + stamp(154, 106, 42) + stamp(250, 106, 42) + empty(58, 202, 42) + empty(154, 202, 42) + empty(250, 202, 42) + p(30, 224, 60, t.add) + p(126, 224, 60, t.add)
@@ -51,10 +73,11 @@ export const wall = {
       + phone(D(14, 24, 17, t.title, ' letter-spacing="3"') + '<path class="L" d="M0 36H195"/>' + stamp(38, 70, 26) + empty(97, 70, 26) + empty(156, 70, 26) + p(80, 84, 37, t.add) + p(139, 84, 37, t.add) + p(12, 136, 33, t.memo) + p(160, 138, 42, '?', { cls: 'r' }));
   },
   ai(t) {
-    const r = t.rows;
+    const r = t.rows; const p0 = p;
+    const c = (x, y, size, v) => (typeof v === 'number' ? tally(x + size * .16, y - size * .82, v, size * .85) : p0(x, y, size, v));
     return wide(320, D(20, 37, 24, t.title, ' letter-spacing="5"') + D(304, 36, 20, t.note, END) + '<path class="L" d="M0 54H320"/><path class="l" d="M0 139H320M0 224H320M0 310H320M178 54V312"/>'
-      + p(14, 113, 43, r[0][0]) + p(14, 198, 43, r[1][0]) + p(14, 283, 43, r[2][0]) + p(188, 114, 44, r[0][1]) + p(188, 199, 44, r[1][1]) + p(188, 284, 40, r[2][1]))
-      + phone(D(14, 24, 17, t.title, ' letter-spacing="3"') + '<path class="L" d="M0 36H195"/><path class="l" d="M0 93H195M108 36V150"/>' + p(9, 75, 27, r[0][0]) + p(9, 132, 27, r[1][0]) + p(114, 77, 29, r[0][1]) + p(114, 134, 29, r[1][1]));
+      + p(14, 113, 43, r[0][0]) + p(14, 198, 43, r[1][0]) + p(14, 283, 43, r[2][0]) + c(188, 114, 44, r[0][1]) + c(188, 199, 44, r[1][1]) + c(188, 284, 40, r[2][1]))
+      + phone(D(14, 24, 17, t.title, ' letter-spacing="3"') + '<path class="L" d="M0 36H195"/><path class="l" d="M0 93H195M108 36V150"/>' + p(9, 75, 27, r[0][0]) + p(9, 132, 27, r[1][0]) + c(114, 77, 29, r[0][1]) + c(114, 134, 29, r[1][1]));
   },
   training(t) {
     return wide(316, D(18, 37, 24, t.title, ' letter-spacing="5"') + D(300, 36, 20, t.note, END) + '<path class="L" d="M0 54H316"/><path class="l" d="M0 139H316M0 224H316M0 310H316"/>'

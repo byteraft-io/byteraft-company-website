@@ -45,16 +45,48 @@ export const copy = {
     read: '相關文章',
     form: { hint: '例如：我用 AI 工具做了一個預約系統，有登入和客戶資料，想在公開之前找人檢查。' },
   },
+  en: {
+    title: 'AI Code Review Hong Kong | Check AI-Built Apps from HK$4,800 | Byteraft',
+    description: 'An engineer reads the code and settings of a website or system built with AI tools before it goes public, and reports data and security risks. From HK$4,800.',
+    name: 'AI code review', h1: 'AI code review|and hosting', line: 'A system built with AI,|checked before it goes public', size: [120, 46],
+    lede: 'A system that works is not the same as customer data that is safe.|An engineer reads the code and also tries the main functions by hand.',
+    file: 'server.js', red: ['not in the code', 'anyone can read?'], says: 'Sample code printout. Line 12 writes the payment key into the code. Line 15 hands over anyone’s booking without a login. Both are marked in red pen.',
+    out: ['Review result', '2 high risk, 1 medium risk'], small: 'Fix the high risks first, then go public', link: 'See a sample report',
+    facts: { price: { h: 'Price', key: 'review', p: 'Example: a booking system built with AI, with a login and one database. <a class="tx" href="{pricing}">What is included</a>' }, rows: [
+      ['You get', 'A written report ordered by risk. Each item states the consequence, the location and the fix, so that an engineer or an AI tool can follow it up.'],
+      ['We need', 'Code that can be exported, for example read-only GitHub access or a zip file. Please do not send passwords or keys by email.'],
+      ['Time', 'Depends on how long the code is, how many kinds of user there are, and how many outside services are used. The written quote comes with a date.']] },
+    report: { h: 'What the report|looks like', p: 'This is the review report for a beauty salon’s booking system. The shop and the code are made up.', lv: { h: 'High', m: 'Med' }, risk: 'risk', where: 'Where', what: 'Effect', fix: 'Fix', after: 'Code after the fix', rows: [
+      ['h', 'Anyone’s booking can be read without logging in', 'server.js, lines 14 to 15', 'Change the number at the end of the URL and you see another customer’s name, phone number and treatment.', 'Check that the user is logged in, then check that the booking belongs to this customer.'],
+      ['h', 'Payment key written in the code', 'server.js, line 12', 'Anyone who gets hold of the code can issue refunds from the company’s payment account.', 'Revoke the old key, issue a new one, and keep it in the server’s configuration.'],
+      ['m', 'No limit on photo uploads', 'upload.js, line 8', 'Someone uploads a huge file, the system stalls, and the hosting bill goes up.', 'Accept images only, no more than 5 MB each.']] },
+    check: { h: 'Six things,|checked&nbsp;one&nbsp;by&nbsp;one', rows: [['Passwords and keys', 'Whether any are written in the code or can be seen in the browser'], ['Data access', 'Whether a customer can see someone else’s data, and whether the database can be read without logging in'], ['Login and accounts', 'Whether login, password reset and logout are sound, and whether admin functions are protected'], ['Input and uploads', 'Whether forms, search and file uploads can be abused'], ['Third-party packages', 'Whether any have known vulnerabilities or are no longer maintained'], ['Backups and errors', 'Whether data can be restored, and whether error messages leak internal details']] },
+    host: { h: 'After the review,|we&nbsp;can&nbsp;host&nbsp;it', p: 'Before hosting, the review must be finished and the high-risk problems fixed. Both options are quoted by usage and scope.', cols: ['Hosting', 'Hosting with&nbsp;login'], rows: [['Suits', 'A public website, or a system that already has a sound login', 'An internal system, or one for named customers only'], ['Server, domain and HTTPS', 1, 1], ['Backups, security updates and monitoring', 1, 1], ['Login', 'Stays as the system has it', 'Login added. Staff can sign in with the company’s Google or Microsoft accounts'], ['Who sees what', 'Stays as the system has it', 'Set by role, and switched off at once when someone leaves'], ['Fees', 'Monthly fee, quoted separately', 'Set-up fee plus a monthly fee']], yes: 'Included', cta: 'Ask about hosting' },
+    slow: ['Nothing is wrong, it is just slow:', 'see app speed tuning'],
+    faqH: 'Before we start,|clients&nbsp;ask', faqMore: 'All questions',
+    faq: [
+      ['How do we get the code to&nbsp;you?', 'Give us read-only GitHub access or send a zip file. Please do not send passwords or keys by email. If you need one, we can sign a non-disclosure agreement first.'],
+      ['Does a review guarantee there are no&nbsp;vulnerabilities?', 'No review can guarantee that a system has no vulnerabilities at all. We state what was checked and what was not, and find the known risks, so that you can decide whether it is fit to go live.'],
+      ['Does this service include penetration&nbsp;testing?', 'No. This service is reading the code and the settings, and trying the main functions by hand. If your client or a regulator asks for an independent test report or certificate, tell us in your enquiry and we will say whether this service fits.'],
+      ['Can we keep changing the system with AI&nbsp;ourselves?', 'Yes. You carry on making changes, and we check each change before it goes to the live system. This can be part of the monthly arrangement.'],
+    ],
+    read: 'Related articles',
+    form: { hint: 'For example: I built a booking system with an AI tool. It has a login and customer data, and I want someone to check it before it goes public.' },
+  },
+  // Simplified: lines the handwriting font can write (it has no 这 or 谁)
+  'zh-Hans': { red: ['不可写在此', '人人都看得到?'] },
 };
 
 const RING = '<svg class="rg" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path class="rl" d="M88 8C60 -3 14 6 7 36C1 62 32 77 68 74C102 71 117 52 111 30C105 9 74 1 42 8"/></svg>';
 const LINE = '<svg class="rg ln" viewBox="0 0 120 20" preserveAspectRatio="none" aria-hidden="true"><path class="rl" d="M2 12C22 4 40 16 60 9S96 6 118 11"/></svg>';
+// English: each part of a heading keeps its own line (`.ln` is already the red underline on this page)
+const hl = (s) => s.split('|').map((y) => `<span class="hl">${y}</span>`).join(' ');
 export function render(t, x) {
   const { k, c, F } = x; const f = F.form; const r = t.report; const h = t.host; const faqs = t.faq;
   const code = (s, bad, i) => (bad ? esc(s).replace(esc(bad), `<span class="bad">${esc(bad)}${i ? LINE : RING}</span>`) : esc(s)) || '&nbsp;';
   const body = `<section class="top ptop"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name}</li></ol><b class="smp">${c.ui.sample}</b></nav>
 <div class="prt" role="img" aria-label="${t.says}"><ol>${TOP.map(([n, s, bad, i]) => `<li class="mono"><b>${n}</b><span>${code(s, bad, i)}</span>${bad ? pen(t.red[i], { cls: 'r n' + i }) : ''}</li>`).join('')}</ol></div>
-<h1 style="--d:132;--p:51"><span>${br(t.h1)}</span><small>${br(t.line)}</small></h1></section>
+<h1 style="--d:${(t.size || [132])[0]};--p:${(t.size || [0, 51])[1]}"><span>${k === 'en' ? hl(t.h1) : br(t.h1)}</span>${k === 'en' ? ' ' : ''}<small>${k === 'en' ? hl(t.line) : br(t.line)}</small></h1></section>
 <a class="res sys" href="#report"><small>${t.out[0]}</small><b>${t.out[1]}</b><small>${t.small}</small><span class="sr">${t.link}</span></a>
 ${strip(br(t.lede), c.ui.cta)}
 ${facts(x, { ...t.facts, price: { ...t.facts.price, p: t.facts.price.p.replace('{pricing}', href(k, 'pricing')) } })}
@@ -68,4 +100,4 @@ ${reading(x, t.read, [21, 23, 22])}
 ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form, on: ['aicode'] })}`;
   return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'AI-generated code review and hosting', key: 'review', url: abs(k, 'aicode') }), faqLd(faqs)] };
 }
-export const ready = ['zh-Hant'];
+export const ready = ['zh-Hant', 'en', 'zh-Hans'];
