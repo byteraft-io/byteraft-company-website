@@ -33,7 +33,9 @@ export function postParts(p, key, art, label) {
   // row's name gets its own line and the figures stand in straight columns below it (article.css); the roles keep it a table
   // for a screen reader. A wider one scrolls inside its own frame, and the frame can be reached with the keyboard.
   const wide = (s) => [...strip(s)].reduce((a, c) => a + (c.codePointAt(0) < 0x250 ? .52 : 1), 0);
-  let n = 0; body = body.replace(/<table>([\s\S]*?)<\/table>/g, (_, bare) => { n++; const raw = bare.replace(/<thead>[\s\S]*?<\/thead>/, (h) => h.replace(/<th>/g, '<th scope="col">')); const s = raw.replace(/(<th\b[^>]*>)((?:[^<]|<wbr>)*\|(?:[^<]|<wbr>)*)(<\/th>)/g, (x, a, t, z) => a + br(t) + z);
+  // "about HK$900" stays on one line on a wide screen (article.css, .nw).
+  const amounts = (s) => s.replace(/<td>([\s\S]*?)<\/td>/g, (x, c) => `<td>${c.replace(/(約|约|about) (?:HK|US|A)\$[\d,.]*\d/g, '<span class="nw">$&</span>')}</td>`);
+  let n = 0; body = body.replace(/<table>([\s\S]*?)<\/table>/g, (_, bare) => { n++; const raw = amounts(bare).replace(/<thead>[\s\S]*?<\/thead>/, (h) => h.replace(/<th>/g, '<th scope="col">')); const s = raw.replace(/(<th\b[^>]*>)((?:[^<]|<wbr>)*\|(?:[^<]|<wbr>)*)(<\/th>)/g, (x, a, t, z) => a + br(t) + z);
     const heads = [.../<tr>([\s\S]*?)<\/tr>/.exec(s)[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => strip(m[1]).trim());
     const cells = [...s.slice(s.indexOf('<tbody')).matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => wide(m[1]));
     if (heads.length > 2 && cells.filter((w) => w > 11).length * 4 >= cells.length) {
