@@ -25,7 +25,7 @@ export const POSTS = [
   { no: 17, n: 9, slug: 'ai-tools-hong-kong-companies', topic: 'office', reader: 'owner', services: ['training'], more: [18, 12, 21] },
   { no: 18, n: 4, slug: 'choosing-ai-training', topic: 'office', reader: 'owner', services: ['training'], more: [17, 12, 21] },
   { no: 19, n: 24, slug: 'system-acceptance-checklist', topic: 'cost', reader: 'tech', services: ['partners', 'support'], more: [4, 32, 16] },
-  { no: 20, slug: 'ai-api-cost-hong-kong', topic: 'office', reader: 'tech', services: ['ai'], more: [17, 23, 16] },
+  { no: 20, n: 25, slug: 'ai-api-cost-hong-kong', topic: 'office', reader: 'tech', services: ['ai'], more: [17, 23, 16] },
   { no: 21, n: 5, slug: 'check-ai-built-app-before-launch', topic: 'made', reader: 'owner', services: ['aicode'], more: [17, 27, 14] },
   { no: 22, n: 14, slug: 'lovable-bolt-v0-comparison', topic: 'made', reader: 'tech', services: ['aicode'], more: [23, 24, 21] },
   { no: 23, n: 6, slug: 'supabase-rls-guide', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 24, 21, 16] },
@@ -35,7 +35,7 @@ export const POSTS = [
   { no: 27, slug: 'app-store-publishing', topic: 'apps', reader: 'owner', services: ['apps'], more: [25, 26, 15] },
   { no: 28, n: 16, slug: 'website-speed-before-after', topic: 'apps', reader: 'tech', services: ['speed'], more: [32, 16, 24] },
   { no: 29, slug: 'accounting-software-comparison', topic: 'books', reader: 'owner', services: ['systems'], more: [30, 31, 6] },
-  { no: 30, slug: 'quotation-to-invoice', topic: 'books', reader: 'owner', services: ['orders'], more: [29, 7, 2] },
+  { no: 30, n: 26, slug: 'quotation-to-invoice', topic: 'books', reader: 'owner', services: ['orders'], more: [29, 7, 2] },
   { no: 31, slug: 'sme-erp-comparison', topic: 'books', reader: 'owner', services: ['systems', 'orders'], more: [2, 29, 3] },
   { no: 32, slug: 'website-redesign-seo-checklist', topic: 'site', reader: 'tech', services: ['web'], more: [28, 16, 19] },
 ];

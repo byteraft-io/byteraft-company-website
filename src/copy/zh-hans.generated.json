@@ -181,6 +181,26 @@
     "会计、单据和 ERP"
    ]
   },
+  "files": {
+   "name": "免费模板",
+   "line": "Excel 文件，|无须注册",
+   "list": [
+    {
+     "no": 30,
+     "art": "papers",
+     "title": "报价单、|发票和收据",
+     "line": "客户和金额填一次，三张单据自己填好。",
+     "who": "装修、设计、活动、维修"
+    },
+    {
+     "no": 7,
+     "art": "sheet",
+     "title": "订单、库存|和客户名单",
+     "line": "每日的订单记在同一份文件，送货单由它印出来。",
+     "who": "批发、零售"
+    }
+   ]
+  },
   "by": "撰文",
   "published": "发布",
   "checked": "资料核对",
@@ -280,7 +300,7 @@
    "askp": "写下每日大约多少张单、由几位同事输入，以及同一张单目前要抄到哪几处就可以。首次咨询免费。",
    "published": "2026-12-23",
    "checked": "2026-12-23",
-   "body": "<p>客人在 WhatsApp 落一张单，同事可能要把同一张单的资料打五次：订单表、送货单、存货表、发票和收款记录各一次。五次之中有三次，用一份编排得好的电子表格就省得下。负责输入的同事不过三位、货品又放在同一个仓库的公司，先做好这份表已经足够，不必买系统。</p>\n<p>这份表我们已经做好，今天就可以用：<a href=\"/files/order-sheet-zh.xlsx\">下载订单及库存电子表格（Excel 文件，免费）</a>，无须留下邮件。用足一个月之后，同一批货仍然会卖给两位客人，或者每日仍要把订单抄进另一套软件，才是转用系统的时候。</p>\n{{fig:flow}}\n<h2 id=\"signs\">这个星期|就数得到的迹象</h2>\n<p>订单有没有失控，凭感觉很难说得准，数一个星期就有答案。请负责输入的同事把五个数目记下，先用不花钱的方法改善，再数多一个星期。</p>\n<table>\n<thead><tr><th scope=\"col\">迹象</th><th scope=\"col\">怎样数</th><th scope=\"col\">先做</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">同一张单|抄了不止一次</th><td>拣昨天一张单，数客人和货品在几份文件、纸张和软件内出现过</td><td>只在订单表输入一次，送货单由同一份文件印出来</td></tr>\n<tr><th scope=\"row\">订单文件|有几个版本</th><td>搜索电脑、邮件和 WhatsApp 群组，数档名有“最新”或“(2)”的订单文件</td><td>挑一份放到网上共用，其余改名做“旧档”，不再输入</td></tr>\n<tr><th scope=\"row\">同一批货|卖了两次</th><td>数有几张单因为无货而要改单或者道歉</td><td>答应客人之前先看“可再卖”，答应之后马上录入</td></tr>\n<tr><th scope=\"row\">有订单|漏录</th><td>数有几次是客人追问送货时间，同事才发现有单漏录</td><td>录入表格之后给对话贴上“已录入”标签，下班前翻看没有标签的对话</td></tr>\n<tr><th scope=\"row\">只有一个人|懂得改表</th><td>数那位同事放假的日子，有几件事要搁下来等</td><td>锁上公式，其他同事只填白色的格</td></tr>\n</tbody>\n</table>\n<p>跌到零的几项可以放下，跌不下去的就逐项记下。日后不论试用现成软件还是找人报价，这张清单比功能表更有用，因为每一项都是公司真正出过的错。</p>\n<h2 id=\"whatsapp\">WhatsApp 移除了|订单工具</h2>\n<p>有些公司靠 WhatsApp Business 内的“订单”工作表记单，这个做法已经行不通。官方说明写明，App 的订单工具由 2026 年 11 月 15 日起移除，未完成的旧单也只可以处理到 12 月 28 日。仍然用这个工作表记单的话，今天就要把客人、货品、价格和收款状况抄进订单表。</p>\n<p>目录和购物车则继续可用。货品放上目录之后，客人自己选货和填数量，整张单以一条消息传过来，货名的写法从此统一。目录内每件货都可以加上产品代码，填上订单表所用的货号，两边便对得上。</p>\n<p>打字下单的客人，抄完要再确认一次。WhatsApp 允许客人在送出后 15 分钟内修改消息，修改之后不会再响通知，只在时间旁边多了“已编辑”三个字。6 箱变成 16 箱，也可能没有人察觉。同事把货品和数量传回给客人，收到答复，才把状态由“待确认”改做“已确认”。</p>\n<p>哪些对话已经录入，可以用标签分辨。标签最多开 20 个，有些账户已改称“列表”。</p>\n<h2 id=\"layout\">一种货占一行</h2>\n<p>不少订单表是一张单一行，货品一格写着“茶6、面10、米5”。人看得明，Excel 却加不到总数，也扣不到库存。这份表改为一种货一行，三种货的订单占三行，用同一个单号，金额、库存、送货单和客人的欠款便全部可以由公式算出来。</p>\n{{fig:rows}}\n<table>\n<thead><tr><th scope=\"col\">工作表</th><th scope=\"col\">自己填</th><th scope=\"col\">自动计算</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">订单</th><td>单号、日期、客户、货号、数量、成交单价、状态、收款</td><td>货名、金额、全单合计，以及漏填、重复和库存不足的提示</td></tr>\n<tr><th scope=\"row\">货品</th><td>货号、货名、单位、牌价、补货线，以及第一日盘点的“起点数”</td><td>仓库应有多少、还可以卖多少、要不要补货</td></tr>\n<tr><th scope=\"row\">进货</th><td>来货、退货、损耗和盘点差额，每次加一行</td><td>货名</td></tr>\n<tr><th scope=\"row\">客户</th><td>名称、联系人、电话和送货地址</td><td>每位客户未付的款项</td></tr>\n<tr><th scope=\"row\">送货单</th><td>只填单号</td><td>客户、地址、货品和合计，可以直接打印</td></tr>\n</tbody>\n</table>\n<p>库存是算出来的，任何时候都不要直接改写。盘点时长到 22 箱而表上写 24 箱，就在“进货”加一行 -2，原因选“盘点调整”，日后查得到是哪一日发现少了两箱。直接把 24 改成 22，线索就断了。</p>\n<p>客人问有没有货，要看的是“可再卖”。以文件内的范例计算，仓库有 24 箱柠檬茶，两张未送出的订单共要 36 箱，“可再卖”便是 -12，两张单的提示同时写着“存货不足”。</p>\n<p>成交单价要由同事自己填，牌价只供对照。金额如果直接跟牌价计算，下个月加价，上个月的旧单也会跟着变贵。</p>\n<p>今天开始用，先填货品和起点数，再填客户，最后只搬未送出的订单。已经送出的留在旧文件，免得库存多扣一次。备注写着“范例”的行全部虚构，清除白色格内的字就可以，不要删除整行，否则公式会一并消失。</p>\n<h2 id=\"together\">两位同事|同时输入</h2>\n<p>文件不要再用 WhatsApp 或邮件传来传去，应该放在网上，各人打开同一条链接。有 Google 账户的公司，把文件上传到云端硬盘，打开后按“文件”，再选“保存为 Google 表格”。同一份文件可以在 100 个标签页或设备上同时编辑，中小企业很难用尽。</p>\n<p>分享时要选“受限”，再逐一加入同事的账户。选了“知道链接的任何人”，链接一旦外传，外人无须登录就看得到全部客户的电话和地址。</p>\n<p>用 Excel 的公司，把文件存放在 OneDrive，用免费的网页版打开。Microsoft 的说明没有列出人数上限，却提醒了另一件事：只要有一位同事用不支持共同编辑的旧版 Excel 打开文件，其他人都会锁在外面。办公室仍有旧版的话，全部人一律用浏览器打开。</p>\n<p>灰色的公式格在 Excel 已经锁上，没有设密码，负责的同事在“审阅”选项卡点“撤消工作表保护”就可以修改。转成 Google 表格之后，要到“数据”菜单的“保护工作表和范围”再检查一次。</p>\n<p>有人改错数字也追查得到。Google 右键点击单元格，选“显示修改记录”，Excel 则可以翻查 365 日之内谁改过哪一格。两者都能够还原旧版本，个人 Microsoft 账户只保留最近 25 个。</p>\n<h2 id=\"limits\">电子表格挡不住的事</h2>\n<p>提示要等资料入了表才会出现。两位同事在同一分钟各自答应客人最后 10 箱，表上会变成负数，却拦不住其中任何一位。锁上公式也只能防止手误，Google 和 Microsoft 都写明这不是安全措施，打得开文件的人，就复制得到整份客户名单和每位客人的成交价。</p>\n<p>文件只为一个仓库而设，同一种货分两次送，要自己拆成两行。订单预备了 2,000 行，每日输入 20 行，大约用得 100 个工作日，之后要重新盘点，另开一份新文件。发票如果由会计软件开出，仍然要再打一次。</p>\n<h2 id=\"change\">先试现成的，|再谈定制</h2>\n<p>订单主要来自网店的公司无须另买订单系统，Shopify 和 SHOPLINE 本身已经记录订单和库存，两家的分别见<a href=\"/blog/shopify-or-shopline/\">按每月生意额计算的比较</a>。以批发为主、单据没有特别格式的公司，可以先试 Odoo 或 Zoho，两者连发票也包括在内，<a href=\"/blog/odoo-zoho-custom-cost/\">十人公司三年的开支</a>我们另有文章逐项计算。</p>\n<p>现成的试过仍然做不到，例如每位客人一个价、一张单分几次送，或者几套软件要自动交换资料，才轮到定制。我们的订单系统由 HK$68,000 起，对象是只有一个仓库、由 Excel 转过来的批发公司。起步价包括下单和查单、库存出入、打印送货单，以及每位同事一个登录。</p>\n<p>客户价、分批送货、发票和收款记录都要另外报价，连接会计软件或网店、搬移大量旧资料、托管和每月维护也一样。这份免费电子表格有的“未收款”一栏，起步价反而不包括。</p>\n<p>想知道系统和电子表格的分别，可以在<a href=\"/order-management-system/\">订单系统的演示</a>输入自己客人平时的写法，看一条消息怎样变成订单、库存和送货单。演示内由系统先读消息的部分，同样在起步价以外。</p>\n<p>无论转到哪一套，转用当日都要重新盘点一次，旧文件不可以删除。税务局规定业务记录要由交易日起保留 7 年，违者最高可罚 HK$100,000。</p>",
+   "body": "<p>客人在 WhatsApp 落一张单，同事可能要把同一张单的资料打五次：订单表、送货单、存货表、发票和收款记录各一次。五次之中有三次，用一份编排得好的电子表格就省得下。负责输入的同事不过三位、货品又放在同一个仓库的公司，先做好这份表已经足够，不必买系统。</p>\n<p>这份表我们已经做好，今天就可以用：<a href=\"/files/order-sheet-zh.xlsx\">下载订单及库存电子表格（Excel 文件，繁体中文，免费）</a>，无须留下邮件。用足一个月之后，同一批货仍然会卖给两位客人，或者每日仍要把订单抄进另一套软件，才是转用系统的时候。</p>\n{{fig:flow}}\n<h2 id=\"signs\">这个星期|就数得到的迹象</h2>\n<p>订单有没有失控，凭感觉很难说得准，数一个星期就有答案。请负责输入的同事把五个数目记下，先用不花钱的方法改善，再数多一个星期。</p>\n<table>\n<thead><tr><th scope=\"col\">迹象</th><th scope=\"col\">怎样数</th><th scope=\"col\">先做</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">同一张单|抄了不止一次</th><td>拣昨天一张单，数客人和货品在几份文件、纸张和软件内出现过</td><td>只在订单表输入一次，送货单由同一份文件印出来</td></tr>\n<tr><th scope=\"row\">订单文件|有几个版本</th><td>搜索电脑、邮件和 WhatsApp 群组，数档名有“最新”或“(2)”的订单文件</td><td>挑一份放到网上共用，其余改名做“旧档”，不再输入</td></tr>\n<tr><th scope=\"row\">同一批货|卖了两次</th><td>数有几张单因为无货而要改单或者道歉</td><td>答应客人之前先看“可再卖”，答应之后马上录入</td></tr>\n<tr><th scope=\"row\">有订单|漏录</th><td>数有几次是客人追问送货时间，同事才发现有单漏录</td><td>录入表格之后给对话贴上“已录入”标签，下班前翻看没有标签的对话</td></tr>\n<tr><th scope=\"row\">只有一个人|懂得改表</th><td>数那位同事放假的日子，有几件事要搁下来等</td><td>锁上公式，其他同事只填白色的格</td></tr>\n</tbody>\n</table>\n<p>跌到零的几项可以放下，跌不下去的就逐项记下。日后不论试用现成软件还是找人报价，这张清单比功能表更有用，因为每一项都是公司真正出过的错。</p>\n<h2 id=\"whatsapp\">WhatsApp 移除了|订单工具</h2>\n<p>有些公司靠 WhatsApp Business 内的“订单”工作表记单，这个做法已经行不通。官方说明写明，App 的订单工具由 2026 年 11 月 15 日起移除，未完成的旧单也只可以处理到 12 月 28 日。仍然用这个工作表记单的话，今天就要把客人、货品、价格和收款状况抄进订单表。</p>\n<p>目录和购物车则继续可用。货品放上目录之后，客人自己选货和填数量，整张单以一条消息传过来，货名的写法从此统一。目录内每件货都可以加上产品代码，填上订单表所用的货号，两边便对得上。</p>\n<p>打字下单的客人，抄完要再确认一次。WhatsApp 允许客人在送出后 15 分钟内修改消息，修改之后不会再响通知，只在时间旁边多了“已编辑”三个字。6 箱变成 16 箱，也可能没有人察觉。同事把货品和数量传回给客人，收到答复，才把状态由“待确认”改做“已确认”。</p>\n<p>哪些对话已经录入，可以用标签分辨。标签最多开 20 个，有些账户已改称“列表”。</p>\n<h2 id=\"layout\">一种货占一行</h2>\n<p>不少订单表是一张单一行，货品一格写着“茶6、面10、米5”。人看得明，Excel 却加不到总数，也扣不到库存。这份表改为一种货一行，三种货的订单占三行，用同一个单号，金额、库存、送货单和客人的欠款便全部可以由公式算出来。</p>\n{{fig:rows}}\n<table>\n<thead><tr><th scope=\"col\">工作表</th><th scope=\"col\">自己填</th><th scope=\"col\">自动计算</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">订单</th><td>单号、日期、客户、货号、数量、成交单价、状态、收款</td><td>货名、金额、全单合计，以及漏填、重复和库存不足的提示</td></tr>\n<tr><th scope=\"row\">货品</th><td>货号、货名、单位、牌价、补货线，以及第一日盘点的“起点数”</td><td>仓库应有多少、还可以卖多少、要不要补货</td></tr>\n<tr><th scope=\"row\">进货</th><td>来货、退货、损耗和盘点差额，每次加一行</td><td>货名</td></tr>\n<tr><th scope=\"row\">客户</th><td>名称、联系人、电话和送货地址</td><td>每位客户未付的款项</td></tr>\n<tr><th scope=\"row\">送货单</th><td>只填单号</td><td>客户、地址、货品和合计，可以直接打印</td></tr>\n</tbody>\n</table>\n<p>库存是算出来的，任何时候都不要直接改写。盘点时长到 22 箱而表上写 24 箱，就在“进货”加一行 -2，原因选“盘点调整”，日后查得到是哪一日发现少了两箱。直接把 24 改成 22，线索就断了。</p>\n<p>客人问有没有货，要看的是“可再卖”。以文件内的范例计算，仓库有 24 箱柠檬茶，两张未送出的订单共要 36 箱，“可再卖”便是 -12，两张单的提示同时写着“存货不足”。</p>\n<p>成交单价要由同事自己填，牌价只供对照。金额如果直接跟牌价计算，下个月加价，上个月的旧单也会跟着变贵。</p>\n<p>今天开始用，先填货品和起点数，再填客户，最后只搬未送出的订单。已经送出的留在旧文件，免得库存多扣一次。备注写着“范例”的行全部虚构，清除白色格内的字就可以，不要删除整行，否则公式会一并消失。</p>\n<h2 id=\"together\">两位同事|同时输入</h2>\n<p>文件不要再用 WhatsApp 或邮件传来传去，应该放在网上，各人打开同一条链接。有 Google 账户的公司，把文件上传到云端硬盘，打开后按“文件”，再选“保存为 Google 表格”。同一份文件可以在 100 个标签页或设备上同时编辑，中小企业很难用尽。</p>\n<p>分享时要选“受限”，再逐一加入同事的账户。选了“知道链接的任何人”，链接一旦外传，外人无须登录就看得到全部客户的电话和地址。</p>\n<p>用 Excel 的公司，把文件存放在 OneDrive，用免费的网页版打开。Microsoft 的说明没有列出人数上限，却提醒了另一件事：只要有一位同事用不支持共同编辑的旧版 Excel 打开文件，其他人都会锁在外面。办公室仍有旧版的话，全部人一律用浏览器打开。</p>\n<p>灰色的公式格在 Excel 已经锁上，没有设密码，负责的同事在“审阅”选项卡点“撤消工作表保护”就可以修改。转成 Google 表格之后，要到“数据”菜单的“保护工作表和范围”再检查一次。</p>\n<p>有人改错数字也追查得到。Google 右键点击单元格，选“显示修改记录”，Excel 则可以翻查 365 日之内谁改过哪一格。两者都能够还原旧版本，个人 Microsoft 账户只保留最近 25 个。</p>\n<h2 id=\"limits\">电子表格挡不住的事</h2>\n<p>提示要等资料入了表才会出现。两位同事在同一分钟各自答应客人最后 10 箱，表上会变成负数，却拦不住其中任何一位。锁上公式也只能防止手误，Google 和 Microsoft 都写明这不是安全措施，打得开文件的人，就复制得到整份客户名单和每位客人的成交价。</p>\n<p>文件只为一个仓库而设，同一种货分两次送，要自己拆成两行。订单预备了 2,000 行，每日输入 20 行，大约用得 100 个工作日，之后要重新盘点，另开一份新文件。发票如果由会计软件开出，仍然要再打一次。</p>\n<h2 id=\"change\">先试现成的，|再谈定制</h2>\n<p>订单主要来自网店的公司无须另买订单系统，Shopify 和 SHOPLINE 本身已经记录订单和库存，两家的分别见<a href=\"/blog/shopify-or-shopline/\">按每月生意额计算的比较</a>。以批发为主、单据没有特别格式的公司，可以先试 Odoo 或 Zoho，两者连发票也包括在内，<a href=\"/blog/odoo-zoho-custom-cost/\">十人公司三年的开支</a>我们另有文章逐项计算。</p>\n<p>现成的试过仍然做不到，例如每位客人一个价、一张单分几次送，或者几套软件要自动交换资料，才轮到定制。我们的订单系统由 HK$68,000 起，对象是只有一个仓库、由 Excel 转过来的批发公司。起步价包括下单和查单、库存出入、打印送货单，以及每位同事一个登录。</p>\n<p>客户价、分批送货、发票和收款记录都要另外报价，连接会计软件或网店、搬移大量旧资料、托管和每月维护也一样。这份免费电子表格有的“未收款”一栏，起步价反而不包括。</p>\n<p>想知道系统和电子表格的分别，可以在<a href=\"/order-management-system/\">订单系统的演示</a>输入自己客人平时的写法，看一条消息怎样变成订单、库存和送货单。演示内由系统先读消息的部分，同样在起步价以外。</p>\n<p>无论转到哪一套，转用当日都要重新盘点一次，旧文件不可以删除。税务局规定业务记录要由交易日起保留 7 年，违者最高可罚 HK$100,000。</p>",
    "sources": "<li><a href=\"https://faq.whatsapp.com/945451233102323\">WhatsApp 帮助中心：关于 WhatsApp Business 应用程序订单工具变更</a>：移除订单工具的日期、保留的功能和要先抄低的资料，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://faq.whatsapp.com/1184376605821468\">WhatsApp 帮助中心：关于购物车</a>：客人选货、改数量，以一条消息发送，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://faq.whatsapp.com/405903568419894\">WhatsApp 帮助中心：关于目录</a>：每件货可加产品代码，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://faq.whatsapp.com/6614640168569481\">WhatsApp 帮助中心：如何编辑消息</a>：15 分钟限期，修改后不会再有通知，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://faq.whatsapp.com/3398508707096369\">WhatsApp 帮助中心：如何使用标签</a>：最多 20 个，部分账户已改称“列表”，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/drive/answer/2494822?hl=zh-HK\">Google 云端硬盘说明：共用文件</a>：100 个标签页或设备，以及两种分享方法，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/docs/answer/9331167?hl=zh-HK\">Google 文件编辑器说明：搭配使用 Excel 和 Google 表格</a>：把 Excel 文件保存为 Google 表格，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/docs/answer/1218656?hl=zh-HK\">Google 文件编辑器说明：保护、隐藏及编辑工作表</a>：保护公式的位置，并注明不可用作安全措施，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/docs/answer/190843?hl=zh-HK\">Google 文件编辑器说明：查看文件异动内容</a>：每格的编辑记录和旧版本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.microsoft.com/zh-hk/microsoft-365/free-office-online-for-the-web\">Microsoft：免费使用 Microsoft 365 网页版</a>：Excel 网页版免费，文件要存放在 OneDrive，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.microsoft.com/zh-hk/office/collaborate-on-excel-workbooks-at-the-same-time-with-co-authoring-7152aa8b-b791-414c-a3bb-3024e46fb104\">Microsoft 支持：利用共同撰写功能，同时在 Excel 活页簿上共同作业</a>：哪些版本支持，以及旧版会锁住文件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.microsoft.com/en-us/excel/show-changes-that-were-made-in-a-workbook\">Microsoft 支持：Show changes made in a workbook</a>：可以翻查 365 日的修改，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.microsoft.com/en-us/office/collab-files/view-previous-versions-of-office-files\">Microsoft 支持：View previous versions of Office files</a>：还原旧版本，个人账户保留最近 25 个，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.microsoft.com/zh-hk/office/protect-a-worksheet-3179efdb-1285-4d49-a9c3-f4ca36276de6\">Microsoft 支持：保护工作表</a>：锁定和取消锁定，并注明并非安全性功能，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.ird.gov.hk/eng/pdf/51c_pam.pdf\">税务局：A Guide to Keeping Business Records</a>：业务记录保留 7 年和罚款上限，2026 年 12 月 23 日查阅</li>"
   },
   "8": {
@@ -424,8 +444,20 @@
    "askp": "写下系统用什么写成、放在哪个云端、打算哪一日签收，以及清单上哪几项未试过。首次咨询免费。",
    "published": "2026-12-23",
    "checked": "2026-12-23",
-   "body": "<p>外包的系统交来，代码要在另一台电脑由全新副本启动过，备份要还原过，账户要由公司的同事登录过，供应商的权限也降低了，才算收到。这三项加上更换过的密钥、用户测试记录和版权文件，缺一项都不应签收，因为签了名就要付尾款，之后补件只能靠对方合作。使用手册等三项可以迟交，条件是写明日期和暂扣多少钱。</p>\n<p>用户验收测试（UAT）只占六项之一。数字政策办公室的《应用系统软件测试指引》（G20，2024 年 7 月 1.11 版）把验收测试定义为：将系统与最初的需求和用户目前的需要互相比较。指引供政府的项目小组参考，并非强制标准，附录的验收清单查的是约定的业务功能有没有做到。功能全部合格，公司仍然可能没有代码，也无法登录服务器。</p>\n<h2 id=\"sheet\">签收当天的一页表</h2>\n<p>清单和后面的错漏分级都是我们的建议，并非法例规定。第 1 至 6 项是签名的条件，第 7 至 9 项可以迟交。前四项由公司的工程师动手，供应商可以在场回答问题，但不可以代为操作。</p>\n<p>第 5 项由日常使用系统的部门去做，政府指引说明不宜交给外面的测试公司代劳。需求清晰的项目，指引估计这部分占实施工作量约 5% 至 10%，同事要暂时放下日常工作。承包商代客户验收的话，第 3 和第 5 项由客户的同事来试。</p>\n<table>\n<thead><tr><th scope=\"col\">交付</th><th scope=\"col\">试法</th><th scope=\"col\">何时退回</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">1　代码</th><td>在另一台电脑取一份全新副本，只照文件 build 和启动</td><td>要向供应商补取文件或设置才能启动</td></tr>\n<tr><th scope=\"row\">2　备份</th><td>还原到空白的数据库，核对记录数目，再打开最近三张订单和附件</td><td>还原时出现错误，或者附件打不开</td></tr>\n<tr><th scope=\"row\">3　最高|权限账户</th><td>同事用公司邮箱登录云端、数据库和域名账户，再把供应商降为一般权限</td><td>只收到一张密码清单，或者降权之后系统中断</td></tr>\n<tr><th scope=\"row\">4　密钥</th><td>更换数据库密码和各项 API key，再试登录、付款和邮件</td><td>有功能中断，又查不出密钥在哪里设置</td></tr>\n<tr><th scope=\"row\">5　用户|测试记录</th><td>使用部门按需求逐项试，写下日期、姓名、版本和结果</td><td>只有供应商自己的测试报告</td></tr>\n<tr><th scope=\"row\">6　版权文件</th><td>找出合同的版权条款或转让书，核对签署人和生效日期</td><td>只有发票，没有文件写明版权归谁</td></tr>\n<tr><th scope=\"row\">7　使用手册</th><td>请没有参与项目的同事照着新增一个用户、更正一张订单</td><td>中途要打电话给供应商才能做完</td></tr>\n<tr><th scope=\"row\">8　付费服务</th><td>短信、邮件、地图等逐项登录，看账单开给谁、何时续期</td><td>仍然由供应商的信用卡付款</td></tr>\n<tr><th scope=\"row\">9　资料副本</th><td>请供应商书面确认已删除手上的真实数据和备份</td><td>确认书没有写明删除日期</td></tr>\n</tbody>\n</table>\n<p>迟交也有期限。手册要在同事正式使用之前交齐，付费服务要在下次续期之前转到公司的信用卡。资料副本在免费修正期结束当天删除，因为《隐私条例》要求公司防止代为处理数据的一方保存个人资料过久。部署和还原的步骤则不可以迟交，前两项就是照着它来试。</p>\n<p>有工程师的公司可以自己试完九项，无须另聘别人。没有的话，请日后负责维护的一方来试，对方迟早也要接手。我们的 <a href=\"/it-support/\">IT 支持及维护</a>接手其他公司开发的系统时，第一步同样是检查代码、服务器和账户。</p>\n<h2 id=\"fresh-copy\">全新副本|照得出的遗漏</h2>\n<p>系统在供应商的电脑上运行正常，可能正因为那台电脑上有些东西没有交出来。Git 用 .gitignore 列明哪些文件不纳入版本管理，存放密码和连接设置的文件也应该列在里面。因此 repository 即使齐全，搬到别处仍然可能启动不了，缺了哪一项设置，换一台电脑便知道。</p>\n<p>备份也有缺口。PostgreSQL 的 pg_dump 每次只导出一个数据库，不包括各数据库共用的 role。MySQL 8.4 的 mysqldump 要加上 --routines 和 --events，stored procedure 和定时工作才会一并导出。用 psql 还原，默认遇到 SQL 错误仍然继续，最后留下不完整的数据库。附件如果不在数据库内，要另外备份。</p>\n<p>密钥分散在服务器、部署工具和 GitHub 的 secrets。GitHub 的 API 只列出 secrets 的名称，不会交出内容，有了 repository 也查不到系统用着哪一组密码。逐个更换，才知道各在哪里设置，旧密码也同时失效。用来加密资料的 key 是例外，贸然更换会令旧资料读不到，只需要核对公司另存了一份。</p>\n<h2 id=\"pay-then-transfer\">先试后付，|付清才过户</h2>\n<p>供应商怕交出代码后收不到尾款，公司怕付了尾款才发现缺文件，两边都有理由，所以要把试和过户分开。公司在自己的云端账户新开一台主机，供应商给予暂时的读取权限，双方在场，由公司的工程师 clone 一份来启动，试完便删除主机。版权转让按《版权条例》要有转让人签署的书面文件，也可以先签好，写明收到尾款当天生效。</p>\n<p>要等付款才转手的只有代码和版权，资料和云端账户本来就应该在公司名下。我们的条款也是付清款项后才移交代码，<a href=\"/contractor-partners/\">承包商合作</a>的范围书样本则写明，最后一个里程碑要由承包商的工程师按文件在新环境重新部署一次。签约时已经写明这一步的公司（写法见<a href=\"/blog/software-subcontract-questions/\">给分包商的 10 条问题</a>），当天照做便可。</p>\n<h2 id=\"still-listed\">过户之后，|供应商仍然在名单上</h2>\n<p>付清尾款，把 repository 过户到公司的 GitHub organization，供应商的权限也不会自动取消。原来的拥有者会成为 collaborator，其他 collaborator 和 deploy key 都会保留。公司当天就要逐个核对名单，仍要负责修正的人改用一般权限并写明到期日，其余立即移除。</p>\n{{fig:held-and-tried}}\n<p>云端账户在签名之前就要核对。以 AWS 为例，要看 root user 的邮箱属于谁，因为 root user 可以使用账户内的所有服务和资源。域名、托管和公司邮箱，可以照<a href=\"/blog/domain-hosting-email-ownership/\">另一张账户清单</a>核对。</p>\n<h2 id=\"faults\">当天发现的错漏</h2>\n<p>政府指引一般以两至三轮测试为最低限度，第一轮有错漏不算失败。每个错漏都要写下输入、预期结果、实际结果、时间和版本，指引第 8.4 节有报告样本。级别由使用部门决定，供应商只可以提出意见。</p>\n<table>\n<thead><tr><th scope=\"col\">级别</th><th scope=\"col\">例子</th><th scope=\"col\">签名和|尾款</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">阻碍工作</th><td>开不了单、金额计错、看得到其他客户的资料</td><td>不签名，不付尾款，修正后再试</td></tr>\n<tr><th scope=\"row\">妨碍工作</th><td>有方法绕过，但每次都要多花工夫</td><td>可以签名，写明修正日期，暂扣这一项的金额</td></tr>\n<tr><th scope=\"row\">可以等</th><td>错字、颜色，以及合同没有写的新要求</td><td>照签照付，新要求另外报价</td></tr>\n</tbody>\n</table>\n<p>暂扣的金额，按另找一家公司补做的价格计算，对方万一不再回来，也足够请别人完成。迟交的手册和付费服务也照此计算，删除资料无人可以代劳，金额由双方商定。合同没有写明可以暂扣款项的，要先取得对方书面同意，谈不拢便先问律师。</p>\n<h2 id=\"sign-off\">签收表要写明版本</h2>\n<p>签名之前，先看合同怎样界定验收。条款如果写明系统一上线，或者若干日内没有回复，便当作已经验收，清单就要在上线之前试完。签收表只写“系统已完成”，日后争论某个功能当天有没有便无从查起，可以改用以下写法。</p>\n<p>“[公司] 于 [日期] 验收 [系统名称]，版本为 commit [编号]。随附清单第 1 至 6 项已试过。尚缺 [项目]，供应商在 [日期] 前补交，期间暂扣 HK$[金额]。免费修正期由 [日期] 起算。”</p>\n<p>commit 编号要与用户测试记录、正式系统的部署记录和启动过的副本一致。对不上，就是有人在测试之后改过程序，受影响的部分要在新版本重试一次，然后才签名。</p>",
+   "body": "<p>外包的系统交来，代码要在另一台电脑由全新副本启动过，备份要还原过，账户要由公司的同事登录过，供应商的权限也降低了，才算收到。这三项加上更换过的密钥、用户测试记录和版权文件，缺一项都不应签收，因为签了名就要付尾款，之后补件只能靠对方合作。使用手册等三项可以迟交，条件是写明日期和暂扣多少钱。</p>\n<p>用户验收测试（UAT）只占六项之一。数字政策办公室的《应用系统软件测试指引》（G20，2024 年 7 月 1.11 版）把验收测试定义为：将系统与最初的需求和用户目前的需要互相比较。指引供政府的项目小组参考，并非强制标准，附录的验收清单查的是约定的业务功能有没有做到。功能全部合格，公司仍然可能没有代码，也无法登录服务器。</p>\n<h2 id=\"sheet\">签收当天的一页表</h2>\n<p>清单和后面的错漏分级都是我们的建议，并非法例规定。第 1 至 6 项是签名的条件，第 7 至 9 项可以迟交。前四项由公司的工程师动手，供应商可以在场回答问题，但不可以代为操作。</p>\n<p>第 5 项由日常使用系统的部门去做，政府指引说明不宜交给外面的测试公司代劳。需求清晰的项目，指引估计这部分占实施工作量约 5% 至 10%，同事要暂时放下日常工作。承包商代客户验收的话，第 3 和第 5 项由客户的同事来试。</p>\n<table>\n<thead><tr><th scope=\"col\">交付</th><th scope=\"col\">试法</th><th scope=\"col\">何时退回</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">1　代码</th><td>在另一台电脑取一份全新副本，只照文件 build 和启动</td><td>要向供应商补取文件或设置才能启动</td></tr>\n<tr><th scope=\"row\">2　备份</th><td>还原到空白的数据库，核对记录数目，再打开最近三张订单和附件</td><td>还原时出现错误，或者附件打不开</td></tr>\n<tr><th scope=\"row\">3　最高|权限账户</th><td>同事用公司邮箱登录云端、数据库和域名账户，再把供应商降为一般权限</td><td>只收到一张密码清单，或者降权之后系统中断</td></tr>\n<tr><th scope=\"row\">4　密钥</th><td>更换数据库密码和各项 API key，再试登录、付款和邮件</td><td>有功能中断，又查不出密钥在哪里设置</td></tr>\n<tr><th scope=\"row\">5　用户|测试记录</th><td>使用部门按需求逐项试，写下日期、姓名、版本和结果</td><td>只有供应商自己的测试报告</td></tr>\n<tr><th scope=\"row\">6　版权文件</th><td>找出合同的版权条款或转让书，核对签署人和生效日期</td><td>只有发票，没有文件写明版权归谁</td></tr>\n<tr><th scope=\"row\">7　使用手册</th><td>请没有参与项目的同事照着新增一个用户、更正一张订单</td><td>中途要打电话给供应商才能做完</td></tr>\n<tr><th scope=\"row\">8　付费服务</th><td>短信、邮件、地图等逐项登录，看账单开给谁、何时续期</td><td>仍然由供应商的信用卡付款</td></tr>\n<tr><th scope=\"row\">9　资料副本</th><td>请供应商书面确认已删除手上的真实数据和备份</td><td>确认书没有写明删除日期</td></tr>\n</tbody>\n</table>\n<p>迟交也有期限。手册要在同事正式使用之前交齐，付费服务要在下次续期之前转到公司的信用卡。资料副本在免费修正期结束当天删除，因为《隐私条例》要求公司防止代为处理数据的一方保存个人资料过久。部署和还原的步骤则不可以迟交，前两项就是照着它来试。</p>\n<p>有工程师的公司可以自己试完九项，无须另聘别人。没有的话，请日后负责维护的一方来试，对方迟早也要接手。我们的 <a href=\"/it-support/\">IT 支持及维护</a>接手其他公司开发的系统时，第一步同样是检查代码、服务器和账户。</p>\n<h2 id=\"fresh-copy\">全新副本|照得出的遗漏</h2>\n<p>系统在供应商的电脑上运行正常，可能正因为那台电脑上有些东西没有交出来。Git 用 .gitignore 列明哪些文件不纳入版本管理，存放密码和连接设置的文件也应该列在里面。因此 repository 即使齐全，搬到别处仍然可能启动不了，缺了哪一项设置，换一台电脑便知道。</p>\n<p>备份也有缺口。PostgreSQL 的 pg_dump 每次只导出一个数据库，不包括各数据库共用的 role。MySQL 8.4 的 mysqldump 要加上 --routines 和 --events，stored procedure 和定时工作才会一并导出。用 psql 还原，默认遇到 SQL 错误仍然继续，最后留下不完整的数据库。附件如果不在数据库内，要另外备份。</p>\n<p>密钥分散在服务器、部署工具和 GitHub 的 secrets。GitHub 的 API 只列出 secrets 的名称，不会交出内容，有了 repository 也查不到系统用着哪一组密码。逐个更换，才知道各在哪里设置，旧密码也同时失效。用来加密资料的 key 是例外，贸然更换会令旧资料读不到，只需要核对公司另存了一份。</p>\n<h2 id=\"pay-then-transfer\">先试后付，|付清才过户</h2>\n<p>供应商怕交出代码后收不到尾款，公司怕付了尾款才发现缺文件，两边都有理由，所以要把试和过户分开。公司在自己的云端账户新开一台主机，供应商给予暂时的读取权限，双方在场，由公司的工程师 clone 一份来启动，试完便删除主机。版权转让按《版权条例》要有转让人签署的书面文件，文件可以先签好，写明收到尾款当天生效，字眼最好先给律师看过。</p>\n<p>要等付款才转手的只有代码和版权，资料和云端账户本来就应该在公司名下。我们的条款也是付清款项后才移交代码，<a href=\"/contractor-partners/\">承包商合作</a>的范围书样本则写明，最后一个里程碑要由承包商的工程师按文件在新环境重新部署一次。签约时已经写明这一步的公司（写法见<a href=\"/blog/software-subcontract-questions/\">给分包商的 10 条问题</a>），当天照做便可。</p>\n<h2 id=\"still-listed\">过户之后，|供应商仍然在名单上</h2>\n<p>付清尾款，把 repository 过户到公司的 GitHub organization，供应商的权限也不会自动取消。原本由个人账户持有的，那个账户会成为 collaborator，其他 collaborator 和 deploy key 都会保留。公司当天就要逐个核对名单，仍要负责修正的人改用一般权限并写明到期日，其余立即移除。</p>\n{{fig:held-and-tried}}\n<p>云端账户在签名之前就要核对。以 AWS 为例，要看 root user 的邮箱属于谁，因为 root user 可以使用账户内的所有服务和资源。域名、托管和公司邮箱，可以照<a href=\"/blog/domain-hosting-email-ownership/\">另一张账户清单</a>核对。</p>\n<h2 id=\"faults\">当天发现的错漏</h2>\n<p>政府指引一般以两至三轮测试为最低限度，第一轮有错漏不算失败。每个错漏都要写下输入、预期结果、实际结果、时间和版本，指引第 8.4 节有报告样本。级别由使用部门决定，供应商只可以提出意见。</p>\n<table>\n<thead><tr><th scope=\"col\">级别</th><th scope=\"col\">例子</th><th scope=\"col\">签名和|尾款</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">阻碍工作</th><td>开不了单、金额计错、看得到其他客户的资料</td><td>不签名，不付尾款，修正后再试</td></tr>\n<tr><th scope=\"row\">妨碍工作</th><td>有方法绕过，但每次都要多花工夫</td><td>可以签名，写明修正日期，暂扣这一项的金额</td></tr>\n<tr><th scope=\"row\">可以等</th><td>错字、颜色，以及合同没有写的新要求</td><td>照签照付，新要求另外报价</td></tr>\n</tbody>\n</table>\n<p>暂扣的金额，按另找一家公司补做的价格计算，对方万一不再回来，也足够请别人完成。迟交的手册和付费服务也照此计算，删除资料无人可以代劳，金额由双方商定。合同没有写明可以暂扣款项的，要先取得对方书面同意，谈不拢便先问律师。</p>\n<h2 id=\"sign-off\">签收表要写明版本</h2>\n<p>签名之前，先看合同怎样界定验收。条款如果写明系统一上线，或者若干日内没有回复，便当作已经验收，清单就要在上线之前试完。签收表只写“系统已完成”，日后争论某个功能当天有没有便无从查起，可以改用以下写法。</p>\n<p>“[公司] 于 [日期] 验收 [系统名称]，版本为 commit [编号]。随附清单第 1 至 6 项已试过。尚缺 [项目]，供应商在 [日期] 前补交，期间暂扣 HK$[金额]。免费修正期由 [日期] 起算。”</p>\n<p>commit 编号要与用户测试记录、正式系统的部署记录和启动过的副本一致。对不上，就是有人在测试之后改过程序，受影响的部分要在新版本重试一次，然后才签名。</p>",
    "sources": "<li><a href=\"https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/methodology/system_development/doc/g20_pub.pdf\">数字政策办公室：Guidelines for Application Software Testing（G20，1.11 版，2024 年 7 月，英文）</a>：第 2、7.5 和 8.4 节及附录 E 和 H，验收测试的定义、由谁去做、轮数、工作量和错漏报告样本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.digitalpolicy.gov.hk/tc/our_work/digital_infrastructure/methodology/system_development/application_software_testing.html\">数字政策办公室：应用系统软件测试指引</a>：指引的中文名称和简介，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://git-scm.com/docs/gitignore\">Git：gitignore</a>：列明不纳入版本管理的文件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.postgresql.org/docs/current/app-pgdump.html\">PostgreSQL：pg_dump</a>：每次只导出一个数据库，不包括 role，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.postgresql.org/docs/current/backup-dump.html\">PostgreSQL：SQL Dump</a>：psql 还原时遇到错误仍然继续，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/mysqldump.html\">MySQL 8.4 Reference Manual：mysqldump</a>：--routines 和 --events 两个选项，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.github.com/en/rest/actions/secrets\">GitHub Docs：REST API endpoints for GitHub Actions Secrets</a>：只列出 secret 的名称，不显示内容，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository\">GitHub Docs：Transferring a repository</a>：过户后保留的 collaborator 和 deploy key，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html\">AWS：AWS account root user</a>：root user 的权限和登录邮箱，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.elegislation.gov.hk/hk/cap528!zh-Hant-HK\">《版权条例》（第 528 章）</a>：第 15 和 101 条，委托作品的版权和转让方式，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.elegislation.gov.hk/hk/cap486!zh-Hant-HK\">《个人资料（隐私）条例》（第 486 章）</a>：附表 1 第 2(3) 原则，数据处理者保存资料的时间，2026 年 12 月 23 日查阅</li>"
+  },
+  "20": {
+   "title": "系统加入 AI 功能：|香港可以正式用的|模型 API、收费|和支出上限",
+   "seo": "AI API 收费比较：香港公司可用的模型 API | Byteraft",
+   "description": "香港公司可以正式使用 Qwen、Amazon Nova 和 Google Cloud 的 Gemini，OpenAI 和 Claude 的名单没有香港。每月 3,000 条咨询约 HK$9 至 HK$37。",
+   "short": "先预留最高费用再调用模型，守住每日上限",
+   "ask": "想在系统加 AI，|未选定模型？",
+   "askp": "写下系统目前做什么、想由 AI 代做哪一步、每月大约多少笔，以及内容有没有客人的个人资料。首次咨询免费。",
+   "published": "2026-12-23",
+   "checked": "2026-12-23",
+   "body": "<p>香港注册的公司可以正式使用 Alibaba Cloud（阿里云）的 Qwen、Google Cloud 上的 Gemini 和 Amazon Nova，OpenAI 和 Claude 的官方名单则没有香港。每月给 3,000 条客户咨询各写一段摘要，模型费约 HK$9 至 HK$37。这个差额不足以左右选择，应该先决定文字可以送到哪里，再选模型。</p>\n<p>让这张小账单失控的，是重复发出的请求。程序收到格式不合的答案就再问一次，又没有写明最多几次，以每秒 10 次从星期六凌晨运行到星期日深夜，按 Qwen 在香港的价格也要约 HK$4,900。防止的方法是每次调用之前先预留最高费用，收到答案才改为实数。</p>\n<table>\n<thead><tr><th scope=\"col\">来源</th><th scope=\"col\">香港</th><th scope=\"col\">处理地点</th><th scope=\"col\">1,000 次</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Alibaba Cloud|Qwen3.8 Flash</th><td>可以，设有香港区</td><td>香港，或者不限地区</td><td>US$0.37<br>约 HK$2.9</td></tr>\n<tr><th scope=\"row\">Google Cloud|Gemini 3.5 Flash-Lite</th><td>可以，以港元结账</td><td>全球端点，不限地区</td><td>US$1.20<br>约 HK$9.4</td></tr>\n<tr><th scope=\"row\">AWS Bedrock|Nova 2 Lite</th><td>可以，合同适用于香港</td><td>东京和大阪</td><td>US$1.59<br>约 HK$12.4</td></tr>\n<tr><th scope=\"row\">DeepSeek|V4.1 Flash</th><td>没有名单，条款不保证每个地区都有服务</td><td>中国内地</td><td>US$0.81<br>约 HK$6.3</td></tr>\n<tr><th scope=\"row\">Mistral|Small 4</th><td>没有名单，只排除受制裁地区</td><td>不保证地点，加一成可以指定欧盟或美国</td><td>US$0.41<br>约 HK$3.2</td></tr>\n<tr><th scope=\"row\">Azure|GPT-6 Luna</th><td>可以订购 Azure，模型要先问 Microsoft</td><td>全球部署，不限地区</td><td>US$0.30<br>约 HK$2.3</td></tr>\n<tr><th scope=\"row\">OpenAI API</th><td>不可以，名单没有香港</td><td>不适用</td><td>不适用</td></tr>\n<tr><th scope=\"row\">Claude</th><td>不可以，经云端平台购买也一样</td><td>不适用</td><td>不适用</td></tr>\n<tr><th scope=\"row\">Gemini API|（AI Studio）</th><td>不可以，名单没有香港</td><td>不适用</td><td>不适用</td></tr>\n</tbody>\n</table>\n<p><small>名单、地点和价格只取自 2026 年 12 月 23 日的官方页面，由我们亲自运行的只有 token 的计算和限制支出的程序。员工使用的聊天工具另有名单和月费，不计在内。一次指输入 1,500 个 token、输出 300 个。Qwen 用限定在香港运行的价格，DeepSeek 用高峰时段的价格。港元以 US$1 兑 HK$7.8 计算。</small></p>\n\n<h2 id=\"seller\">同一个模型，|要看由谁出售</h2>\n<p>OpenAI 的模型，我们查过三个购买途径。直接向 OpenAI 购买，在名单以外使用可能会被封号。经 AWS Bedrock 购买，卖家仍然是 OpenAI，条款第 14.13 条同样不允许在支持地区以外使用，只有部分公开权重的模型例外。Azure 上的由 Microsoft 出售，香港公司可以订购 Azure，但模型的说明页没有交代客户要在哪个地区。</p>\n<p>我们找到的公开说明，是 Microsoft 香港办事处 2024 年 6 月的声明：服务没有改变，符合资格的香港客户继续使用设在香港以外的模型。这是两年半之前的话，选 Azure 的公司应该先取得书面确认才动工。</p>\n<p>Claude 没有这种分别。Anthropic 在 11 月 12 日生效的政策，把云端平台和转售商出售的 Claude 一并纳入名单。在香港注册的公司不可以使用，由香港公司持有多数股权的海外附属公司也不可以。同在 Bedrock 出售的 Cohere，条款直接把香港列为禁用地点。</p>\n<p>Gemini 刚好相反。AI Studio 的 Gemini API 名单没有香港，但同一页请名单以外的读者改用 Google Cloud 的版本。两个版本的账户和条款不同，开发人员试做时也应该用 Google Cloud 的账户。</p>\n\n<h2 id=\"in-hong-kong\">只有一家写明|可以留在香港</h2>\n<p>表内只有 Alibaba Cloud 的 Model Studio 可以把模型限定在香港运行，但只选香港区还不够。地区决定由哪里接收请求和保存资料，模型在哪里运行则看另一项设置，叫 service deployment scope，在 Workspaces 页建立工作空间时选择。</p>\n<p>选 Hong Kong (China)，模型只在香港运行。选 Global，同一个模型便宜约两成，文字却可以送到其他地区。产品条款第 4.48 条仍然保留一句，资料可能在 Alibaba Cloud 或分包商设有设施的国家处理。合同写明资料不可以离开香港的公司，要请对方书面确认这项设置的效力。</p>\n<p>其余各家都要离开香港。Google 在香港区只有 embedding 模型，生成文字的要用东京、新加坡等地，或者全球端点。Azure 的模型地区表没有香港所在的 East Asia，Bedrock 也没有香港区。DeepSeek 的隐私政策写明，资料存放在中国内地，并会用来改良和训练模型，用户有权拒绝。</p>\n\n<h2 id=\"cost\">每月模型费|不足 HK$40</h2>\n<p>以下是表内六个模型每 1,000 次的算式，共输入 150 万个 token、输出 30 万个，单价是每 100 万个 token 的美元价。每月 3,000 条是结果的三倍，最贵的 Nova 2 Lite 也只是约 HK$37。</p>\n<pre><code>Qwen3.8 Flash     1.5 x 0.150 + 0.3 x 0.470 = 0.366\nGemini 3.5 FL     1.5 x 0.300 + 0.3 x 2.500 = 1.200\nNova 2 Lite       1.5 x 0.396 + 0.3 x 3.311 = 1.587\nDeepSeek V4.1 F   1.5 x 0.300 + 0.3 x 1.200 = 0.810\nMistral Small 4   1.5 x 0.150 + 0.3 x 0.600 = 0.405\nGPT-6 Luna        1.5 x 0.100 + 0.3 x 0.500 = 0.300</code></pre>\n<p>单价相同，中文的账单也会不同，因为各家把文字切成 token 的方法不一样。我们用公开的 tokenizer 数过一段 68 个字、想改送货日期的咨询：Qwen3.8-27B 计 49 个 token，gpt-oss-20b 计 57 个，Mistral Small 4 计 71 个。译成英文，三家都是 59 个；改用口语广东话，比书面中文再多 7% 至 18%。询价之前，应该拿公司自己的中文文字数一次。</p>\n<p>思考模式会把输出拉长，以上算式没有计算在内。Qwen3.8 Flash 和 DeepSeek V4.1 Flash 都默认开启，Alibaba Cloud 写明思考的文字按输出收费，在 Qwen3.7 Plus 占输出超过六成。摘要和提取字段这类工作，可以先关掉思考试一次，答案够用就不必付这笔钱。</p>\n<p>DeepSeek 的高峰时段是工作日 9 点到 12 点和 14 点到 18 点，价格是其他时间的两倍，正好是香港的办公时间。可以等的批量任务，留到下班之后再发出。</p>\n\n<h2 id=\"leaves\">送出之前|先拿走的资料</h2>\n{{fig:one-enquiry}}\n<p>给一条咨询写摘要，模型无须知道客人是谁。程序先按客户记录找出姓名和订单编号，按八位数字找出电话，全部换成代号，对照表留在公司的数据库，答案回来才换回去。正文提到的其他人不在记录里，仍然会送出。</p>\n<p>从订单抄出收件人和地址的功能做不到这一步，因为要抄的正是个人资料。这类工作较适合限定在香港处理，或者自己运行模型。</p>\n<p>图中的 Google Cloud 列明两个期限：Gemini 的缓存最多 24 小时；系统怀疑违规的，送出的文字最多保留 90 日。AWS Bedrock 可以把保留模式设为 none。Alibaba Cloud 承诺不用客户资料训练模型，也写明会保存调用所产生的资料，却没有列出保留多久，开户之前要问清楚。</p>\n<p>《个人资料（隐私）条例》附表 1 的第 2 和第 4 原则写明，公司聘用数据处理者，不论在香港或外地，都要以合同或其他方法防止数据保存过久，或者未经许可被人查阅。按我们的理解，代公司处理客人咨询的模型供应商属于这一类。隐私专员公署 2024 年 6 月的《人工智能（AI）：个人资料保障模范框架》涵盖采购第三方 AI 的公司，建议先评估风险，再决定人为监督的程度。</p>\n\n<h2 id=\"gap\">查账和扣款|之间的空隙</h2>\n<p>限制支出的常见写法，是调用之前先查今天用了多少，未到上限就放行，收到答案再把费用加上去，也就是下面的 add_after。批量任务、重试，或者几台服务器同时运行的时候，大量请求会在同一刻查账。第一个答案还未回来，账上仍然是零，于是全部通过。</p>\n<p>程序用到的数据表 cap 只有一行，used 记下已用的金额，由 0 开始，单位是十亿分之一美元。Python 要用 3.12 或以上的版本，旧版本没有 autocommit 这个参数。</p>\n<pre><code>import json, sqlite3, urllib.request\nfrom contextlib import closing\n\nURL = \"http://127.0.0.1:18200/v1/chat/completions\"\nIN, OUT = 150, 470      # US$0.15 / US$0.47 per 1M tokens\nCAP = 100_000_000       # US$0.10, in billionths of US$1\nMAX_OUT = 300           # tokens per answer\n\ndef sql(q, *v):\n    with closing(sqlite3.connect(\"cap.db\", timeout=60,\n                                 autocommit=True)) as db:\n        cur = db.execute(q, v)\n        return cur.fetchone() or cur.rowcount\n\ndef request(text):\n    return json.dumps({\"max_tokens\": MAX_OUT, \"messages\": [\n        {\"role\": \"user\", \"content\": text}]},\n        ensure_ascii=False).encode()\n\ndef call(body):\n    with urllib.request.urlopen(URL, body) as r:\n        u = json.load(r)[\"usage\"]\n    return (u[\"prompt_tokens\"] * IN\n            + u[\"completion_tokens\"] * OUT)\n\ndef add_after(text):\n    if sql(\"SELECT used FROM cap\")[0] &gt;= CAP:\n        return False\n    cost = call(request(text))\n    sql(\"UPDATE cap SET used = used + ?\", cost)\n    return True</code></pre>\n<p>改正的方法与酒店的信用卡预先授权相同，先占住最高费用，结账时才改为实数。查账和扣款写在同一句 UPDATE 之内，数据库逐个处理，超出上限的请求改不到任何一行，程序就不会调用模型。</p>\n<pre><code>def reserve_first(text):\n    body = request(text)\n    most = len(body) * IN + MAX_OUT * OUT\n    if not sql(\"UPDATE cap SET used = used + ?1\"\n               \" WHERE used + ?1 &lt;= ?2\", most, CAP):\n        return False\n    cost = call(body)\n    sql(\"UPDATE cap SET used = used + ?\", cost - most)\n    return True</code></pre>\n<p>测试对着本机一个假的模型服务器，每次等 1.5 秒才回答，没有把任何资料送出。上限设为 US$0.10，1,000 个请求在同一刻开始，被拒绝的每秒再试一次，最多 60 次。bill 是服务器自己记的账，ledger 是 cap 表的数字：</p>\n<pre><code>1000 jobs at once, cap US$0.1000, held per job US$0.001034\nversion         sent  refused  bill US$   ledger\nadd_after       1000        0    0.3238   0.3238\nreserve_first    306      694    0.0991   0.0991</code></pre>\n<p>先查后加的写法一个也拦不住，账单是上限的三倍多。先预留的版本在第一刻只放行 96 个，前面的答案回来、多占的款项退回，后面的才轮得到，最后用去上限的 99%。改为 200 个请求再试，总数未到上限，两种写法的账单完全一样，所以平时的测试看不出前者有错。</p>\n<p>移到正式系统，除了加上模型名称和 API key，还有几处要补：</p>\n<ul>\n<li><b>输入</b>：most 用整个请求的字节数代替 token 数，因为一个 token 最少占一个字节，我们用三个 tokenizer 核对过。请求附有图片或文件的链接，就不适用。</li>\n<li><b>思考</b>：思考模式开着的话，用 thinking_budget 一类的参数写明上限，并加进 most。</li>\n<li><b>失败</b>：调用中途出错，程序在更正之前已经停下，预留的款项不会退回，因为供应商可能已经收费。</li>\n<li><b>日期</b>：每日用一行，更正时写回预留当日的一行。</li>\n<li><b>数据库</b>：测试用的是 SQLite。PostgreSQL 在默认的 Read Committed 之下，会<a href=\"https://www.postgresql.org/docs/current/transaction-iso.html\">按更新后的数字重新检查 WHERE</a>，同一个写法应该可以照用。</li>\n</ul>\n\n<h2 id=\"platform-caps\">供应商账户内的|每月上限</h2>\n<p>自己的程序管不到其他途径发出的请求，例如同事拿同一个 API key 另外做测试，所以供应商的账户也要设置上限。</p>\n<ul>\n<li>Alibaba Cloud：在 Budget Management 设置每月预算，并开启 <a href=\"https://www.alibabacloud.com/help/en/model-studio/bill-query-and-cost-management\">Stop immediately when the budget is reached</a>。</li>\n<li>Google Cloud：<a href=\"https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps\">spend cap budget</a> 可以暂停一个 project 的 Gemini，但并非立即生效，超出的部分照样收费，经代理商开设的账户也不适用。</li>\n<li>AWS：<a href=\"https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-action-block-bedrock.html\">AI cost budget</a> 可以拦截新的 Bedrock 请求，要由 AWS Organizations 的管理账户设置，而且管不到这个账户本身。</li>\n<li>Azure：<a href=\"https://learn.microsoft.com/en-us/azure/cost-management-billing/costs/tutorial-acm-create-budgets\">budget</a> 只会发出通知，服务不会停，费用数据要 8 至 24 小时才更新。</li>\n<li>DeepSeek：先充值、后使用，余额不足可以暂停服务。</li>\n</ul>\n<p>这些上限多数按月计算，一晚的错误已经能用完整个月的额度，让功能停到下个月，每日上限因此仍然要写在自己的程序里。</p>\n\n<h2 id=\"own-model\">自己运行模型的条件</h2>\n<p>文字不可以离开公司，个人资料又不能先拿走的工作，才需要自己运行模型；只为省钱并不划算，因为每月 100,000 次在香港区的 Qwen 也只是约 US$37（约 HK$290）。OpenAI 的 <a href=\"https://huggingface.co/openai/gpt-oss-20b\">gpt-oss-20b</a> 在 16 GB 内存之内可以运行，较大的 gpt-oss-120b 要一张 80 GB 的 GPU。Alibaba 12 月公开的 <a href=\"https://huggingface.co/Qwen/Qwen4-35B-A3B\">Qwen4-35B-A3B</a> 没有列出硬件要求。三个都以 Apache 2.0 授权，准许商业用途，答案质量要用公司自己收到的咨询比较。按我们的理解，OpenAI 的地区名单管的是它的服务，不包括已经公开下载的权重。</p>\n\n<h2 id=\"swap\">换模型时|只改设置</h2>\n<p>名单、价格和模型名称都会变，Anthropic 的政策 11 月才换过版本。程序开头的 URL、IN、OUT、CAP 和 MAX_OUT，连同模型名称，都应该移到配置文件里。Alibaba Cloud 和 DeepSeek 都支持 OpenAI 格式的 API，从一家转到另一家，主要是改这几行，再核对思考模式等各家自己的参数。</p>\n<p>我们的 <a href=\"/ai-solutions/\">AI 方案</a>先为试行报价，选一项工作试做，看过结果才决定是否继续。报价会列明采用哪个模型，以及官方是否支持香港，模型用量由客户的账户直接支付。</p>\n<p>无论由谁开发，试行时用过的咨询和正确答案都要留下，先删去个人资料。换模型之前逐条重跑一次，答对的数量不比以前少，才更改设置。</p>",
+   "sources": "<li><a href=\"https://developers.openai.com/api/docs/supported-countries\">OpenAI：Supported countries and territories</a>：名单没有香港，名单以外使用的后果，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.anthropic.com/legal/supported-regions\">Anthropic：Supported Regions Policy</a>：11 月 12 日生效，名单没有香港，包括云端平台和转售商，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://aistudio.google.com/docs/available-regions\">Google：Available regions for Google AI Studio and Gemini API</a>：名单没有香港，请名单以外的读者改用 Google Cloud 的版本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://aws.amazon.com/legal/bedrock/third-party-models/\">AWS：Third-party models on Amazon Bedrock</a>：OpenAI、Anthropic 和 Cohere 的条款，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://aws.amazon.com/legal/aws-contracting-party/\">AWS：Contracting Party</a>：表内没有列出的国家和地区由 Amazon Web Services, Inc. 签约，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.cloud.google.com/billing/docs/resources/currency\">Google Cloud：账单货币</a>：香港以港元结账，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.cloud.google.com/gemini/platform/resources/locations\">Google Cloud：Deployments and endpoints</a>：各地区设有的模型，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://cloud.google.com/model-garden/pricing\">Google Cloud：Gemini platform model pricing</a>：Gemini 3.5 Flash-Lite 的单价，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.cloud.google.com/gemini/platform/resources/zero-data-retention\">Google Cloud：Gemini platform and zero data retention</a>：缓存期限、不用来训练，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.cloud.google.com/gemini/platform/models/safety/abuse-monitoring\">Google Cloud：Abuse monitoring</a>：怀疑违规的文字最多保留 90 日，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://azure.microsoft.com/en-us/pricing/offers/ms-azr-0003p/\">Microsoft Azure：Pay-as-you-go</a>：可以订购的地区包括香港，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability\">Microsoft Learn：Region availability for Foundry Models sold by Azure</a>：模型地区表、全球部署的处理地点，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://prices.azure.com/api/retail/prices\">Microsoft：Azure Retail Prices</a>：GPT-6 Luna 全球部署的单价，选东南亚区，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://en.tmtpost.com/news/7146146\">TMTPOST：Microsoft Continues to Offer AI Services in Hong Kong</a>：引述 Microsoft 香港办事处 2024 年 6 月 27 日的声明，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-nova-2-lite.html\">AWS：Nova 2 Lite</a>：由东京发出的请求在东京和大阪处理，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.aws.amazon.com/general/latest/gr/bedrock.html\">AWS：Amazon Bedrock endpoints and quotas</a>：地区名单没有香港，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/ap-northeast-1/index.json\">AWS：Amazon Bedrock 东京区价目文件</a>：Nova 2 Lite 的单价，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html\">AWS：Data retention</a>：保留模式 none，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/regions/\">Alibaba Cloud：Region and service deployment scope</a>：香港区和模型运行的范围，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/model-pricing\">Alibaba Cloud：Model invocation price</a>：Qwen3.8 Flash 在香港区的两种单价，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0\">Alibaba Cloud：Product Terms of Service</a>：第 4.48 条，资料处理的地点，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/privacy-notice\">Alibaba Cloud：Security certifications and privacy</a>：不用来训练、会保存调用产生的资料，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.alibabacloud.com/help/en/model-studio/deep-thinking\">Alibaba Cloud：Deep thinking</a>：默认开启的模型、收费方法、thinking_budget，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://api-docs.deepseek.com/quick_start/pricing/\">DeepSeek：Models &amp; Pricing</a>：单价、繁忙时段、思考模式的默认，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html\">DeepSeek：Open Platform Terms of Service</a>：第 1.4 和 6.1 条，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html\">DeepSeek：Privacy Policy</a>：保存地点、用来训练、拒绝的权利，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.mistral.ai/inference/pricing\">Mistral：Pricing</a>：Mistral Small 4 的单价、指定地区加 10%，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.mistral.ai/inference/regional-inference\">Mistral：Regional inference</a>：全球端点不保证处理地点，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://legal.mistral.ai/terms/commercial-terms-of-service/\">Mistral：Commercial Terms of Service</a>：第 14.13 条，排除的地区，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.elegislation.gov.hk/hk/cap486!zh-Hant-HK\">电子版香港法例：第 486 章《个人资料（隐私）条例》</a>：附表 1 第 2 和第 4 原则，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.legco.gov.hk/yr2025/chinese/panels/ca/papers/ca20250519cb2-893-5-c.pdf\">个人资料隐私专员公署提交立法会的文件，CB(2)893/2025(05)</a>：第 10 至 12 段，《模范框架》的范围，2026 年 12 月 23 日查阅</li>"
   },
   "21": {
    "title": "AI 写的系统|上线前，|不用写程序的|六项检查",
@@ -484,6 +516,18 @@
    "askp": "写下最慢的一页或一个动作、大约要等多少秒，以及网站或系统用什么写成。首次咨询免费。",
    "body": "<p>Lighthouse 给本站的旧版首页 94 分，属于最高的绿色一级，同一份报告却写着页顶的照片要 3.1 秒才显示，超出 Google 建议的 2.5 秒。总分由五项指标加权平均，其余四项满分，这个缺点就看不出来。网站被人说慢，要先看 Largest Contentful Paint（LCP，即最大一件内容显示的时间），再看报告指的是哪张图片、哪段文字。</p>\n<p>本站 12 月改版，我们用同一方法测量了五页改版前后的速度。三页快了，价格页和订单系统页却慢了，尽管这两页的文件比以前轻。文件有多重、页面何时出现是两回事，动手修改之前，要先找出是哪一个文件拖慢了页面。</p>\n\n<h2 id=\"score\">总分盖过了|页顶的照片</h2>\n<p>按 Lighthouse 现行的<a href=\"https://developer.chrome.com/docs/lighthouse/performance/performance-scoring\">权重</a>，LCP 占总分 25%，与 Cumulative Layout Shift（CLS）相同，Total Blocking Time（TBT）占 30%，First Contentful Paint（FCP）和 Speed Index 各占 10%。旧版首页的 LCP 只有 76 分，其余四项都是 100 分，加权之后正好是 94 分。</p>\n{{fig:report}}\n<p>按报告内的计分参数推算，即使 LCP 慢到约 3.6 秒，只要其余四项满分，总分仍有 90 分，照样是绿色。总分因此只适合用来发现退步，要决定改什么，看的是 LCP 的秒数和它所指的那件内容。</p>\n<p>报告内的建议也不宜照单全收。旧版首页可以节省最多容量的一项是 Use efficient cache lifetimes，写着 610 KiB，不过按 <a href=\"https://developer.chrome.com/docs/performance/insights/cache\">Google 的说明</a>，这一项加快的是再次到访，第一次打开网站的人不会觉得有分别。</p>\n\n<h2 id=\"method\">改前改后|用同一把尺测量</h2>\n<p>同一页连续测量两次，结果也可能不同，广告、网络和电脑当时的负荷都有影响。<a href=\"https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md\">Lighthouse 的文件</a>指出，五次的中位数比单独一次稳定一倍，并提醒不要在同一台电脑同时测量两页。以下命令需要 Node.js 22 或以上、Chrome 和 jq，测量五次之后印出中间的 LCP，单位是毫秒。</p>\n<pre><code>for i in 1 2 3 4 5; do\n  npx --yes lighthouse@13.9.1 https://example.com/ \\\n    --only-categories=performance \\\n    --output=json --output=html \\\n    --output-path=./run-$i \\\n    --chrome-flags=\"--headless\" --quiet\ndone\njq '.audits[\"largest-contentful-paint\"].numericValue' \\\n  run-*.report.json | sort -n | sed -n 3p</code></pre>\n<p>版本要写死在命令里，因为权重会随版本改变，例如 CLS 在 Lighthouse 8 只占 15%。默认设置模拟一部中端手机，处理器慢四倍，线路 1.6 Mbps，每次往返 150 毫秒。本站的数字全部在 12 月 23 日用这个版本量得，新旧两版由同一台电脑轮流送出，每页五次取中位数。</p>\n<p>减速方式同样要前后一致。默认的 simulate 先全速加载一次，再推算慢线路需要多少时间；加上 --throttling-method=devtools，则在加载时真的减慢线路。旧版首页用前者得 3.08 秒，用后者得 2.34 秒，一个超标、一个合格。<a href=\"https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md\">文件</a>承认两种方式都有误差，所以秒数不可以混合比较，差别不大时就两种都量一次，方向一致才下结论。</p>\n<p>要知道时间花在哪一段，应该用 devtools。报告的 LCP breakdown 把 LCP 分成四段，但默认方式记录的是全速加载的那一次，旧版首页的照片看来只用了 4 毫秒下载。改用 devtools 之后，下载一段变成 1.7 秒，占 LCP 的 73%。</p>\n\n<h2 id=\"one-change\">字体减得最多，|照片却没有早到多少</h2>\n<p>旧版首页最重的两个文件，是标题用的中文字体（180 KiB）和页顶的照片（141 KiB）。字体收录了全站标题用过的字，这一页只用到其中 203 个；照片宽 960 像素，测试的手机只需要 721 像素。我们为这一页另外做了四个版本，同样各测量五次。</p>\n<table>\n<thead>\n<tr><th scope=\"col\">版本</th><th scope=\"col\">LCP，|默认</th><th scope=\"col\">LCP，|devtools</th><th scope=\"col\">传输量</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">旧版|原样</th><td>3.08 秒</td><td>2.30 秒</td><td>677 KiB</td></tr>\n<tr><th scope=\"row\">只缩小|照片</th><td>2.33 秒</td><td>1.72 秒</td><td>610 KiB</td></tr>\n<tr><th scope=\"row\">只缩小|字体</th><td>2.93 秒</td><td>2.35 秒</td><td>558 KiB</td></tr>\n<tr><th scope=\"row\">两样都|缩小</th><td>2.33 秒</td><td>1.71 秒</td><td>492 KiB</td></tr>\n<tr><th scope=\"row\">删去|照片</th><td>0.75 秒</td><td>1.41 秒</td><td>536 KiB</td></tr>\n</tbody>\n</table>\n<p><small>旧版原样用 devtools 测量，上一轮得 2.34 秒，这一轮得 2.30 秒，五次之间也有 0.12 秒的波动，所以相差不到 0.1 秒的两个数字应该当作没有改变。</small></p>\n<p>按默认方式，缩小字体省下 119 KiB，LCP 只快 0.15 秒；缩小照片省下 67 KiB，却快了 0.75 秒，两样都改也不会再快。用 devtools 测量，缩小字体更没有任何帮助。</p>\n<p>慢线路上的下载记录说明了部分原因：照片在 0.6 秒开始下载，字体要到 1.5 秒才开始，那时照片的下载时间已经过了一半。细字体的好处在别处：以其中一次的记录计，标题换上正式字体的时间由 4.5 秒提早到 3.6 秒，只是 LCP 不会反映。</p>\n<p>本站的情况并不典型。按 <a href=\"https://web.dev/blog/common-misconceptions-lcp\">Google 一份 2024 年 8 月更新的分析</a>，在 LCP 欠佳的网站，中位数是 2.27 秒才收到服务器第一个响应，再等 1.29 秒才开始下载图片，下载本身只占 0.35 秒。我们的网页是预先做好的静态文件，照片又直接写在 HTML 内，两段等候加起来只有 0.6 秒。换了别的网站，压缩照片未必是第一步。</p>\n\n<h2 id=\"slower\">文件轻了，|两页反而慢了</h2>\n<p>五页的传输量全部下降，由 24% 到 64% 不等，默认方式的 LCP 却是三快两慢。</p>\n{{fig:five-pages}}\n<p>快慢的分别在页顶放了什么。首页顶部的图片由 141 KiB 减到 36 KiB，联系页和文章页由照片改成文字，三页都快了。价格页刚好相反，旧版最大的一件内容是一段文字，与页面第一次显示同时出现，新版换成一张 18 KiB 的图片，要等 HTML 到了才另外下载。</p>\n<p>删去这张图片再量，默认方式的 LCP 由 1.28 秒回到 0.75 秒，与旧版相同。用 devtools 则只快 0.06 秒，几乎没有分别，可见同一张图片的代价，两种方式的估计可以相差很远。</p>\n<p>订单系统页只查到一半。新旧两版的页顶都有图片，新版的由 17 KiB 增加到 26 KiB，预先加载的字体也由一个变成两个。我们怀疑字体占用了线路，于是拦截全部字体，用默认方式再量，LCP 却仍是 1.43 秒。字体没有嫌疑，其余的差别我们没有再逐项测量。</p>\n<p>用 devtools 把五页再量一次，慢了的仍然是同样两页，订单系统页慢 0.16 秒，价格页慢 0.13 秒，文章页则前后没有分别。</p>\n<table>\n<thead>\n<tr><th scope=\"col\">页面</th><th scope=\"col\">LCP，|devtools</th><th scope=\"col\">传输量</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">首页</th><td>2.34 → 1.69 秒</td><td>677 → 264 KiB</td></tr>\n<tr><th scope=\"row\">联系</th><td>1.62 → 1.45 秒</td><td>277 → 100 KiB</td></tr>\n<tr><th scope=\"row\">文章</th><td>1.48 → 1.47 秒</td><td>254 → 146 KiB</td></tr>\n<tr><th scope=\"row\">订单系统</th><td>1.47 → 1.63 秒</td><td>243 → 185 KiB</td></tr>\n<tr><th scope=\"row\">价格</th><td>1.39 → 1.52 秒</td><td>226 → 153 KiB</td></tr>\n</tbody>\n</table>\n<p>两张图片最后都保留下来，因为无论用哪种方式测量，这两页都在 1.7 秒之内，离 2.5 秒仍远。达标之后再追零点几秒，不如把时间留给还未达标的一页。</p>\n\n<h2 id=\"block\">先拦截文件，|再决定改不改</h2>\n<p>试验一个文件有没有拖慢网页，无须改动网站。Lighthouse 可以按网址拦截文件，当作文件不存在，在上文命令的 --only-categories 之后加入一行就可以。</p>\n<pre><code>    --blocked-url-patterns=\"*pricing-s.webp\" \\</code></pre>\n<p>我们这样拦截价格页的图片，五次的中位数是 0.75 秒，与真正删去图片的版本一样。拦截之后 LCP 和 TBT 都没有改变的文件就不必动，订单系统页的字体便是一例。把文件名称换成第三方的域名，也可以量出在线聊天、广告追踪等工具各自拖慢了多少。</p>\n\n<h2 id=\"causes\">常见成因和|确认的地方</h2>\n<p>查的时候由 LCP breakdown 开始，四段之中哪一段最长，就先查对应的成因。上文的命令打印出英文报告，下表沿用当中的名称；简体中文版的报告把 LCP breakdown 写作“LCP 细分”，四段依次是“第一字节时间”、“资源加载延迟”、“资源加载时长”和“元素渲染延迟”。</p>\n<table>\n<thead>\n<tr><th scope=\"col\">成因</th><th scope=\"col\">线索</th><th scope=\"col\">确认</th></tr>\n</thead>\n<tbody>\n<tr><th scope=\"row\">服务器|响应慢</th><td>Time to first byte 最长，或 Document request latency 不合格（超过 600 毫秒、有 redirect 或没有压缩）</td><td>用 curl 测量同一网址五次</td></tr>\n<tr><th scope=\"row\">数据库|查询慢</th><td>静态文件很快有响应，要查数据的网址却要等</td><td>EXPLAIN 显示 Seq Scan，而且 Rows Removed by Filter 很大</td></tr>\n<tr><th scope=\"row\">图片太迟|开始下载</th><td>Resource load delay 最长</td><td>LCP request discovery 三项都要有勾：图片写在 HTML 内、没有 loading=\"lazy\"、有 fetchpriority=\"high\"</td></tr>\n<tr><th scope=\"row\">图片太大</th><td>Resource load duration 最长，Improve image delivery 列出该图片</td><td>拦截图片再量，LCP 明显缩短</td></tr>\n<tr><th scope=\"row\">JavaScript|太多</th><td>Element render delay 最长，或 TBT 超过 200 毫秒</td><td>用 DevTools 的 Performance 面板录一次加载，找出超过 50 毫秒的 long task 来自哪个文件</td></tr>\n<tr><th scope=\"row\">第三方|script</th><td>3rd parties 列出各域名的容量和占用时间；这一项永远显示合格，要自己打开来看</td><td>逐个域名拦截再量</td></tr>\n</tbody>\n</table>\n<p>服务器的响应时间用一条命令就能测出，印出的秒数包括 DNS 和建立连接，<a href=\"https://web.dev/articles/ttfb\">Google 建议</a>在 0.8 秒以内。</p>\n<pre><code>curl -s -o /dev/null -w '%{time_starttransfer}\\n' \\\n  https://example.com/</code></pre>\n\n<h2 id=\"app\">要登录的系统，|由一次点击量起</h2>\n<p>同事说系统慢，多数是指搜索、保存这些动作。Lighthouse 测量的是打开网页，由指令执行时又没有登录，量到的只是登录页。这类系统要在 Chrome 打开 DevTools 的 Network 面板，做一次最慢的动作，再点选耗时最长的 request，看 Timing 标签页。</p>\n<p>Waiting for server response 占去大部分时间，问题在服务器或数据库；Content download 较长，是响应的资料太多或线路太慢。两段都短，页面仍然没有反应，就转到 Performance 面板再做一次同样的动作。Interaction to Next Paint（INP）超过 200 毫秒的话，要查的是 JavaScript。</p>\n<p>怀疑数据库，先要知道是哪一句 SQL。PostgreSQL 的 log_min_duration_statement 会把超过指定时间的 SQL 写进 log，在测试环境设为 0 就全部记录，可以数到一次点击执行了多少句。找到之后交给 EXPLAIN。以下用 40 万张虚构订单在 PostgreSQL 17 演示，查询一个客户最近的 20 张，输出只节录关键几行。</p>\n<pre><code>EXPLAIN (ANALYZE, BUFFERS)\nSELECT id, status, total FROM orders\nWHERE customer_id = 4711\nORDER BY created_at DESC LIMIT 20;\n\n-- 没有 index\nSeq Scan on orders (... rows=74 loops=1)\n  Filter: (customer_id = 4711)\n  Rows Removed by Filter: 399926\nExecution Time: 8.152 ms\n\n-- 加上 (customer_id, created_at DESC) 的 index\nIndex Scan using orders_customer_created\n  on orders (... rows=20 loops=1)\nExecution Time: 0.023 ms</code></pre>\n<p>要看的是 Rows Removed by Filter：为了 74 张订单，读了全部 40 万行。整个 table 都在内存内，所以只需 8 毫秒，单看时间不觉得有问题，但同一句 SQL 在一页内重复一百次，便是 0.8 秒。EXPLAIN ANALYZE 会真正执行该句 SQL，遇到 UPDATE 或 DELETE，要放在 transaction 内再 ROLLBACK。</p>\n\n<h2 id=\"field\">实验室数字|要用真实访客核对</h2>\n<p>以上全部是实验室数字，没有计算服务器与访客之间的距离，也不代表访客手上的手机。真实访客的记录在 <a href=\"https://pagespeed.web.dev/\">PageSpeed Insights</a>，输入网址就看到过去 28 日 Chrome 用户的 LCP、INP 和 CLS。显示的是第 75 百分位，即四次到访有三次不超过这个数字，Google 的 2.5 秒也是以此为准。</p>\n<p>这份记录有缺口。访客太少的网页没有数据，公司内部的系统多数如此，iPhone 用户也完全不计算在内。缺口大的网站可以加上 Google 的 <a href=\"https://github.com/GoogleChrome/web-vitals\">web-vitals</a> library，把每次到访的数字送到自己的分析工具。真实访客的 LCP 在 2.5 秒以内、INP 在 200 毫秒以内、CLS 在 0.1 以内的网站，无须再付钱加快。</p>\n\n<h2 id=\"acceptance\">验收条件|写在修改之前</h2>\n<p>不论由同事还是外包公司修改，都应该先写下怎样才算改好，否则完工时，双方只能争论是不是“快了一点”。要写的有以下几项。</p>\n<ul>\n<li>测量哪几页、哪几个动作，逐一列出网址；没有改动的页也要量，看看有没有变慢</li>\n<li>工具和版本、手机还是桌面、哪一种减速方式，以及五次取中位数</li>\n<li>目标用秒数，不用总分：网页的 LCP 在 2.5 秒以内，服务器响应在 0.8 秒以内；系统的动作则写明按下之后几秒要见到结果</li>\n<li>修改之前的报告文件，与修改之后的放在一起保存</li>\n</ul>\n<p><small>Byteraft 的 <a href=\"/app-performance-optimization/\">App 及网站性能优化</a>先为测量和报告报价，客户看过结果再决定是否修正。修正部分另有书面报价，完成后用同一方法再测量一次。测量之前，我们不会保证可以快多少。</small></p>",
    "sources": "<li><a href=\"https://developer.chrome.com/docs/lighthouse/performance/performance-scoring\">Chrome for Developers：Lighthouse performance scoring</a>：五项指标的权重、各版本的分别、90 分或以上为绿色，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/lcp\">web.dev：Largest Contentful Paint（LCP）</a>：LCP 的定义、2.5 秒和第 75 百分位，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md\">Lighthouse 文件：Score Variability</a>：五次的中位数、不要同时测量，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md\">Lighthouse 文件：Throttling</a>：simulate 和 devtools 的分别和误差、模拟手机的线路和处理器，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/blog/common-misconceptions-lcp\">web.dev：Common misconceptions about how to optimize LCP</a>：LCP 欠佳的网站各段时间，数字是中位网站的第 75 百分位，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developer.chrome.com/docs/performance/insights/cache\">Chrome for Developers：Use efficient cache lifetimes</a>：这一项针对再次到访，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developer.chrome.com/docs/performance/insights/document-latency\">Chrome for Developers：Document request latency</a>：600 毫秒、redirect 和压缩三项条件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developer.chrome.com/docs/performance/insights/third-parties\">Chrome for Developers：3rd parties</a>：这一项永远显示合格，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/tbt\">web.dev：Total Blocking Time（TBT）</a>：200 毫秒的目标和 50 毫秒以上的 long task，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/optimize-lcp\">web.dev：Optimize Largest Contentful Paint</a>：LCP 的四段时间、图片不应使用 loading=\"lazy\"，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/ttfb\">web.dev：Time to First Byte（TTFB）</a>：0.8 秒的建议和所包括的步骤，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/vitals\">web.dev：Web Vitals</a>：INP 200 毫秒、CLS 0.1、web-vitals library，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developer.chrome.com/docs/devtools/network/reference\">Chrome DevTools：Network features reference</a>：Timing 标签页各段的意思，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/speed/docs/insights/v5/about\">PageSpeed Insights：About</a>：过去 28 日的记录、第 75 百分位、数据不足的情况，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developer.chrome.com/docs/crux/methodology\">Chrome UX Report：Methodology</a>：收录的网页和平台，不包括 iOS 上的 Chrome，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.postgresql.org/docs/current/using-explain.html\">PostgreSQL Documentation：Using EXPLAIN</a>：Seq Scan、Index Scan 及 EXPLAIN ANALYZE 会真正执行 SQL，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.postgresql.org/docs/current/runtime-config-logging.html\">PostgreSQL Documentation：Error Reporting and Logging</a>：log_min_duration_statement 的作用，2026 年 12 月 23 日查阅</li>"
+  },
+  "30": {
+   "title": "免费报价单、|发票和收据模板：|资料只填一次，|由报价用到收款",
+   "seo": "报价单模板、发票模板（免费 Excel）：资料只填一次 | Byteraft",
+   "description": "免费 Excel 模板，客户、项目和金额打一次，报价单、发票和收据自己填好，发票只需多填编号、日期和到期日三格。附香港发票应有的资料，以及订金、尾款和加做工作的开单方法。",
+   "short": "每张发票只需多填三格资料",
+   "ask": "发票都开了，|还不知道谁没付款？",
+   "askp": "发来一份工作的报价单、发票和收据（先删去客户资料），再写明由几位同事开单就可以。首次咨询免费。",
+   "published": "2026-12-23",
+   "checked": "2026-12-23",
+   "body": "<p>一张发票上的资料，近九成在报价单上已经填过一次。以一份四个项目的拍摄工作计算，发票要填 29 格，新的只有编号、日期和到期日；收据要填 12 格，新的也只有四格。其余的应该由同一份文件带过去，不必在 Word 和 Excel 之间逐格再抄。</p>\n<p>可以先<a href=\"/files/quotation-invoice-zh.xlsx\">下载报价单、发票和收据模板</a>（Excel 文件，繁体中文，免费），客户、项目和金额在“输入”一页填一次，就会自动出现在三张单据上，打印或者另存 PDF 都可以。模板适合由一位同事开单、每份工作最多分三期收款的公司；两个人要同时开单，或者老板想随时知道全公司还有多少钱没收，就要改用开单软件。</p>\n<h2 id=\"typed\">每张单据|要填的资料</h2>\n<p>先填好自己公司的名称、地址、电话和付款方法，删去范例，另存为空白模板，以后每份工作复制一份，用报价单编号做文件名。报价单最费工夫，客户资料、每个项目的数量和单价、折扣和条款都在这一步填好。订金和尾款各占几成也要在报价时填，“付款安排”会印在报价单上，客户签署之前就知道分几次付。</p>\n{{fig:papers}}\n<p>客户答应之后，填发票的三格新资料，在“发票”一页的橙色格输入 1，印出来就是订金发票；尾款那一张输入 2。收据要等钱到了才开，届时填收款日期、金额、方法和收据编号，再到“收据”一页打印。三张单据上的字都不要直接修改，要改就回到“输入”。</p>\n<h2 id=\"invoice\">香港的发票|应该写什么</h2>\n<p>香港并没有征收增值税或销售税，发票不用加税项一行，外地模板上写着 VAT 或 GST 的位置可以删去。至于发票要写什么，税务局在《保存业务记录须知》列出了最少应有的资料。表内注明“我们建议”的四项不在须知之内，用意是方便催收尾款，也免得日后起争议。</p>\n<table>\n<thead><tr><th scope=\"col\">资料</th><th scope=\"col\">出处</th><th scope=\"col\">用处</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">发票编号</th><td>税务局</td><td>顺序编号，漏开或重复都看得出；客户转账时也有号码可写</td></tr>\n<tr><th scope=\"row\">发出日期|和交易日期</th><td>税务局</td><td>到期日从发出日期起算；交易日期是做工作的那一天，会计入账时要用</td></tr>\n<tr><th scope=\"row\">客户的|姓名和地址</th><td>税务局</td><td>抬头写错，对方的会计可能要求重开，付款便要再等</td></tr>\n<tr><th scope=\"row\">自己公司的|名称和地址</th><td>税务局、公司注册处</td><td>有限公司要写注册名称，中文名或英文名写一个就可以，只印品牌名并不足够</td></tr>\n<tr><th scope=\"row\">项目、数量、|价格和总额</th><td>税务局</td><td>客户说某一项没有讲过，可以逐行核对</td></tr>\n<tr><th scope=\"row\">到期日</th><td>我们建议</td><td>写明哪一天之前要付，过期催款才有根据</td></tr>\n<tr><th scope=\"row\">报价单编号</th><td>我们建议</td><td>对价格有争议，可以翻看客户签过的那一份</td></tr>\n<tr><th scope=\"row\">先前已收|和尚欠</th><td>我们建议</td><td>客户看得到订金已经计算在内，付清这一张之后还欠多少</td></tr>\n<tr><th scope=\"row\">付款方法</th><td>我们建议</td><td>账户号码和支票抬头都在同一张纸上，客户不用再问</td></tr>\n</tbody>\n</table>\n<p><small>税务局的须知 1995 年 8 月印发，至今仍在该局网站提供，上列资料见“销货发票”一节。注册名称的规定见公司注册处网页，打印本和电子文件同样适用。</small></p>\n<p>模板的“工作日期”会在发票上印成交易日期，报价时未定可以留空，开发票之前才补上。收据要写的较少，按须知的说法，每张都要印上公司名称，最好顺序编号并留有副本。</p>\n<h2 id=\"deposit\">订金和尾款|合起来等于总额</h2>\n<p>分期之前要先扣折扣。范例的四个项目共 HK$9,400，减去 HK$400 之后总额是 HK$9,000，订金和尾款各占 50%，两张发票都是 HK$4,500。每张发票同时印出全份工作的总额和这一张应付的数目，客户的会计不用翻看上一张，也算得出两张合起来是多少。</p>\n<p>分三期的工作，最后一张不要按百分比计算，应该用总额减去之前各张。HK$10,000 分三期，每期 33.33% 是 HK$3,333，三张加起来少收了 HK$1。模板的最后一张会自动收余下的全数，就算三期都填 33.33%，第三张也会是 HK$3,334。</p>\n<p>接家居装修的公司还要留意，消费者委员会建议消费者分四期付款，第一期订金不超过总额的 40%。模板最多只分三期，可以把范例的 50% 改为 40%、40% 和 20%；客户坚持分四期的话，这份模板便不合用。</p>\n<h2 id=\"number\">三张单据|共用一个号码</h2>\n<p>范例的报价单是 Q-1023，两张发票是 INV-1023-1 和 INV-1023-2，收据是 R-1023-1，中间的 1023 从头到尾不变。文件名、邮件和 WhatsApp 消息都写上这个号码，客户拿着任何一张单据打电话来，同事搜索一次就找到整份工作。请客户转账时也写上 1023，钱到了便认得出是哪份工作，怎样对账可以参考<a href=\"/blog/online-payment-reconciliation/\">网店收款比较</a>。</p>\n<p>这样编号有一个后果：报价单不一定张张成交，发票号码便会跳过几个。税务局的须知说发票应该顺序编号，会计师如果要求一张接一张，发票编号就照会计师的顺序填。模板的发票和收据都印有报价单编号，两套号码仍然对得上。</p>\n<h2 id=\"limits\">文件答不到的问题</h2>\n<p>范例的文件答得出演示公司还欠 HK$4,500，却答不出全公司还有多少钱没收，因为一个文件只记一份工作，要逐个打开来加。文件也没有客户名单，单据要自己发给客户，一张发票只记得一次收款，两个人不可以同时修改，做账仍然要交给会计师。</p>\n<p>要不要改用开单软件，打开存放文件的文件夹就数得到。收齐钱的文件移到另一处，余下的便是未收清的工作，每星期要逐个打开看一次。以每个半分钟计，二十个就要十分钟，我们建议以二十个为界；需要开单的同事多于一位，也应该转。卖货而每日有几十张单的公司，则一开始就要用<a href=\"/blog/whatsapp-excel-orders/\">订单及库存电子表格</a>，不要逐张单开文件。</p>\n<p>开单软件不一定要付钱。Zoho Invoice 官网写明免费，报价单经客户接受可以自动转成发票，单据上会印有 Zoho 的字样。上限是两位用户和每年 500 张发票，即每月约四十张；这些都只读自官网，没有实际试用。人数或单量再多，可以参考 <a href=\"/blog/odoo-zoho-custom-cost/\">Odoo 和 Zoho 的三年开支</a>。</p>\n<p>定制系统很难单靠省下打字的时间回本。范例那份工作由报价到收齐尾款共五张单据，一张一张填要填 114 格，用免费文件已经减到 46 格。要数的是开单之后的工夫：以每月三十份工作计，每份再抄到师傅的工程表和买料清单，每处十分钟，一个月就是十小时。有这样的时长，而现成软件又接不上，才值得找人报价。</p>\n<p>我们的<a href=\"/order-management-system/\">订单管理系统</a>由 HK$68,000 起，例子是有一个仓库的批发公司，包括下单及查单、库存、送货单和同事的登录账户。报价单、发票，以及记录订金、尾款和逾期未付款项，全部属于“按需要加入，另外报价”，不在起步价之内。做工程或设计的公司没有仓库，不要拿这个数目当作自己的价格。</p>\n<h2 id=\"extras\">加做的工作|另开一份报价单</h2>\n<p>客户答应报价之后才改价，先看发票开了没有。一张都没开，就把文件另存新版本，编号改成 Q-1023-2，请客户重新确认，旧文件保留；报价单尾的数字是版本，发票尾的数字才是第几张。订金发票已经发了出去，原来的文件便不要再动，因为模板的每张发票都由总额算出来。</p>\n<p>客户多要一条 HK$1,000 的短版，在原来的文件加一行，总额便变成 HK$10,000，订金发票也由 HK$4,500 变成 HK$5,000。客户手上那一张仍然写着 HK$4,500，两边从此对不上。加做的部分应该用另一个文件开报价单和发票，编号用 Q-1023A 和 INV-1023A-1，原来两张发票加起来便仍然是 HK$9,000。</p>\n<p>减价或者取消项目也一样，已经发出的发票不要再改。税务局的须知提到客户退货时要发贷项通知单（credit note），作为修改销售记录的根据；服务减价用哪种文件、怎样入账，要由会计师决定，我们不是会计师。</p>\n<p>现场口头答应的加做，同样要先有编号。装修期间业主说“顺便加多个插座”，动工之前先发一份编号加了 A 的报价单，写清楚做什么、收多少、哪一天完工，等对方回复确认。消费者委员会给消费者的建议也是这样，后加工序要在报价单列明之后才可以动工。</p>",
+   "sources": "<li><a href=\"https://www.ird.gov.hk/chi/pdf/c_51c_pam.pdf\">税务局《保存业务记录须知》</a>：发票最少应有的资料、收据和贷项通知单，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.fstb.gov.hk/tb/tc/business/general/prevailing-tax-policy.htm\">财经事务及库务局：现行的税务政策</a>：香港并没有征收增值税或销售税，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.cr.gov.hk/tc/faq/companies-ordinance/disclose-company-name-liability.htm\">公司注册处：披露公司名称及是否有限公司的常见问题</a>：发票和收据要述明注册名称，中文或英文名称均可，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.consumer.org.hk/tc/press-release/529-quotation-details-for-renovation\">消费者委员会：家居装修报价实试</a>：分四期付款，第一期订金不超过总额的 40%，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.consumer.org.hk/tc/shopping-guide/tips/2020-tips-renovation\">消费者委员会：装修报价单要识睇</a>：后加工序在报价单列明后才可进行，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.zoho.com/invoice/pricing/\">Zoho Invoice 价目</a>：免费，两位用户，每年 500 张发票，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.zoho.com/invoice/\">Zoho Invoice 产品页</a>：报价单经客户接受后可自动转成发票，2026 年 12 月 23 日查阅</li>"
   }
  },
  "art": {
@@ -1676,6 +1720,46 @@
     }
    }
   },
+  "20": {
+   "figs": {
+    "one-enquiry": {
+     "in": "公司内",
+     "out": "Google Cloud 上的 Gemini",
+     "go": "送出",
+     "back": "送回",
+     "names": [
+      "原文",
+      "送出的文字",
+      "摘要，代号已换回"
+     ],
+     "real": "我是{陈小姐}，电话 {9123 ××××}。订单 {A-2071} 原定星期五送到观塘，可否改为下星期一上午？",
+     "sent": "我是 {客人 1}，电话 {电话 1}。订单 {订单 1} 原定星期五送到观塘，可否改为下星期一上午？",
+     "sum": "{陈小姐}想把订单 {A-2071} 改为下星期一上午送到观塘。",
+     "list": "对照表，不会送出",
+     "pairs": [
+      [
+       "客人 1",
+       "陈小姐"
+      ],
+      [
+       "电话 1",
+       "9123 ××××"
+      ],
+      [
+       "订单 1",
+       "A-2071"
+      ]
+     ],
+     "keep": "Google 保留",
+     "kept": [
+      "缓存：最多 <b>24 小时</b>",
+      "怀疑违规的文字：最多 <b>90 日</b>",
+      "未经许可，不用来训练"
+     ],
+     "cap": "以 Google Cloud 上的 Gemini 为例，保留期限按 Google 2026 年 12 月 23 日的说明页。客人和订单是虚构的。"
+    }
+   }
+  },
   "21": {
    "figs": {
     "private-window": {
@@ -2014,6 +2098,180 @@
      ]
     }
    }
+  },
+  "30": {
+   "figs": {
+    "papers": {
+     "h": "发票新填三格，|收据新填四格",
+     "key": [
+      "新填的资料",
+      "由文件带过来"
+     ],
+     "cust": [
+      "演示公司",
+      "地址、联系人、电话",
+      "员工活动拍摄及剪接"
+     ],
+     "items": [
+      [
+       "摄影师，半天",
+       "3,200"
+      ],
+      [
+       "第二部相机",
+       "800"
+      ],
+      [
+       "三分钟短片剪接",
+       "4,500"
+      ],
+      [
+       "中英文字幕",
+       "900"
+      ],
+      [
+       "折扣",
+       "400"
+      ]
+     ],
+     "papers": [
+      {
+       "name": "报价单",
+       "nums": [
+        [
+         "编号",
+         "Q-1023",
+         1
+        ],
+        [
+         "日期",
+         "2026年12月2日",
+         1
+        ],
+        [
+         "有效天数",
+         "30",
+         1
+        ],
+        [
+         "工作日期",
+         "2026年12月16日",
+         1
+        ]
+       ],
+       "band": [
+        "总额",
+        "HK$9,000"
+       ],
+       "under": [
+        [
+         "订金 50%，尾款 50%",
+         "",
+         1
+        ],
+        [
+         "条款两行",
+         "",
+         1
+        ]
+       ],
+       "n": [
+        "32",
+        "格要填",
+        ""
+       ]
+      },
+      {
+       "name": "发票",
+       "nums": [
+        [
+         "编号",
+         "INV-1023-1",
+         1
+        ],
+        [
+         "日期",
+         "2026年12月5日",
+         1
+        ],
+        [
+         "到期日",
+         "2026年12月12日",
+         1
+        ],
+        [
+         "报价单",
+         "Q-1023"
+        ],
+        [
+         "交易日期",
+         "2026年12月16日"
+        ]
+       ],
+       "total": [
+        "总额",
+        "HK$9,000"
+       ],
+       "band": [
+        "应付订金",
+        "HK$4,500"
+       ],
+       "fold": "带过来：客户、工作、交易日期、项目、折扣、分期、报价单编号",
+       "n": [
+        "3",
+        "格新填",
+        "26 格带过来"
+       ]
+      },
+      {
+       "name": "收据",
+       "nums": [
+        [
+         "编号",
+         "R-1023-1",
+         1
+        ],
+        [
+         "日期",
+         "2026年12月10日",
+         1
+        ],
+        [
+         "发票",
+         "INV-1023-1"
+        ],
+        [
+         "报价单",
+         "Q-1023"
+        ]
+       ],
+       "band": [
+        "已收订金",
+        "HK$4,500",
+        1
+       ],
+       "under": [
+        [
+         "收款方法",
+         "转数快",
+         1
+        ],
+        [
+         "全部工作尚欠",
+         "HK$4,500"
+        ]
+       ],
+       "fold": "带过来：客户、工作、收什么、发票和报价单编号",
+       "n": [
+        "4",
+        "格新填",
+        "8 格带过来"
+       ]
+      }
+     ],
+     "cap": "取自可下载的模板，演示公司和金额均为虚构。自己公司的抬头只填一次，没有计算在内。"
+    }
+   }
   }
  },
  "covers": {
@@ -2097,6 +2355,10 @@
    "收到了，",
    "试过没有？"
   ],
+  "20": [
+   "上限 US$0.10，",
+   "账单 US$0.32"
+  ],
   "21": [
    "上线前",
    "6 项检查"
@@ -2116,6 +2378,11 @@
   "28": [
    "94 分，",
    "还是慢？"
+  ],
+  "30": [
+   "报价单",
+   "打过的字，",
+   "不用再打"
   ]
  },
  "about": {
@@ -3591,7 +3858,7 @@
     ],
     [
      "发票及收款",
-     "记录订金、尾款和过期未付款项。"
+     "记录订金、尾款和逾期未付款项。"
     ],
     [
      "连接会计软件或网店",

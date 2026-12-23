@@ -21,9 +21,11 @@ export const WORDS = {
   17: { 'zh-Hant': ['香港公司', '正式用得到'], en: ['Open to', 'Hong Kong', 'companies'] },
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
   19: { 'zh-Hant': ['收到了，', '試過沒有？'], en: ['Received.', 'Tried it', 'yet?'] },
+  20: { 'zh-Hant': ['上限 US$0.10，', '帳單 US$0.32'], en: ['Cap US$0.10,', 'bill US$0.32'] },
   22: { 'zh-Hant': ['資料庫', '在誰手上？'], en: ['Whose', 'database', 'is it?'] },
   25: { 'zh-Hant': ['App 報價', '相差一倍？'], en: ['Two app', 'quotations'] },
   28: { 'zh-Hant': ['94 分，', '還是慢？'], en: ['Score 94,', 'and still', 'slow?'] },
+  30: { 'zh-Hant': ['報價單', '打過的字，', '不用再打'], en: ['Typed once,', 'printed', 'three times'] },
   21: { 'zh-Hant': ['上線前', '6 項檢查'], en: ['6 checks', 'before', 'launch'] },
   23: { 'zh-Hant': ['誰讀到', '這一列？'], en: ['Who can', 'read this', 'row?'] },
 };
