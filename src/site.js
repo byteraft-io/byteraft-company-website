@@ -19,6 +19,9 @@
     menu.addEventListener('click', function (e) { if (e.target.closest('a') && native) menu.hidePopover(); });
   });
 
+  // A long list of sources is two or three phone screens: there it starts folded.
+  if (window.matchMedia && matchMedia('(max-width:860px)').matches) all('.asrc details').forEach(function (d) { d.open = false; });
+
   // One contact action in view at a time: the header's button turns solid, and the phone bar appears, only while the
   // page's own button and the enquiry form are off the screen.
   var stub = document.querySelector('.stub'); var bar = document.querySelector('.pbar');

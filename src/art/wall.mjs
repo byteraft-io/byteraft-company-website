@@ -26,10 +26,10 @@ export const words = {
   'zh-Hans': {
     web: { title: '预约簿', note: '26/12 星期六', rows: [['10:00', '王太 洗剪'], ['10:30', '黄生', '改2点'], ['11:00', '李小姐', '何生']], q: '?' },
     systems: { title: '存货卡', note: '淡奶（罐）', cols: ['日期', '入', '出', '结存'], short: '少15' },
-    apps: { title: '印花卡', note: '集齐 10 个送一杯', mark: '印', add: '加', memo: '上次忘了卡', memo2: '加二个' },
+    apps: { title: '集章卡', note: '集齐 10 个送一杯', mark: '印', add: '加', memo: '上次忘了卡', memo2: '加二个' },
     ai: { title: '电话留言', note: '今日问过', rows: [['几点有人', '正正正'], ['有地方停', '正正下'], ['收多少', '正正正一']] },
-    training: { title: '工作纸', note: '请 AI 写通告', bad: '写学校通告', why: '太短', good: ['告知父母，20/1', '一百字之内'] },
-    support: { title: '保养记录', cols: ['日期', '备份', '签名'], rows: ['2/12', '9/12', '16/12'] },
+    training: { title: '练习纸', note: '请 AI 写通知', bad: '写学校通知', why: '太短', good: ['告知父母，20/1', '一百字之内'] },
+    support: { title: '维护记录', cols: ['日期', '备份', '签名'], rows: ['2/12', '9/12', '16/12'] },
     aicode: { title: '代码', note: 'main.js 第 1 页', a: '不可写在此', b: '人人看得到？' },
   },
 };

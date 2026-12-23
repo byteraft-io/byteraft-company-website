@@ -74,7 +74,7 @@ export const copy = {
     form: { hint: 'For example: we have two shops and use paper stamp cards. We want to record stamps on a phone so that staff and customers can both check.' },
   },
   // Simplified: the handwriting font has no 补, 带 or 两
-  'zh-Hans': { card: { add: '加', memo: '上次忘了卡，加二个', aria: '样本印花卡，十格。五格盖了印，两格由店员手写加上，旁边写着上次忘了卡，加二个，后面有一个红色问号。' } },
+  'zh-Hans': { card: { add: '加', memo: '上次忘了卡，加二个', out: { 2: '还差 3 个' }, aria: '样本集章卡，十格。五格盖了章，两格由店员手写加上，旁边写着上次忘了卡，加二个，后面有一个红色问号。' } },
 };
 
 const D = (x, y, size, s, o = '') => `<text class="d" x="${x}" y="${y}" font-size="${size}"${o}>${s}</text>`; const MID = ' text-anchor="middle"'; const END = ' text-anchor="end"';

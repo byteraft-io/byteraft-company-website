@@ -14,7 +14,7 @@ export function readPost(dir, no, key) {
   const m = /^---\n([\s\S]*?)\n---\n([\s\S]*)$/.exec(readFileSync(f, 'utf8')); if (!m) throw new Error(f + ': no front matter');
   const meta = Object.fromEntries(m[1].split('\n').filter((l) => l.includes(':')).map((l) => [l.slice(0, l.indexOf(':')).trim(), l.slice(l.indexOf(':') + 1).trim()]));
   const [body, sources = ''] = m[2].split('<!-- sources -->');
-  if (key === 'en') for (const n of ['title', 'seo', 'description', 'short']) if (meta[n]) meta[n] = quotes(meta[n]);
+  if (key === 'en') for (const n of ['title', 'seo', 'description', 'short', 'ask', 'askp']) if (meta[n]) meta[n] = quotes(meta[n]);
   return { ...meta, body: key === 'en' ? quotes(body.trim()) : body.trim(), sources: key === 'en' ? quotes(sources.trim()) : sources.trim() };
 }
 const byPath = Object.fromEntries(Object.entries(ROUTES).map(([r, p]) => ['/' + p, r]));

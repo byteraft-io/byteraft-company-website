@@ -31,7 +31,7 @@ export const copy = {
       ['AI 草擬回覆', '9.2', '3 秒內見到第一句', '每次附上整段對話', '縮短內容，一邊寫一邊顯示', 1],
       ['儲存訂單', '0.3', '1 秒內', '沒有問題', '不用修改', 0]] },
     own: { h: '我們的首頁，|也量過一次', p: '這個網站剛剛改版。舊首頁有五張相片，單是相片已經 445&nbsp;KB；新首頁只留一張，字型也只載入用得着的字。', rows: ['改版前', '改版後'], sec: '秒', get: (o) => `下載 ${o.kb} KB，相片 ${o.pics} 張`, limit: 'Google 建議 2.5 秒內', open: '自己打開首頁試一試', note: '主要內容出現的時間。以 Google Lighthouse 的手機模式在同一部電腦量度，各做三次取中間值，2026 年 12 月 23 日。', src: '標準見 web.dev' },
-    look: { h: '還會檢查甚麼', rows: [['頁面', '相片、字型和程式檔案是否太大，有沒有載入用不到的內容'], ['伺服器', '哪些請求最慢，可否同時處理或暫存結果'], ['手機 App', '啟動時間、捲動是否流暢、用了多少記憶體'], ['多人同時使用', '在測試環境模擬預計人數，看哪裏先出問題'], ['帳單', '雲端和 AI 服務有沒有重複呼叫，白白付費']] },
+    look: { h: '還會檢查甚麼', rows: [['頁面', '相片、字型和程式檔案是否太大，有沒有載入用不到的內容'], ['伺服器', '哪些請求最慢，可否同時處理或暫存結果'], ['手機 App', '啟動時間、捲動是否流暢、用了多少記憶體'], ['同時使用', '在測試環境模擬預計人數，看哪裏先出問題'], ['帳單', '雲端和 AI 服務有沒有重複呼叫，白白付費']] },
     faqH: '動手之前，|客戶會問', faqMore: '全部常見問題',
     faq: [
       ['換一部更快的伺服器可以嗎？', '有時可以，而且可能是最便宜的方法。但如果問題在程式或資料庫，升級後很快又會變慢，月費也會增加。量度後才知道應該選哪一種。'],
@@ -71,7 +71,7 @@ export const copy = {
     form: { hint: 'For example: every search in our order system takes five or six seconds, and it is slower at month-end when many people use it. We want to know where the problem is.' },
   },
   // Simplified: the generated copy cannot carry functions, so the two that build a line from numbers are given here
-  'zh-Hans': { card: { total: (n) => `合计 ${n} 秒` }, own: { get: (o) => `下载 ${o.kb} KB，相片 ${o.pics} 张` } },
+  'zh-Hans': { card: { total: (n) => `合计 ${n} 秒` }, own: { get: (o) => `下载 ${o.kb} KB，照片 ${o.pics} 张` } },
 };
 
 const pct = (n, all) => (n / all * 100).toFixed(2) + '%';

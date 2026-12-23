@@ -43,4 +43,4 @@ export const POSTS = [
 /** The number a reader sees. Planned articles, shown only in a preview, have none yet. */
 export const number = (p) => (p.n ? String(p.n).padStart(2, '0') : '–');
 { const used = POSTS.map((p) => p.n).filter(Boolean).sort((a, b) => a - b); if (used.some((x, i) => x !== i + 1)) throw new Error('article numbers must run from 1 without gaps or repeats: ' + used.join(' ')); }
-export const FIRST = { owner: [2, 1, 13, 7, 3, 18], tech: [23, 22, 16, 28, 21] };
+export const FIRST = { owner: [2, 1, 13, 7, 3, 18], tech: [23, 22, 16, 28] };

@@ -27,7 +27,7 @@ export const copy = {
     faqH: '報名之前，|機構會問', faqMore: '全部常見問題',
     faq: [
       ['參加者需要懂電腦或 AI 嗎？', '不需要。內容會按參加者的程度設計，由最基本的操作開始。'],
-      ['會使用哪些 AI 工具？', '按機構正在使用或打算使用的工具，例如 Microsoft 365 Copilot 或 Google Gemini，兩者官方都支援香港。我們不會推銷特定產品。'],
+      ['會使用哪些 AI 工具？', '按機構正在使用或打算使用的工具。Google 官方列明 Gemini 可以在香港使用，Microsoft 的香港網站也列出 Microsoft 365 Copilot 的商務計劃和價錢。我們不會推銷特定產品。'],
       ['用真實文件練習，安全嗎？', '我們會事先協助去除個人和敏感資料，或者改用模擬資料練習。'],
       ['培訓之後，有工作想做成系統呢？', '例如自動整理表格或回覆常見查詢，可以由我們接手開發，見<a class="tx" href="{ai}">AI 方案</a>。'],
     ],
@@ -52,7 +52,7 @@ export const copy = {
     faqH: 'Before booking,|clients&nbsp;ask', faqMore: 'All questions',
     faq: [
       ['Do participants need to know computers or&nbsp;AI?', 'No. The content is designed for their level and starts from the most basic steps.'],
-      ['Which AI tools will be&nbsp;used?', 'The tools your organisation already uses or plans to use, for example Microsoft 365 Copilot or Google Gemini. Google lists Hong Kong for the Gemini app, and Microsoft sells Microsoft 365 on its Hong Kong site. We do not push any particular product.'],
+      ['Which AI tools will be&nbsp;used?', 'The tools your organisation already uses or plans to use. Google lists Hong Kong for the Gemini app, and Microsoft’s Hong Kong website lists business plans and prices for Microsoft 365 Copilot. We do not push any particular product.'],
       ['Is it safe to practise on real&nbsp;documents?', 'We help remove personal and sensitive data beforehand, or practise on made-up data instead.'],
       ['After training, what if we want a job turned into a&nbsp;system?', 'Jobs such as tidying forms automatically or answering common enquiries can be handed to us to build. See <a class="tx" href="{ai}">AI solutions</a>.'],
     ],
@@ -60,7 +60,7 @@ export const copy = {
     form: { hint: 'For example: we are a social service agency with about twenty staff. We want to learn to use AI to write activity reports and tidy up meeting minutes.' },
   },
   // Simplified: lines the handwriting font can write (it has no 课, 补, 时, 给, 长, 维, 记)
-  'zh-Hans': { sheet: { a: { say: ['写通告：不上学'], out: '亲爱的家长您好！为了学生的利益，本校将于<u>近日</u>停课，敬请妥善安排子女的学习。<s>让我们携手共建和谐校园！</s>', red: { 1: '哪天再上?' } }, b: { say: { 0: '通告父母：校舍要修，', 1: '20/1 不上学，30/1 上午再上，', 2: '托管 18/1 前告知，' } } } },
+  'zh-Hans': { sheet: { a: { say: ['写通知：不上学'], out: '亲爱的家长您好！为了学生的利益，本校将于<u>近日</u>停课，敬请妥善安排子女的学习。<s>让我们携手共建和谐校园！</s>', red: { 1: '哪天再上?' } }, b: { say: { 0: '告知父母：校舍要修，', 1: '20/1 不上学，30/1 上午再上，', 2: '托管 18/1 前告知，' } } } },
 };
 
 const box = (ok) => (ok ? `<span class="box">${tick()}</span>` : '<span class="box"><svg class="tick" viewBox="0 0 34 34" aria-hidden="true"><path pathLength="1" d="M5 5C13 14 22 22 30 30M29 4C21 13 13 21 4 30"/></svg></span>');

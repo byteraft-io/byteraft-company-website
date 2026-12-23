@@ -19,7 +19,8 @@ export function article(p, { t, k, L, c, posts, art, cover, alternates }) {
   // what to read next: the ones chosen for this article, then others for the same reader, as far as they are written
   const live = posts.filter((x) => !x.soon && x.no !== p.no); const next = [...new Set([...p.more.map((n) => live.find((x) => x.no === n)), ...live.filter((x) => x.reader === p.reader)].filter(Boolean))].slice(0, 3);
   const services = p.services.map((id) => `<li><a href="${href(k, id)}"><strong>${c.svc[id] ? c.svc[id][0] : c.nav[id]}</strong>${priceKey[id] ? price(c, k, PRICES[priceKey[id]]) : ''}<span aria-hidden="true">→</span></a></li>`).join('');
-  const [askH, askP] = t.ask[p.reader];
+  // an article may ask its own closing question (front matter: ask, askp); the general one is for those that compare products
+  const [askH, askP] = p.ask ? [p.ask, p.askp] : t.ask[p.reader]; const cited = sources.split('<li').length - 1;
   const pic = cover(p.no); const paper = (/fill="(#[0-9a-f]+)"/.exec(pic) || [])[1] || '#fff'; const long = pieces(p.title).reduce((n, [, w]) => n + w, 0) > (k === 'en' ? 32 : 27);
   const cut = body.indexOf('<h2'); const lead = body.slice(0, cut), rest = body.slice(cut);
   const html = `<article class="art ${p.reader}">
@@ -32,7 +33,7 @@ ${toc.length > 3 ? `<nav class="toc" aria-labelledby="toc"><div><p class="lab" i
 <div class="txt n">
 ${rest}
 </div>
-<footer class="asrc"><h2>${t.sources}</h2><ol class="n">${sources}</ol></footer></div>
+<footer class="asrc">${cited > 10 ? `<details open><summary><h2>${t.sources}</h2><span>${t.count.replace('{n}', cited)}</span></summary><ol class="n">${sources}</ol></details>` : `<h2>${t.sources}</h2><ol class="n">${sources}</ol>`}</footer></div>
 </article>
 <section class="aend"><div class="ask1"><h2>${br(askH)}</h2><p>${askP}</p></div><div class="ask2"><h2 class="lab">${t.service}</h2><ul>${services}</ul></div>${cta(c.ui.cta, href(k, 'contact'))}</section>
 ${next.length ? `<section class="anext n${next.length}"><h2>${t.next}</h2><ul>${next.map((x) => `<li>${cover(x.no)}<a href="${href(k, 'blog')}${x.slug}/"><b class="no">${number(x)}</b><h3>${titled(x.title)}</h3></a></li>`).join('')}</ul></section>` : ''}`;

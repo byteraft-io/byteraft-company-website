@@ -3,12 +3,14 @@ title: AI-built app:|six checks|before launch
 seo: AI-built app: six checks before launch | Byteraft
 description: Six browser-only checks for a booking or customer system built with AI tools. Our demo failed all six and, once fixed, still had two faults no screen shows.
 short: Six faults you can find with only a browser
+ask: Does it take payments|or hold customer accounts?
+askp: Tell us which tool built it and what data it keeps, and we will say what we can check. The first consultation is free.
 published: 2026-12-23
 checked: 2026-12-23
 ---
 <p>If you built a booking, stock or customer system with Lovable, Bolt, ChatGPT or Cursor and it collects customers' names and phone numbers, run six checks before you make it public. Each needs only a browser: you open an address, fill in a form and read the screen. Run them on your own system and nobody else's.</p>
 <p>We wrote a small booking system and left six faults in it on purpose. Without logging in we could read every customer's name and phone number, and changing the last figure of a confirmation page's address from 5 to 4 showed us another customer's booking.</p>
-<p>Passing all six is the least you should ask of it. After we fixed everything the six checks pointed at, two faults remained that these checks can't find. If your system takes payments, holds identity card numbers or health records, or gives each customer an account, have somebody who reads code look at it as well. A small tool used by two or three colleagues inside the company, with no customer data and an address that isn't public, needs none of the six, and it doesn't need us.</p>
+<p>Passing all six is the least you should ask of it. After we fixed everything the six checks pointed at, two faults remained that these checks can't find. If your system takes payments, holds identity card numbers or health records, or gives each customer an account, have somebody who reads code look at it as well. A small tool used by two or three colleagues inside the company, with no customer data and an address that isn't public, needs none of the six.</p>
 
 <h2 id="open-door">The login page guards nothing and the list is open</h2>
 <p>Our demo is the booking system of an invented pet groomer, with screens in Chinese. Staff type an account name and password to reach the page that lists every booking, which looks safe enough. The fault is that the staff page itself never asks whether the visitor has logged in. The login page only shows people the way there.</p>
