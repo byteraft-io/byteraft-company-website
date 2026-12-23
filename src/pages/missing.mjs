@@ -10,7 +10,7 @@ export const css = ['missing'];
 export const copy = { 'zh-Hant': {
   title: '找不到這一頁｜Byteraft', description: '這個網址可能已經更改，或者漏了一個字。可以返回首頁，或者由服務、收費、案例和 Blog 找到你想看的內容。',
   doc: ['查單紙', 'LOOK-UP SLIP'], rows: ['要找的網址', '結果', '可以改查'],
-  stamp: '查無此單', h: '找不到這一頁', en: 'Page not found', p: '這個網址可能已經更改，或者漏了一個字。', pe: 'The address may have changed, or a letter may be missing.',
+  stamp: '查無此單', h: '找不到這一頁', en: 'Page not found', p: '網址可能已經更改，或者漏了一個字。', pe: 'The address may have changed, or a letter may be missing.',
   back: '返回首頁', others: [['en', 'English home page'], ['zh-Hans', '简体中文首页'], ['zh-TW', '台灣站']],
 } };
 

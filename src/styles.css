@@ -21,7 +21,7 @@
 --u:clamp(.62px,calc(100vw/1440),1.15px);--m:calc(44*var(--u));--hair:1.5px;--rule:3px;--read:clamp(16.5px,calc(20*var(--u)),21px);--head:max(56px,calc(72*var(--u)));
 --cjk:"Songti TC","Noto Serif CJK HK","Noto Serif HK",PMingLiU;--sans:-apple-system,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",system-ui,sans-serif;
 --ming:OldStd,StdT,StdN,Ming9P,Ming9C,var(--cjk),serif;--ming6:OldStd,StdT,StdN,Ming6P,Ming6C,var(--cjk),serif;--text:OldText,TextT,TextN,Ming6P,Ming6C,var(--cjk),serif;--bold:OldText,TextT,TextN,Ming9P,Ming9C,var(--cjk),serif;
---down:Ming9P,Ming9C,var(--cjk),serif;--hei:HeiP,HeiC,var(--sans)}
+--down:Ming9P,Ming9C,OldStd,var(--cjk),serif;--hei:HeiP,HeiC,var(--sans)}
 :lang(zh-Hans){--ming:Quo,OldStd,StdT,StdN,Ming9P,Ming9C,var(--cjk),serif;--ming6:Quo,OldStd,StdT,StdN,Ming6P,Ming6C,var(--cjk),serif;--text:Quo,OldText,TextT,TextN,Ming6P,Ming6C,var(--cjk),serif;--bold:Quo,OldText,TextT,TextN,Ming9P,Ming9C,var(--cjk),serif;--cjk:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun;--sans:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
 :lang(en){--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif}
 :lang(zh-Hant-TW){--cjk:"Songti TC","Noto Serif CJK TC","Noto Serif TC",PMingLiU;--sans:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}

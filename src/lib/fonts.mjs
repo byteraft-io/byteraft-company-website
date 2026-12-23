@@ -23,11 +23,12 @@ export function fontBook(root, dir = join(root, 'assets/fonts')) {
   const src = join(root, 'src/fonts');
   mkdirSync(dir, { recursive: true });
   const salt = readFileSync(join(src, 'subset.py'), 'utf8');
-  const jobs = new Map(); const used = new Set(); const core = {};
+  const jobs = new Map(); const used = new Set(); const core = {}; const sums = {};
+  const sum = (m) => (sums[m] ||= createHash('sha256').update(readFileSync(join(src, m + '.woff2'))).digest('hex')); // a master that changed gives new files
   const job = (role, [master, upem], chars, alts) => {
     const text = [...chars].sort().join(''); if (!text) return null;
     const a = role === 'p' ? Object.fromEntries(Object.entries(alts).sort()) : undefined;
-    const name = `${role}-${createHash('sha256').update(JSON.stringify([master, upem, text, a, salt])).digest('hex').slice(0, 10)}.woff2`;
+    const name = `${role}-${createHash('sha256').update(JSON.stringify([master, sum(master), upem, text, a, salt])).digest('hex').slice(0, 10)}.woff2`;
     used.add(name); if (!existsSync(join(dir, name))) jobs.set(name, { master, upem, chars: text, alts: a, down: role === 'd', out: join(dir, name) });
     return name;
   };

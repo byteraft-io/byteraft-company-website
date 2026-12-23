@@ -40,7 +40,7 @@ export function fontText(html) {
       const tag = m[2].toLowerCase(); if (VOID.has(tag) || m[4]) continue;
       const cls = (/\sclass="([^"]*)"/.exec(m[3] || '') || [])[1]; const names = cls ? cls.split(/\s+/) : [];
       let role = top.role;
-      if (role === 's' && INSIDE_SYS[tag]) role = INSIDE_SYS[tag]; else if (role === 's' && TAG[tag] === 'd') role = 's';
+      if (role === 's' && INSIDE_SYS[tag]) role = INSIDE_SYS[tag]; else if (role === 's' && (TAG[tag] === 'd' || tag === 'button')) role = 's';
       else if (role === 'n' && INSIDE_N[tag]) role = 'n'; else if (role === 'p') role = 'p'; else if (TAG[tag]) role = TAG[tag];
       for (const n of names) if (CLS[n]) role = CLS[n];
       const v = names.find((n) => /^v[1-5]$/.test(n));

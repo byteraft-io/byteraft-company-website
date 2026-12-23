@@ -6,11 +6,11 @@
 .m1 .pen{font-size:calc(66*var(--u));line-height:1.15;overflow-wrap:anywhere;white-space:normal}
 .m2 dd{display:flex;align-items:center;gap:calc(56*var(--u));padding-top:calc(34*var(--u));padding-bottom:calc(38*var(--u))}
 .nx{color:var(--red);border:calc(9*var(--u)) solid;padding:calc(7*var(--u));flex:none;mix-blend-mode:multiply}.nx span{display:block;border:calc(2.5*var(--u)) solid;padding:calc(29*var(--u)) calc(22*var(--u)) calc(3*var(--u));font-size:calc(142*var(--u));line-height:1;white-space:nowrap;letter-spacing:.01em}
-.m2 h1{font-size:calc(50*var(--u));line-height:1.2;white-space:nowrap}.m2 h1 small{display:block;font-size:.66em;margin-top:.1em}.m2 div>p{margin-top:calc(12*var(--u));line-height:1.6;text-wrap:balance;font-size:clamp(15.5px,calc(18.5*var(--u)),21px)}
+.m2 h1{font-size:calc(50*var(--u));line-height:1.2;white-space:nowrap}.m2 h1 small{display:block;font-size:.66em;margin-top:.1em}.m2 div>p{margin-top:calc(12*var(--u));line-height:1.6;text-wrap:pretty;font-size:clamp(15.5px,calc(18.5*var(--u)),21px)}
 .m3 ul{display:flex;flex-wrap:wrap;gap:calc(8*var(--u)) calc(34*var(--u))}.m3 ul+ul{margin-top:calc(14*var(--u));font-size:clamp(15px,calc(18*var(--u)),20px)}.m3 dd{padding-top:calc(24*var(--u));padding-bottom:calc(26*var(--u))}
 .mis>.cta{padding-left:var(--m)}
 @media(max-width:860px){
-.mh{padding:calc(12*var(--u)) var(--m) calc(8*var(--u))}.mh .ttl{font-size:calc(22*var(--u))}.mh .no{font-size:calc(40*var(--u))}
+.mh{padding:calc(12*var(--u)) var(--m) calc(8*var(--u))}.mh .ttl{font-size:calc(22*var(--u))}.mh .ttl em{letter-spacing:.05em}.mh .no{font-size:calc(38*var(--u))}
 .mis dl>div{display:block}.mis dt{padding:calc(11*var(--u)) var(--m) 0;font-size:calc(16*var(--u))}.mis dd{border-left:0;padding:calc(4*var(--u)) var(--m) calc(14*var(--u))}
 .m1 .pen{font-size:calc(36*var(--u))}
 .m2 dd{display:block;padding-top:calc(10*var(--u));padding-bottom:calc(18*var(--u))}.nx{border-width:calc(6*var(--u));padding:calc(5*var(--u))}.nx span{border-width:calc(1.8*var(--u));font-size:calc(74*var(--u));padding:calc(16*var(--u)) 0 calc(3*var(--u));text-align:center}

@@ -87,7 +87,7 @@ ${facts(x, t.facts)}
 <section class="mon" id="record" style="--len:${m.len}"><div class="mo1"><h2>${br(m.h)}</h2><div><b class="smp">${c.ui.sample}</b><p>${m.p}</p></div></div>
 <div class="nts"><p class="d">${m.nights}</p><ol style="--first:${dayOf(1) + 1}" aria-label="${m.days}">${Array.from({ length: m.len }, (_, i) => `<li${m.log.some(([n]) => n === i + 1) ? ' class="ev"' : ''}>${i + 1}</li>`).join('')}</ol></div>
 <ol class="log">${m.log.map(([n, h, p]) => `<li style="--n:${n}"><b class="dy">${n}</b><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
-<div class="dec"><h3>${m.ask}</h3><p>${m.askP}</p><p class="ck"><span><span class="box"></span>${m.yes}</span><span><span class="box"></span>${m.no}</span></p></div></section>
+<div class="dec"><h3>${m.ask}</h3><p>${m.askP}</p><p class="ck"><span class="d"><span class="box"></span>${m.yes}</span><span class="d"><span class="box"></span>${m.no}</span></p></div></section>
 <section class="keys"><div class="ky1"><h2>${br(y.h)}</h2><p>${y.p}</p></div><ul>${y.rows.map(([n, q, w, ok]) => `<li><h3>${n}</h3><p>${q}</p><div><span class="lab">${y.who}</span>${pen(w)}${ok ? '' : pen(y.back, { cls: 'r' })}</div></li>`).join('')}</ul></section>
 <section class="dev"><h2>${br(d.h)}</h2><p>${d.p.replace('{partners}', href(k, 'partners'))}</p><dl>${d.list.map(([a, b]) => `<div><dt class="d">${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
 ${ask(t.faqH, faqs, t.faqMore, href(k, 'faq'))}

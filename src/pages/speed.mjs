@@ -92,7 +92,7 @@ ${facts(x, t.facts)}
 <section class="ownr" id="own"><div class="ow1"><h2>${br(o.h)}</h2><p>${o.p}</p></div>
 <div class="race" style="--lm:${(OWN.limit / OWN.scale).toFixed(4)}"><p class="lim"><span>${o.limit}</span></p>
 <p class="rc was"><span class="d">${o.rows[0]}</span><i style="--tm:${(OWN.old.sec / OWN.scale).toFixed(4)}"></i><b>${OWN.old.sec}<small> ${o.sec}</small></b><em>${o.get(OWN.old)}</em></p>
-<a class="rc is" href="${href(k, 'home')}"><span class="d">${o.rows[1]}</span><i style="--tm:${(OWN.now.sec / OWN.scale).toFixed(4)}"></i><b>${OWN.now.sec}<small> ${o.sec}</small></b><em>${o.get(OWN.now)}</em><u>${o.open}</u></a></div>
+<a class="rc is" href="${href(k, 'home')}"><span class="d">${o.rows[1]}</span><i style="--tm:${(OWN.now.sec / OWN.scale).toFixed(4)}"></i><b>${OWN.now.sec}<small> ${o.sec}</small></b><em>${o.get(OWN.now)}</em><u class="d">${o.open}</u></a></div>
 <p class="nt">${o.note}<a class="tx" href="https://web.dev/articles/vitals" rel="noopener">${o.src}</a></p></section>
 <section class="more1"><h2>${br(t.look.h)}</h2><dl>${t.look.rows.map(([a, b]) => `<div><dt class="d">${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
 ${ask(t.faqH, faqs, t.faqMore, href(k, 'faq'))}
