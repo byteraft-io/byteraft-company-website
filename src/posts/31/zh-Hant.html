@@ -8,23 +8,24 @@ askp: 告訴我們會計用哪一套軟件、有多少人要登入，再附上�
 published: 2026-12-23
 checked: 2026-12-23
 ---
-<p>銷售、貨倉和會計各用各的檔案，有人提議換成 ERP，即是三個部門共用的一套系統。買不買，先問會計一句：帳目會不會一起搬進去？會搬，貨品又要由零件裝嵌，便買大系統，先看 Odoo，三十位用戶三年月費約 HK$133,000，另加設定。帳目要留在原有的軟件，就只換訂單和貨倉那一邊，再把兩套接駁。只有一個貨倉、貨和發票一同送到的貿易公司，先試有訂單功能的會計軟件，同樣人數約 HK$22,500。</p>
+<p>銷售、貨倉和會計各用各的檔案，有人提議換成 ERP，即是三個部門共用的一套系統。買不買，先問會計一句：帳目會不會一起搬進去？會搬，又要開生產單、排工序，便買大系統，先看 Odoo，三十位用戶三年連設定約 HK$232,000。帳目要留在原有的軟件，就只換訂單和貨倉那一邊，再把兩套接駁。只有一個貨倉、貨和發票一同送到的貿易公司，先試有訂單功能的會計軟件，同樣人數約 HK$22,500；貨品只是由零件裝嵌的，用貴一級的計劃，約 HK$42,000。</p>
 <p>ERP 的好處全在三個部門共用同一份資料：出貨和開發票之後，存貨、成本和應收帳都在同一處更新，月底不用再核對三份檔案。如果會計照舊在自己的軟件入帳，公司付的是整套的價錢，用的只是銷售和貨倉兩部分，發票還要另外找人接駁過去。</p>
 <table>
 <thead><tr><th scope="col">做法</th><th scope="col">適合</th><th scope="col">缺口</th><th scope="col">誰來設定</th></tr></thead>
 <tbody>
-<tr><th scope="row">Odoo</th><td>由零件裝嵌或者自己生產，要計工時和成品成本</td><td>帳目不搬的話，自動接駁要用貴一級的計劃</td><td>五十人以下多由 Odoo 自己做，也可以找合作夥伴</td></tr>
+<tr><th scope="row">Odoo</th><td>自己生產，要開生產單、排工序，計工時和成品成本</td><td>帳目不搬的話，自動接駁要用貴一級的計劃</td><td>五十人以下多由 Odoo 自己做，也可以找合作夥伴</td></tr>
 <tr><th scope="row">Business Central</th><td>幾間公司要合併帳目，而多數同事只看資料和批核</td><td>香港版、中文畫面和設定都靠代理，費用沒有公開</td><td>Microsoft 的合作夥伴，即是代理</td></tr>
 <tr><th scope="row">分開兩套：|會計軟件|加訂單系統</th><td>帳目要留在原有軟件，而那套軟件不管訂單和存貨</td><td>接駁要有人長期負責，每張單的真正成本要另外計算</td><td>會計照舊，訂單系統由供應商做</td></tr>
-<tr><th scope="row">有訂單功能|的會計軟件</th><td>一個貨倉，貨和發票一同送到的貿易公司</td><td>沒有生產單；月底才開發票或者有幾個貨倉，要加錢升級</td><td>公司自己開戶，會計科目先問會計師</td></tr>
+<tr><th scope="row">有訂單功能|的會計軟件</th><td>一個貨倉，貨和發票一同送到的貿易公司</td><td>沒有生產單和工序；由零件裝嵌、月底才開發票或者有幾個貨倉，要加錢升級</td><td>公司自己開戶，會計科目先問會計師</td></tr>
 <tr><th scope="row">暫時不換</th><td>輸入訂單的不過三人、一個貨倉、每日約二十行貨品</td><td>月底仍然由人手對數</td><td>公司自己，用<a href="/blog/whatsapp-excel-orders/">免費的訂單試算表</a></td></tr>
 </tbody>
 </table>
 <p><small>資料讀自各家官網，以及 Microsoft 2026 年 12 月的授權指南，未經實試。有訂單功能的會計軟件以 Zoho Books 為例。SAP Business One 和 Oracle NetSuite 的官網未能打開，因此沒有列入。有人推介這兩套的話，請對方照下文的人數各報一個三年總數。</small></p>
-<p>有訂單功能的會計軟件最便宜，三個部門登入同一套，沒有東西要接駁，但要先看公司幾時開發票。Zoho Books 的送貨單由發票列印，存貨也在發出發票時才扣。先送貨、月底合併開一張發票的話，帳面的數目會一直多過貨架上的，要升級或者另買 Zoho Inventory，有幾個貨倉也一樣。各級的價錢，以及我們試用 Odoo 免費版的結果，見 <a href="/blog/odoo-zoho-custom-cost/">Odoo 收費比較</a>。</p>
+<p>有訂單功能的會計軟件最便宜，三個部門登入同一套，沒有東西要接駁，但要先看公司幾時開發票。Zoho Books 的送貨單由發票列印，存貨也在發出發票時才扣。先送貨、月底合併開一張發票的話，帳面的數目會一直多過貨架上的，要升級到 Elite 計劃或者另買 Zoho Inventory，有幾個貨倉也一樣。兩樣都可以把零件和人工合成一件成品，並扣減零件的存貨，但不會排工序。各級的價錢，以及我們試用 Odoo 免費版的結果，見 <a href="/blog/odoo-zoho-custom-cost/">Odoo 收費比較</a>。</p>
 <h2 id="accounts">帳目留在外面，|Odoo 的月費貴近一倍</h2>
 <p>Odoo 的收費計劃分兩級，銷售、存貨、生產和會計全部包在月費之內，分別在於外面的軟件可不可以自動讀取 Odoo 的資料。標準計劃（Standard）不可以，Custom 計劃可以。</p>
 <p>只要會計一個人留在原有軟件，又想發票自動傳過去，全公司便要一起轉用 Custom。以三十位用戶計，三年月費由約 HK$133,000 升到約 HK$251,000，接駁的工程費還未計算在內。</p>
+<p>公司有人懂得看管伺服器的話，可以先看 Odoo 的免費版。銷售、採購、存貨和生產都在內，沒有月費，欠缺的主要是總帳，反正要留在會計那一邊。我們在自己的電腦試過，免費版開出的發票，另一個程式憑密鑰便讀取得到，不必為此轉用 Custom。伺服器、升級、維護和接駁都要另外找人做，先取報價。</p>
 <p>不想升級，可以由同事每星期匯出發票檔案，再匯入會計軟件，標準計劃也做得到，步驟見<a href="/blog/accounting-software-comparison/">會計軟件比較</a>。會計肯搬，只是年中不方便的話，同一個方法可以用來過渡。銷售和貨倉先轉用標準計劃，帳目等到新財政年度開始再搬，中間幾個月不必升級，也不必付錢寫一個很快便棄用的接駁。</p>
 <p>Business Central 要留意的是授權。Microsoft 的授權指南訂明，經其他軟件間接使用它的同事，同樣要有授權。有人建議用便宜的訂單系統開單，再自動傳進 Business Central 入帳的話，照我們理解，開單的同事仍然要付月費，簽約前請代理書面確認。</p>
 <h2 id="moving">搬帳不用重抄舊帳</h2>
@@ -37,30 +38,32 @@ checked: 2026-12-23
 <h2 id="linked">只換訂單和貨倉</h2>
 <p>會計不搬，先看原有的軟件有沒有訂單功能。有的話，反而是銷售和貨倉搬到會計那一邊，不用另買系統。沒有的話，會計照舊，另外找一套系統開單、出貨和管存貨，再把發票傳過去。會計不用同時轉軟件，新系統試行期間出了錯，帳目也不受影響。</p>
 <p>分開的系統以兩套為限。銷售和貨倉共用一套，只有一條接駁要看守。三個部門各用一套，便要兩至三條，任何一套更新之後，都可能有一條停頓。</p>
-<p>現成的訂單軟件應該先試，例如 Zoho Inventory，同一位客人的幾張單可以合併開一張發票。用自己的送貨單和熟客價走一遍，配合不到再考慮訂造。訂造的系統不按用戶人數收月費，倉務和送貨同事用的手機畫面，也可以和寫字樓的分開設計。</p>
+<p>現成的訂單軟件應該先試，例如 Zoho Inventory，同一位客人的幾張單可以合併開一張發票。按它的說明，發票、收款和供應商帳單會自動傳到 Xero 或 QuickBooks Online，不用另外寫接駁。每月 500 張單以內的話，三十位用戶三年約 HK$67,000。用自己的送貨單和熟客價走一遍，配合不到再考慮訂造。訂造的系統不按用戶人數收月費，倉務和送貨同事用的手機畫面，也可以和寫字樓的分開設計。</p>
 <p>兩套系統來自兩間公司，中間的接駁便要在合約上指定一間負責。會計軟件更新之後發票停了傳送，由誰發現、由誰修理、費用是否包在每月保養之內，簽約前都要有答案。</p>
 <p>我們自己的<a href="/order-management-system/">訂單管理系統</a>由 HK$68,000 起，對象是只有一個貨倉、由 Excel 轉過來的批發公司，包落單和查單、存貨出入、列印送貨單，以及每位同事一個登入。客戶價和報價單、分批送貨、發票和收款、接駁會計軟件或網店、搬移大量舊資料、寄存和每月保養，全部另外報價。這條路一定要接駁會計，所以起步價不會是最後的數目。</p>
-<p>貨品由零件裝嵌、旗下有幾間公司要合併帳目，或者會計本來就想換軟件，便應該直接買大系統，不要由我們的訂單系統開始。</p>
+<p>要開生產單、旗下有幾間公司要合併帳目，或者會計本來就想換軟件，都不應由我們的訂單系統開始。</p>
 <h2 id="users">三年開支|按登入人數計</h2>
 <p>用戶是指有登入帳戶的人，並非全公司的人數。五十人的公司，可能只有三十位要打開系統，先數清楚再看價錢。</p>
 <table>
-<thead><tr><th scope="col">三年要付</th><th scope="col">10 位用戶</th><th scope="col">30 位用戶</th></tr></thead>
+<thead><tr><th scope="col">三年要付，|約數</th><th scope="col">10 位用戶</th><th scope="col">30 位用戶</th></tr></thead>
 <tbody>
-<tr><th scope="row">Odoo|標準計劃</th><td>約 HK$44,000</td><td>約 HK$133,000</td></tr>
-<tr><th scope="row">Odoo|Custom|計劃</th><td>約 HK$84,000</td><td>約 HK$251,000</td></tr>
-<tr><th scope="row">Odoo|設定，|100 小時</th><td>約 HK$50,000</td><td>約 HK$50,000</td></tr>
-<tr><th scope="row">Business Central|Essentials</th><td>約 HK$225,000</td><td>約 HK$674,000</td></tr>
+<tr><th scope="row">Odoo|標準計劃</th><td>HK$44,000</td><td>HK$133,000</td></tr>
+<tr><th scope="row">Odoo|Custom|計劃</th><td>HK$84,000</td><td>HK$251,000</td></tr>
+<tr><th scope="row">Odoo|設定</th><td>HK$50,000</td><td>HK$50,000</td></tr>
+<tr><th scope="row">Odoo|設定，|連生產</th><td>HK$50,000</td><td>HK$99,000</td></tr>
+<tr><th scope="row">Business Central|Essentials</th><td>HK$225,000</td><td>HK$674,000</td></tr>
 <tr><th scope="row">Business Central|設定</th><td>要報價</td><td>要報價</td></tr>
-<tr><th scope="row">分開兩套：|會計軟件，|五個登入</th><td>約 HK$5,600</td><td>約 HK$5,600</td></tr>
+<tr><th scope="row">分開兩套：|會計軟件，|五個登入</th><td>HK$5,600</td><td>HK$5,600</td></tr>
+<tr><th scope="row">分開兩套：|現成的|Zoho|Inventory</th><td>HK$25,000</td><td>HK$67,000</td></tr>
 <tr><th scope="row">分開兩套：|訂造的|訂單系統</th><td>HK$68,000 起</td><td>HK$68,000 起</td></tr>
-<tr><th scope="row">分開兩套：|接駁、寄存|和每月保養</th><td>要報價</td><td>要報價</td></tr>
-<tr><th scope="row">有訂單功能|的會計軟件</th><td>約 HK$8,400</td><td>約 HK$22,500</td></tr>
+<tr><th scope="row">訂造系統的|接駁、寄存|和每月保養</th><td>要報價</td><td>要報價</td></tr>
+<tr><th scope="row">有訂單功能|的會計軟件</th><td>HK$8,400</td><td>HK$22,500</td></tr>
 </tbody>
 </table>
 <p><small>價目在 2026 年 12 月 23 日查閱，都以年繳計，美元按 US$1 兌 HK$7.8 折算再取整數。Odoo 標準計劃每人每月 US$13.50，第二年起照原價 US$16.90；Custom 是 US$25.50 和 US$32。Odoo 官網按訪客所在地顯示價錢，沒有列出香港價目，這裏用的是當日清晨向新加坡顯示的美元價。當晚再看，同一頁顯示的卻是加拿大的價目，貴六至八成。簽約前先看官網向你顯示多少，每人每月每貴 US$1，三十位用戶三年便多約 HK$8,400。Business Central 取自香港頁，Essentials 每人每月 US$80。</small></p>
-<p><small>兩個會計軟件的數目都來自 Zoho Books，由公司自己設定。五個登入用 Professional 計劃，一年 US$240，QuickBooks 和 Xero 的年費見<a href="/blog/accounting-software-comparison/">會計軟件比較</a>。有訂單功能的一行用 Premium 計劃，一年 US$360，包十位用戶和 25,000 張發票，每多一位 US$30。</small></p>
+<p><small>兩個會計軟件的數目都來自 Zoho Books，由公司自己設定。五個登入用 Professional 計劃，一年 US$240，QuickBooks 和 Xero 的年費見<a href="/blog/accounting-software-comparison/">會計軟件比較</a>。有訂單功能的一行用 Premium 計劃，一年 US$360，包十位用戶和 25,000 張發票，每多一位 US$30；貴一級的 Elite 一年 US$1,200，加用戶的價錢相同。Zoho Inventory 用 Standard 計劃，每月 500 張單、兩個貨倉以內；3,000 張單以內、有客戶價目表的 Professional 計劃，十位用戶約 HK$39,000，三十位約 HK$81,000。</small></p>
 <p>手上已經有一份 ERP 報價的話，可以逐行抄進這張表，哪一格空着，就是下次見面要問的。Business Central 的設定費沒有公開價目，要對方寫明多少小時、每小時多少，中文畫面、搬資料和培訓是否已經包括。</p>
-<p>Odoo 的 100 小時來自官網的估算工具，計入銷售、物流和財務三項。連生產也要設定的話，三十人的公司便估 200 小時，約 HK$99,000。</p>
+<p>Odoo 的設定時數來自官網的估算工具，銷售、物流和財務三項是 100 小時。連生產也要設定的話，十人的公司仍然是 100 小時，三十人的便要 200 小時。</p>
 {{fig:users}}
 <p>請人的計劃也要放進去計。日後多聘十位要登入的同事，Business Central 三年多付約 HK$225,000。Odoo 的首年折扣只給最初訂購的用戶，之後加入的照原價計，標準計劃多付約 HK$47,000。訂造的系統不按人數加錢，但接駁、寄存和保養未有報價之前，不能當作最便宜。</p>
 <h2 id="light">哪些同事|不必買全價</h2>
@@ -80,7 +83,7 @@ checked: 2026-12-23
 <p>Light User 要先約 Odoo 的銷售人員看過公司的需要，再個別報價。Business Central 共用裝置的授權，則要向代理問價。</p>
 <p>自己生產的公司，還要問清楚 Business Central 買哪一級。把幾款貨裝成一盒，Essentials 已經做得到；要開生產單、列明零件，便要用每月 US$110 的 Premium。買 Essentials 的用戶不能登入設定為 Premium 的公司，因此只要有兩位同事負責生產，其餘買全價的同事也要一起轉。Odoo 的生產功能已經包在月費之內。</p>
 <h2 id="choose">Odoo 和 Business Central|之間的取捨</h2>
-<p>要買大系統，應該先看 Odoo。以三十位用戶計，標準計劃連 100 小時設定，三年約 HK$183,000。Business Central 就算有二十位用 Team Members，單是月費已經高過這個數。旗下有幾間公司的話，差距才會收窄，因為幾間公司放進同一套 Odoo 也要用 Custom 計劃，約 HK$251,000。這時大部分同事又只看資料和批核，兩套的月費便相差不遠，要比較的是代理。</p>
+<p>要買大系統，應該先看 Odoo。以三十位用戶計，標準計劃連設定三年約 HK$183,000，連生產的設定約 HK$232,000。Business Central 就算有二十位用 Team Members，單是月費已經約 HK$270,000，要開生產單便約 HK$354,000。旗下有幾間公司的話，差距才會收窄，因為幾間公司放進同一套 Odoo 也要用 Custom 計劃，約 HK$251,000。這時大部分同事又只看資料和批核，兩套的月費便相差不遠，要比較的是代理。</p>
 <p>代理的分量，在 Business Central 特別重。Microsoft 的國家名單上有香港，但香港版由合作夥伴製作，以國際版為底。繁體中文也一樣，一部分字句由 Microsoft 翻譯，業務畫面的中文則由合作夥伴提供。兩間代理裝出來的中文和單據可以不同，所以看示範要看代理自己那一版，並問明這些附加軟件是否每月另外收費。</p>
 <p>Odoo 的香港會計科目表由它自己提供，發票可以印上轉數快二維碼，但月費包的使用支援只限電郵，也沒有中文。會計不慣用英文寫電郵的話，便要找香港的合作夥伴跟進，收費也要先問。</p>
 <p>代理做得不好，可以換一間代理而不用換系統，Microsoft 列明了步驟。日後取消 Business Central，公司的管理員仍然可以登入觀看和匯出資料，不過整個資料庫要在付費期間匯出。Odoo 隨時可以下載整份備份，但一按刪除，資料即時消失，不能復原，所以次序一定是先下載、再停用。</p>
@@ -111,5 +114,11 @@ checked: 2026-12-23
 <li><a href="https://www.zoho.com/books/pricing/pricing-comparison.html">Zoho Books 計劃比較</a>：訂單、存貨、運費分攤和貨倉所屬計劃，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.zoho.com/us/books/kb/invoices/print-delivery-note.html">Zoho Books FAQ：Generate Delivery Note</a>：送貨單由發票列印，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.zoho.com/us/books/kb/sales-order/sales-order-inventory.html">Zoho Books FAQ：Effect of Sales Order on Inventory</a>：存貨在發出發票時扣數，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.zoho.com/inventory/pricing/">Zoho Inventory 價目</a>：Global 版 Standard 和 Professional 計劃的年繳價、用戶、每月訂單和貨倉數目，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.zoho.com/us/inventory/help/integrations/xero.html">Zoho Inventory 說明：Xero</a>：傳送發票、收款和供應商帳單，兩個帳戶要屬於同一個國家或地區，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.zoho.com/us/inventory/help/integrations/quickbooks-online.html">Zoho Inventory 說明：QuickBooks Online</a>：同上，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.zoho.com/us/inventory/help/items/composite-items.html">Zoho Inventory 說明：Composite items</a>：把零件和服務裝嵌成一件成品，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.odoo.com/page/editions">Odoo 版本比較</a>：免費版包括和不包括的功能，2026 年 12 月 23 日查閱</li>
+<li><a href="https://hub.docker.com/_/odoo">Odoo 官方安裝檔（Docker Hub）</a>：測試所用的 Odoo Community 20.0，2026 年 12 月 23 日下載</li>
 <li><a href="https://www.zoho.com/us/inventory/kb/invoice/multi-so-invoice.html">Zoho Inventory FAQ：Single Invoice for Multiple Sales Orders</a>：同一位客人的幾張單合併開一張發票，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.ird.gov.hk/eng/pdf/51c_pam.pdf">稅務局：業務紀錄小冊子（英文）</a>：紀錄由交易當日起保存七年，2026 年 12 月 23 日查閱</li>
