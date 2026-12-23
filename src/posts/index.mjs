@@ -27,7 +27,7 @@ export const POSTS = [
   { no: 19, slug: 'system-acceptance-checklist', topic: 'office', reader: 'tech', services: ['partners', 'support'], more: [4, 32, 16] },
   { no: 20, slug: 'ai-api-cost-hong-kong', topic: 'office', reader: 'tech', services: ['ai'], more: [17, 23, 16] },
   { no: 21, n: 5, slug: 'check-ai-built-app-before-launch', topic: 'made', reader: 'owner', services: ['aicode'], more: [17, 27, 14] },
-  { no: 22, slug: 'lovable-bolt-v0-comparison', topic: 'made', reader: 'tech', services: ['aicode'], more: [23, 24, 21] },
+  { no: 22, n: 14, slug: 'lovable-bolt-v0-comparison', topic: 'made', reader: 'tech', services: ['aicode'], more: [23, 24, 21] },
   { no: 23, n: 6, slug: 'supabase-rls-guide', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 24, 21, 16] },
   { no: 24, slug: 'move-ai-app-to-own-hosting', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 16, 23] },
   { no: 25, n: 12, slug: 'app-development-cost', topic: 'apps', reader: 'owner', services: ['apps'], more: [26, 27, 1] },

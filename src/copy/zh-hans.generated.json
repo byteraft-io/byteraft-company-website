@@ -331,6 +331,18 @@
    "body": "<p>用 Lovable、Bolt、ChatGPT 或 Cursor 做出来的预约、存货或客户系统，只要会收集客人的姓名和电话，公开之前应该先做六项检查，全部只需要打开网址、填表和看界面，而且只可以在自己的系统上做。我们做了一个小型预约系统，故意留下六种错漏来演示：无须登录就看到全部客人的姓名和电话，把确认页网址尾段的 5 改成 4，又看到另一位客人的预约。</p>\n<p>六项全部合格只是最低要求：我们照六项修正之后，系统内还有两处错漏是这六项查不出来的。系统如果有收款功能、存有身份证或健康资料，或者每位客人各有账户，仍然要找懂程序的人看一次。相反，只供两三位同事在公司内使用、没有客人资料、网址又没有对外公开的小工具，这六项都不必做。</p>\n\n<h2 id=\"open-door\">登录页形同虚设，|名单任人查看</h2>\n<p>测试用的是一家虚构宠物美容店的预约系统，店员要输入账户和密码才进入“全部预约”页面，看起来相当稳妥。毛病出在店员页本身没有核对来者有没有登录，登录页只负责把人带过去。</p>\n<p>我们把店员页的网址复制到无痕窗口，四位客人的姓名、电话和预约时段照样全部显示。无痕窗口不会带着原有的登录状态，Chrome 的菜单叫“新增无痕窗口”，Safari 叫“新增私密窗口”。知道这个网址的不限于现职店员，浏览记录、同事转发的链接和离职员工的书签里都有。</p>\n{{fig:private-window}}\n<p>第二项查的是客人与客人之间。以客人身份预约一次，确认页的网址尾段是 5，即系统内第五个预约；把 5 改成 4 再按回车键，页面换成张先生的姓名、电话 0000 4444 和他预约的剪指甲服务。由 1 顺序试到最新的号码，整份客户名单便抄走了。修正后，网址尾段改为 16 个随机字符，改动其中一个，页面便显示“找不到这个预约”。</p>\n{{fig:changed-number}}\n<p>这两项任何一项不合格，都代表系统没有分清谁可以看哪些资料。除了叫 AI 工具修正，还应该请懂技术的人查看存放资料的地方（数据库）有没有设置读写权限，因为这一层在浏览器的界面上看不出来。</p>\n\n<h2 id=\"input\">过期日子也收，|店员页面跟着走样</h2>\n<p>表格的字段齐全，不等于系统会核对填入的内容。我们选了 12 月 1 日这个已经过去的日期，系统照样显示“预约已确认”；同一个时段用两个名字各预约一次，两次都成功，到时两位客人会同时带着宠物上门。这一项与资料外泄无关，却直接影响生意。修正后页面应该拒绝预约并说明原因，例如“这个时段已有预约，请选另一个时段”。</p>\n<p>第四项看似古怪：在姓名栏输入 <code>&lt;h1&gt;测试&lt;/h1&gt;</code>，然后到店员的名单看这个预约。角括号是网页用来排版的记号，系统如果把客人输入的字当成网页的一部分，括号便会消失，“测试”两个字变成特大的标题，测试系统正是这样。客人既然能够改变字体大小，有心人也就可以在同一个字段放入会自动执行的指令，而这些指令会在店员登录后的页面上运作。合格的系统会把整串字连同括号原样显示。</p>\n{{fig:angle-brackets}}\n\n<h2 id=\"error-lock\">错误页面泄露底细，|密码可以不断试</h2>\n<p>把确认页网址的尾段改成 999999，即一个不存在的预约，测试系统显示“系统错误”，下面是六行英文，写明程序文件的名称和出错的行数。客人看不懂这六行字，有心人却读得出系统用什么写成、哪一行没有处理意外情况。合格的页面只有简单的中文说明，例如“找不到这个预约”。</p>\n<p>第六项要留到最后才做，因为做完之后店员也暂时登录不了。在登录页连续输入十次错误的密码，测试系统每次都只回答“账户或密码不正确”，第十一次输入正确密码便顺利登录，即密码可以用程序不停地试下去。修正后，由第五次输错起，界面改为“输入错误次数过多，请 15 分钟后再试”，其后即使密码正确也不受理。</p>\n\n<h2 id=\"table\">六项检查的|做法和结果</h2>\n<table>\n<thead><tr><th scope=\"col\">检查</th><th scope=\"col\">做法</th><th scope=\"col\">合格</th><th scope=\"col\">不合格</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">1　店员页</th><td>登录后复制店员页的网址，在无痕窗口贴上</td><td>页面跳回登录页，看不到名单</td><td>未登录也显示客人名单</td></tr>\n<tr><th scope=\"row\">2　确认页</th><td>预约一次，把确认页网址尾段的号码减一</td><td>界面显示找不到预约；或尾段本来就是一长串没有规律的字母和数字</td><td>显示另一位客人的资料</td></tr>\n<tr><th scope=\"row\">3　不合理的资料</th><td>预约已过去的日期；同一时段预约两次</td><td>页面拒绝预约，并说明原因</td><td>过去的日期或重复的时段都显示预约成功</td></tr>\n<tr><th scope=\"row\">4　角括号</th><td>姓名填 <code>&lt;h1&gt;测试&lt;/h1&gt;</code>，再看店员的名单</td><td>名单把整串字连括号原样显示</td><td>括号消失，“测试”变成大字</td></tr>\n<tr><th scope=\"row\">5　不存在的预约</th><td>确认页网址尾段改成 999999 或 abc</td><td>页面只有中文说明，表示找不到预约</td><td>界面出现多行英文，有文件名称和行数</td></tr>\n<tr><th scope=\"row\">6　输错密码</th><td>连续输错十次，再输入正确密码</td><td>输错数次后登录锁定，要等一段时间</td><td>输错十次后，仍可用正确密码立即登录</td></tr>\n</tbody>\n</table>\n<p><small>测试于 2026 年 12 月 23 日进行，系统由我们自己编写，店名、客人和电话全属虚构。六项都只用打开网址、填表、按键和读界面四种动作，为了每次做法相同，我们用程序代人操作浏览器。</small></p>\n\n<h2 id=\"fix\">怎样把不合格的项目|告诉 AI 工具</h2>\n<p>任何一项不合格，修正之前不要把网址交给客人。修正无须懂程序，把做过的步骤和页面显示的内容原原本本告诉当初使用的 AI 工具便可以。第一项可以这样写：“未登录的人在无痕窗口打开店员页的网址，仍然看到全部预约。请改为未登录一律跳回登录页，资料也要核对登录后才送出。”写得越接近界面所见，工具越容易找到要改的地方。</p>\n<p>工具本身的检查功能应该先用。Lovable 的说明文件指出，在项目工具列按 More 再按 Security，就可以执行安全检查，检查本身不收费。Bolt 的说明文件建议发布之前最少检查一次：完整的检查在 Publish 菜单内的 Run security audit，只限付费计划，检查数据库设置的一项则所有计划都有。</p>\n<p>手上的工具如果没有这类功能，或者找不到在哪里开启，仍然可以靠上面的六项和下一节的做法。</p>\n<p>Lovable 没有说检查过就等于安全。同一份文件写明“You are still responsible for your app’s security”，即系统的安全仍然由制作的人负责，又建议处理敏感资料的系统找安全专业人员检视。</p>\n<p>2025 年 5 月 30 日公布的一份漏洞记录（编号 CVE-2025-48757）指出，截至 2025 年 4 月 15 日，以 Lovable 制作的网站因为数据库的读写规则不足，未登录的人也可以读写资料。Lovable 对记录提出异议，理由是保护资料属于每位客户自己的责任。</p>\n\n<h2 id=\"limits\">六项全部合格，|仍有两处在页面上看不到</h2>\n<p>第一次修正，我们刻意只改六项检查指出的地方，留下另外两处错漏不动。店员页上的名单是向另一个网址索取的，这个网址不会在页面上出现，却无须登录就交出全部预约。连修正时新加的 16 个字符也一并交出，第二项刚刚堵上的漏洞于是又可以打开。另一处是店员密码 admin123 直接写在代码内，拿到代码的人都看得到。这两处修正前后，六项检查的结果完全一样。</p>\n<p>浏览器查不到的还有三类：连接付款或邮件服务所用的密码有没有外露，系统借用的别人写好的程序有没有已知的漏洞，以及资料有没有备份、损坏后能否还原。这些都要阅读代码和设置才知道，身边有懂程序的朋友或同事，请对方看一次是最便宜的做法。</p>\n<p>没有的话，我们的 <a href=\"/ai-code-review/\">AI 代码审查</a>由 HK$4,800 起，以有登录功能和一个数据库的预约系统计算：工程师阅读代码和设置，交一份按风险排列、附修正方法的书面报告。收费不包括代为修正、放系统的服务器（托管），也不包括代为加设或修改登录功能。审查也不等于渗透测试（模拟黑客实际攻击），不能保证再没有漏洞。</p>\n<p>无论由谁修正，每次改动系统之后，六项都要由头再做一次。</p>",
    "sources": "<li><a href=\"https://docs.lovable.dev/features/security\">Lovable Documentation：Security overview</a>：安全检查的位置和收费、制作者仍须为系统的安全负责，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/building/security\">Bolt Help Center：Check your project's security</a>：发布前最少检查一次、两种检查适用的计划，2026 年 12 月 23 日查阅</li>\n\n<li><a href=\"https://www.cve.org/CVERecord?id=CVE-2025-48757\">CVE-2025-48757</a>：漏洞记录原文及 Lovable 的异议，2025 年 5 月 30 日公布，2026 年 12 月 23 日查阅</li>"
   },
+  "22": {
+   "title": "Lovable、Bolt、|v0 比较：代码、|数据库和托管|最后在谁手上？",
+   "seo": "Lovable、Bolt、v0 比较：代码和数据库归谁？ | Byteraft",
+   "description": "三个工具写的代码都可以放进公司的 GitHub，分别在数据库：Bolt 可以过户，Lovable 要导出再还原，v0 一直在公司的 Vercel 账户。正式使用每月 US$50 起。",
+   "short": "AI 写的 App，哪些部分带得走，怎样带走",
+   "ask": "AI 写好的 App，|准备给客人用？",
+   "askp": "写下 App 用哪个工具做、数据库在谁的账户，以及会保存哪些客户资料。首次咨询免费。",
+   "published": "2026-12-23",
+   "checked": "2026-12-23",
+   "body": "<p>无论用 Lovable、Bolt 还是 v0，写出来的代码按条款都属于公司，也可以由第一天起同步到公司自己的 GitHub（存放代码的网上仓库）。三者的分别在数据库：Bolt 可以把它连同客户资料过户到公司名下，Lovable 要导出后由工程师还原。v0 则一开始就把数据库开设在公司的 Vercel 账户。</p>\n<p>已经写好 App 的公司不用为此转换工具，只是用 Bolt 的要升级到付费计划，用 Lovable 的要预留工程师的费用。尚未动工、又没有工程师的，反而较适合选 Lovable：免费计划已经可以接上公司自己的数据库账户，只要在输入第一句要求之前接好，日后便不用还原。它自带的安全检查也不另收费。v0 则适合本来就用 Vercel 托管网站的公司。</p>\n\n<h2 id=\"accounts\">先看每一部分|放在谁的账户</h2>\n<p>一个 App 除了代码，还有数据库、用户的登录账户、上传的文件、域名和托管（让 App 全日运行的服务器）。按三家公司 2026 年 12 月 23 日的说明文件，就算接上了 GitHub 和公司的域名，Lovable 和 Bolt 默认仍然保管其余四部分。v0 的四部分则放在公司名下的 Vercel 账户，不过 Vercel 正是 v0 的开发商。</p>\n\n{{fig:whose-account}}\n\n<p>如果动工之前先接上公司在 Supabase（独立的数据库服务商）的账户，数据库、登录账户和文件便由第一天起归公司，留在 Lovable 或 Bolt 的主要只有托管。这个决定要趁早，因为 Lovable 的项目一旦用了内置数据库，便不能直接改接 Supabase。</p>\n\n<table>\n<thead><tr><th scope=\"col\">部分</th><th scope=\"col\">Lovable</th><th scope=\"col\">Bolt</th><th scope=\"col\">v0</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">代码</th><td>同步到公司的 GitHub，免费计划可用</td><td>同步到公司的 GitHub，没有注明计划限制</td><td>同步到公司的 GitHub，免费计划可用</td></tr>\n<tr><th scope=\"row\">数据库</th><td>Lovable 的云端，可以整个导出</td><td>Bolt 的云端，付费计划可以过户</td><td>公司的 Vercel 账户，用 Neon 或 Supabase 等服务</td></tr>\n<tr><th scope=\"row\">登录账户</th><td>可以导出，连同密码记录</td><td>存放在数据库内，随过户转走</td><td>存放在所选的数据库服务内</td></tr>\n<tr><th scope=\"row\">文件</th><td>Lovable 的云端，要另外下载</td><td>Bolt 的云端，未能逐个管理</td><td>公司的 Vercel 账户，用 Blob 保存服务</td></tr>\n<tr><th scope=\"row\">域名</th><td>付费计划可以接上公司的域名</td><td>付费计划可以接上公司的域名</td><td>在公司的 Vercel 账户设置</td></tr>\n<tr><th scope=\"row\">托管</th><td>Lovable 的云端，代码可以搬到别处</td><td>Bolt 的云端，或公司的 Netlify 账户</td><td>公司的 Vercel 账户</td></tr>\n</tbody>\n</table>\n\n<p>三个工具的代码都可以放到别处运行。Lovable 较新的 App 要选可以执行服务器程序的托管服务，只能存放网页的并不适用。v0 的后台程序默认在美国华盛顿运行，如果客人都在香港，可以在 Vercel 改选香港机房。</p>\n\n<h2 id=\"database\">Bolt 可以过户，|Lovable 要还原</h2>\n<p>一家补习班的报名 App 要搬家，代码遗失了还可以重写，家长的电话和缴费记录却补不回来，所以工夫主要花在数据库。Bolt 的做法最直接：先把项目接上公司的 Supabase 账户，再在数据库设置的 Advanced 一页按 Claim，数据库便连同原有资料转到公司名下。过户限 Pro 和 Teams 计划，之后不能转回 Bolt。</p>\n<p>接上之前要看清楚账户。一个 Bolt 账户只可以连接一个 Supabase 组织（organization），之后不能更改，如果当初接上的是同事的私人账户，数据库便会过户到那里。不过户的话，说明文件只教人把个别数据表存成 CSV，没有提到怎样导出整个数据库或用户的密码。</p>\n<p>Lovable 的数据库每 24 小时可以完整导出一次，文件属 PostgreSQL 备份格式，要用 <code>pg_restore</code> 指令还原。用户账户也在里面，密码以哈希值（只能核对、不能倒推原文的乱码）保存，因此还原到公司的 Supabase 之后，用户不用重置密码，只须重新登录。不过 Lovable 的说明文件也写明，搬迁后台是开发人员的工作。</p>\n<p>较新的 App 或会用上另一种用户账户，登录页由 Lovable 代管，现正分批推出。这类账户要在 Users 一页另外导出，如果新系统读不到导出的名单，用户便要重置密码。</p>\n<p>v0 本身没有数据库，App 要保存资料时，它会在公司的 Vercel 账户开设 Neon 或 Supabase 等外间服务。两者的分别要到离开 Vercel 时才看得出：Supabase 的项目可以整个转到公司自己的 Supabase 账户，Neon 则没有过户方法，只能把资料复制到新的数据库。</p>\n\n<h2 id=\"left-behind\">平台代办的功能|搬不走</h2>\n<p>代码和资料都搬走之后，仍然会有功能停下来。Lovable 的 App 如果用了内置的 AI 功能、连接外间服务的 connectors 或系统邮件，这些都经 Lovable 运行，搬走后要逐项换成公司自己的账户。登录方式的设置，以及收款等服务的密钥（程序登录外间服务用的密码）也不在导出文件内，要在新的地方重新输入。</p>\n<p>lovable.app、bolt.host 和 vercel.app 结尾的网址同样留在平台，所以印在名片、宣传单和二维码上的，应该由一开始就是公司自己的域名。在 Lovable 或 Bolt 里面买的域名也可以带走，不过要满 60 日才可以转到其他注册商。</p>\n\n<h2 id=\"terms\">条款把代码|交给公司</h2>\n<p>三家公司的写法不同，结果一样。Lovable 的条款写明，用户拥有自己建立的项目和 AI 输出的内容；Bolt 的母公司 StackBlitz 和 v0 的开发商 Vercel，则把自己在 AI 输出内容上的权利转让给用户。</p>\n<p>三家的条款和说明文件都没有列出支持地区，也没有限制香港用户的字句，只要求遵守制裁法规。Vercel 另外注明，它的 AI 产品由美国运营，不保证适合在其他地方使用。</p>\n<p>对香港公司影响较大的是资料种类。Lovable 的标准条款不允许处理政府发出的识别号码、银行卡资料和医疗资料，连用它建立的 App 也包括在内，所以要客人填身份证号码的表格，不应该放在标准计划的 App。Vercel 则不准把这类资料输入 v0 的对话。</p>\n<p>至于项目本身，三个工具现时都默认不公开，Lovable 更在 2026 年 4 月 22 日取消了公开项目。要留意的例外有两个：Bolt 的旧项目如果曾经开放给所有知道链接的人，设置至今仍然有效；v0 团队账户的新对话，则默认全队都可以修改。</p>\n\n<h2 id=\"price\">正式使用，|每月 US$50 起</h2>\n<p>三个工具都有免费计划，但 Lovable 和 Bolt 要付费才可以接上公司的域名，v0 的免费计划每日只限七条消息。如果数据库放在公司账户，又想继续用工具修改 App，三者的起步月费同样是 US$50（约 HK$390，以 US$1 兑 HK$7.8 计算），只有 v0 的数据库费用要另外计算。</p>\n\n<table>\n<thead><tr><th scope=\"col\">工具</th><th scope=\"col\">工具月费</th><th scope=\"col\">额度计算什么</th><th scope=\"col\">公司账户月费</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Lovable</th><td>Pro：US$25（约 HK$195）</td><td>credits：与 AI 对话、App 日常运行和 App 内的 AI 功能，都由同一结余扣除</td><td>Supabase Pro：US$25（约 HK$195）</td></tr>\n<tr><th scope=\"row\">Bolt</th><td>Pro：US$25（约 HK$195）</td><td>tokens：AI 阅读和修改文件的工作量，项目越大用得越快</td><td>Supabase Pro：US$25（约 HK$195）</td></tr>\n<tr><th scope=\"row\">v0</th><td>Plus：US$30（约 HK$235）</td><td>credits：预付金额，按 AI 读入和输出的字数扣除</td><td>Vercel Pro：US$20（约 HK$155），数据库另计</td></tr>\n</tbody>\n</table>\n\n<p>Supabase 和 Vercel 也有免费计划，但不适合用来做生意。Supabase 的免费项目一星期没有使用便会暂停，每日备份也由 Pro 计划才开始；Vercel 的免费计划 Hobby，条款写明只限个人和非商业用途。</p>\n\n<h2 id=\"checks\">工具自带的检查|只做了一部分</h2>\n<p>开放给客人之前，有六项检查不用看代码也做得到，三个工具自带的检查各自涵盖其中几项。“会查”表示说明文件列出了这一类问题；我们没有开账户实测，工具也未必每次都找得出来。</p>\n\n<table>\n<thead><tr><th scope=\"col\">检查</th><th scope=\"col\">Lovable</th><th scope=\"col\">Bolt</th><th scope=\"col\">v0</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">没有登录，|直接打开店员页</th><td>会查</td><td>会查</td><td>会查</td></tr>\n<tr><th scope=\"row\">更改网址的号码，|看到别人的预约</th><td>会查</td><td>会查</td><td>会查</td></tr>\n<tr><th scope=\"row\">预约过去的日期，|或同一时段约两次</th><td>没有提及</td><td>只提到重复领取一类</td><td>没有提及</td></tr>\n<tr><th scope=\"row\">在姓名栏|输入 HTML 代码</th><td>会查</td><td>会查</td><td>会查</td></tr>\n<tr><th scope=\"row\">错误页面|露出系统资料</th><td>没有提及</td><td>会查错误信息有没有私人资料</td><td>没有提及</td></tr>\n<tr><th scope=\"row\">连续十次|输错密码</th><td>可以挡机器人，没有提到锁账户</td><td>没有提及</td><td>没有提及</td></tr>\n</tbody>\n</table>\n\n<p>Lovable 在每次修改后和发布前，只会自动检查数据库权限和第三方代码包，登录、权限和输入这几类要在 Security 一页自行启动，都不另收费。Bolt 要在 Publish 菜单按 Run security audit，限付费计划，不扣 tokens；v0 也限付费计划，提出要求才会检查，费用从 credits 扣除。</p>\n<p>用 Bolt 写的旧 App 还要留意一项改动：由 2026 年 12 月 14 日起，新开的数据表默认不公开，较早开设的数据库则维持原状。预约日期是否合理、输错密码多少次要锁账户，始终要由公司决定，所以最后一次修改之后，六项都应该亲手再试一次。</p>\n<p>App 会保存客户资料、同事又看不懂代码的话，可以请工程师读一次。Byteraft 的 <a href=\"/ai-code-review/\">AI 代码审查</a>由 HK$4,800 起，以有登录功能和一个数据库的预约系统计算，工程师会阅读代码和设置，交一份按风险排列、逐项附修正方法的书面报告。修正工作、托管、登录控制和渗透测试（模拟黑客入侵）不包括在内，托管和登录控制在检查后另行报价；检查也不能保证再没有漏洞。</p>\n\n<h2 id=\"setup\">先开公司账户，|再输入第一句要求</h2>\n<p>只供同事试用、没有客户资料的 App，留在工具内置的数据库便足够。打算给客人使用的，按这个次序开始，日后要搬会容易得多：</p>\n<ol>\n<li>用公司邮箱开设工具的账户，并以公司信用卡付款，避免项目留在某位同事的私人账户。</li>\n<li>在 GitHub 开设组织账户（organization），免费版已经可以开不限数目的私人仓库。拥有者最少设两位，有同事离职也不影响。</li>\n<li>开设数据库账户。用 Lovable 或 Bolt 的开 Supabase，地区可以选新加坡或东京，现时没有香港；用 v0 的开 Vercel 团队账户，数据库选 Supabase，日后较易转走。</li>\n<li>直接向域名注册商购买域名，注册人填公司名称。</li>\n<li>输入第一句要求之前先选好数据库。Lovable 和 Bolt 都是在首页对话框按 +，再选 Supabase，Bolt 要先升级到付费计划。项目开设之后，当日便接上 GitHub。</li>\n</ol>\n<p>已经写好的 App，今天就可以先接上 GitHub，数据库再分开处理。Bolt 升级后按 Claim 过户，然后用旧密码试一次登录；Lovable 先导出数据库和文件，交给工程师还原，试过登录才把域名指向新的托管。v0 的项目如果开在同事的个人账户，可以把对话连同 Vercel 项目转到公司的团队账户。</p>\n\n<h2 id=\"stop-paying\">停付月费，|App 不会即日消失</h2>\n<p>Lovable 和 Bolt 在付费期完结后都会转为免费计划，已经发布的 App 和接上的域名继续运作。Bolt 这时改用免费流量，整个账户每月 10 GB 或 333,333 次请求，用完便停到下个月，而且不能再把新版本发布到公司的域名。Lovable 的网页托管不收费，但内置数据库运行要用 credits，免费计划每月只有 20 个。</p>\n<p>v0 的说明文件只交代未用的每月 credits 会取消，没有写已发布的 App 会怎样。由于 App 是公司 Vercel 账户内的项目，要继续付款的是 Vercel Pro。</p>\n<p>无论用哪一个工具，取消订阅之前都应该先导出一次资料。Lovable 尤其不能等：credits 用完而数据库暂停之后，资料仍然保留，但恢复运行之前不能导出。</p>",
+   "sources": "<li><a href=\"https://lovable.dev/pricing\">Lovable Pricing</a>：Pro 计划月费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/introduction/subscription-plans\">Lovable Docs：Subscription plans</a>：各计划的 Git 同步、自定义域名和每月免费 credits，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/introduction/credits-and-usage\">Lovable Docs：Credits and usage</a>：credits 计算什么，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/cloud\">Lovable Docs：Built-in backend</a>：内置数据库自动开设，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/database-backups\">Lovable Docs：Back up, restore, and export your project’s database</a>：导出文件的内容和还原方法，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/integrations/supabase\">Lovable Docs：Connect to Supabase</a>：改用自己的 Supabase 的条件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership\">Lovable Docs：Host your Lovable app yourself</a>：可以搬走的部分、经 Lovable 运行的功能，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/custom-domain-buy\">Lovable Docs：Buy a domain through Lovable</a>：60 日后可以转出域名，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/project-visibility\">Lovable Docs：Control project access</a>：公开项目在 2026 年 4 月 22 日取消，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/security\">Lovable Docs：Security overview</a>：自动检查的范围和时间，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/captcha\">Lovable Docs：CAPTCHA</a>：登录页怎样挡机器人，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/introduction/manage-subscription\">Lovable Docs：Change or cancel your subscription</a>：取消订阅后 App 继续运作，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/introduction/out-of-credits\">Lovable Docs：Low credit balance and out-of-credits recovery</a>：数据库暂停后不能导出，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://lovable.dev/terms\">Lovable Terms &amp; Conditions</a>：项目和 AI 输出的所有权、不准处理的资料，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/introduction/faq\">Lovable Docs：FAQ</a>：资料限制包括用它建立的 App，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.lovable.dev/features/authentication-users\">Lovable Docs：Manage your app’s users</a>：新式用户账户另外导出，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/release-notes\">Bolt Help：Release notes</a>：2026 年 12 月 14 日起新数据表默认不公开，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://bolt.new/pricing\">Bolt Plans &amp; pricing</a>：Pro 计划月费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/account/tokens\">Bolt Help：Tokens</a>：tokens 计算什么，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/integrations/git\">Bolt Help：GitHub for version control</a>：代码自动同步到 GitHub，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/integrations/supabase\">Bolt Help：Supabase for databases</a>：Claim 过户、只可以连接一个机构，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/bolt-cloud/database/tables\">Bolt Help：Database tables</a>：个别数据表存成 CSV，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/bolt-cloud/database/file-storage\">Bolt Help：Database file storage settings</a>：未能逐个管理文件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/bolt-cloud/domains/purchase\">Bolt Help：Purchase a domain through Bolt</a>：60 日后可以转到其他注册商，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/bolt-cloud/hosting\">Bolt Help：Host your Bolt project</a>：转为免费计划后域名继续运作，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/account/billing\">Bolt Help：Billing</a>：免费计划的流量上限，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/integrations/netlify\">Bolt Help：Netlify for hosting</a>：托管在自己的 Netlify 账户，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/collaboration/sharing\">Bolt Help：Share your project</a>：项目默认不公开、旧链接设置，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.bolt.new/building/security\">Bolt Help：Check your project’s security</a>：security audit 的范围和计划，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://stackblitz.com/terms-of-service\">StackBlitz Terms of Service</a>：AI 输出的权利转让给用户，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/pricing\">v0 Pricing</a>：Free 和 Plus 计划的月费和限制，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/pricing\">v0 Docs：Pricing</a>：credits 计算什么、转为免费计划后的 credits，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/github\">v0 Docs：GitHub</a>：同步到公司的 GitHub，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/databases\">v0 Docs：Databases</a>：Neon、Supabase 和 Blob，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/vercel-integration\">v0 Docs：Vercel Integration</a>：v0 账户就是 Vercel 账户，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/account\">v0 Docs：Account</a>：把对话连同 Vercel 项目转到团队账户，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/sharing\">v0 Docs：Sharing</a>：个人和团队对话的默认权限，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://v0.app/docs/security-check\">v0 Docs：DeepSec</a>：检查的范围、时间和收费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://vercel.com/legal/terms\">Vercel Terms of Service</a>：Hobby 计划只限非商业用途，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://vercel.com/legal/ai-product-terms\">Vercel AI Product Terms</a>：AI 输出的权利、运营地区、不准输入的资料，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://vercel.com/docs/plans/pro-plan\">Vercel Docs：Vercel Pro Plan</a>：Vercel Pro 月费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://vercel.com/docs/regions\">Vercel Docs：Global network and regions</a>：香港机房和默认地区，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://neon.com/docs/guides/vercel-managed-integration\">Neon Docs：Connecting with the Vercel-Managed Integration</a>：不能过户、只能复制资料，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/platform/project-transfer/vercel-marketplace\">Supabase Docs：Transfer a Vercel-managed project</a>：由 Vercel 转到公司的 Supabase，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/pricing\">Supabase Pricing &amp; Fees</a>：免费项目会暂停、Pro 月费和每日备份，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://supabase.com/docs/guides/platform/regions\">Supabase Docs：Available regions</a>：可选地区没有香港，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://docs.github.com/en/get-started/learning-about-github/githubs-plans\">GitHub Docs：GitHub’s plans</a>：机构账户免费版的私人仓库，2026 年 12 月 23 日查阅</li>"
+  },
   "23": {
    "title": "Supabase RLS 教学：|人人读到全部资料，|改成各人只读自己的",
    "seo": "Supabase RLS 教学：policy 写法与实测输出 | Byteraft",
@@ -976,13 +988,13 @@
     },
     "moved-page": {
      "h": "同一页照片，|两种搬法的结果",
-     "a": "只带导出档，旧网站已经关掉",
+     "a": "只带导出文件，旧网站已经关掉",
      "b": "全部文件和资料照原样复制",
      "bad": "照片不见",
      "good": "完全一样",
      "an": "文字齐全，菜单和语言按钮要重做",
      "bn": "照片、菜单和语言按钮都在",
-     "altA": "只带导出档的工程照片页：三段文字说明都在，三张照片全部不见，自定义的菜单和语言按钮也没有了。",
+     "altA": "只带导出文件的工程照片页：三段文字说明都在，三张照片全部不见，自定义的菜单和语言按钮也没有了。",
      "altB": "照原样复制的工程照片页：三张照片、菜单和语言按钮都与旧网站一样。"
     }
    }
@@ -1172,6 +1184,46 @@
      ],
      "altA": "店员名单的一格预约，“测试”两个字变成特大标题，角括号不见了",
      "altB": "店员名单的一格预约，整串 <h1>测试</h1> 原样显示"
+    }
+   }
+  },
+  "22": {
+   "figs": {
+    "whose-account": {
+     "h": "代码和域名归公司，|其余四部分未必",
+     "own": "公司自己的账户",
+     "maker": "工具公司的账户",
+     "state": "已经接上公司的 GitHub 和域名",
+     "first": [
+      "代码",
+      "域名"
+     ],
+     "rest": [
+      "数据库",
+      "登录账户",
+      "文件",
+      "托管"
+     ],
+     "out": "取回数据库",
+     "tools": [
+      [
+       "Lovable",
+       "Lovable|的账户",
+       "导出后由|工程师还原"
+      ],
+      [
+       "Bolt",
+       "Bolt|的账户",
+       "付费计划|按 Claim 过户"
+      ],
+      [
+       "v0",
+       "公司的|Vercel 账户",
+       "已在|公司名下",
+       1
+      ]
+     ],
+     "foot": "按三家公司 2026 年 12 月 23 日的说明文件。Vercel 是 v0 的开发商。"
     }
    }
   },
@@ -1398,6 +1450,10 @@
   "21": [
    "上线前",
    "6 项检查"
+  ],
+  "22": [
+   "数据库",
+   "在谁手上？"
   ],
   "23": [
    "谁读到",
@@ -1820,8 +1876,8 @@
      "有没有已知漏洞，或早已停止更新"
     ],
     [
-     "备份及错误消息",
-     "资料能否还原，错误消息是否会泄露内部资料"
+     "备份及错误信息",
+     "资料能否还原，错误信息是否会泄露内部资料"
     ]
    ]
   },
