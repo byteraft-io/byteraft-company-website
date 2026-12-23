@@ -1,38 +1,59 @@
-// Pieces that several pages use: strip with the button, questions, enquiry form, printed marks.
-import { EMAIL, FORM_SERVICES, OWNER, LINE_URL, href } from './config.mjs';
+// Pieces that several pages use: buttons, section headings, tables, questions, articles, pictures, the enquiry form.
+import { existsSync } from 'node:fs';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { EMAIL, MENU, OWNER, href } from './config.mjs';
 import { esc, br, nobr, strip as plain } from './lib/html.mjs';
-import { tick } from './lib/pen.mjs';
+import { ar, flat } from './layout.mjs';
 import form from './copy/form.mjs';
 
-export const cta = (label, to, cls = '') => `<a class="cta sys${cls ? ' ' + cls : ''}" href="${to}">${label}<span aria-hidden="true">→</span></a>`;
-export const serial = (n) => `<p class="no">№ ${[...n].map((c) => `<i>${c}</i>`).join('')}</p>`;
-/** The round stamp on sample papers. Its ring says a made-up trading company; it is never a Byteraft mark. */
-export const chop = (word, cls = '') => `<svg class="chop${cls ? ' ' + cls : ''}" viewBox="0 0 220 220" aria-hidden="true"><circle cx="110" cy="110" r="104" fill="none" stroke="currentColor" stroke-width="5"/><circle cx="110" cy="110" r="70" fill="none" stroke="currentColor" stroke-width="2.5"/><path id="ring" d="M110 110m-80 0a80 80 0 1 1 160 0a80 80 0 1 1 -160 0" fill="none"/><text font-size="20.5" class="d"><textPath href="#ring" textLength="497" lengthAdjust="spacing">SAMPLE TRADING CO. • HONG KONG • </textPath></text><text class="d" x="110" y="127" font-size="50" text-anchor="middle">${word}</text></svg>`;
+export { ar, form };
+export const cta = (label, to, cls = '') => `<a class="btn${cls ? ' ' + cls : ''}" href="${to}">${label}${cls === 'g' ? '' : ' ' + ar}</a>`;
+export const more = (label, to) => `<a class="tl" href="${to}">${label} ${ar}</a>`;
+/** A section heading, with one sentence beside it. */
+export const sh = (h, p = '') => `<div class="sh"><h2>${br(h)}</h2>${p ? `<p>${p}</p>` : ''}</div>`;
+/** Terms with their explanation, under rules. */
+export const list = (rows, cls = 'li') => `<dl class="${cls}">${rows.map(([a, b]) => `<div><dt class="b">${br(a)}</dt><dd>${b}</dd></div>`).join('')}</dl>`;
+export const cols = (rows, n) => `<ul class="co" style="--n:${n}">${rows.map(([a, b]) => `<li><h3>${br(a)}</h3><p>${b}</p></li>`).join('')}</ul>`;
+/** A comparison. The first column names the row; `up` is the column that is lit. On a phone every row becomes a block. */
+export const table = (heads, rows, { up = -1, label = '', cls = '' } = {}) => `<table class="tb${cls ? ' ' + cls : ''}"${label ? ` aria-label="${label}"` : ''}><thead><tr>${heads.map((h, i) => `<th scope="col"${i === up ? ' class="up"' : ''}>${h ? (h.includes('|') ? br(h) : h) : '<span class="sr">·</span>'}</th>`).join('')}</tr></thead><tbody>
+${rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td${heads[i] ? ` data-h="${esc(plain(nobr(heads[i])))}"` : ''}${i === up ? ' class="up"' : ''}>${x}</td>` : `<td><b>${br(x)}</b></td>`)).join('')}</tr>`).join('\n')}</tbody></table>`;
 
-/** Four questions, answered in the open: a heading cell and two by two ruled boxes. */
-export const ask = (h, items, more, to) => `<section class="ask"><div><h2>${br(h)}</h2><a class="tx" href="${to}">${more}</a></div><ul class="qs">${items.map(([q, a]) => `<li><h3>${br(q)}</h3>${a.startsWith('<') ? a : `<p>${a}</p>`}</li>`).join('')}</ul></section>`;
-/** Long lists of questions: printed rows that open. */
-export const faq = (items, open = 0) => `<div class="qa">${items.map(([q, a], i) => `<details${i === open ? ' open' : ''}><summary>${br(q)}</summary><div class="a">${a.startsWith('<') ? a : `<p>${a}</p>`}</div></details>`).join('')}</div>`;
+/* ---------- pictures ---------- */
+const PIC = join(dirname(dirname(fileURLToPath(import.meta.url))), 'assets/pic'); const SHORT = { 'zh-Hant': 'zh', en: 'en', 'zh-Hans': 'hans', 'zh-TW': 'tw' };
+/** The address of a picture: the one with the screens in this language, or else the Hong Kong one. */
+export const src = (name, k) => { const own = `${name}-${SHORT[k]}.webp`; return '/assets/pic/' + (existsSync(join(PIC, own)) ? own : existsSync(join(PIC, `${name}-zh.webp`)) ? `${name}-zh.webp` : `${name}.webp`); };
+/** The same with a smaller file for small screens, where the studio has made one. sw is the width of the smaller file. */
+export const set = (name, k, w, sw = 960) => { const f = src(name, k); const s = f.replace('.webp', '-s.webp'); return existsSync(join(PIC, s.slice(12))) ? ` srcset="${s} ${sw}w, ${f} ${w}w"` : ''; };
+export const img = (name, k, alt, w, h, attrs = 'loading="lazy" decoding="async"', sizes = '(max-width:999px) 450px, 920px') => { const s = set(name, k, w); return `<img src="${src(name, k)}"${s ? `${s} sizes="${sizes}"` : ''} width="${w}" height="${h}" alt="${esc(alt)}" ${attrs}>`; };
+
+/* ---------- questions and articles ---------- */
+/** A question breaks after its commas first. */
+export const ask = (q) => br(/[\u3400-\u9fff]/.test(q) ? q.replace(/，(?!\|)/g, '，|') : q);
+export const qa = (items, open = 0) => `<div class="qa">${items.map(([q, a], i) => `<details${i === open ? ' open' : ''}><summary>${ask(q)}</summary><div class="a">${a.startsWith('<') && !a.startsWith('<a') ? a : `<p>${a}</p>`}</div></details>`).join('')}</div>`;
+export const faq = (h, items, label, to) => `<section class="sc"><div class="w fq"><div><h2>${br(h)}</h2>${label ? more(label, to) : ''}</div>${qa(items)}</div></section>`;
 export const faqLd = (items) => ({ '@type': 'FAQPage', mainEntity: items.map(([q, a]) => ({ '@type': 'Question', name: plain(nobr(q)), acceptedAnswer: { '@type': 'Answer', text: a.replace(/<(?!\/?(a|p|ul|li|b)\b)[^>]+>/g, '') } })) });
+/** Rows of articles, by our own planning numbers. Only those that are published are printed. */
+export const rows = ({ k, posts }, nos, n = 4) => { const own = nos.map((no) => posts.find((x) => x.no === no)).filter((x) => x && !x.soon).slice(0, n); return own.length ? `<ul class="bl">${own.map((x) => `<li><a href="${href(k, 'blog')}${x.slug}/"><em>${x.topicName}</em><div><h3>${br(x.title)}</h3><p>${x.short}</p></div>${ar}</a></li>`).join('')}</ul>` : ''; };
 
-/** The enquiry slip. Without a sending address the finished enquiry is shown with four ways to send it; see form.js. */
-export function enquiry(k, { T, title, titleEn, text = {}, services = FORM_SERVICES, names, on = [], level = 'h2', head = '', notes = '' }) {
-  const f = { ...T, ...text }; const opt = `<small class="t">${f.optional}</small>`;
-  const field = (id, label, input, cls = '') => `<div class="fld${cls ? ' ' + cls : ''}"><label class="lbl" for="f-${id}">${label}</label><div class="in">${input}<p class="err d" id="f-${id}-err" hidden></p></div></div>`;
+/* ---------- the enquiry form ---------- */
+/** Without a sending address the finished enquiry is shown with four ways to send it; see form.js. The form has no address of
+    its own: method="dialog" outside a dialog does nothing, so nothing typed ever ends up in the page address, and a mailto:
+    action would count as mixed content on https. Without scripts the email address stands there instead. */
+export function enquiry(k, { T, text = {}, names, services = MENU.flatMap(flat).map((x) => x.id), on = '', level = 'h2', after = '' }) {
+  const f = { ...T, ...text }; const soon = OWNER.reply[k]; if (soon) f.p = f.p.replace('以電郵回覆', `在${soon}內以電郵回覆`).replace('以邮件回复', `在${soon}内以邮件回复`).replace('reply by email', `reply by email within ${soon}`);
+  const opt = `<small class="r">${f.optional}</small>`;
+  const field = (id, label, control) => `<div class="fd"><label class="b" for="f-${id}">${label}</label>${control}<p class="err" id="f-${id}-err" hidden></p></div>`;
   const input = (id, type, extra) => `<input id="f-${id}" name="${id}" type="${type}" aria-describedby="f-${id}-err" ${extra}>`;
-  const needs = names ? `<div class="fld need" role="group" aria-labelledby="f-need"><span class="lbl" id="f-need">${f.need}<small class="t">${f.many}</small></span><div class="opts">${[...services.map((id) => [id, names[id][0]]), ['unsure', f.unsure]].map(([id, n]) => `<label class="d"><input type="checkbox" name="need" value="${id}" data-label="${esc(n)}"${on.includes(id) ? ' checked' : ''}><span class="box">${tick()}</span>${n}</label>`).join('')}</div></div>` : '';
   const data = { url: OWNER.formUrl, to: EMAIL, lang: k, ...Object.fromEntries(['subject', 'sending', 'sent', 'sentP', 'failed', 'failedP', 'ready', 'readyP', 'copy', 'copied', 'gmail', 'outlook', 'mail', 'edit', 'errName', 'errEmail', 'errMessage', 'lName', 'lOrg', 'lEmail', 'lPhone', 'lNeed', 'none'].map((x) => [x, f[x]])) };
-  return `<section class="slipform" id="enquiry"><div class="fhead">${title ? `<p class="ttl">${title}<em>${titleEn}</em></p>` : ''}<${level}>${br(f.h)}</${level}><p>${f.p}</p>${head}</div>
-<form class="enq" action="mailto:${EMAIL}" method="post" enctype="text/plain" novalidate data-enquiry='${JSON.stringify(data).replace(/'/g, '&#39;').replace(/</g, '\\u003c')}'>
-${field('name', f.name, input('name', 'text', 'autocomplete="name" required'))}
-${field('org', f.org + opt, input('org', 'text', 'autocomplete="organization"'))}
-${field('email', f.email, input('email', 'email', 'autocomplete="email" inputmode="email" required'))}
-${field('phone', f.phone + opt, input('phone', 'tel', 'autocomplete="tel" inputmode="tel"'))}
-${needs}
-${field('message', f.message, `<textarea id="f-message" name="message" rows="5" aria-describedby="f-message-err" placeholder="${esc(f.hint)}" required></textarea>`, 'msg')}
+  return `<section class="con" id="enquiry"><div class="w"><div><${level}>${br(f.h)}</${level}><p class="ld">${f.p}</p><a class="ml" href="mailto:${EMAIL}">${EMAIL}</a>${after}</div>
+<div><noscript><p class="ld">${f.noScript.replace('{email}', `<a class="tx" href="mailto:${EMAIL}">${EMAIL}</a>`)}</p></noscript>
+<form class="enq" method="dialog" novalidate data-enquiry='${JSON.stringify(data).replace(/'/g, '&#39;').replace(/</g, '\\u003c')}'>
+<div class="fr">${field('name', f.name, input('name', 'text', 'autocomplete="name" required'))}${field('email', f.email, input('email', 'email', 'autocomplete="email" inputmode="email" required'))}</div>
+<div class="fr">${field('org', f.org + opt, input('org', 'text', 'autocomplete="organization"'))}${field('phone', f.phone + opt, input('phone', 'tel', 'autocomplete="tel" inputmode="tel"'))}</div>
+${names ? `<div class="fd"><label class="b" for="f-need">${f.need}</label><select id="f-need" name="need"><option value="">${f.unsure}</option>${services.map((id) => `<option value="${id}"${id === on ? ' selected' : ''}>${esc(names[id][0])}</option>`).join('')}</select></div>` : ''}
+${field('message', f.message, `<textarea id="f-message" name="message" rows="4" aria-describedby="f-message-err" placeholder="${esc(f.hint)}" required></textarea>`)}
 <p class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-<div class="send"><p>${OWNER.formUrl ? f.noteSend : f.noteMail}</p><button class="cta sys" type="submit">${OWNER.formUrl ? f.submitSend : f.submitMail}<span aria-hidden="true">→</span></button></div>
-</form>
-<div class="done" tabindex="-1" hidden></div>${notes}</section>`;
+<button class="btn" type="submit">${OWNER.formUrl ? f.submitSend : f.submitMail} ${ar}</button><p class="nt">${OWNER.formUrl ? f.noteSend : f.noteMail}</p>
+</form><div class="done" tabindex="-1" hidden></div></div></div></section>`;
 }
-export { form };

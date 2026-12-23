@@ -1,5 +1,6 @@
 // The blog: eight topics in the order of the index (their names are in copy/blog.mjs), and the articles. Each article has a
-// folder posts/NN/ with one file per hand-written language (zh-Hant.html, en.html), its cover and its drawings (art.mjs).
+// folder posts/NN/ with its text in Chinese and English (zh-Hant.html, en.html; the Simplified text is generated) and, where
+// it needs them, its figures (art.mjs) and a calculator (calc.mjs). Covers are in art/cover.mjs.
 export const TOPICS = ['cost', 'shop', 'talk', 'site', 'office', 'made', 'apps', 'books'];
 // no: our own planning number, also the name of the folder. n: the number a reader sees. It is given once, in the order the
 // articles go live, and never changes: the next article to go live gets the next number.
@@ -27,7 +28,7 @@ export const POSTS = [
   { no: 20, slug: 'ai-api-cost-hong-kong', topic: 'office', reader: 'tech', services: ['ai'], more: [17, 23, 16] },
   { no: 21, n: 5, slug: 'check-ai-built-app-before-launch', topic: 'made', reader: 'owner', services: ['aicode'], more: [17, 27, 14] },
   { no: 22, slug: 'lovable-bolt-v0-comparison', topic: 'made', reader: 'tech', services: ['aicode'], more: [23, 24, 21] },
-  { no: 23, n: 6, slug: 'supabase-rls-guide', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 24, 16] },
+  { no: 23, n: 6, slug: 'supabase-rls-guide', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 24, 21, 16] },
   { no: 24, slug: 'move-ai-app-to-own-hosting', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 16, 23] },
   { no: 25, slug: 'app-development-cost', topic: 'apps', reader: 'owner', services: ['apps'], more: [26, 27, 1] },
   { no: 26, slug: 'app-or-website', topic: 'apps', reader: 'owner', services: ['apps', 'web'], more: [25, 27, 11] },

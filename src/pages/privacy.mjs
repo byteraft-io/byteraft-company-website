@@ -4,7 +4,7 @@ import { COMPANY_ZH, LEGAL, OWNER } from '../config.mjs';
 import { plainPage } from '../plain.mjs';
 
 export const route = 'privacy';
-export const css = ['plain'];
+export const css = ['article', 'plain'];
 
 const SENDS = !!OWNER.formUrl;
 const twWho = COMPANY_ZH ? `${COMPANY_ZH}（Byteraft Limited，香港公司）` : 'Byteraft Limited（香港公司）';
@@ -15,13 +15,13 @@ export const copy = {
     title: '私隱政策｜不追蹤訪客，不使用 Cookie｜Byteraft',
     description: SENDS ? 'Byteraft 網站的私隱政策：不使用 Cookie、分析工具或追蹤程式。查詢表格的內容只用來回覆你，並存放在我們的公司電郵。' : 'Byteraft 網站的私隱政策：不使用 Cookie、分析工具或追蹤程式。查詢由你用自己的電郵寄出，寄出之前，我們不會收到任何資料。',
     name: '私隱政策', updated: '最後更新：2026 年 12 月',
-    lede: '本網站不追蹤訪客，也不使用 Cookie。附表列出甚麼時候我們會收到你的資料。',
+    lede: '本網站不追蹤訪客，也不使用 Cookie。下表列出甚麼時候我們會收到你的資料。',
     sum: { cols: ['你做的事', '我們收到的資料'], rows: SENDS
       ? [['瀏覽網站、|試用示範', '沒有'], ['填寫查詢表格，|還未送出', '沒有'], ['送出查詢，|或寄電郵給我們', '你填寫的內容']]
       : [['瀏覽網站、|試用示範', '沒有'], ['填寫查詢表格，|還未寄出', '沒有'], ['用自己的電郵|寄出查詢', '電郵的內容']] },
     clauses: [
       ['瀏覽本網站', '<p>本網站是靜態網站，不載入其他公司的程式，不使用分析工具、廣告追蹤或 Cookie，也不會在你的瀏覽器儲存任何資料。</p><p>網站寄存於 GitHub Pages。GitHub 在營運其服務時，可能會記錄基本的伺服器請求資料（例如 IP 地址），這部分受 GitHub 的私隱政策規管。</p>'],
-      ['示範和計算表', '訂單系統示範、示範網站、文章內的計算表和收費頁的預算尺，全部在你的瀏覽器內運行。你輸入的內容不會傳送給任何人，重新載入網頁之後便會消失。'],
+      ['示範和計算表', '訂單系統和手機 App 的示範、示範網站、文章內的計算表和收費頁的預算滑桿，全部在你的瀏覽器內運行。你輸入的內容不會傳送給任何人，重新載入網頁之後便會消失。'],
       ['查詢表格', SENDS
         ? '<p>按下「送出查詢」之後，你填寫的內容和所在頁面的地址，會經 Google 的服務傳送到我們的公司電郵，並記錄在一份只有我們可以開啟的查詢紀錄表。</p><p>表格也會送出你用了多少秒填寫，只用來分辨自動發出的垃圾訊息，不會記錄。我們不會在表格收集 IP 地址或瀏覽紀錄。</p>'
         : '<p>表格不會把資料傳送給我們。按下「預覽及寄出」之後，你會看到寫好的查詢，再選擇複製內容、用 Gmail、用 Outlook，或用電郵程式寄到 {email}。</p><p>選擇 Gmail 或 Outlook 時，內容會帶到你自己的電郵帳戶，受 Google 或 Microsoft 的私隱政策規管。在你寄出之前，我們不會收到任何資料。</p>'],
@@ -42,7 +42,7 @@ export const copy = {
       : [['Read the site, try the samples', 'Nothing'], ['Fill in the form, not sent yet', 'Nothing'], ['Send the enquiry from your own email', 'That email']] },
     clauses: [
       ['Reading this website', '<p>This is a static website. It loads no code from other companies, uses no analytics, advertising trackers or cookies, and stores nothing in your browser.</p><p>It is hosted on GitHub Pages. GitHub may log basic request data (such as IP addresses) when operating its service; this is governed by GitHub’s own privacy policy.</p>'],
-      ['Samples and calculators', 'The sample order system, the sample website, the calculators in our articles and the budget ruler on the pricing page all run inside your browser. What you type is sent to nobody and is gone once you reload the page.'],
+      ['Samples and calculators', 'The sample order system and phone app, the sample website, the calculators in our articles and the budget slider on the pricing page all run inside your browser. What you type is sent to nobody and is gone once you reload the page.'],
       ['The enquiry form', SENDS
         ? '<p>When you press “Send enquiry”, what you wrote and the address of the page you wrote it on go through a Google service to our company mailbox, and are noted in an enquiry log that only we can open.</p><p>The form also sends how many seconds you took. That is used only to tell automatic spam from people and is not kept. The form does not collect your IP address or browsing history.</p>'
         : '<p>The form sends nothing to us. When you press “Preview and send” you see your finished enquiry and choose how to send it to {email}: copy the text, use Gmail, use Outlook, or use your own email app.</p><p>If you choose Gmail or Outlook, the text is taken to your own mailbox there, under the privacy policy of Google or Microsoft. We receive nothing until you send it.</p>'],
@@ -57,7 +57,7 @@ export const copy = {
     title: '隱私權政策與個資告知｜Byteraft',
     description: SENDS ? 'Byteraft 網站的隱私權政策與個人資料蒐集告知：不使用追蹤工具、分析工具或 Cookie；洽詢內容只用來回覆你。' : 'Byteraft 網站的隱私權政策與個人資料蒐集告知：不使用追蹤工具、分析工具或 Cookie；洽詢由你用自己的 Email 寄出，寄出之前我們不會收到任何資料。',
     name: '隱私權政策', updated: '最後更新：2026 年 12 月',
-    lede: '本網站不追蹤訪客，也不使用 Cookie。附表列出什麼時候我們會收到你的資料。',
+    lede: '本網站不追蹤訪客，也不使用 Cookie。下表列出什麼時候我們會收到你的資料。',
     sum: { cols: ['你做的事', '我們收到的資料'], rows: SENDS
       ? [['瀏覽網站', '沒有'], ['填寫洽詢表單，|還沒送出', '沒有'], ['送出洽詢，|或寄 Email 給我們', '你填寫的內容']]
       : [['瀏覽網站', '沒有'], ['填寫洽詢表單，|還沒寄出', '沒有'], ['用自己的 Email|寄出洽詢', 'Email 的內容']] },

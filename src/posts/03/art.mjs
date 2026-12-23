@@ -1,17 +1,6 @@
-// A customer's index card: two colleagues have quoted the same customer two prices. That is the day a list stops working.
-import { D, pen, thin, thick, ring, sheet, END } from '../../art/kit.mjs';
+// The words of the calculator; its sums are in calc.mjs.
 import { calcHtml } from '../../calc/build.mjs';
 import * as sums from './calc.mjs';
-
-const C = {
-  'zh-Hant': { title: '客戶資料卡', sample: '樣本', who: ['客戶', '陳太'], cols: ['日期', '同事', '報價'], rows: [['12/9', '阿明', '$3,800'], ['14/9', '阿芳', '$3,500']], ask: '哪個才對?', says: '一張客戶資料卡樣本。客戶是陳太，9 月 12 日阿明報價 3,800 元，9 月 14 日阿芳報價 3,500 元。兩個價錢用紅筆圈着，寫着：哪個才對' },
-  en: { title: 'Customer card', sample: 'Sample', who: ['Customer', 'Mrs Chan'], cols: ['Date', 'Staff', 'Quoted'], rows: [['12/9', 'Ming', '$3,800'], ['14/9', 'Fong', '$3,500']], ask: 'which is right?', says: 'A sample customer card. The customer is Mrs Chan. On 12 September Ming quoted 3,800 dollars, and on 14 September Fong quoted 3,500. The two prices are ringed in red with the words: which is right' },
-};
-export const cover = (t, k) => { const en = k === 'en'; const X = [56, 356, 716];
-  return sheet('white', D(56, 108, en ? 78 : 84, t.title, { 'letter-spacing': en ? 0 : 16 }) + D(1144, 104, 44, t.sample, END) + thick('M0 144H1200') + thick('M0 288H1200') + thin('M0 366H1200M0 498H1200M316 144V630M676 288V630')
-    + D(56, 236, en ? 50 : 58, t.who[0]) + pen(356, en ? 252 : 254, en ? 104 : 118, t.who[1]) + t.cols.map((s, i) => D(X[i], 344, 44, s)).join('')
-    + t.rows.map(([a, b, c], i) => pen(56, 470 + i * 132, 106, a) + pen(356, 470 + i * 132, en ? 104 : 110, b) + pen(746, 474 + i * 132, 128, c)).join('')
-    + ring(698, 372, 440, 252, 11) + pen(en ? 706 : 716, 250, en ? 92 : 104, t.ask, { cls: 'r' }), t.says); };
 
 const W = {
   'zh-Hant': {
@@ -50,6 +39,5 @@ const W = {
   },
 };
 export const calc = (t) => calcHtml(sums, t);
-export const words = { 'zh-Hant': { cover: C['zh-Hant'], calc: W['zh-Hant'] }, en: { cover: C.en, calc: W.en },
-  'zh-Hans': { cover: { who: { 1: '林太' }, rows: { 0: { 0: '9/12' }, 1: { 0: '9/14' } }, ask: '哪个正确?', says: '一张客户资料卡样本。客户是林太，9 月 12 日阿明报价 3,800 元，9 月 14 日阿芳报价 3,500 元。两个价钱用红笔圈着，写着：哪个正确' } } };
+export const words = { 'zh-Hant': { calc: W['zh-Hant'] }, en: { calc: W.en } };
 export const js = ['calc-03'];

@@ -1,26 +1,29 @@
-// All services. On paper, in handwriting: how things stand today. In solid black beside it: the service that takes it over.
-import { MENU, PRICES, money, href } from '../config.mjs';
+// All services: the situation a company is in, the service for it, and how that service is priced.
+import { MENU, href } from '../config.mjs';
 import { br, strip as plain } from '../lib/html.mjs';
-import { pen } from '../lib/pen.mjs';
-import { enquiry } from '../parts.mjs';
-import { top, strip, crumbs } from '../service.mjs';
+import { flat } from '../layout.mjs';
+import { cta, more, sh, table, enquiry } from '../parts.mjs';
+import { top, crumbs } from '../service.mjs';
+import { groups } from './home.mjs';
 
 export const route = 'services';
-export const css = ['service', 'services'];
+export const css = ['services'];
 
 export const copy = {
   'zh-Hant': {
     title: 'IT 服務一覽｜網頁設計、系統及 App 開發、AI 方案｜Byteraft 香港',
     description: '網站、訂單及庫存系統、手機 App、AI 方案、AI 培訓、程式碼審查和 IT 支援，每項都列出起步價或計價方式。由公司目前的情況，找到合適的一項服務。',
-    name: '所有服務', line: '由目前的情況，|找到合適的一項',
-    lede: '可以只做一項，也可以由網站、系統到日後的保養，|全部交給同一個團隊。',
+    name: '所有服務', line: '由目前的情況，|找到合適的一項', heads: ['服務', '常見的情況', '價錢'],
+    lede: '可以只做一項，也可以由網站、系統到日後的保養，全部交給同一個團隊。',
     say: {
-      web: '網站很久沒更新，手機看不清', systems: '預約和存貨，記在三本簿', orders: 'WhatsApp 落單，月底對不上數', apps: '熟客想用手機預約和儲分',
+      web: '網站很久沒更新，手機看不清', systems: '預約和存貨，分開記在三本簿', orders: 'WhatsApp 落單，月底對不上數', apps: '熟客想用手機預約和儲分',
       ai: '同一條問題，每天答十幾次', training: '同事想用 AI，不知怎樣開始',
       aicode: '用 AI 寫好了，未敢公開', hosting: '系統寫好了，不知放在哪裏', speed: '找一張單，要等五六秒', support: '網站出事，不知找誰',
     },
-    how: { systems: '按流程報價', apps: '按畫面和功能報價', ai: '先為試行報價', training: '按人數和時數報價', hosting: '按範圍報價', speed: '先為量度報價', support: '按系統數量每月報價' },
+    new: '說明想解決的問題就可以，不用準備規格書。', use: '先試行一項工作，看過結果才決定是否繼續。', care: '其他公司做到一半、用 AI 寫好了，或者愈用愈慢，都可以交給我們。',
+    how: { systems: '按流程報價', apps: '按功能報價', ai: '先試行再報價', training: '按人數及時數', hosting: '按範圍報價', speed: '先量度再報價', support: '按月報價' },
     note: '沒有起步價的服務，我們先了解情況，再提供列明每一項的書面報價。', noteTo: '看三個起步價包括甚麼',
+    noHeads: ['你想做的', '可以先用', '甚麼時候足夠'],
     no: { h: '有時候，|不用找我們', p: '訂造的東西要付開發費，之後也要保養。以下幾種情況，現有的方法已經足夠。', rows: [
       ['訂單管理系統', '照用 Excel', '每月只有幾十張單，落單和執貨都是同一兩個人。'],
       ['訂造網店', '先試現成平台', '賣標準貨品，沒有特別的定價或送貨規矩。'],
@@ -34,15 +37,17 @@ export const copy = {
   en: {
     title: 'All services | Websites, systems, apps, AI and IT support | Byteraft Hong Kong',
     description: 'Websites, order and stock systems, mobile apps, AI, staff training, code review and IT support in Hong Kong. Each service shows a starting price or how it is priced.',
-    name: 'Services', line: 'Start from what is|going wrong today',
+    name: 'Services', line: 'Start from what is|going wrong today', heads: ['Service', 'Sounds familiar?', 'Price'],
     lede: 'Take one service on its own, or have one team build it and look after it.',
     say: {
       web: 'Old site, unreadable on a phone', systems: 'Bookings and stock in three notebooks', orders: 'WhatsApp orders, totals never match', apps: 'Regulars ask to book by phone',
       ai: 'Same question, fifteen times a day', training: 'Staff want AI. Where to start?',
       aicode: 'Built with AI, afraid to launch', hosting: 'System is ready, nowhere to run it', speed: 'Six seconds to find one order', support: 'Website is down. Who do we call?',
     },
-    how: { systems: 'quoted by workflow', apps: 'quoted by features', ai: 'quoted for a trial first', training: 'quoted by people and hours', hosting: 'quoted by scope', speed: 'measuring quoted first', support: 'monthly, by number of systems' },
-    note: 'Where there is no starting price, we learn about your situation first and then send a written quotation that lists every item.', noteTo: 'What the three starting prices include',
+    new: 'Tell us what problem you want to solve. No specification needed.', use: 'Try it on one task first, see the result, then decide whether to go on.', care: 'Half finished by someone else, built with AI, or slower every month: hand it to us.',
+    how: { systems: 'by workflow', apps: 'by features', ai: 'trial first', training: 'people and hours', hosting: 'by scope', speed: 'measured first', support: 'monthly' },
+    note: 'Where there is no starting price, we learn about your situation first and then send a written quotation that lists every item.', noteTo: 'What those prices include',
+    noHeads: ['You are thinking of', 'Try this first', 'When that is enough'],
     no: { h: 'Sometimes you|do not need us', p: 'Anything custom costs money to build and to look after. In these cases what you have is enough.', rows: [
       ['Order system', 'Keep using Excel', 'A few dozen orders a month, handled by the same one or two people.'],
       ['Online shop', 'Try a ready-made one', 'You sell standard goods with no special prices or delivery rules.'],
@@ -53,28 +58,15 @@ export const copy = {
       { h: 'See what we have built', p: 'For IT9 in the UK we built a system that announces bus stops by itself, from the equipment on board to the back office.', to: 'alpha', a: 'Read the Alpha AIR case' }],
     form: { hint: 'For example: we have one shop and one warehouse, orders and stock are kept apart, and we want to know what to do first.' },
   },
-  // the pen font has few Simplified characters, so these lines are worded with the ones it can write
-  'zh-Hans': {
-    say: {
-      web: '网站很久没更新，手机看不清', systems: '三本簿，存量各有不同', orders: 'WhatsApp 接生意，月底算不清', apps: '熟客想在手机上用',
-      ai: '同一句，每天回答十几次', training: '同事想用 AI，不知从何入手',
-      aicode: '用 AI 写好了，不敢公布', hosting: '写好了，不知放在哪里', speed: '找一次，要等五六秒', support: '网站坏了，不知找哪位',
-    },
-    no: { rows: { 0: { 1: '照用 Excel' }, 1: { 1: '先用大平台' }, 2: { 1: '做好手机版网站' }, 3: { 1: '先看公司已有的' } } },
-  },
 };
 
 export function render(t, x) {
-  const { k, c, F } = x; const f = F.form; const en = k === 'en';
-  const price = (id, key) => (key ? (en ? `<small>${c.ui.from}</small> HK$${money(PRICES[key])}` : `HK$${money(PRICES[key])} <small>${c.ui.from}</small>`) : `<small>${t.how[id]}</small>`);
-  const row = (o, kid) => `<li${kid ? ' class="kid"' : ''}><p class="say"><span class="sr">${t.say[o.id]}</span><span aria-hidden="true">${pen(t.say[o.id])}</span></p><a class="sys" href="${href(k, o.to || o.id)}"><b>${c.svc[o.id][0]}</b><span>${c.svc[o.id][1]}</span><em${o.price ? ' class="hk"' : ''}>${price(o.id, o.price)}</em></a></li>`;
-  const body = `${top(x, { trail: [], name: t.name, line: t.line, size: en ? [170, 84] : [190, 90], sample: '', cls: 'svtop', two: true })}
-${strip(br(t.lede), c.ui.cta)}
-${MENU.map((g, i) => `<section class="svc ${['', 'y', 'p'][i]}"><h2>${br(c.menu[g.id])}</h2><ul>${g.items.map((o) => row(o) + (o.kids || []).map((y) => row(y, 1)).join('')).join('')}</ul></section>`).join('\n')}
-<p class="svn">${t.note} <a class="tx" href="${href(k, 'pricing')}">${t.noteTo}</a></p>
-<section class="nono"><div><h2>${br(t.no.h)}</h2><p>${t.no.p}</p></div><ul>${t.no.rows.map(([a, b, p]) => `<li><h3><del>${a}</del></h3><p class="alt"><span class="sr">${b}</span><span aria-hidden="true">${pen(b)}</span></p><p>${p}</p></li>`).join('')}</ul></section>
-<section class="duo">${t.more.map((m) => `<div><h2>${br(m.h)}</h2><p>${m.p}</p><a class="tx" href="${href(k, m.to)}">${m.a}</a></div>`).join('')}</section>
-${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form })}`;
-  return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name), ld: [{ '@type': 'ItemList', name: plain(t.name), itemListElement: MENU.flatMap((g) => g.items.flatMap((o) => [o, ...(o.kids || [])])).filter((o) => !o.to).map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: c.svc[o.id][0], url: `https://www.byteraft.io${href(k, o.id)}` })) }] };
+  const { k, c, F } = x;
+  const body = `${top(x, { name: t.name, line: t.line, lede: t.lede, acts: cta(c.ui.cta, '#enquiry') + cta(c.nav.pricing, href(k, 'pricing'), 'g'), pic: 'services', alt: '', note: '' })}
+<section class="w svcs"><p class="gh" aria-hidden="true">${t.heads.map((h) => `<span>${h}</span>`).join('')}</p>${groups(t, x, 'h2')}<p class="pn"><span>${t.note}</span>${more(t.noteTo, href(k, 'pricing'))}</p></section>
+<div class="wt"><section class="sc"><div class="w">${sh(t.no.h, t.no.p)}${table(t.noHeads, t.no.rows.map(([a, b, p]) => [a, `<b class="alt">${b}</b>`, p]), { cls: 'no' })}</div></section></div>
+<section class="sc"><div class="w duo big">${t.more.map((m) => `<div><h2>${br(m.h)}</h2><p>${m.p}</p>${more(m.a, href(k, m.to))}</div>`).join('')}</div></section>
+${enquiry(k, { T: F.form, names: c.svc, text: t.form })}`;
+  return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, [], t.name), ld: [{ '@type': 'ItemList', name: plain(t.name), itemListElement: MENU.flatMap(flat).filter((o) => !o.to).map((o, i) => ({ '@type': 'ListItem', position: i + 1, name: c.svc[o.id][0], url: `https://www.byteraft.io${href(k, o.id)}` })) }] };
 }
 export const ready = ['zh-Hant', 'en', 'zh-Hans'];

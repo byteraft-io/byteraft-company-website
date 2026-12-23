@@ -49,11 +49,11 @@ const NEAR = [
 ];
 const QUOTES = [['「', '“'], ['」', '”'], ['『', '‘'], ['』', '’']];
 
-export function toHans(obj, root) {
+export function toHans(obj, root, save = true) {
   const cache = join(root, 'src/copy/zh-hans.generated.json');
   const run = spawnSync('opencc', ['-c', 'hk2s.json'], { input: JSON.stringify(obj, null, 1), maxBuffer: 1 << 28 });
   if (run.status !== 0) { console.warn('! opencc not found: using the last Simplified Chinese text'); return JSON.parse(readFileSync(cache, 'utf8')); }
   let s = run.stdout.toString(); const swap = (list) => { for (const [a, b] of list) s = s.replace(a, b); };
   swap(MAIL); for (const [a, b] of WORDS) s = s.split(a).join(b); swap(ENQUIRY); swap(NEAR); for (const [a, b] of QUOTES) s = s.split(a).join(b);
-  const out = JSON.parse(s); writeFileSync(cache, JSON.stringify(out, null, 1) + '\n'); return out;
+  const out = JSON.parse(s); if (save) writeFileSync(cache, JSON.stringify(out, null, 1) + '\n'); return out;
 }

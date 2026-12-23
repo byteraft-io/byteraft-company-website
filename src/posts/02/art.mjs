@@ -1,19 +1,6 @@
-// A sheet for comparing three quotations over three years. Two columns can be added up; the third still has questions in it.
-import { D, pen, thin, thick, ring, sheet, END } from '../../art/kit.mjs';
+// The words of the calculator; its sums are in calc.mjs.
 import { calcHtml } from '../../calc/build.mjs';
 import * as sums from './calc.mjs';
-
-const C = {
-  'zh-Hant': { title: '三年總開支', sample: '十個用戶', cols: ['', 'Odoo', 'Zoho', '訂造'], rows: ['首次', '月費', '合計'], from: '起', open: '寄存？', ask: '未知', says: '三年總開支比較表，十個用戶：Odoo 首次 28,000，月費 44,000，合計 72,000。Zoho 首次 8,000，月費 42,000，合計 50,000。訂造 68,000 起，寄存未知，合計未知。' },
-  en: { title: 'Three-year cost', sample: 'Ten users', cols: ['', 'Odoo', 'Zoho', 'Custom'], rows: ['Set-up', 'Monthly', 'Total'], from: '+', open: 'hosting?', ask: 'ask', says: 'A sheet comparing three years of cost for ten users. Odoo: set-up 28,000, monthly fees 44,000, total 72,000. Zoho: 8,000, 42,000, total 50,000. Custom: from 68,000, hosting unknown, total unknown.' },
-};
-// thousands of Hong Kong dollars for ten users; the same figures as in the article's second table
-const SUM = [['28,000', '8,000'], ['44,000', '42,000'], ['72,000', '50,000']];
-export const cover = (t, k) => { const X = [44, 262, 566, 870], Y = [336, 456, 580], en = k === 'en';
-  return sheet('yellow', D(44, 102, 74, t.title, { 'letter-spacing': en ? 0 : 12 }) + D(1156, 98, 44, t.sample, END) + thick('M0 134H1200') + thin('M0 232H1200M0 364H1200') + thick('M0 484H1200') + thin('M236 134V630M540 134V630M844 134V630')
-    + t.cols.map((s, i) => (i ? D(X[i], 203, 56, s) : '')).join('') + t.rows.map((s, i) => D(X[0], Y[i] - 16, en ? 42 : 52, s)).join('')
-    + SUM.map((r, i) => r.map((s, j) => pen(X[j + 1] - 10, Y[i], 126, s)).join('')).join('')
-    + D(X[3], Y[0] - 12, 66, `68,000<tspan font-size="42" dx="8">${t.from}</tspan>`) + pen(X[3] - 4, Y[1], en ? 88 : 108, t.open) + pen(X[3] + 44, Y[2], en ? 112 : 106, t.ask, { cls: 'r' }) + ring(X[3] - 4, 494, en ? 262 : 296, 126, 9), t.says); };
 
 const W = {
   'zh-Hant': {
@@ -62,6 +49,5 @@ W.en = {
   },
 };
 export const calc = (t) => calcHtml(sums, t);
-export const words = Object.fromEntries(['zh-Hant', 'en'].filter((k) => W[k] || C[k]).map((k) => [k, { cover: C[k], calc: W[k] }]));
-words['zh-Hans'] = { cover: { open: '托管？' } };
+export const words = { 'zh-Hant': { calc: W['zh-Hant'] }, en: { calc: W.en } };
 export const js = ['calc-02'];

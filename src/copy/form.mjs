@@ -2,10 +2,10 @@
 // set in config.mjs) and one for sending straight from the page.
 export default {
   'zh-Hant': {
-    slip: ['查詢單', 'ENQUIRY'],
+    noScript: '瀏覽器未開啟 JavaScript，這個表格未能使用。請電郵至 {email}，寫上姓名、公司和你的情況。',
     h: '告訴我們|你想解決甚麼', p: '用幾句話說明就可以，不用準備文件。我們會以電郵回覆，並安排一次免費諮詢。',
-    name: '姓名', org: '公司或機構', email: '電郵', phone: '電話或 WhatsApp', need: '想查詢的服務', many: '可選多項', unsure: '未確定', message: '你的情況', optional: '選填',
-    hint: '例如：訂單用 Excel 記錄，經常出錯，想改用系統。',
+    name: '姓名', org: '公司或機構', email: '電郵', phone: '電話或 WhatsApp', need: '想查詢的服務', unsure: '未確定，想先傾談', message: '你的情況', optional: '選填',
+    hint: '例如：現在用 Excel 記錄訂單，每日要重複輸入兩次',
     submitMail: '預覽及寄出', noteMail: '按下後會顯示已填好的查詢內容，由你選擇用 Gmail、Outlook 或其他電郵寄出。在你寄出之前，我們不會收到任何資料。',
     submitSend: '送出查詢', noteSend: '資料只會用來回覆這次查詢。',
     subject: '網站查詢', lName: '姓名', lOrg: '公司或機構', lEmail: '電郵', lPhone: '電話或 WhatsApp', lNeed: '服務', none: '未填',
@@ -16,9 +16,9 @@ export default {
     errName: '請填寫姓名。', errEmail: '請填寫有效的電郵地址，讓我們可以回覆。', errMessage: '請簡單說明你的情況。',
   },
   en: {
-    slip: ['Enquiry', '查詢單'],
+    noScript: 'This form needs JavaScript. Please write to {email} with your name, your company and your situation.',
     h: 'Tell us what you|want to fix', p: 'A few sentences are enough. No documents needed. We reply by email and arrange a free consultation.',
-    name: 'Name', org: 'Company or organisation', email: 'Email', phone: 'Phone or WhatsApp', need: 'What is it about?', many: 'Tick any', unsure: 'Not sure', message: 'Your situation', optional: 'optional',
+    name: 'Name', org: 'Company', email: 'Email', phone: 'Phone or WhatsApp', need: 'What is it about?', unsure: 'Not sure yet, let’s talk', message: 'Your situation', optional: 'optional',
     hint: 'For example: we keep orders in Excel, mistakes are common, and we want a proper system.',
     submitMail: 'Preview and send', noteMail: 'You will see your finished enquiry and choose how to send it: Gmail, Outlook or another email app. We receive nothing until you send it.',
     submitSend: 'Send enquiry', noteSend: 'We use your details only to answer this enquiry.',
@@ -30,9 +30,9 @@ export default {
     errName: 'Please enter your name.', errEmail: 'Please enter a valid email address so that we can reply.', errMessage: 'Please describe your situation briefly.',
   },
   'zh-TW': {
-    slip: ['洽詢單', 'ENQUIRY'],
+    noScript: '瀏覽器沒有開啟 JavaScript，這張表單無法使用。請寄 Email 到 {email}，寫上姓名、公司和你的情況。',
     h: '告訴我們|你想解決什麼', p: '不需要準備規格書，用幾句話說明就可以。我們會以 Email 回覆，並安排一次免費諮詢。',
-    name: '姓名', org: '公司或組織', email: 'Email', phone: '電話或 LINE', need: '想了解的服務', many: '可複選', unsure: '還不確定', message: '你的情況', optional: '選填',
+    name: '姓名', org: '公司或組織', email: 'Email', phone: '電話或 LINE', need: '想了解的服務', unsure: '還不確定，想先聊聊', message: '你的情況', optional: '選填',
     hint: '例如：訂單用 Excel 記錄，常常出錯，想改用系統；或是想做一個 APP，目前只有草圖。',
     submitMail: '預覽並寄出', noteMail: '按下後會顯示寫好的洽詢內容，由你選擇用 Gmail、Outlook 或其他 Email 寄出。在你寄出之前，我們不會收到任何資料。',
     submitSend: '送出洽詢', noteSend: '資料只會用來回覆這次洽詢。',

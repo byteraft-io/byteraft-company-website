@@ -1,0 +1,14 @@
+// The cover of an article: a few of its own words, as large as the space allows, on orange, white or black.
+// It stands in the blog's lists and is the picture people see when the article is shared.
+const TONE = ['o', 'w', 'k'];
+export const WORDS = {
+  1: { 'zh-Hant': ['HK$3,800', '至 80,000'], en: ['HK$3,800', 'to 80,000'] },
+  2: { 'zh-Hant': ['Odoo', 'Zoho', '訂造？'], en: ['Odoo', 'Zoho', 'Custom?'] },
+  3: { 'zh-Hant': ['買 CRM', '還是訂造？'], en: ['Buy a CRM', 'or build it?'] },
+  18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
+  21: { 'zh-Hant': ['上線前', '6 項檢查'], en: ['6 checks', 'before', 'launch'] },
+  23: { 'zh-Hant': ['誰讀到', '這一列？'], en: ['Who can', 'read this', 'row?'] },
+};
+const wide = (s) => [...s].reduce((n, c) => n + (c.codePointAt(0) < 0x250 ? .58 : 1.02), 0);
+/** n decides the colour, words come from the article itself. Sizes are in hundredths of the cover's width. */
+export const cover = (n, words) => { const size = Math.min(86 / Math.max(...words.map(wide)), 40 / (words.length * 1.16)); return `<div class="cv ${TONE[(n - 1) % 3]}" aria-hidden="true"><div class="b" style="font-size:${size.toFixed(1)}cqw">${words.map((w) => `<span>${w}</span>`).join('')}</div></div>`; };

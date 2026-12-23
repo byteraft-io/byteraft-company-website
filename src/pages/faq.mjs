@@ -1,18 +1,17 @@
-// Questions. A roll of numbered tickets: every question has its own number in red, and the five stretches of the roll at
-// the top say which numbers belong together. The answer that is open lies on yellow paper.
-import { EMAIL, href } from '../config.mjs';
+// Questions, in the order they come up: before you start, price, during the project, after launch, data.
+import { href } from '../config.mjs';
 import { br, nobr } from '../lib/html.mjs';
-import { cta, faqLd } from '../parts.mjs';
+import { faqLd, enquiry, ask } from '../parts.mjs';
 import { top, crumbs } from '../service.mjs';
 
 export const route = 'faq';
-export const css = ['service', 'faq'];
+export const css = ['faq'];
 
 export const copy = {
   'zh-Hant': {
     title: '常見問題｜報價、付款、交接及保密｜Byteraft 香港',
     description: '找人做網站、App 或系統之前常問的 20 條問題：第一次聯絡要準備甚麼、報價之後會不會加價、怎樣才算完成、程式碼屬於誰，以及客戶資料怎樣處理。',
-    name: '常見問題', line: '{n} 條，按你會|遇到的次序排列', to: '至',
+    name: '常見問題', line: '{n} 條問題，|按你會遇到的次序排列',
     groups: [
       { id: 'start', h: '開始之前', items: [
         ['第一次聯絡，要準備甚麼？', '用幾句話說明你想解決的問題已經足夠。如有現有網站、表格或畫面截圖，可以一併附上，但請先遮蓋客戶資料，也不要傳送密碼。'],
@@ -45,12 +44,12 @@ export const copy = {
         ['系統會儲存個人資料，需要注意甚麼？', '只收集需要的資料、限制誰可以查看，並訂明何時刪除。我們會在設計時一併考慮，但不提供法律意見；如涉及敏感資料，建議同時徵詢律師。'],
       ] },
     ],
-    end: ['你的問題|不在這裏？', '寫下來就可以，我們會以電郵回覆。也可以直接電郵至 {email}。', '寫下問題'],
+    end: { h: '你的問題|不在這裏？', p: '寫下來就可以，我們會以電郵回覆，並安排一次免費諮詢。' },
   },
   en: {
     title: 'FAQ | Quotes, payment, handover and confidentiality | Byteraft Hong Kong',
     description: 'Twenty questions people ask before hiring someone to build a website, an app or a system: what to prepare, whether the price can go up, who owns the code and how data is handled.',
-    name: 'Questions', line: '{n} of them, in the|order they come up', to: 'to',
+    name: 'Questions', line: '{n} of them, in the|order they come up',
     groups: [
       { id: 'start', h: 'Before you|start', items: [
         ['What should I prepare before getting in touch?', 'A few sentences about the problem are enough. You can attach an existing website, spreadsheet or screenshot, but hide customer details first and do not send passwords.'],
@@ -83,12 +82,12 @@ export const copy = {
         ['Our system will store personal data. What should we watch for?', 'Collect only what you need, limit who can see it and decide when it is deleted. We build this into the design but do not give legal advice. For sensitive data, speak to a lawyer as well.'],
       ] },
     ],
-    end: ['Not on|the list?', 'Write it down and we will reply by email. You can also write to {email}.', 'Ask a question'],
+    end: { h: 'Not on|the list?', p: 'Write it down. We reply by email and arrange a free consultation.' },
   },
   'zh-TW': {
     title: '常見問題｜軟體外包與新創專用外包｜Byteraft',
     description: '與 Byteraft 合作前的常見問題：需求準備、報價與付款、統一發票、需求變更、驗收與保固、原始碼與著作權歸屬、保密協議與個資處理。',
-    name: '常見問題', line: '{n} 題，依你會|遇到的順序排列', to: '至',
+    name: '常見問題', line: '{n} 個問題，|依你會遇到的順序排列',
     groups: [
       { id: 'start', h: '合作之前', items: [
         ['第一次聯絡需要準備什麼？', '用幾句話說明想解決的問題就可以。如果有現有的網站、表單或畫面截圖，可以一起附上，但請先遮蔽客戶個資，也不要寄送密碼。'],
@@ -115,18 +114,15 @@ export const copy = {
         ['之後想換廠商，可以嗎？', '可以。程式碼、資料和帳號都以你公司名義持有，我們會依合約協助交接。'],
       ] },
     ],
-    end: ['你的問題|不在這裡？', '寫下來就可以，我們會在 1 個工作天內以 Email 回覆。也可以直接來信 {email}。', '寫下問題'],
+    end: { h: '你的問題|不在這裡？', p: '寫下來就可以，我們會在 1 個工作天內以 Email 回覆。' },
   },
 };
 
 export function render(t, x) {
-  const { k } = x; const all = t.groups.flatMap((g) => g.items);
-  const fill = (s) => s.replace(/\{([a-z#]+)\}/g, (_, r) => (r === 'email' ? `<a class="tx" href="mailto:${EMAIL}">${EMAIL}</a>` : href(k, r)));
-  let n = 0; const groups = t.groups.map((g) => { const from = n + 1; n += g.items.length; return { ...g, from, till: n }; });
-  const body = `${top(x, { trail: [], name: t.name, line: t.line.replace('{n}', all.length), size: k === 'en' ? [150, 72] : [190, 90], sample: '', cls: 'fqtop', two: true })}
-<nav class="roll" aria-label="${t.name}"><ul>${groups.map((g) => `<li><a href="#${g.id}"><span class="rn"><b>${g.from}</b> <small class="d">${t.to}</small> <b>${g.till}</b></span><span class="rh d">${nobr(g.h)}</span></a></li>`).join('')}</ul></nav>
-${groups.map((g, i) => `<section class="fqg" id="${g.id}"><h2>${br(g.h)}</h2><div>${g.items.map(([q, a], j) => `<details id="q${g.from + j}"${i + j === 0 ? ' open' : ''}><summary><b class="qn">${g.from + j}</b><span class="qt">${br(q)}</span></summary><div class="a"><p>${fill(a)}</p></div></details>`).join('')}</div></section>`).join('\n')}
-<section class="fqe"><h2>${br(t.end[0])}</h2><p>${fill(t.end[1])}</p>${cta(t.end[2], href(k, 'contact'))}</section>`;
-  return { title: t.title, description: t.description, paper: 'white', body, crumbs: crumbs(x, [], t.name), ld: [faqLd(all.map(([q, a]) => [q, fill(a).replace(/ class="tx"/g, '').replace(/href="\//g, 'href="https://www.byteraft.io/')]))] };
+  const { k, c, F } = x; const all = t.groups.flatMap((g) => g.items); const fill = (s) => s.replace(/\{([a-z#]+)\}/g, (_, r) => href(k, r)); let n = 0;
+  const body = `${top(x, { name: t.name, line: t.line.replace('{n}', all.length), acts: t.groups.map((g) => `<a class="btn g" href="#${g.id}">${nobr(g.h)}</a>`).join('') })}
+${t.groups.map((g, i) => `<section class="fqg" id="${g.id}"><div class="w fq"><h2>${br(g.h)}</h2><div class="qa">${g.items.map(([q, a], j) => `<details id="q${++n}"${i + j === 0 ? ' open' : ''}><summary>${ask(q)}</summary><div class="a"><p>${fill(a)}</p></div></details>`).join('')}</div></div></section>`).join('\n')}
+${enquiry(k, { T: F.form, names: c.svc, ...(k === 'zh-TW' ? { services: ['outsource', 'startup'] } : {}), text: t.end })}`;
+  return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, [], t.name), ld: [faqLd(all.map(([q, a]) => [q, fill(a).replace(/ class="tx"/g, '').replace(/href="\//g, 'href="https://www.byteraft.io/')]))] };
 }
 export const ready = ['zh-Hant', 'en', 'zh-Hans', 'zh-TW'];

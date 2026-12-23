@@ -5,7 +5,7 @@
     const show = () => {
       const v = +input.value, n = rows.filter((r) => +r.dataset.p <= v).length, money = 'HK$' + v.toLocaleString('en-US');
       box.style.setProperty('--at', v / +input.max); out.textContent = money;
-      for (const r of rows) r.classList.toggle('hi', +r.dataset.p > v);
+      for (const r of rows) r.classList.toggle('ov', +r.dataset.p > v);
       say.textContent = (n === 0 ? t.none : n === rows.length ? t.all : t.some).replace('{n}', n);
       input.setAttribute('aria-valuetext', money + t.sep + say.textContent);
     };

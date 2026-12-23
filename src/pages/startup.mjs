@@ -1,22 +1,19 @@
-// Taiwan: a team by the month, for a product that is still changing. The form: the revision log at the front of a
-// specification. Seven weeks, four versions, and nobody has written a line of the product yet.
+// Taiwan: a team by the month, for a product that is still changing.
 import { TW_SERVICES, href, abs } from '../config.mjs';
 import { br } from '../lib/html.mjs';
-import { pen, tick } from '../lib/pen.mjs';
-import { ask, faqLd, enquiry } from '../parts.mjs';
-import { top, strip, facts, crumbs, serviceLd } from '../service.mjs';
+import { cta, more, sh, cols, table, faq, faqLd, enquiry } from '../parts.mjs';
+import { top, facts, crumbs, serviceLd } from '../service.mjs';
+import { steps } from './home.mjs';
 
 export const route = 'startup';
-export const css = ['service', 'startup'];
+export const css = ['twsvc'];
 
 export const copy = {
   'zh-TW': {
     title: '新創專用外包｜月費制 MVP 開發，不用大筆訂金｜Byteraft',
     description: '給新創的月費制軟體外包：不用先寫完整規格書，也不用先付一大筆訂金。每週進度會議與可試用版本，每月一起排定優先順序，1 個月前通知即可終止。台灣分公司開立統一發票。',
     name: '新創專用外包', line: '月費制，|邊做邊調整',
-    log: { title: '規格書　修訂紀錄', titleEn: 'REVISIONS', cols: ['版本', '日期', '修改內容'], rows: [['1.0', '9/1', '初版'], ['1.1', '9/15', '加上會員登入'], ['2.0', '9/29', '拿掉會員登入'], ['2.1', '10/13', '會員登入又加回來']], ask: '程式還沒開始寫',
-      says: '樣本：一份規格書的修訂紀錄，手寫四個版本。9 月 1 日初版；9 月 15 日加上會員登入；9 月 29 日拿掉會員登入；10 月 13 日會員登入又加回來。紅筆寫著：程式還沒開始寫' },
-    out: ['第一個月就有版本可以試用', '每月重新排定，不用重新報價', '看一個月怎麼進行'],
+    see: '看一個月怎麼進行', alt: '筆記型電腦上的每週進度看板，和手機上測試中的 APP',
     lede: '新創的方向每個月都可能改變，所以我們改用月費：你帶著目標來，我們每週交付可試用的版本，每月和你一起決定下一步。',
     price: { h: '費用', how: '每月固定費用，|沒有大筆訂金', p: '月費依每月投入的開發量決定。首次諮詢後，我們會提供書面方案，列明月費、每月的工作方式和合約條件。' },
     rows: [
@@ -40,7 +37,7 @@ export const copy = {
     },
     fit: { h: '適合這樣的|新創', items: ['還沒有技術合夥人，需要一個團隊把產品做出來', '產品還在驗證，需求每個月都可能改變', '想先推出 MVP（最小可行產品）測試市場', '不想在產品上線前，就付清整筆開發費用'] },
     steps: {
-      h: '從第一次諮詢|到產品上線', get: '你會得到',
+      h: '從第一次諮詢|到產品上線',
       rows: [['免費諮詢', '了解你的產品想法、目標使用者，以及最想先驗證的事。', '建議的第一步'], ['書面方案', '列明月費、每月的工作方式和合約條件，你確認後才開始。', '月費方案與合約'], ['第一個月', '先做出最核心的功能，讓你盡早拿給使用者試用。', '第一個可試用版本'], ['每週交付', '每週會議展示成果，每月依使用者回饋重新排定優先順序。', '持續更新的產品'], ['上線與成長', '上架、正式上線之後繼續改進。不再需要時，1 個月前通知即可結束。', '原始碼與交接文件']],
     },
     faqH: '按月合作，|新創常會問', faqMore: '查看全部常見問題',
@@ -50,28 +47,20 @@ export const copy = {
       ['終止之後，程式碼怎麼辦？', '程式碼、帳號和資料本來就在你公司名下。終止時，我們會交付最新的原始碼和文件，讓你的團隊或其他廠商可以接手。'],
       ['和自己請一位工程師相比，|有什麼不同？', '月費方案由涵蓋前端、後端、APP 和 DevOps 的團隊支援，不用自己招募和管理，也不用擔心唯一的工程師離職。等你準備好組建自己的技術團隊，我們可以協助交接。'],
     ],
-    rel: '也可以看', relTo: [['outsource', '軟體外包開發'], ['work', '案例與示範'], ['about', '關於我們']],
   },
 };
 
 export function render(t, x) {
-  const { k, c, F } = x; const f = F.form; const g = t.log; const v = t.vs; const m = t.month; const s = t.steps;
-  const body = `${top(x, { trail: [], name: t.name, line: t.line, size: [190, 58], cls: 'sutop' })}
-<div class="rev" role="img" aria-label="${g.says}"><div class="rh0"><p class="ttl">${g.title}<em>${g.titleEn}</em></p>${pen(g.ask, { cls: 'r' })}</div>
-<div class="rc">${g.cols.map((h) => `<span class="lab">${h}</span>`).join('')}</div>${g.rows.map(([a, b, d]) => `<div class="rr">${pen(a)}${pen(b)}${pen(d)}</div>`).join('')}</div>
-<a class="res sys" href="#month"><b>${t.out[0]}</b><b>${t.out[1]}</b><small>${t.out[2]} ↓</small></a>
-${strip(t.lede, c.ui.cta)}
-${facts(x, { price: t.price, rows: t.rows })}
-<section class="vs"><div><h2>${br(v.h)}</h2><p>${v.p}</p><p class="alt1">${v.other[0]}<a class="tx d" href="${href(k, 'outsource')}">${v.other[1]}</a></p></div>
-<table><caption class="sr">${v.cap}</caption><thead><tr>${v.cols.map((h) => (h ? `<th class="d" scope="col">${h}</th>` : '<td></td>')).join('')}</tr></thead><tbody>${v.rows.map(([a, b, d]) => `<tr><th class="d" scope="row">${a}</th><td data-h="${v.cols[1]}">${b}</td><td class="d" data-h="${v.cols[2]}">${d}</td></tr>`).join('')}</tbody></table></section>
-<section class="mon" id="month"><h2>${m.h}</h2><ol aria-hidden="true">${m.weeks.map((w) => `<li><b class="d">${w}</b>${m.each.map((e) => `<span class="on"><span class="box">${tick()}</span>${e}</span>`).join('')}</li>`).join('')}<li class="me"><b class="d">${m.end[0]}</b><span class="d">${m.end[1]}</span></li></ol>
-<dl>${m.list.map(([a, b]) => `<div><dt class="d">${a}</dt><dd>${b}</dd></div>`).join('')}</dl></section>
-<section class="su4"><h2>${br(t.fit.h)}</h2><ul>${t.fit.items.map((q) => `<li>${q}</li>`).join('')}</ul></section>
-<section class="s5"><h2>${br(s.h)}</h2><ol>${s.rows.map(([h, p, get], i) => `<li id="step-${i + 1}"><b class="nn" aria-hidden="true">${i + 1}</b><h3>${h}</h3><p>${p}</p><p class="gt"><small>${s.get}</small><b>${get}</b></p></li>`).join('')}</ol></section>
-${ask(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-<p class="twrel"><b>${t.rel}</b>${t.relTo.map(([r, n]) => `<a class="tx d" href="${href(k, r)}">${n}</a>`).join('')}</p>
-${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, services: TW_SERVICES, on: ['startup'] })}`;
+  const { k, c, F } = x; const v = t.vs; const m = t.month;
+  const body = `${top(x, { name: t.name, line: t.line, lede: t.lede, acts: cta(c.ui.cta, '#enquiry') + cta(t.see, '#month', 'g'), pic: 'startup', alt: t.alt })}
+<div class="wt">${facts(x, { price: t.price, rows: t.rows })}</div>
+<section class="sc"><div class="w">${sh(v.h, v.p)}${table(v.cols, v.rows, { up: 2, label: v.cap, cls: 'vs' })}<p class="pn"><span>${v.other[0]}</span>${more(v.other[1], href(k, 'outsource'))}</p></div></section>
+<div class="wt"><section class="sc" id="month"><div class="w">${sh(m.h)}<ol class="weeks" aria-hidden="true">${m.weeks.map((w) => `<li><b>${w}</b>${m.each.map((e) => `<span>${e}</span>`).join('')}</li>`).join('')}<li class="end"><b>${m.end[0]}</b><span>${m.end[1]}</span></li></ol>${cols(m.list, 3)}</div></section></div>
+<section class="sc"><div class="w sp"><h2>${br(t.fit.h)}</h2><ul class="ck fit">${t.fit.items.map((q) => `<li>${q}</li>`).join('')}</ul></div></section>
+<section class="sc"><div class="w">${sh(t.steps.h)}${steps(t.steps.rows.map(([a, b, d]) => [a, b, '', d]))}</div></section>
+${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
+${enquiry(k, { T: F.form, names: c.svc, services: TW_SERVICES, on: 'startup' })}`;
   const url = abs(k, 'startup'); const ld = serviceLd(x, { name: t.name, description: t.description, type: 'Monthly software development subscription for startups', url }); ld.areaServed = { '@type': 'Country', name: 'Taiwan' };
-  return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name), ld: [ld, faqLd(t.faq)] };
+  return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, [], t.name), ld: [ld, faqLd(t.faq)] };
 }
 export const ready = ['zh-TW'];

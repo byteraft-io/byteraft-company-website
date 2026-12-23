@@ -6,7 +6,7 @@ import { row, lines, papers, marked, when, summary, openText } from './view.mjs'
 const root = document.querySelector('[data-demo]');
 if (root) {
   const D = JSON.parse(root.dataset.demo); const at = (q) => root.querySelector(q); const o$ = (n) => at(`[data-o="${n}"]`);
-  const box = at('.d-box').innerHTML; const area = at('textarea'); const mirror = at('.mir'); const list = at('.ol'); const goods = D.goods;
+  const area = at('textarea'); const mirror = at('.mir'); const list = at('.ol'); const goods = D.goods;
   let sample = D.samples[0]; let order; let hand = {}; let done = {}; let timer;
   const show = () => { // everything except the lines themselves, so a quantity box keeps the cursor
     const o = work(order, hand, done); const day = when(o, D.w, delivery(o.day)); const count = o.rows.length + o.asks.length;
@@ -15,7 +15,7 @@ if (root) {
     const was = (sample.last || []).map(([id, n]) => { const g = goods.find((x) => x.id === id); return `${g.name} ${n} ${D.w.plural && n !== 1 ? g.units || g.unit : g.unit}`; }); o$('was').hidden = !was.length; o$('was').textContent = `${D.last}${D.w.plural ? ': ' : '：'}${was.join(D.w.plural ? ', ' : '、')}`;
     at('.prs').innerHTML = papers(o, sample, D.w, day); clearTimeout(timer); timer = setTimeout(() => { o$('live').textContent = summary(o, D.w); }, 900); return o;
   };
-  const fresh = () => { order = read(area.value, goods, sample.last); hand = {}; done = {}; const o = show(); list.innerHTML = lines(o, D.w, box); };
+  const fresh = () => { order = read(area.value, goods, sample.last); hand = {}; done = {}; const o = show(); list.innerHTML = lines(o, D.w); };
   const patch = (id) => { // one line after its quantity changed by hand
     const o = show(); const li = list.querySelector(`[data-id="${id}"]`); const next = document.createElement('ul'); next.innerHTML = row(o.rows.find((r) => r.p.id === id), D.w); const to = next.firstChild; li.className = to.className;
     Array.from(to.children).forEach((cell, i) => { if (!cell.classList.contains('qt')) li.children[i].innerHTML = cell.innerHTML; else li.children[i].querySelector('i').textContent = cell.querySelector('i').textContent; });

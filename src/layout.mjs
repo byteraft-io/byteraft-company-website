@@ -1,16 +1,14 @@
-// The parts every page has: <head>, the stub (header) with its two menus, the counterfoil (footer), the phone bar.
-import { ORIGIN, EMAIL, COMPANY, COMPANY_ZH, LEGAL, LANGS, OWNER, PHOTO_TOPS, PRICES, MENU, TW_SERVICES, money, lang, href, abs, hasRoute } from './config.mjs';
-import { esc, strip, br, nobr } from './lib/html.mjs';
-import { tick } from './lib/pen.mjs';
+// The parts every page has: <head>, the header with the services menu, the footer.
+import { ORIGIN, EMAIL, COMPANY, COMPANY_ZH, LEGAL, LANGS, OWNER, PRICES, MENU, TW_SERVICES, money, lang, href, abs, hasRoute } from './config.mjs';
+import { esc, strip, br } from './lib/html.mjs';
 
-const PAPER = { white: '#ffffff', pink: '#ffb0c2', yellow: '#ffe873' };
 const wa = () => `https://wa.me/${OWNER.whatsapp}`;
 
 function orgLd(t, L) {
   const services = L.site === 'tw' ? TW_SERVICES : ['web', 'systems', 'orders', 'apps', 'ai', 'training', 'aicode', 'speed', 'support'];
   return {
     '@type': ['Organization', 'ProfessionalService'], '@id': ORIGIN + '/#org', name: COMPANY,
-    alternateName: L.site === 'tw' && COMPANY_ZH ? ['Byteraft', COMPANY_ZH] : 'Byteraft', url: ORIGIN + '/', logo: ORIGIN + '/assets/logo.png', image: ORIGIN + `/assets/share/home-${L.key.toLowerCase()}.png`, email: EMAIL,
+    alternateName: L.site === 'tw' && COMPANY_ZH ? ['Byteraft', COMPANY_ZH] : 'Byteraft', url: ORIGIN + '/', logo: ORIGIN + '/assets/logo.png', image: ORIGIN + `/assets/share/home-${L.key.toLowerCase()}.jpg`, email: EMAIL,
     ...(OWNER.phone ? { telephone: OWNER.phone } : {}), description: t.org,
     address: { '@type': 'PostalAddress', ...(OWNER.address.en ? { streetAddress: OWNER.address.en } : {}), addressRegion: 'Hong Kong', addressCountry: 'HK' },
     areaServed: [{ '@type': 'Country', name: 'Hong Kong' }, { '@type': 'Country', name: 'Taiwan' }],
@@ -35,7 +33,7 @@ export function head(t, L, route, p, { css, preload, version }) {
   const graph = [orgLd(t, L), { '@type': 'WebSite', '@id': ORIGIN + '/#website', url: ORIGIN + '/', name: 'Byteraft', publisher: { '@id': ORIGIN + '/#org' }, inLanguage: L.html }];
   if (p.crumbs) graph.push({ '@type': 'BreadcrumbList', itemListElement: p.crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: strip(c.label), item: c.route ? abs(L.key, c.route) : url })) });
   graph.push(...(p.ld || []));
-  const share = p.share || `/assets/share/${p.noindex ? 'home' : route}-${L.key.toLowerCase()}.${PHOTO_TOPS.includes(route) ? 'jpg' : 'png'}`;
+  const share = p.share || `/assets/share/${p.noindex ? 'home' : route}-${L.key.toLowerCase()}.jpg`;
   // Old addresses such as /?lang=en still work.
   const old = route === 'home' && L.key === 'zh-Hant' ? `<script>(function(){var m=/[?&]lang=([^&]+)/.exec(location.search);if(!m)return;var v=decodeURIComponent(m[1]).toLowerCase();if(v==='en'||v==='zh-hans')location.replace('/'+v+'/'+location.hash)})()</script>\n` : '';
   return `<!DOCTYPE html>
@@ -46,7 +44,7 @@ export function head(t, L, route, p, { css, preload, version }) {
 <title>${esc(p.title)}</title>
 <meta name="description" content="${esc(p.description)}">
 <meta name="robots" content="${p.noindex ? 'noindex' : 'max-image-preview:large'}">
-${p.noindex ? '' : `<link rel="canonical" href="${url}">\n`}${alts.length ? alts.join('\n') + '\n' : ''}<meta name="theme-color" content="${PAPER[p.paper || 'white']}">
+${p.noindex ? '' : `<link rel="canonical" href="${url}">\n`}${alts.length ? alts.join('\n') + '\n' : ''}<meta name="theme-color" content="#0d1016">
 <meta property="og:type" content="${p.article ? 'article' : 'website'}">
 ${p.article ? `<meta property="article:published_time" content="${p.article.date}">\n<meta property="article:modified_time" content="${p.article.checked}">\n` : ''}<meta property="og:site_name" content="Byteraft">
 <meta property="og:url" content="${url}">
@@ -67,77 +65,56 @@ ${preload.map((f) => `<link rel="preload" href="/assets/fonts/${f}" as="font" ty
 ${old}</head>`;
 }
 
-/* ---------- the services menu ---------- */
-export const price = (t, key, n) => (key === 'en' ? `<span class="pr"><small>${t.ui.from} HK$</small><b>${money(n)}</b></span>` : `<span class="pr"><small>HK$</small><b>${money(n)}</b><small>${t.ui.from}</small></span>`);
-const box = `<span class="box">${tick()}</span>`;
+/* ---------- small parts ---------- */
+export const ar = '<svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const dn = '<svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg>';
+/** "HK$18,000 起" or "from HK$18,000". */
+export const from = (t, key, n) => (key === 'en' ? `${t.ui.from} HK$${money(n)}` : `HK$${money(n)} ${t.ui.from}`);
+/** Every service of a menu group, special cases included. */
+export const flat = (g) => g.items.flatMap((it) => [it, ...(it.kids || [])]);
 
-function slip(t, L, route) { // desktop: an order slip that drops from under the perforation
-  const k = L.key; const row = (it, kid) => `<li${kid ? ' class="kid"' : ''}><a href="${href(k, it.to || it.id)}"${route === it.id ? ' aria-current="page"' : ''}>${box}<b>${t.svc[it.id][0]}</b><span class="nt">${t.svc[it.id][1]}</span>${it.price ? price(t, k, PRICES[it.price]) : `<span class="pr no">${t.ui.quote}</span>`}</a></li>`;
-  const link = (r, label) => `<li><a class="d" href="${href(k, r)}"${route === r ? ' aria-current="page"' : ''}>${label}</a></li>`;
-  return `<div id="menu-services" class="sheet" popover aria-label="${t.nav.services}"><div class="slip">
-<p class="cols" aria-hidden="true">${t.menu.cols.map((c) => `<span class="d">${c}</span>`).join('')}</p>
-${MENU.map((g) => `<section class="grp" role="group" aria-labelledby="mg-${g.id}"><h2 id="mg-${g.id}">${br(t.menu[g.id])}</h2><ul>${g.items.map((it) => row(it) + (it.kids || []).map((c) => row(c, true)).join('')).join('')}</ul></section>`).join('\n')}
-<div class="side"><h2>${t.menu.unsure}</h2><ul>${link('services', t.nav.all)}${link('pricing', t.nav.pricing)}${link('alpha', t.nav.alpha)}${link('faq', t.nav.faq)}${link('blog', t.nav.blog)}</ul><p>${t.menu.help}</p></div>
-<a class="sub" href="${href(k, 'partners')}"${route === 'partners' ? ' aria-current="page"' : ''}><b>${t.nav.partners}</b><span>${t.menu.partners}</span></a>
-<a class="cta sys" href="${href(k, 'contact')}">${t.ui.cta}<span aria-hidden="true">→</span></a>
-</div></div>`;
-}
-
-function phoneSheet(t, L, route, region, language) {
-  const k = L.key; const cur = (r) => (route === r ? ' aria-current="page"' : '');
-  const row = (it, kid) => `<li${kid ? ' class="kid"' : ''}><a href="${href(k, it.to || it.id)}"${cur(it.id)}><b>${t.svc[it.id][0]}</b>${it.price ? price(t, k, PRICES[it.price]) : `<span class="nt">${t.svc[it.id][1]}</span>`}</a></li>`;
-  const here = MENU.find((g) => g.items.some((it) => it.id === route || (it.kids || []).some((c) => c.id === route)));
-  const groups = L.site === 'tw' ? `<ul class="plain">${TW_SERVICES.map((id) => row({ id })).join('')}</ul>`
-    : MENU.map((g) => `<details name="menu"${(here || MENU[0]) === g ? ' open' : ''}><summary>${nobr(t.menu[g.id])}</summary><ul>${g.items.map((it) => row(it) + (it.kids || []).map((c) => row(c, true)).join('')).join('')}</ul></details>`).join('');
-  const more = (L.site === 'tw' ? ['work', 'about', 'faq', 'contact'] : ['services', 'pricing', 'work', 'about', 'faq', 'blog', 'partners', 'contact']);
-  return `<div id="menu-phone" class="psheet" popover aria-label="${t.ui.menu}">
-<div class="ptop"><a class="name" href="${href(k, 'home')}">Byteraft</a><button type="button" class="d" popovertarget="menu-phone" popovertargetaction="hide">${t.ui.close}</button></div>
-<a class="cta sys" href="${href(k, 'contact')}">${t.ui.cta}<span aria-hidden="true">→</span></a>
-${OWNER.whatsapp && L.site === 'hk' ? `<a class="cta sys" href="${wa()}">${t.ui.whatsapp}<span aria-hidden="true">→</span></a>\n` : ''}<nav aria-label="${t.nav.services}">${groups}</nav>
-<ul class="pmore">${more.map((r) => `<li><a class="d" href="${href(k, r)}"${cur(r)}>${r === 'services' ? t.nav.all : t.nav[r]}</a></li>`).join('')}</ul>
-<div class="pend">${region}${language}</div>
-</div>`;
-}
-
-/* ---------- header, footer, phone bar ---------- */
+/* ---------- header and menu ---------- */
 function switches(t, L, route, p) {
   const other = L.site === 'tw' ? 'zh-Hant' : 'zh-TW'; const to = !p.url && hasRoute(other, route) ? route : 'home';
-  const link = (site) => (site === L.site ? `<a href="${p.url || href(L.key, route)}" aria-current="true" class="d">${t.sites[site]}</a>` : `<a href="${href(other, to)}" hreflang="${lang(other).html}">${t.sites[site]}</a>`);
-  const region = `<nav class="seg" aria-label="${t.ui.region}">${link('hk')}${link('tw')}</nav>`;
+  const link = (site) => (site === L.site ? `<a href="${p.url || href(L.key, route || 'home')}" aria-current="true">${t.sites[site]}</a>` : `<a href="${href(other, to)}" hreflang="${lang(other).html}">${t.sites[site]}</a>`);
   const list = LANGS.filter((l) => l.site === L.site);
-  const at = (l) => (p.alternates ? (p.alternates.find((a) => a.l.key === l.key) || {}).url?.replace(ORIGIN, '') : null) || href(l.key, route);
-  const language = list.length < 2 ? '' : `<nav class="seg" aria-label="${t.ui.lang}">${list.map((l) => `<a href="${at(l)}" hreflang="${l.html}" lang="${l.html}" title="${l.name}"${l.key === L.key ? ' aria-current="true" class="d"' : ''}>${l.label}</a>`).join('')}</nav>`;
-  return [region, language];
+  const at = (l) => (p.alternates ? (p.alternates.find((a) => a.l.key === l.key) || {}).url?.replace(ORIGIN, '') : null) || href(l.key, route || 'home');
+  const each = (full) => list.map((l) => `<a href="${at(l)}" hreflang="${l.html}" lang="${l.html}"${full ? '' : ` title="${l.name}"`}${l.key === L.key ? ' aria-current="true"' : ''}>${full ? l.name : l.label}</a>`);
+  return { region: [link('hk'), link('tw')], short: list.length < 2 ? '' : `<nav class="lg" aria-label="${t.ui.lang}">${each(false).join('')}</nav>`, full: list.length < 2 ? [] : each(true) };
+}
+
+// One panel for both: on a desktop it drops from the header under "services", on a phone it is the whole menu.
+function menu(t, L, route, sw, cta) {
+  const k = L.key; const cur = (r) => (route === r ? ' aria-current="page"' : ''); const link = (r) => `<a class="b" href="${href(k, r)}"${cur(r)}>${t.nav[r]}</a>`;
+  const row = (it) => `<li><a href="${href(k, it.to || it.id)}"${cur(it.id)}><b>${t.svc[it.id][0]}</b><span>${t.svc[it.id][1]}</span>${it.price ? `<em>${from(t, k, PRICES[it.price])}</em>` : ''}</a></li>`;
+  const tw = L.site === 'tw'; const groups = tw ? `<div class="mc"><h2 class="r">${t.nav.services}</h2><ul>${TW_SERVICES.map((id) => row({ id })).join('')}</ul></div>`
+    : MENU.map((g) => `<div class="mc"><h2 class="r">${br(t.menu[g.id])}</h2><ul>${flat(g).map(row).join('')}</ul></div>`).join('');
+  return `<div id="menu" class="mega" popover><nav class="mw" aria-label="${tw ? t.ui.menu : t.nav.services}"><div class="m0">${(tw ? ['work', 'about', 'faq'] : ['pricing', 'work', 'blog', 'about']).map(link).join('')}</div>${groups}
+<div class="mh"><h2>${t.menu.unsure}</h2><p>${t.menu.help}</p>${cta}${tw ? '' : `<a class="tl" href="${href(k, 'services')}"${cur('services')}>${t.nav.all} ${ar}</a><a class="tl" href="${href(k, 'partners')}"${cur('partners')}>${t.nav.partners} ${ar}</a>`}</div>
+<div class="m9">${sw.short}<span>${sw.region[1]}</span></div></nav></div>`;
 }
 
 export function header(t, L, route, p) {
-  const k = L.key; const [region, language] = switches(t, L, route, p);
-  const cur = (...r) => (r.includes(route) ? ' aria-current="page"' : '');
-  const services = L.site === 'tw' ? TW_SERVICES.map((id) => `<a class="d" href="${href(k, id)}"${cur(id)}>${t.svc[id][0]}</a>`).join('')
-    : `<button type="button" class="d" popovertarget="menu-services" aria-controls="menu-services" aria-expanded="false">${t.nav.services}<svg viewBox="0 0 12 7" aria-hidden="true"><path d="M0 0H12L6 7Z"/></svg></button><a class="d" href="${href(k, 'pricing')}"${cur('pricing')}>${t.nav.pricing}</a>`;
-  return `<a class="skip d" href="#main">${t.ui.skip}</a>
-<header class="stub" id="top">
-<a class="name" href="${href(k, 'home')}">Byteraft</a>
-<nav class="bar" aria-label="${t.ui.main}">${services}<a class="d" href="${href(k, 'work')}"${cur('work', 'alpha')}>${t.nav.work}</a>${L.site === 'hk' ? `<a class="d blg" href="${href(k, 'blog')}"${route === 'blog' ? ` aria-current="${p.article ? 'true' : 'page'}"` : ''}>${t.nav.blog}</a>` : ''}<a class="d" href="${href(k, 'about')}"${cur('about')}>${t.nav.about}</a></nav>
-<span class="fill"></span>${region}${language}
-${OWNER.whatsapp && L.site === 'hk' ? `<a class="wa" href="${wa()}">WhatsApp</a>` : ''}<a class="go d" href="${href(k, 'contact')}">${t.ui.cta}</a>
-<button type="button" class="open d" popovertarget="menu-phone" aria-controls="menu-phone" aria-expanded="false">${t.ui.menu}</button>
-</header>
-${L.site === 'tw' ? '' : slip(t, L, route) + '\n'}${phoneSheet(t, L, route, region, language)}`;
+  const k = L.key; const sw = switches(t, L, route, p); const tw = L.site === 'tw'; const here = MENU.some((g) => flat(g).some((x) => x.id === route)) || route === 'services';
+  const cur = (...r) => (r.includes(route) ? ` aria-current="${r[0] === route && !p.article ? 'page' : 'true'}"` : ''); const link = (r, ...also) => `<a href="${href(k, r)}"${cur(r, ...also)}>${t.nav[r]}</a>`;
+  const cta = `<a class="btn" href="${p.form ? '#enquiry' : href(k, 'contact')}">${t.ui.cta}</a>`;
+  const nav = tw ? `${TW_SERVICES.map((id) => `<a href="${href(k, id)}"${cur(id)}>${t.svc[id][0]}</a>`).join('')}${link('work', 'alpha')}${link('about')}${link('faq')}`
+    : `<button type="button" class="nb r${here ? ' on' : ''}" popovertarget="menu" aria-controls="menu" aria-expanded="false">${t.nav.services}${dn}</button>${link('pricing')}${link('work', 'alpha')}${link('blog')}${link('about')}`;
+  return `<a class="skip" href="#main">${t.ui.skip}</a>
+<header class="hd"><div class="w"><a class="wm" href="${href(k, 'home')}">Byteraft</a><nav class="nav" aria-label="${t.ui.main}">${nav}</nav>
+<div class="hr">${sw.short}${OWNER.whatsapp && !tw ? `<a href="${wa()}">WhatsApp</a>` : ''}${cta}</div><button type="button" class="bg" popovertarget="menu" aria-controls="menu" aria-expanded="false" aria-label="${t.ui.menu}"><i></i><i></i></button></div>
+${menu(t, L, route, sw, cta)}</header>`;
 }
 
 export function footer(t, L, route, p) {
-  const k = L.key; const [region, language] = switches(t, L, route, p);
+  const k = L.key; const sw = switches(t, L, route, p); const tw = L.site === 'tw';
   const li = (r, label) => `<li><a href="${href(k, r)}"${route === r ? ' aria-current="page"' : ''}>${label}</a></li>`;
-  const services = L.site === 'tw' ? `<ul>${TW_SERVICES.map((id) => li(id, t.svc[id][0])).join('')}</ul>`
-    : MENU.map((g) => `<ul>${g.items.flatMap((it) => [li(it.to || it.id, t.svc[it.id][0]), ...(it.kids || []).filter((c) => !c.to).map((c) => li(c.id, t.svc[c.id][0]))]).join('')}</ul>`).join('');
-  const more = L.site === 'tw' ? ['work', 'about', 'faq', 'contact'] : ['services', 'pricing', 'work', 'about', 'blog', 'faq', 'partners', 'contact'];
-  const legal = L.site === 'tw' ? [LEGAL.twBranchName, LEGAL.twTaxId && `統一編號 ${LEGAL.twTaxId}`, LEGAL.twAddress].filter(Boolean) : [OWNER.phone, OWNER.brNumber && `BR ${OWNER.brNumber}`, OWNER.address[k] || OWNER.address['zh-Hant']].filter(Boolean);
-  return `<footer class="foot">
-<div class="f1"><p class="ttl">${t.foot.stub}<em>${t.foot.stubEn}</em></p><a class="name" href="${href(k, 'home')}">Byteraft</a><p>${t.org}</p><p class="mail"><a href="mailto:${EMAIL}">${EMAIL}</a></p></div>
-<div class="f2"><h2>${t.foot.services}</h2><div>${services}</div></div>
-<div class="f3"><h2>${t.foot.more}</h2><ul>${more.map((r) => li(r, r === 'services' ? t.nav.all : t.nav[r])).join('')}</ul></div>
-<div class="f4">${region}${language}<p>${t.foot.rights}${legal.length ? `<br>${legal.map(esc).join('<br>')}` : ''}</p><ul>${li('privacy', t.nav.privacy)}${li('legal', t.nav.legal)}</ul></div>
-</footer>
-<div class="pbar" aria-label="${t.nav.contact}" role="group">${OWNER.whatsapp && L.site === 'hk' ? `<a class="sys" href="${wa()}">WhatsApp</a>` : ''}<a class="sys" href="${p.form ? '#enquiry' : href(k, 'contact')}">${t.ui.cta}<span aria-hidden="true">→</span></a><button type="button" class="d" popovertarget="menu-phone" aria-controls="menu-phone" aria-expanded="false">${t.ui.menu}</button></div>`;
+  const services = tw ? TW_SERVICES.map((id) => li(id, t.svc[id][0])) : MENU.flatMap(flat).map((it) => li(it.to || it.id, t.svc[it.id][0]));
+  const more = tw ? ['work', 'about', 'faq', 'contact'] : ['work', 'pricing', 'about', 'blog', 'faq', 'partners', 'contact'];
+  const legal = tw ? [LEGAL.twBranchName, LEGAL.twTaxId && `統一編號 ${LEGAL.twTaxId}`, LEGAL.twAddress].filter(Boolean) : [OWNER.phone, OWNER.brNumber && `BR ${OWNER.brNumber}`, OWNER.address[k] || OWNER.address['zh-Hant']].filter(Boolean);
+  return `<footer class="ft"><div class="w"><div class="fc"><div class="fb"><a class="wm" href="${href(k, 'home')}">Byteraft</a><p>${t.org}</p><a class="ml" href="mailto:${EMAIL}">${EMAIL}</a>${legal.length ? `<p>${legal.map(esc).join('<br>')}</p>` : ''}</div>
+<div><h2>${t.foot.services}</h2><ul${services.length > 6 ? ' class="two"' : ''}>${services.join('')}</ul></div>
+<div><h2>${t.foot.company}</h2><ul>${more.map((r) => li(r, t.nav[r])).join('')}</ul></div>
+<div><h2>${t.foot.region}</h2><ul>${[...sw.region, ...sw.full].map((x) => `<li>${x}</li>`).join('')}</ul></div></div>
+<div class="fe"><p>${t.foot.rights}</p><a href="${href(k, 'privacy')}">${t.nav.privacy}</a><a href="${href(k, 'legal')}">${t.nav.legal}</a></div></div></footer>`;
 }

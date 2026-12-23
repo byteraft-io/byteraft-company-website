@@ -1,23 +1,20 @@
-// Web design. The form: a page of an appointment book, with a booking crossed out and two people in one slot.
-// The sample is a whole website for an invented company, at /demo/.
+// Web design. The sample is a whole website for an invented company, at /demo/.
 import { href, abs } from '../config.mjs';
-import { br, kp, lines } from '../lib/html.mjs';
-import { pen, penSvg as p } from '../lib/pen.mjs';
-import { ask, faqLd, enquiry, cta } from '../parts.mjs';
-import { top, facts, reading, crumbs, serviceLd } from '../service.mjs';
+import { faq, faqLd, enquiry, cta, sh, ar } from '../parts.mjs';
+import { top, facts, reading, crumbs, serviceLd, under } from '../service.mjs';
 
 export const route = 'web';
-export const css = ['service', 'web'];
+export const css = ['web'];
 
 export const copy = {
   'zh-Hant': {
     title: '網頁設計｜香港中小企公司網站，HK$18,000 起｜Byteraft',
     description: '為香港公司設計五頁中英文網站，連手機版、查詢表格和基本搜尋設定，HK$18,000 起。頁內有可以打開的示範網站，域名和全部檔案歸你所有。首次諮詢免費。',
-    name: '網頁設計', line: '做一個客人|看得明白的公司網站', size: [190, 88],
+    name: '網頁設計', line: '做一個客人|看得明白的公司網站',
     lede: '很多客人先在手機上搜尋你的公司，再決定是否聯絡。我們把服務、價錢和聯絡方法寫清楚，客人看完就可以查詢或預約。',
-    book: { title: '預約簿', day: '26/12 星期六', rows: [['10:00', '陳太 剪髮'], ['10:30', '黃生', '改2點'], ['11:00', '李小姐', '張生']], q: '?', aria: '樣本預約簿。十時陳太剪髮；十時半黃生的預約刪去，改到兩點；十一時寫了李小姐和張生兩個人。', out: [['11:00', '李小姐'], ['11:30', '張生']], small: '客人在網上自己選時間，兩位都收到確認', link: '打開示範網站' },
+    open: '看示範網站', alt: '手提電腦和手機上的示範網站「廿四度冷氣」，畫面是冷氣清洗、維修和安裝的首頁',
     facts: { price: { h: '價錢', key: 'web', p: '例子：一間服務公司的五頁中英文網站，連手機版和查詢表格。' }, rows: [
-      ['你會收到', '設計稿、五頁中英文網站、全部檔案，以及以你公司名義登記的域名。'],
+      ['你會收到', '設計稿、五頁中英文網站和全部檔案。域名以你公司名義登記，費用另計。'],
       ['我們需要', '你的服務、價錢和聯絡方法。有現成網站、單張或相片的話，一併傳來就可以。'],
       ['時間取決於', '頁數，以及內容和相片是否已經準備好。書面報價會附上時間表。']] },
     demo: { h: '客人的五個問題，|五頁寫清楚', p: '廿四度冷氣是虛構的公司，網站由我們製作，範圍與上面的例子相同：五頁、中英文、手機版和查詢表格。每一頁都可以打開。', sr: '（示範網站）', items: [
@@ -36,11 +33,11 @@ export const copy = {
   en: {
     title: 'Web Design Hong Kong | Company Websites from HK$18,000 | Byteraft',
     description: 'Company websites for Hong Kong businesses: five pages in Chinese and English, a phone layout and an enquiry form, from HK$18,000. The domain and files are yours.',
-    name: 'Web design', line: 'A company website|your customers can follow', size: [148, 73],
+    name: 'Web design', line: 'A company website|your customers can follow',
     lede: 'Many customers look you up on their phone before they decide whether to get in touch. We set out your services, prices and contact details clearly, so they can enquire or book as soon as they have read the page.',
-    book: { title: 'Bookings', day: 'Sat 26/12', rows: [['10:00', 'Mrs Chan, cut'], ['10:30', 'Mr Wong', 'to 2pm'], ['11:00', 'Ms Lee', 'Mr Cheung']], q: '?', aria: 'Sample appointment book. Ten o’clock: Mrs Chan, haircut. Half past ten: Mr Wong, crossed out and moved to two o’clock. Eleven o’clock: two names in one slot, Ms Lee and Mr Cheung.', out: [['11:00', 'Ms Lee'], ['11:30', 'Mr Cheung']], small: 'Customers pick a time online. Both get a confirmation.', link: 'Open the sample website' },
+    open: 'See the sample site', alt: 'The sample website Twenty-Four Degrees on a laptop and a phone: the home page of an air conditioner service',
     facts: { price: { h: 'Price', key: 'web', p: 'Example: a five-page site in Chinese and English for a service company, with a phone layout and an enquiry form.' }, rows: [
-      ['You get', 'The design, a five-page site in Chinese and English, every file, and a domain registered in your company’s name.'],
+      ['You get', 'The design, a five-page site in Chinese and English, and every file. The domain is registered in your company’s name and charged separately.'],
       ['We need', 'Your services, prices and contact details. If you have an old site, leaflets or photos, send them along.'],
       ['Time', 'Depends on the number of pages, and on whether the text and photos are ready. The written quote comes with a timetable.']] },
     demo: { h: 'Five customer questions,|five pages', p: 'Twenty-Four Degrees is an invented company. We built its website to the same scope as the example above: five pages in Chinese and English, a phone layout and an enquiry form. Every page opens.', sr: ' (sample website)', items: [
@@ -56,44 +53,19 @@ export const copy = {
     read: 'Related articles',
     form: { hint: 'For example: we are a repair company with only a Facebook page, and we want a site in Chinese and English so that customers can enquire.' },
   },
-  // the handwriting font has no 陈, 张 or 发
-  'zh-Hans': { book: { rows: { 0: { 1: '王太 洗剪' }, 2: { 2: '何生' } }, out: { 1: { 1: '何生' } }, aria: '样本预约簿。十点王太洗剪；十点半黄生的预约划掉，改到两点；十一点写了李小姐和何生两个人。' },
-    demo: { items: { 0: { 0: '做什么？' }, 1: { 0: '怎么洗？' }, 2: { 0: '收多少？' }, 3: { 0: '哪位来？' }, 4: { 0: '几点来？' } } } },
+  'zh-Hans': { demo: { items: { 0: { 0: '做什么？' }, 1: { 0: '怎么洗？' }, 4: { 0: '怎么约？' } } } },
 };
 
-const D = (x, y, size, s, o = '') => `<text class="d" x="${x}" y="${y}" font-size="${size}"${o}>${s}</text>`;
-// The handwriting's sizes and places, on the wide page (w) and on the phone's (p): size of row 1, size of row 2, its
-// crossing-out, where the note starts and its size, then row 3: size, where the second name starts and its size, the "?".
-const HAND = {
-  zh: { w: [98, 98, 'M174 262C230 248 290 270 372 252', 398, 66, 82, 422, 76], p: [64, 62, 'M108 173C140 165 182 179 232 167', 246, 46, 54, 262, 50, 352, 60] },
-  en: { w: [88, 84, 'M174 262C230 248 300 270 396 252', 424, 62, 70, 356, 62], p: [54, 54, 'M108 173C140 165 190 179 248 167', 266, 42, 46, 218, 40, 358, 52] },
-};
-const book = (t, k) => {
-  const g = HAND[k === 'en' ? 'en' : 'zh']; const [a, b, c] = t.rows; const E = ' text-anchor="end"';
-  const wide = `<svg class="wide" viewBox="0 0 634 446" aria-hidden="true">${D(28, 43, 27, t.title, ' letter-spacing="8"')}${D(606, 42, 24, t.day, E)}<path class="L" d="M0 62H634"/><path class="l" d="M0 190H634M0 318H634M150 62V446M156 62V446"/>
-${D(28, 143, 42, a[0])}${D(28, 271, 42, b[0])}${D(28, 399, 42, c[0])}${p(182, 160, g.w[0], a[1])}${p(180, 288, g.w[1], b[1])}<path class="bl" style="stroke-width:5.5" d="${g.w[2]}"/>${p(g.w[3], 284, g.w[4], b[2])}
-${p(176, 412, g.w[5], c[1])}${p(g.w[6], 412, g.w[7], c[2])}<path class="rl" style="stroke-width:5.5" d="M180 432C290 422 400 438 560 426"/>${p(574, 418, 92, t.q, { cls: 'r' })}</svg>`;
-  const phone = `<svg class="phone" viewBox="0 0 390 292" aria-hidden="true">${D(18, 28, 19, t.title, ' letter-spacing="5"')}${D(372, 27, 17, t.day, E)}<path class="L" d="M0 41H390"/><path class="l" d="M0 125H390M0 209H390M94 41V292M98 41V292"/>
-${D(18, 95, 26, a[0])}${D(18, 179, 26, b[0])}${D(18, 262, 26, c[0])}${p(112, 106, g.p[0], a[1])}${p(112, 189, g.p[1], b[1])}<path class="bl" d="${g.p[2]}"/>${p(g.p[3], 187, g.p[4], b[2])}
-${p(110, 270, g.p[5], c[1])}${p(g.p[6], 270, g.p[7], c[2])}<path class="rl" d="M112 282C190 276 260 286 348 278"/>${p(g.p[8], 274, g.p[9], t.q, { cls: 'r' })}</svg>`;
-  return `<div class="book"><div role="img" aria-label="${t.aria}">${wide}${phone}</div><a class="conf sys" href="#demo">${t.out.map(([h, n]) => `<b>${h}<i>${n}</i></b>`).join('')}<small>${kp(t.small)}</small><span class="sr">${t.link}</span></a></div>`;
-};
-
-// The sample website: five questions in a customer's hand, and under each one the page that answers it.
+// the five pages of the sample website, each under the question it answers
 const PAGES = ['home', 'services', 'prices', 'about', 'contact'];
-const five = (t, k) => { const L = k === 'en' ? 'en' : 'zh'; const at = (i) => `/demo/${k === 'en' ? 'en/' : ''}${i ? PAGES[i] + '/' : ''}`;
-  return `<section class="five" id="demo"><div class="fv1"><h2>${lines(t.h)}</h2><p>${t.p}</p></div>
-<ol>${t.items.map(([q, name, alt], i) => `<li><p class="fq">${pen(q)}</p><img src="/assets/work/demo-${L}-m-${PAGES[i]}.webp" width="500" height="868" alt="${alt}" loading="lazy" decoding="async"><a class="sys" href="${at(i)}"><b>${name}</b><span class="sr">${t.sr}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ol></section>`; };
-
 export function render(t, x) {
-  const { k, c, F } = x; const f = F.form;
-  const body = `<div class="wtop"><div class="wl">${top(x, { trail: [], name: t.name, line: t.line, size: t.size })}
-<div class="strip"><p>${t.lede}</p>${cta(c.ui.cta, '#enquiry', 'first')}</div></div>${book(t.book, k)}</div>
-${facts(x, t.facts)}
-${five(t.demo, k)}
-${ask(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
+  const { k, c, F } = x; const L = k === 'en' ? 'en' : 'zh'; const at = (i) => `/demo/${k === 'en' ? 'en/' : ''}${i ? PAGES[i] + '/' : ''}`;
+  const body = `${top(x, { trail: under(c), name: t.name, line: t.line, lede: t.lede, acts: cta(c.ui.cta, '#enquiry') + cta(t.open, '#demo', 'g'), pic: 'web', alt: t.alt })}
+<div class="wt">${facts(x, t.facts)}</div>
+<section class="sc" id="demo"><div class="w">${sh(t.demo.h, t.demo.p)}<ol class="five">${t.demo.items.map(([q, name, alt], i) => `<li><a href="${at(i)}"><h3>${q}</h3><img src="/assets/work/demo-${L}-m-${PAGES[i]}.webp" width="500" height="868" alt="${alt}" loading="lazy" decoding="async"><span class="tl">${name}<i class="sr">${t.demo.sr}</i> ${ar}</span></a></li>`).join('')}</ol></div></section>
+${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
 ${reading(x, t.read, [1, 13, 32])}
-${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form, on: ['web'] })}`;
-  return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Web design', key: 'web', url: abs(k, 'web') }), faqLd(t.faq)] };
+${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'web' })}`;
+  return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Web design', key: 'web', url: abs(k, 'web') }), faqLd(t.faq)] };
 }
 export const ready = ['zh-Hant', 'en', 'zh-Hans'];

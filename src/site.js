@@ -1,36 +1,29 @@
-/* Byteraft. The site works without this file: it adds state to the menus, the header button and the phone bar. */
+/* Byteraft. The site works without this file: the browser opens and closes the menu by itself (popover). This adds the
+   state of its buttons, opening by pointing at "services", and the same behaviour for browsers without popover. */
 (function () {
   'use strict';
-  var all = function (q, el) { return Array.prototype.slice.call((el || document).querySelectorAll(q)); };
-
-  // Menus. The browser opens and closes them (popover); this keeps the buttons' state in step.
-  // Browsers without popover get the same behaviour from here.
-  var native = 'popover' in HTMLElement.prototype;
-  all('[popover]').forEach(function (menu) {
-    var buttons = all('[popovertarget="' + menu.id + '"]:not([popovertargetaction])');
-    var mark = function (open) { buttons.forEach(function (b) { b.setAttribute('aria-expanded', String(open)); }); };
-    if (native) { menu.addEventListener('toggle', function (e) { mark(e.newState === 'open'); }); }
-    else {
-      var last; var set = function (open) { menu.classList.toggle('is-open', open); mark(open); if (!open && last) last.focus(); };
-      all('[popovertarget="' + menu.id + '"]').forEach(function (b) { b.addEventListener('click', function () { var open = !menu.classList.contains('is-open'); if (open) last = b; set(open); }); });
-      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && menu.classList.contains('is-open')) set(false); });
-      document.addEventListener('click', function (e) { if (menu.classList.contains('is-open') && !menu.contains(e.target) && !e.target.closest('[popovertarget]')) { last = null; set(false); } });
-    }
-    menu.addEventListener('click', function (e) { if (e.target.closest('a') && native) menu.hidePopover(); });
-  });
-
-  // A long list of sources is two or three phone screens: there it starts folded.
-  if (window.matchMedia && matchMedia('(max-width:860px)').matches) all('.asrc details').forEach(function (d) { d.open = false; });
-
-  // One contact action in view at a time: the header's button turns solid, and the phone bar appears, only while the
-  // page's own button and the enquiry form are off the screen.
-  var stub = document.querySelector('.stub'); var bar = document.querySelector('.pbar');
-  var first = document.querySelector('main .first'); var form = document.querySelector('.slipform');
-  if ('IntersectionObserver' in window && stub) {
-    var seen = new Map();
-    var show = function () { var a = !!seen.get(first); var f = !!seen.get(form); stub.classList.toggle('past', !a && !f); if (bar) bar.classList.toggle('off', a || f); };
-    var io = new IntersectionObserver(function (list) { list.forEach(function (x) { seen.set(x.target, x.isIntersecting); }); show(); }, { rootMargin: '0px 0px -8% 0px' });
-    [first, form].forEach(function (e) { if (e) io.observe(e); });
-    if (!first && !form) show();
+  var menu = document.getElementById('menu'); if (!menu) return;
+  var buttons = Array.prototype.slice.call(document.querySelectorAll('[popovertarget="menu"]')); var native = 'popover' in HTMLElement.prototype;
+  var isOpen = function () { return native ? menu.matches(':popover-open') : menu.classList.contains('is-open'); };
+  var mark = function (open) { buttons.forEach(function (b) { b.setAttribute('aria-expanded', String(open)); }); };
+  var set = function (open) { if (open === isOpen()) return; if (native) { if (open) menu.showPopover(); else menu.hidePopover(); } else { menu.classList.toggle('is-open', open); mark(open); } };
+  if (native) menu.addEventListener('toggle', function (e) { mark(e.newState === 'open'); });
+  else {
+    buttons.forEach(function (b) { b.addEventListener('click', function () { set(!isOpen()); }); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    document.addEventListener('click', function (e) { if (!menu.contains(e.target) && !e.target.closest('[popovertarget]')) set(false); });
   }
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+
+  // With a mouse the menu also opens by pointing at the button. A click then keeps it open instead of closing it at once.
+  var top = document.querySelector('.nb'); var mouse = window.matchMedia ? matchMedia('(hover:hover) and (min-width:1000px)') : { matches: false };
+  if (top) {
+    var timer; var pointed = false;
+    var later = function (open, ms) { clearTimeout(timer); if (mouse.matches) timer = setTimeout(function () { if (open && !isOpen()) pointed = true; if (open || pointed) set(open); if (!open) pointed = false; }, ms); };
+    top.addEventListener('mouseenter', function () { later(true, 90); }); menu.addEventListener('mouseenter', function () { clearTimeout(timer); });
+    top.addEventListener('mouseleave', function () { later(false, 260); }); menu.addEventListener('mouseleave', function () { later(false, 260); });
+    top.addEventListener('click', function (e) { if (pointed && isOpen()) { e.preventDefault(); pointed = false; } });
+  }
+  // the menu fills the phone's screen: when the window grows or shrinks past that size, it closes
+  if (mouse.addEventListener) mouse.addEventListener('change', function () { set(false); });
 })();

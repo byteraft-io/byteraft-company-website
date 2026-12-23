@@ -10,7 +10,7 @@ checked: 2026-12-23
 <p>2026 年 5 月 30 日之前建立的 project，預設會自動給予這個 grant，當時建立的 table 至今仍然保留這個 grant。我們在本機用 Supabase 的 Postgres、Auth 和 PostgREST 映像重現了這個情況。一條 curl 指令讀出一間虛構物理治療中心的全部四個預約，姓名、電話和治療項目俱全，同一條 key 還可以新增和刪除紀錄。</p>
 <p>Supabase 本身沒有漏洞，<a href="https://supabase.com/docs/guides/database/postgres/row-level-security">文件</a>早已寫明把關的只有 grant 和 RLS 兩層，設定是開發一方的責任。以下按次序示範：RLS 未啟用、啟用後沒有 policy、policy 只檢查「已登入」、四條 policy 逐一比對 auth.uid()，以及四條齊備後仍然漏資料的 view 和 user_metadata，每一步都附 SQL、請求和實際輸出。</p>
 
-<h2 id="setup">測試環境：三個映像，一個 bookings table</h2>
+<h2 id="setup">測試環境：三個映像，|一個 bookings table</h2>
 <p>測試用的是一間虛構物理治療中心的 bookings table：兩個病人帳戶，A（陳大文）和 B（李美玲），各有兩個預約。</p>
 <pre><code>create table public.bookings (
   id bigint generated always as identity primary key,
@@ -25,7 +25,7 @@ checked: 2026-12-23
 <p>測試在 Docker 內執行，映像是 supabase/postgres 17.6.1.136（PostgreSQL 17.6）、supabase/gotrue v2.200.0（Supabase Auth）和 PostgREST 14.18，版本取自 Supabase 供自行寄存（self-hosting）使用的 docker-compose.yml（2026 年 12 月 23 日）。</p>
 <p>映像本身會把 public 內新建 table 的全部權限自動 grant 給 anon、authenticated 和 service_role 三個 role，與舊 project 的預設相同。docker-compose.yml 另外掛載 privileges.sql 收回這些 grant，我們先不套用，套用後的結果見下一節。</p>
 
-<h2 id="rls-off">RLS 未啟用：只憑公開的 key|讀到四個預約</h2>
+<h2 id="rls-off">RLS 未啟用：|只憑公開的 key|讀到四個預約</h2>
 <p>下面的 $API 在本機是 PostgREST 的位址，在正式環境是 https://&lt;project-ref&gt;.supabase.co/rest/v1。$KEY 是前端那條公開的 key；本機沒有 Supabase 的 API 閘道，用的是以測試密鑰簽署、role 為 anon 的 JWT，形式與舊式 anon key 相同。</p>
 <p>按 <a href="https://supabase.com/docs/guides/api/api-keys">API keys 文件</a>，publishable key 對應 anon role，只放在 apikey 標頭。本機的 PostgREST 只讀 Authorization 標頭，所以測試兩個都送出；在正式的 project 用 publishable key 測試未登入的情況，要刪去 Authorization 一行。輸出的狀態碼由 curl 的 -w 選項另行印出，陣列經 jq 排成每個預約佔一行。</p>
 <pre><code>$ curl -s "$API/bookings?select=id,name,phone,item" \
@@ -82,7 +82,7 @@ HTTP 200
 <p>前端收到空陣列，畫面只會顯示「沒有預約」，看上去像資料不見了。最快令畫面回復正常的方法，就是加一條讓資料重新出現的 policy，下一節的錯誤就是這樣來的。</p>
 <p>Security Advisor 在 0024_permissive_rls_policy 的說明內，把開發期間放一條暫用 policy、其後忘記修改，列為 using (true) 的成因之一。只檢查請求有沒有報錯的測試，在這個狀態下會全部通過。</p>
 
-<h2 id="wrong-policy">policy 只檢查已登入：病人 B 讀到|病人 A 的預約</h2>
+<h2 id="wrong-policy">policy 只檢查已登入：|病人 B 讀到|病人 A 的預約</h2>
 <p>為了讓畫面重新顯示預約，加一條只限已登入用戶讀取的 policy：</p>
 <pre><code>create policy "Logged-in users can read bookings"
 on public.bookings for select
@@ -241,10 +241,10 @@ HTTP 200
 <tr><th scope="col">檢查</th><th scope="col">做法</th><th scope="col">通過</th><th scope="col">不通過和處理</th></tr>
 </thead>
 <tbody>
-<tr><th scope="row">1. 未登入讀寫</th><td>只帶 publishable key（只用 apikey 標頭），對每個有資料的 table 發 GET；公開讀取的 table 另試 POST</td><td>42501 錯誤，或空陣列 []；POST 遭拒絕</td><td>讀到不公開的資料，或 POST 得 201：啟用 RLS，收回 anon 的 grant</td></tr>
+<tr><th scope="row">1. 未登入|讀寫</th><td>只帶 publishable key（只用 apikey 標頭），對每個有資料的 table 發 GET；公開讀取的 table 另試 POST</td><td>42501 錯誤，或空陣列 []；POST 遭拒絕</td><td>讀到不公開的資料，或 POST 得 201：啟用 RLS，收回 anon 的 grant</td></tr>
 <tr><th scope="row">2. 未啟用 RLS 的 table</th><td>執行上文的 SQL 查詢</td><td>0 列</td><td>列出任何一個 table：啟用 RLS，再寫 policy</td></tr>
-<tr><th scope="row">3. 第二個帳戶讀取</th><td>用帳戶 B 的 JWT 查詢同一個 table</td><td>只有 B 的列</td><td>出現 A 的列：policy 沒有比對 auth.uid()</td></tr>
-<tr><th scope="row">4. 第二個帳戶寫入</th><td>B 以 A 的 user_id insert；B update A 的一列，加 Prefer: return=representation</td><td>insert 得 42501；update 回傳 []，資料庫內該列不變</td><td>insert 成功，或 A 的列有變動：policy 補上比對</td></tr>
+<tr><th scope="row">3. 第二個|帳戶讀取</th><td>用帳戶 B 的 JWT 查詢同一個 table</td><td>只有 B 的列</td><td>出現 A 的列：policy 沒有比對 auth.uid()</td></tr>
+<tr><th scope="row">4. 第二個|帳戶寫入</th><td>B 以 A 的 user_id insert；B update A 的一列，加 Prefer: return=representation</td><td>insert 得 42501；update 回傳 []，資料庫內該列不變</td><td>insert 成功，或 A 的列有變動：policy 補上比對</td></tr>
 <tr><th scope="row">5. view 和 metadata</th><td>對每個 view 重複第 1 和第 3 項；查看 Security Advisor</td><td>view 的結果與 table 一致；沒有 0010 和 0015</td><td>view 多回傳了列：設 security_invoker；policy 依賴 user_metadata：改用 app_metadata</td></tr>
 </tbody>
 </table>

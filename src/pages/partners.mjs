@@ -1,22 +1,18 @@
-// For IT contractors. The form: a job sheet with four parts taken and one that nobody has; the black row fits the gap.
+// For IT contractors: what we take on as a subcontractor, who does what, and a sample of a scope.
 // Never name a tender, a contractor or a client on this page.
 import { href, abs } from '../config.mjs';
-import { br, titled } from '../lib/html.mjs';
-import { pen, tick } from '../lib/pen.mjs';
-import { ask, faqLd, enquiry } from '../parts.mjs';
-import { top, facts, strip, crumbs, serviceLd } from '../service.mjs';
+import { cta, sh, cols, table, faq, faqLd, enquiry } from '../parts.mjs';
+import { top, facts, crumbs, serviceLd } from '../service.mjs';
 
 export const route = 'partners';
-export const css = ['service', 'partners'];
+export const css = ['partners'];
 
 export const copy = {
   'zh-Hant': {
     title: '承辦商技術合作｜軟件及 AI 開發分判 香港｜Byteraft',
     description: 'Byteraft 為香港 IT 承辦商和系統整合商承接軟件及 AI 開發分判：範圍、里程碑和驗收準則以書面訂明，投標前可以提供技術方案和工作量估算。',
-    name: '承辦商合作', size: [190, 71], line: '軟件及 AI 開發分判', doc: ['工作分配單', 'JOB SHEET'],
-    jobs: { says: '工作分配單樣本：項目管理、硬件供應、網絡安裝和用戶培訓都有人負責，軟件開發一格沒有人做。', list: [['項目管理', '自己做'], ['硬件供應', '已落單'], ['網絡安裝', '星期一開工'], ['軟件開發', '誰做?'], ['用戶培訓', '自己做']],
-      out: ['軟件及 AI 開發', '由 Byteraft 按分判協議交付', '看範圍書樣本'] },
-    lede: '你負責客戶和主合約，我們按書面訂明的範圍，完成當中的軟件或 AI 開發。', cta: '查詢分判合作',
+    name: '承辦商合作', line: '軟件及 AI 開發分判',
+    lede: '你負責客戶和主合約，我們按書面訂明的範圍，完成當中的軟件或 AI 開發。', cta: '查詢分判合作', see: '看範圍書樣本',
     facts: { price: { h: '價錢', how: '看過範圍，書面報價', p: '協議訂明每個里程碑的交付內容、驗收準則和付款日期。' }, rows: [
       ['合作對象', 'IT 承辦商和系統整合商。工作要有明確範圍，可以是整個系統或一個模組。'],
       ['參與階段', '投標前或中標後。投標前可以提供技術方案、工作量估算和示範。'],
@@ -52,10 +48,8 @@ export const copy = {
   en: {
     title: 'IT Subcontractor Hong Kong | Software and AI Development | Byteraft',
     description: 'Byteraft takes on software and AI development as a subcontractor to Hong Kong IT contractors and integrators, with the scope, milestones and acceptance criteria in writing.',
-    name: 'For contractors', size: [168, 47], line: 'Software and AI|development on subcontract', doc: ['Job sheet', '工作分配單'],
-    jobs: { says: 'Sample job sheet: project management, hardware, cabling and user training are all taken. Nobody has the software box.', list: [['Management', 'ourselves'], ['Hardware', 'ordered'], ['Cabling', 'starts Monday'], ['Software', 'who?'], ['Training', 'ourselves']],
-      out: ['Software and AI', 'Built by Byteraft, on subcontract', 'See a sample scope'] },
-    lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.', cta: 'Make an enquiry',
+    name: 'For contractors', line: 'Software and AI|development on subcontract',
+    lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.', cta: 'Make an enquiry', see: 'See a sample scope',
     facts: { price: { h: 'Price', how: 'A written quote, once we have seen the scope', p: 'The agreement sets out what each milestone delivers, how it is accepted and when it is paid.' }, rows: [
       ['Who for', 'IT contractors and system integrators, for work with a defined scope: a whole system or a single module.'],
       ['When', 'Before the bid or after the award. Before the bid we can supply the technical write-up, an effort estimate and a demo.'],
@@ -88,26 +82,18 @@ export const copy = {
     form: { h: 'Tell us|the scope', p: 'Which part needs building, the closing or start date, and whether subcontracting is allowed. We reply by email to say whether it suits us.', message: 'Project scope and dates', hint: 'For example: we need a document extraction module, the tender closes in mid-January and subcontracting is allowed.', errMessage: 'Please describe the project scope briefly.', subject: 'Contractor enquiry' },
     end: 'If it is not a fit, we will say so. How we work is on the page', endLink: 'About us',
   },
-  'zh-Hans': { jobs: { list: { 1: ['硬件供应', '已到'], 2: ['网络安装', '下星期一'], 3: ['软件开发', '没人做?'] } } }, // the handwriting font has no 单, 开 or 谁
 };
 
-const RING = '<svg class="rg" viewBox="0 0 120 80" preserveAspectRatio="none" aria-hidden="true"><path class="rl" d="M88 8C60 -3 14 6 7 36C1 62 32 77 68 74C102 71 117 52 111 30C105 9 74 1 42 8"/></svg>';
-const GAP = 3; // the part nobody has
-
 export function render(t, x) {
-  const { k, c, F } = x; const j = t.jobs; const s = t.split; const m = t.scope; const f = F.form;
-  const links = (p) => p.replace(/\{(\w+)\}/g, (_, r) => href(k, r));
-  const body = `${top(x, { trail: [], name: t.name, line: t.line, size: t.size, doc: t.doc })}
-<div class="jobs"><div class="jb" role="img" aria-label="${j.says}">${j.list.map(([h, note], i) => `<div${i === GAP ? ' class="gap"' : ''}><b class="d">${h}</b><span class="bx${i === GAP ? '' : ' on'}"><span class="box">${i === GAP ? '' : tick()}</span>${i === GAP ? RING : ''}</span>${pen(note, i === GAP ? { cls: 'r' } : {})}</div>`).join('')}</div>
-<a class="res sys" href="#scope"><b>${j.out[0]}</b><b>${j.out[1]}</b><small>${j.out[2]} →</small></a></div>
-${strip(t.lede, t.cta)}
-${facts(x, t.facts)}
-<section class="kinds"><h2>${titled(t.kinds.h)}</h2><ul>${t.kinds.list.map(([h, p]) => `<li><h3>${h}</h3><p>${links(p)}</p></li>`).join('')}</ul></section>
-<section class="split"><div class="sph"><h2>${titled(s.h)}</h2><p>${s.p}</p></div><table><caption class="sr">${s.cap}</caption><thead><tr><th class="d" scope="col">${s.you}</th><th scope="col"><span class="sr">${s.phase}</span></th><th class="d" scope="col">${s.us}</th></tr></thead><tbody>${s.rows.map(([a, h, b]) => `<tr><td><small class="who1" aria-hidden="true">${s.you}</small>${a}</td><th class="d" scope="row">${h}</th><td><small class="who1" aria-hidden="true">${s.us}</small>${b}</td></tr>`).join('')}</tbody></table></section>
-<section class="scope1" id="scope"><h2>${titled(m.h)}</h2><div class="st1"><p class="sin"><b class="smp">${c.ui.sample}</b>${m.p}</p><ol>${m.list.map(([h, a, b], i) => `<li style="--i:${i}"><small class="t">${m.m} ${i + 1}</small><h3>${h}</h3><dl><dt>${m.give}</dt><dd>${a}</dd><dt>${m.done}</dt><dd class="ok1"><b>${b}</b></dd></dl></li>`).join('')}</ol></div></section>
-${ask(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], text: t.form, notes: `<p class="fnote">${t.end}${k === 'en' ? ' ' : ''}<a class="tx" href="${href(k, 'about')}">${t.endLink}</a>${k === 'en' ? '.' : '。'}</p>` })}`;
-  return { title: t.title, description: t.description, paper: 'white', form: true, body, crumbs: crumbs(x, [], t.name),
+  const { k, c, F } = x; const s = t.split; const m = t.scope; const links = (p) => p.replace(/\{(\w+)\}/g, (_, r) => href(k, r));
+  const body = `${top(x, { name: t.name, line: t.line, lede: t.lede, acts: cta(t.cta, '#enquiry') + cta(t.see, '#scope', 'g'), pic: 'partners', alt: '', note: '' })}
+<div class="wt">${facts(x, t.facts)}</div>
+<section class="sc"><div class="w">${sh(t.kinds.h)}${cols(t.kinds.list.map(([h, p]) => [h, links(p)]), 3)}</div></section>
+<div class="wt"><section class="sc"><div class="w">${sh(s.h, s.p)}${table([s.phase, s.you, s.us], s.rows.map(([a, h, b]) => [h, a, b]), { up: 2, label: s.cap, cls: 'split' })}</div></section></div>
+<section class="sc" id="scope"><div class="w">${sh(m.h, m.p)}<div class="pan scope">${table([m.m, m.give, `${m.done}<span class="tag">${c.ui.sample}</span>`], m.list.map(([h, a, b], i) => [`${i + 1}　${h}`, a, b]))}</div></div></section>
+${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
+${enquiry(k, { T: F.form, text: t.form, after: `<p class="nx">${t.end}${k === 'en' ? ' ' : ''}<a class="tx" href="${href(k, 'about')}">${t.endLink}</a>${k === 'en' ? '.' : '。'}</p>` })}`;
+  return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, [], t.name),
     ld: [serviceLd(x, { name: t.title.split(/[｜|]/)[0].trim(), description: t.description, type: 'Software development subcontracting', url: abs(k, 'partners') }), faqLd(t.faq)] };
 }
 export const ready = ['zh-Hant', 'en', 'zh-Hans'];

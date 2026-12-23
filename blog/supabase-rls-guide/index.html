@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supabase RLS 教學：policy 寫法與實測輸出 | Byteraft</title>
+<meta name="description" content="本機實測：Supabase 的 table 未啟用 RLS 而 anon 持有 grant，一條 curl 加舊式 anon key 就讀到全部 4 個預約。附四條 policy 的 SQL 和遭拒絕請求的輸出。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://www.byteraft.io/blog/supabase-rls-guide/">
+<link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/blog/supabase-rls-guide/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/blog/supabase-rls-guide/">
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/blog/supabase-rls-guide/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/blog/supabase-rls-guide/">
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/blog/supabase-rls-guide/">
+<meta name="theme-color" content="#0d1016">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="https://www.byteraft.io/blog/supabase-rls-guide/">
+<meta property="og:title" content="Supabase RLS 教學：人人讀到全部資料，改成各人只讀自己的">
+<meta property="og:description" content="本機實測：Supabase 的 table 未啟用 RLS 而 anon 持有 grant，一條 curl 加舊式 anon key 就讀到全部 4 個預約。附四條 policy 的 SQL 和遭拒絕請求的輸出。">
+<meta property="og:image" content="https://www.byteraft.io/assets/share/blog-supabase-rls-guide-zh-hant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=c696b018a6">
+<link rel="preload" href="/assets/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/b-a4d9d9c693.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Bc;font-weight:600;font-display:swap;src:url(/assets/fonts/b-1cc4ae6965.woff2) format("woff2")}@font-face{font-family:Quo;font-weight:400;font-display:swap;src:url(/assets/fonts/r-23d19bced5.woff2) format("woff2");unicode-range:U+7B80}@font-face{font-family:Rc;font-weight:400;font-display:swap;src:url(/assets/fonts/r-698d7e2e5c.woff2) format("woff2")}@font-face{font-family:Bp;font-weight:600;font-display:swap;src:url(/assets/fonts/b-a4d9d9c693.woff2) format("woff2")}@font-face{font-family:Rp;font-weight:400;font-display:swap;src:url(/assets/fonts/r-643c858bfd.woff2) format("woff2")}.ahead h1{font-size:60px;line-height:1.3;max-width:19em}.ahead h1.long{font-size:50px}.afacts{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:30px;font-size:16px}.afacts div{display:flex;gap:10px}.afacts dt{color:var(--mu)}.ab{padding-top:76px}.ag{display:grid;grid-template-columns:270px minmax(0,740px);gap:0 90px}.ag>*{grid-column:2}.toc{grid-column:1;grid-row:1/span 3}.toc>div{position:sticky;top:calc(var(--head) + 32px);max-height:calc(100vh - 150px);overflow:auto}.toc p{font-size:16px;margin-bottom:8px}.toc a{display:block;text-wrap:pretty;padding:7px 0;color:var(--mu);font-size:15.5px;line-height:1.55}.toc a:hover{color:var(--ac)}.txt{font-size:18px;line-height:1.9}.txt>*{margin:0 0 1.15em}.lead1>p:first-child{font-size:22px;line-height:1.8}.txt h2{font-size:34px;line-height:1.4;margin:2.1em 0 .7em;letter-spacing:0}.txt h3{font-size:24px;line-height:1.5;margin:1.9em 0 .5em}.txt h2+h3{margin-top:0}.txt :is(ul,ol):not([class]){padding-left:1.3em}.txt ul:not([class]) li{list-style:disc;margin-bottom:.5em}.txt ol:not([class]) li{list-style:decimal;margin-bottom:.5em}.txt li::marker{color:var(--o)}.txt small{font-size:15.5px;color:var(--mu);line-height:1.75;display:block}.txt :is(td,th) small,.txt figure small{display:block}.txt code{font:.9em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:var(--sf);border-radius:5px;padding:.15em .4em;overflow-wrap:anywhere}.print pre{background:#12161e;color:#e8ecf3;border-radius:14px;padding:22px 24px;overflow:auto;font:15.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;tab-size:2}.print pre code{background:none;padding:0;font:inherit}.txt blockquote{margin:0 0 1.15em;border-left:3px solid var(--o);padding:.1em 0 .1em 1.2em}.txt figure{margin:2.2em 0 2.5em}.txt figure h3{margin:0 0 18px;font-size:23px}.txt figure p{margin:0}.txt figcaption{font-size:15px;line-height:1.7;color:var(--mu);margin-top:14px}.tw{overflow-x:auto;margin:1.6em 0 1.9em!important}.tw table{font-size:16px;line-height:1.65}.tw :is(th,td){padding:14px 18px 14px 0;border-top:1px solid var(--ln);min-width:5.5em}.tw thead th{border-top:0;color:var(--mu);font-size:15px;padding-bottom:10px}.tw tbody tr:first-child>*{border-top:2px solid var(--l2)}.tw tr:last-child>*{border-bottom:1px solid var(--ln)}.asrc{margin-top:40px;border-top:2px solid var(--l2);padding-top:26px}.asrc h2{font-size:24px;letter-spacing:0}.asrc summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none}.asrc summary::-webkit-details-marker{display:none}.asrc summary::after{content:"";width:11px;height:11px;border:solid var(--o);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-left:auto}.asrc details[open] summary::after{transform:rotate(225deg)}.asrc ol{padding-left:1.5em;margin-top:16px;font-size:15.5px;line-height:1.75;color:var(--mu)}.asrc ol li{list-style:decimal;margin-bottom:.5em;overflow-wrap:anywhere}.aend{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}.aend p{color:var(--mu);font-size:19px;margin:16px 0 28px;max-width:28em}.aend h3{font:400 16px/1.6 var(--fr);color:var(--mu);margin-bottom:8px}.aend li a{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;border-top:1px solid var(--ln);padding:18px 0}.aend li:last-child a{border-bottom:1px solid var(--ln)}.aend li b{font-size:22px}.aend li a:hover b{color:var(--ac)}.aend li span{color:var(--mu)}@media(max-width:1120px){.ag{grid-template-columns:minmax(0,740px);justify-content:center}.ag>*,.toc{grid-column:1;grid-row:auto}.toc>div{position:static;max-height:none;border:solid var(--ln);border-width:1px 0;padding:20px 0;margin:8px 0 34px}}@media(max-width:999px){.ahead h1,.ahead h1.long{font-size:34px}.afacts{gap:4px 24px;margin-top:20px;font-size:15px}.ab{padding-top:44px}.txt{font-size:17px}.lead1>p:first-child{font-size:19px}.txt h2{font-size:27px}.txt h3{font-size:21px}.aend{grid-template-columns:1fr;gap:34px}}@media(max-width:700px){.tw.words,.tw.words :is(table,tbody,tr,td,th){display:block}.tw.words thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tw.words tr{border-top:1px solid var(--ln);padding:16px 0}.tw.words tbody tr:first-child{border-top:2px solid var(--l2)}.tw.words tr:last-child{border-bottom:1px solid var(--ln)}.tw.words tbody tr>*{border:0!important;padding:3px 0;min-width:0}.tw.words tbody th{font-size:18px}.tw.words td::before{content:attr(data-h);display:block;color:var(--mu);font-size:14.5px;margin-top:6px}}@media(max-width:360px){.ahead h1,.ahead h1.long{font-size:30px}}.reads table{table-layout:fixed;font-size:16px;line-height:1.5;border-collapse:separate;border-spacing:4px;margin:0 -4px}.reads table+table{margin-top:34px}.reads caption{text-align:left;font-size:19px;padding:0 4px 8px}.reads :is(th,td){padding:10px 12px;vertical-align:middle;border-radius:8px}.reads tr>:first-child{padding-left:0;width:27%}.reads thead th{vertical-align:bottom}.reads small{font-size:14px!important;line-height:1.5!important;overflow-wrap:anywhere}.reads .bad{background:var(--nob);color:var(--no)}.reads .yes{background:var(--okb);color:var(--ok)}.reads .none{background:var(--sf);color:var(--mu)}.reads tfoot td{color:var(--mu);vertical-align:top}.reads tfoot th{vertical-align:top}@media(max-width:700px){.reads table{font-size:14.5px;border-spacing:2px;margin:0 -2px}.reads :is(th,td){padding:9px 4px}.reads small{font-size:12.5px!important}.reads thead th{padding:9px 2px 9px 3px}.reads thead small{letter-spacing:-.05em}.reads tr>:first-child{width:20%}}</style>
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.byteraft.io/#org","name":"Byteraft Limited","alternateName":"Byteraft","url":"https://www.byteraft.io/","logo":"https://www.byteraft.io/assets/logo.png","image":"https://www.byteraft.io/assets/share/home-zh-hant.jpg","email":"hello@byteraft.io","description":"Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構做網站、訂單及庫存系統、手機 App 和 AI 方案，並負責日後的寄存和保養。","address":{"@type":"PostalAddress","addressRegion":"Hong Kong","addressCountry":"HK"},"areaServed":[{"@type":"Country","name":"Hong Kong"},{"@type":"Country","name":"Taiwan"}],"contactPoint":{"@type":"ContactPoint","email":"hello@byteraft.io","contactType":"customer service","availableLanguage":["Chinese","English"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"網頁設計","url":"https://www.byteraft.io/web-design/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"系統開發","url":"https://www.byteraft.io/custom-systems/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"訂單管理系統","url":"https://www.byteraft.io/order-management-system/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 開發","url":"https://www.byteraft.io/app-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 方案","url":"https://www.byteraft.io/ai-solutions/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 培訓","url":"https://www.byteraft.io/ai-training/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 程式碼審查","url":"https://www.byteraft.io/ai-code-review/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 效能優化","url":"https://www.byteraft.io/app-performance-optimization/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"IT 支援及保養","url":"https://www.byteraft.io/it-support/"}}]},{"@type":"WebSite","@id":"https://www.byteraft.io/#website","url":"https://www.byteraft.io/","name":"Byteraft","publisher":{"@id":"https://www.byteraft.io/#org"},"inLanguage":"zh-Hant-HK"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Byteraft","item":"https://www.byteraft.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.byteraft.io/blog/"},{"@type":"ListItem","position":3,"name":"Supabase RLS 教學：人人讀到全部資料，改成各人只讀自己的","item":"https://www.byteraft.io/blog/supabase-rls-guide/"}]},{"@type":"BlogPosting","@id":"https://www.byteraft.io/blog/supabase-rls-guide/#article","headline":"Supabase RLS 教學：人人讀到全部資料，改成各人只讀自己的","description":"本機實測：Supabase 的 table 未啟用 RLS 而 anon 持有 grant，一條 curl 加舊式 anon key 就讀到全部 4 個預約。附四條 policy 的 SQL 和遭拒絕請求的輸出。","image":["https://www.byteraft.io/assets/share/blog-supabase-rls-guide-zh-hant.jpg"],"datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"zh-Hant-HK","articleSection":"用 AI 寫好的系統，公開之前","author":{"@type":"Organization","@id":"https://www.byteraft.io/#org","name":"Byteraft","url":"https://www.byteraft.io/"},"publisher":{"@id":"https://www.byteraft.io/#org"},"mainEntityOfPage":"https://www.byteraft.io/blog/supabase-rls-guide/","isPartOf":{"@id":"https://www.byteraft.io/blog/#blog"}}]}</script>
+</head>
+<body class="p-blog">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="hd"><div class="w"><a class="wm" href="/">Byteraft</a><nav class="nav" aria-label="主選單"><button type="button" class="nb r" popovertarget="menu" aria-controls="menu" aria-expanded="false">服務<svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><a href="/pricing/">收費</a><a href="/work/">案例</a><a href="/blog/" aria-current="true">Blog</a><a href="/about/">關於我們</a></nav>
+<div class="hr"><nav class="lg" aria-label="語言"><a href="/blog/supabase-rls-guide/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文" aria-current="true">繁</a><a href="/en/blog/supabase-rls-guide/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/blog/supabase-rls-guide/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav><a class="btn" href="/contact/">免費諮詢</a></div><button type="button" class="bg" popovertarget="menu" aria-controls="menu" aria-expanded="false" aria-label="選單"><i></i><i></i></button></div>
+<div id="menu" class="mega" popover><nav class="mw" aria-label="服務"><div class="m0"><a class="b" href="/pricing/">收費</a><a class="b" href="/work/">案例</a><a class="b" href="/blog/" aria-current="page">Blog</a><a class="b" href="/about/">關於我們</a></div><div class="mc"><h2 class="r">做新的網站或系統</h2><ul><li><a href="/web-design/"><b>網頁設計</b><span>公司網站、中英文版本</span><em>HK$18,000 起</em></a></li><li><a href="/custom-systems/"><b>系統開發</b><span>預約、庫存、客戶管理</span></a></li><li><a href="/order-management-system/"><b>訂單管理系統</b><span>落單、庫存、送貨單</span><em>HK$68,000 起</em></a></li><li><a href="/app-development/"><b>App 開發</b><span>iOS 及 Android</span></a></li></ul></div><div class="mc"><h2 class="r">在公司用 AI</h2><ul><li><a href="/ai-solutions/"><b>AI 方案</b><span>AI 客服、文件自動化</span></a></li><li><a href="/ai-training/"><b>AI 培訓</b><span>教同事安全使用 AI</span></a></li></ul></div><div class="mc"><h2 class="r"><span class="s">已有系統，</span><span class="s">需要人跟進</span></h2><ul><li><a href="/ai-code-review/"><b>AI 程式碼審查</b><span>檢查用 AI 寫的系統</span><em>HK$4,800 起</em></a></li><li><a href="/ai-code-review/#hosting"><b>寄存及登入管理</b><span>審查後由我們代管</span></a></li><li><a href="/app-performance-optimization/"><b>App 效能優化</b><span>找出太慢的原因</span></a></li><li><a href="/it-support/"><b>IT 支援及保養</b><span>寄存、備份、更新</span></a></li></ul></div>
+<div class="mh"><h2>未決定做哪一項？</h2><p>用幾句話說明你的情況，我們會建議應該先做哪一項。首次諮詢免費。</p><a class="btn" href="/contact/">免費諮詢</a><a class="tl" href="/services/">所有服務 <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tl" href="/contractor-partners/">承辦商合作 <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="m9"><nav class="lg" aria-label="語言"><a href="/blog/supabase-rls-guide/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文" aria-current="true">繁</a><a href="/en/blog/supabase-rls-guide/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/blog/supabase-rls-guide/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav><span><a href="/tw/" hreflang="zh-Hant-TW">台灣站</a></span></div></nav></div></header>
+<main id="main">
+<article class="art tech"><header class="top ahead"><div class="w"><nav class="crumb" aria-label="你在這裡"><ol><li><a href="/">首頁</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/#made">安全</a></li></ol></nav>
+<h1><span class="s">Supabase RLS 教學：</span><span class="s">人人讀到全部資料，</span><span class="s">改成各人只讀自己的</span></h1><dl class="afacts"><div><dt>發布</dt><dd><time datetime="2026-12-23">2026 年 12 月 23 日</time></dd></div><div><dt>資料核對</dt><dd><time datetime="2026-12-23">2026 年 12 月 23 日</time></dd></div><div><dt>讀者</dt><dd>IT、開發</dd></div></dl></div></header>
+<div class="wt t0 ab"><div class="w ag"><nav class="toc" aria-labelledby="toc"><div><p class="b" id="toc">內容</p><ol><li><a href="#setup"><span class="s">測試環境：三個映像，</span><span class="s">一個 bookings table</span></a></li><li><a href="#rls-off"><span class="s">RLS 未啟用：</span><span class="s">只憑公開的 key</span> <span class="s">讀到四個預約</span></a></li><li><a href="#no-policy"><span class="s">啟用 RLS</span> <span class="s">而未寫 policy：</span><span class="s">得到空白清單，沒有錯誤</span></a></li><li><a href="#wrong-policy"><span class="s">policy 只檢查已登入：</span><span class="s">病人 B 讀到</span><span class="s">病人 A 的預約</span></a></li><li><a href="#owner-policies"><span class="s">四條 policy，</span><span class="s">每條比對 user_id</span></a></li><li><a href="#after-done"><span class="s">四條 policy 齊備後</span><span class="s">仍然漏資料的兩處</span></a></li><li><a href="#checklist"><span class="s">在自己的 project</span> <span class="s">逐項檢查</span></a></li></ol></div></nav>
+<div class="txt lead1">
+<p>Supabase 的 table 如果建在 public schema、沒有啟用 Row Level Security（RLS），而 anon role 又持有該 table 的 grant，任何人拿着前端程式碼內的 publishable key（舊稱 anon key），毋須登入就可以讀寫整個 table。</p>
+<p>2026 年 5 月 30 日之前建立的 project，預設會自動給予這個 grant，當時建立的 table 至今仍然保留這個 grant。我們在本機用 Supabase 的 Postgres、Auth 和 PostgREST 映像重現了這個情況。一條 curl 指令讀出一間虛構物理治療中心的全部四個預約，姓名、電話和治療項目俱全，同一條 key 還可以新增和刪除紀錄。</p>
+<p>Supabase 本身沒有漏洞，<a class="tx" rel="noopener" href="https://supabase.com/docs/guides/database/postgres/row-level-security">文件</a>早已寫明把關的只有 grant 和 RLS 兩層，設定是開發一方的責任。以下按次序示範：RLS 未啟用、啟用後沒有 policy、policy 只檢查「已登入」、四條 policy 逐一比對 auth.uid()，以及四條齊備後仍然漏資料的 view 和 user_metadata，每一步都附 SQL、請求和實際輸出。</p>
+
+</div>
+<div class="txt">
+<h2 id="setup"><span class="s">測試環境：三個映像，</span><span class="s">一個 bookings table</span></h2>
+<p>測試用的是一間虛構物理治療中心的 bookings table：兩個病人帳戶，A（陳大文）和 B（李美玲），各有兩個預約。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>create table public.bookings (
+  id bigint generated always as identity primary key,
+  user_id uuid not null default auth.uid()
+    references auth.users (id),
+  name text not null,
+  phone text not null,
+  item text not null,
+  slot timestamptz not null
+);</code></pre></div>
+<p>table 由 postgres role 用 SQL 建立，與在 Dashboard 的 SQL Editor 或經 migration 建立相同。user_id 的預設值是 auth.uid()，用戶新增預約時毋須自行填寫。</p>
+<p>測試在 Docker 內執行，映像是 supabase/postgres 17.6.1.136（PostgreSQL 17.6）、supabase/gotrue v2.200.0（Supabase Auth）和 PostgREST 14.18，版本取自 Supabase 供自行寄存（self-hosting）使用的 docker-compose.yml（2026 年 12 月 23 日）。</p>
+<p>映像本身會把 public 內新建 table 的全部權限自動 grant 給 anon、authenticated 和 service_role 三個 role，與舊 project 的預設相同。docker-compose.yml 另外掛載 privileges.sql 收回這些 grant，我們先不套用，套用後的結果見下一節。</p>
+
+<h2 id="rls-off"><span class="s">RLS 未啟用：</span><span class="s">只憑公開的 key</span> <span class="s">讀到四個預約</span></h2>
+<p>下面的 $API 在本機是 PostgREST 的位址，在正式環境是 https://&lt;project-ref&gt;.supabase.co/rest/v1。$KEY 是前端那條公開的 key；本機沒有 Supabase 的 API 閘道，用的是以測試密鑰簽署、role 為 anon 的 JWT，形式與舊式 anon key 相同。</p>
+<p>按 <a class="tx" rel="noopener" href="https://supabase.com/docs/guides/api/api-keys">API keys 文件</a>，publishable key 對應 anon role，只放在 apikey 標頭。本機的 PostgREST 只讀 Authorization 標頭，所以測試兩個都送出；在正式的 project 用 publishable key 測試未登入的情況，要刪去 Authorization 一行。輸出的狀態碼由 curl 的 -w 選項另行印出，陣列經 jq 排成每個預約佔一行。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $KEY"
+HTTP 200
+{"id":1,"name":"陳大文","phone":"0000 1111","item":"膝部覆診"}
+{"id":2,"name":"陳大文","phone":"0000 1111","item":"運動創傷"}
+{"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
+{"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre></div>
+<p>請求沒有帶任何用戶的登入憑證，四列全部回傳。以同一條 key 發出 POST 和 DELETE，分別得到 201 和 200，外人既可以替診所加一個假預約，也可以刪走真的。</p>
+<p>Row Level Security 文件開首已經列明原因：exposed schema 內的 table 沒有 RLS，任何獲 grant 的 role 都可以讀寫。<a class="tx" rel="noopener" href="https://supabase.com/docs/guides/api/securing-your-api">Securing your API</a> 一頁亦指出，經 Dashboard 建立的 table 預設啟用 RLS，用 SQL Editor 或其他工具建立的要自行啟用。</p>
+<p>AI 工具寫出來的 migration 同樣是 SQL，有沒有啟用，就看那段 SQL 有沒有 enable row level security 這一句。</p>
+<p>上面的結果建基於自動 grant 這個舊有的預設。Supabase 於 2026 年 4 月 28 日<a class="tx" rel="noopener" href="https://github.com/orgs/supabase/discussions/45329">在 GitHub 公布</a>取消這個預設：新 project 由 5 月 30 日起分批採用，現有 project 的時間表是 10 月 30 日。截至 12 月 23 日，文件仍然寫明各 project 的預設因建立日期和 Data API 設定而異，是否已經全部套用，我們未能確認。</p>
+<p>新預設的情況另外測試了一次：同一個映像加上 privileges.sql，建立同一個 table 和四個預約，向這套環境的位址 $API2 發出同一個請求。RLS 同樣沒有啟用，得到的卻是 42501，沒有資料。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ curl -s "$API2/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $KEY"
+HTTP 401
+{
+  "code": "42501",
+  "details": null,
+  "hint": "Grant the required privileges to the current role with: GRANT SELECT ON public.bookings TO anon;",
+  "message": "permission denied for table bookings"
+}</code></pre></div>
+<p>改動只影響其後新建的 table，舊 table 的 grant 維持不變，舊 project 因此仍然要執行下面的查詢。查詢列出 public 內未啟用 RLS 的 table 和 anon 的讀寫 grant。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>select c.relname as table_name,
+  has_table_privilege('anon', c.oid, 'select') as anon_read,
+  has_table_privilege('anon', c.oid,
+    'insert, update, delete') as anon_write
+from pg_class c
+join pg_namespace n on n.oid = c.relnamespace
+where n.nspname = 'public'
+  and c.relkind in ('r', 'p')
+  and not c.relrowsecurity
+order by 1;
+
+ table_name | anon_read | anon_write
+------------+-----------+------------
+ bookings   | t         | t
+(1 row)</code></pre></div>
+<p>只要有一列出現就要處理；存放客戶資料的 table，未修正前不應放入真實資料。Dashboard 的 <a class="tx" rel="noopener" href="https://supabase.com/docs/guides/database/database-advisors">Security Advisor</a> 會把同一情況列為 0013_rls_disabled_in_public，級別是 ERROR。</p>
+
+<h2 id="no-policy"><span class="s">啟用 RLS</span> <span class="s">而未寫 policy：</span><span class="s">得到空白清單，沒有錯誤</span></h2>
+<p>啟用只需要一句 SQL，在 Dashboard 則是 Database &gt; Policies 頁內的 Enable RLS。啟用後不加任何 policy，再發出同一個請求：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>alter table public.bookings enable row level security;
+
+$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $KEY"
+HTTP 200
+[]</code></pre></div>
+<p>狀態碼仍然是 200，內容變成空的陣列，改用病人 A 的登入憑證再查，結果一樣。table 啟用了 RLS 而沒有 policy，Postgres 一列都不會回傳，卻不會報錯。API keys 文件對兩種情況有區分：欠缺 grant 會回傳權限錯誤，policy 對不上任何列則回傳空白結果。</p>
+<p>前端收到空陣列，畫面只會顯示「沒有預約」，看上去像資料不見了。最快令畫面回復正常的方法，就是加一條讓資料重新出現的 policy，下一節的錯誤就是這樣來的。</p>
+<p>Security Advisor 在 0024_permissive_rls_policy 的說明內，把開發期間放一條暫用 policy、其後忘記修改，列為 using (true) 的成因之一。只檢查請求有沒有報錯的測試，在這個狀態下會全部通過。</p>
+
+<h2 id="wrong-policy"><span class="s">policy 只檢查已登入：</span><span class="s">病人 B 讀到</span><span class="s">病人 A 的預約</span></h2>
+<p>為了讓畫面重新顯示預約，加一條只限已登入用戶讀取的 policy：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>create policy "Logged-in users can read bookings"
+on public.bookings for select
+to authenticated
+using ( true );
+
+$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_B"
+HTTP 200
+{"id":1,"name":"陳大文","phone":"0000 1111","item":"膝部覆診"}
+{"id":2,"name":"陳大文","phone":"0000 1111","item":"運動創傷"}
+{"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
+{"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre></div>
+<p>$TOKEN_B 是病人 B 登入後由 Auth 簽發的 JWT。to authenticated 加上 using ( true )，意思是凡已登入的用戶每一列都可以讀。任何人註冊一個帳戶，就讀得到其他病人的姓名、電話和治療項目。</p>
+<p>這個錯誤比完全沒有 RLS 更難發現，因為未登入的請求照舊得到空陣列，用上一節的 curl 再試一次，會以為已經修妥。前端的查詢如果本身帶有 user_id 的篩選，畫面上也只有自己的預約。</p>
+<p>要驗證，必須拿第二個帳戶的 JWT 直接向 API 查詢，不能只看畫面。</p>
+<p>RLS policy 寫得不足，已有編號紀錄。CVE-2025-48757 的描述是：「An insufficient database Row-Level Security policy in Lovable through 2025-04-15 allows remote unauthenticated attackers to read or write to arbitrary database tables of generated sites.」紀錄同時註明 Lovable 提出異議，理由是保護應用程式的資料屬於每個客戶自己的責任。</p>
+
+<h2 id="owner-policies"><span class="s">四條 policy，</span><span class="s">每條比對 user_id</span></h2>
+<p>修正分三步，次序和寫法都跟從 Supabase 文件。第一步 revoke anon 和 authenticated 的全部 grant，只把登入用戶需要的四種操作 grant 回去。</p>
+<p>第二步為 select、insert、update 和 delete 各寫一條 policy。第三步為 user_id 加 index，因為 policy 等於在每條查詢加上 user_id 的條件。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>drop policy "Logged-in users can read bookings"
+  on public.bookings;
+
+revoke all on table public.bookings from anon, authenticated;
+grant select, insert, update, delete
+  on table public.bookings to authenticated;
+
+create policy "Patients read their own bookings"
+on public.bookings for select
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create policy "Patients create their own bookings"
+on public.bookings for insert
+to authenticated
+with check ( (select auth.uid()) = user_id );
+
+create policy "Patients update their own bookings"
+on public.bookings for update
+to authenticated
+using ( (select auth.uid()) = user_id )
+with check ( (select auth.uid()) = user_id );
+
+create policy "Patients delete their own bookings"
+on public.bookings for delete
+to authenticated
+using ( (select auth.uid()) = user_id );
+
+create index bookings_user_id_idx
+  on public.bookings using btree (user_id);</code></pre></div>
+<p>using 決定現有的哪些列可以讀、改、刪，with check 決定寫入後的列是否合格。update 兩者都寫明：using 管修改前的列，with check 阻止用戶把 user_id 改成別人。省略 with check 的話，Postgres 會拿 using 的條件代替。</p>
+<p>auth.uid() 外面包一層 select 是文件建議的寫法，Postgres 每條查詢只須計算一次。未登入的請求沒有 sub claim，auth.uid() 回傳 null，加上 grant 已經收回，得到的是 401 和上文那個 42501 錯誤；錯誤內的 hint 由 PostgREST 按欠缺的權限自動生成，預約並非公開資料，不應照着把 grant 加回去。同一條查詢，B 現在只讀到自己的兩列：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ curl -s "$API/bookings?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_B"
+HTTP 200
+{"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
+{"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre></div>
+<p>接着由 B 以 A 的 user_id 新增一個預約，with check 不通過，Postgres 報錯：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ curl -s -X POST "$API/bookings" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_B" \
+  -H "Content-Type: application/json" \
+  -d "{\"user_id\":\"$ID_A\",\"name\":\"陳大文\",
+       \"phone\":\"0000 1111\",\"item\":\"假預約\",
+       \"slot\":\"2027-02-01T10:00:00+08:00\"}"
+HTTP 403
+{
+  "code": "42501",
+  "details": null,
+  "hint": null,
+  "message": "new row violates row-level security policy for table \"bookings\""
+}</code></pre></div>
+<p>B 把自己 id 3 的預約的 user_id 改成 A，同樣得到 403。update 別人的列卻是另一種結果：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ curl -s -X PATCH "$API/bookings?id=eq.1" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_B" \
+  -H "Content-Type: application/json" \
+  -H "Prefer: return=representation" \
+  -d "{\"phone\":\"0000 6666\"}"
+HTTP 200
+[]</code></pre></div>
+<p>B 嘗試改掉 A 的預約 id 1 的電話，得到 200 和空陣列；拿走 Prefer 標頭的話是 204，與 B 成功修改自己預約時得到的 204 沒有分別，delete 亦然。using 把不屬於自己的列篩走，Postgres 當作沒有符合條件的列，不會報錯，文件的說法是「raises nothing, matches zero rows」。</p>
+<p>前端因此不能單憑沒有 error 就顯示「已更新」，要檢查回傳了多少列；測試亦要事後在資料庫確認那一列沒有變動。我們其後以 postgres role 查看，A 的兩個預約原封不動。</p>
+<p>本來就打算公開的 table，例如治療項目和收費，同樣要啟用 RLS，只是 grant 和 policy 只開放 select 給 anon 和 authenticated，寫入仍然留給伺服器端：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>alter table public.treatments enable row level security;
+revoke all on table public.treatments from anon, authenticated;
+grant select on table public.treatments
+  to anon, authenticated;
+
+create policy "Anyone can read treatments"
+on public.treatments for select
+to anon, authenticated
+using ( true );</code></pre></div>
+<p>測試中未登入的請求讀到兩列收費，POST 得到 401 和 42501；已登入的 B 改價，得到 403。</p>
+<figure class="reads"><h3><span class="s">同一個 bookings table，</span><span class="s">三種請求各讀到哪幾列</span></h3><table><caption class="b">修正前：RLS 未啟用</caption><thead><tr><td></td><th scope="col">未登入<small class="r">公開的 key<br>anon</small></th><th scope="col">病人 B 登入<small class="r">公開的 key 加 B 的 JWT<br>authenticated</small></th><th scope="col">伺服器端<small class="r">service_role key<br>service_role</small></th></tr></thead><tbody><tr><th scope="row">陳大文<small class="r">id 1，<span class="s">膝部覆診</span></small></th><td class="bad b">讀到<span class="sr"> (不應讀到)</span></td><td class="bad b">讀到<span class="sr"> (不應讀到)</span></td><td class="yes b">讀到</td></tr><tr><th scope="row">陳大文<small class="r">id 2，<span class="s">運動創傷</span></small></th><td class="bad b">讀到<span class="sr"> (不應讀到)</span></td><td class="bad b">讀到<span class="sr"> (不應讀到)</span></td><td class="yes b">讀到</td></tr><tr><th scope="row">李美玲<small class="r">id 3，<span class="s">產後復康</span></small></th><td class="bad b">讀到<span class="sr"> (不應讀到)</span></td><td class="yes b">讀到</td><td class="yes b">讀到</td></tr><tr><th scope="row">李美玲<small class="r">id 4，<span class="s">肩頸痛症</span></small></th><td class="bad b">讀到<span class="sr"> (不應讀到)</span></td><td class="yes b">讀到</td><td class="yes b">讀到</td></tr></tbody><tfoot><tr><th scope="row">回應</th><td>HTTP 200<br>4 列</td><td>HTTP 200<br>4 列</td><td>HTTP 200<br>4 列</td></tr></tfoot></table><table><caption class="b"><span class="s">修正後：revoke、四條 policy、</span><span class="s">比對 auth.uid()</span></caption><thead><tr><td></td><th scope="col">未登入<small class="r">公開的 key<br>anon</small></th><th scope="col">病人 B 登入<small class="r">公開的 key 加 B 的 JWT<br>authenticated</small></th><th scope="col">伺服器端<small class="r">service_role key<br>service_role</small></th></tr></thead><tbody><tr><th scope="row">陳大文<small class="r">id 1，<span class="s">膝部覆診</span></small></th><td class="none">讀不到</td><td class="none">讀不到</td><td class="yes b">讀到</td></tr><tr><th scope="row">陳大文<small class="r">id 2，<span class="s">運動創傷</span></small></th><td class="none">讀不到</td><td class="none">讀不到</td><td class="yes b">讀到</td></tr><tr><th scope="row">李美玲<small class="r">id 3，<span class="s">產後復康</span></small></th><td class="none">讀不到</td><td class="yes b">讀到</td><td class="yes b">讀到</td></tr><tr><th scope="row">李美玲<small class="r">id 4，<span class="s">肩頸痛症</span></small></th><td class="none">讀不到</td><td class="yes b">讀到</td><td class="yes b">讀到</td></tr></tbody><tfoot><tr><th scope="row">回應</th><td>HTTP 401<br>42501</td><td>HTTP 200<br>2 列</td><td>HTTP 200<br>4 列</td></tr></tfoot></table><figcaption>紅色是不應該讀到的列。本機測試結果：supabase/postgres 17.6.1.136、PostgREST 14.18，測試用的是舊式 anon 和 service_role key。姓名和預約均為虛構。</figcaption></figure>
+
+<h2 id="after-done"><span class="s">四條 policy 齊備後</span><span class="s">仍然漏資料的兩處</span></h2>
+<p>第一個位置是 view：為了讓櫃枱畫面只取部分欄位，在 public 建一個 view。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>create view public.booking_list as
+select id, name, phone, item, slot
+from public.bookings;
+
+$ curl -s "$API/booking_list?select=id,name,phone,item" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $KEY"
+HTTP 200
+{"id":1,"name":"陳大文","phone":"0000 1111","item":"膝部覆診"}
+{"id":2,"name":"陳大文","phone":"0000 1111","item":"運動創傷"}
+{"id":3,"name":"李美玲","phone":"0000 2222","item":"產後復康"}
+{"id":7,"name":"李美玲","phone":"0000 2222","item":"足踝覆診"}
+{"id":4,"name":"李美玲","phone":"0000 2222","item":"肩頸痛症"}</code></pre></div>
+<p>未登入的請求再次讀到全部預約，B 登入後經 view 查詢亦然。預約此時共有五個：B 在上一節的測試之後，以自己的帳戶新增了一個。</p>
+<p>文件的解釋是 view 預設以建立者的權限執行，而建立者通常是可以繞過 RLS 的 postgres。在 Postgres 15 或以上，修正只需要一句：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>alter view public.booking_list
+  set (security_invoker = on);</code></pre></div>
+<p>之後未登入的請求得到同一個 42501，A 經 view 只讀到自己的兩列。Security Advisor 以 0010_security_definer_view 標示這類 view，級別是 ERROR。</p>
+<p>另一個位置是 JWT 內的 user_metadata。診所職員要看到所有預約，於是多加一條 policy，檢查 user_metadata 內的 role 是否 staff，然後由病人 A 向 Auth 發一個請求：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>create policy "Staff read all bookings"
+on public.bookings for select
+to authenticated
+using (
+  (select auth.jwt()) -&gt; 'user_metadata' -&gt;&gt; 'role' = 'staff'
+);
+
+$ curl -s -X PUT "$AUTH/user" \
+  -H "apikey: $KEY" \
+  -H "Authorization: Bearer $TOKEN_A" \
+  -H "Content-Type: application/json" \
+  -d "{\"data\":{\"role\":\"staff\"}}" |
+  jq '{email, user_metadata}'
+HTTP 200
+{
+  "email": "patient-a@example.com",
+  "user_metadata": {
+    "email": "patient-a@example.com",
+    "email_verified": true,
+    "phone_verified": false,
+    "role": "staff",
+    "sub": "992a25b1-7888-46e4-9131-ab53b1a8063e"
+  }
+}</code></pre></div>
+<p>A 只用自己的登入憑證就把 role 改成 staff，重新登入後讀到全部五列。文件說明 user_metadata 可以由用戶經 supabase.auth.updateUser() 自行修改，不適合存放權限資料，app_metadata 才不能由用戶更改。</p>
+<p>policy 改為讀取 app_metadata 之後，A 以同樣方法修改 app_metadata 得到 403（not_admin），讀到的又只有自己的預約。職員帳戶的 app_metadata 要在伺服器端設定，測試用的是 service_role key。</p>
+<p>Security Advisor 以 0015_rls_references_user_metadata 標示這類 policy；文件同時提醒，Advisor 的部分結果可能是有意的設定，修改前要對照自己的資料模型。</p>
+<p>最後是任何 policy 都管不到的一條 key。secret key（舊稱 service_role key）對應的 service_role 帶有 bypassrls。測試用的是舊式的 service_role key，在 RLS 未啟用、四條 policy 齊備和測試結束時各查詢一次，每次都讀到全部預約，所以這條 key 只可以留在伺服器端。</p>
+
+<h2 id="checklist"><span class="s">在自己的 project</span> <span class="s">逐項檢查</span></h2>
+<p>下表適用於只有幾個 table、每個都有 user_id 這類擁有者欄位的 App。五項毋須找人代勞，用 SQL Editor、終端機和兩個測試帳戶就可以自行完成；全部通過，代表上文示範的幾種錯誤都不存在。</p>
+<p>有職員和客戶之分、多人共用同一列資料，或者用到 database function 和 Storage 的 project，下表並不涵蓋；<a class="tx" rel="noopener" href="https://supabase.com/docs/guides/storage/security/access-control">Storage</a> 另有 storage.objects 上的 policy，我們沒有測試。</p>
+<p>帳戶的 JWT 毋須另外簽發：在瀏覽器登入 App，打開 DevTools 的 Network 分頁，找一個發往 /rest/v1 的請求，抄下 Authorization 標頭。任何一項不通過，在修正之前不應放入真實資料。</p>
+<div class="tw words c4"><table>
+<thead>
+<tr><th scope="col">檢查</th><th scope="col">做法</th><th scope="col">通過</th><th scope="col">不通過和處理</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><span class="s">1. 未登入</span><span class="s">讀寫</span></th><td data-h="做法"><span>只帶 publishable key（只用 apikey 標頭），對每個有資料的 table 發 GET；公開讀取的 table 另試 POST</span></td><td data-h="通過"><span>42501 錯誤，或空陣列 []；POST 遭拒絕</span></td><td data-h="不通過和處理"><span>讀到不公開的資料，或 POST 得 201：啟用 RLS，收回 anon 的 grant</span></td></tr>
+<tr><th scope="row">2. 未啟用 RLS 的 table</th><td data-h="做法"><span>執行上文的 SQL 查詢</span></td><td data-h="通過"><span>0 列</span></td><td data-h="不通過和處理"><span>列出任何一個 table：啟用 RLS，再寫 policy</span></td></tr>
+<tr><th scope="row"><span class="s">3. 第二個</span><span class="s">帳戶讀取</span></th><td data-h="做法"><span>用帳戶 B 的 JWT 查詢同一個 table</span></td><td data-h="通過"><span>只有 B 的列</span></td><td data-h="不通過和處理"><span>出現 A 的列：policy 沒有比對 auth.uid()</span></td></tr>
+<tr><th scope="row"><span class="s">4. 第二個</span><span class="s">帳戶寫入</span></th><td data-h="做法"><span>B 以 A 的 user_id insert；B update A 的一列，加 Prefer: return=representation</span></td><td data-h="通過"><span>insert 得 42501；update 回傳 []，資料庫內該列不變</span></td><td data-h="不通過和處理"><span>insert 成功，或 A 的列有變動：policy 補上比對</span></td></tr>
+<tr><th scope="row">5. view 和 metadata</th><td data-h="做法"><span>對每個 view 重複第 1 和第 3 項；查看 Security Advisor</span></td><td data-h="通過"><span>view 的結果與 table 一致；沒有 0010 和 0015</span></td><td data-h="不通過和處理"><span>view 多回傳了列：設 security_invoker；policy 依賴 user_metadata：改用 app_metadata</span></td></tr>
+</tbody>
+</table></div>
+<p><small>Byteraft 的 <a class="tx" href="/ai-code-review/">AI 程式碼審查</a>收費 HK$4,800 起，以用 AI 工具建立、有登入功能和一個資料庫的預約系統為準。工程師閱讀程式碼和設定，按風險排序寫成報告，逐項列出修正方法。不包括代為修正，也不是滲透測試。</small></p>
+</div>
+<footer class="asrc"><h2>資料來源</h2><ol><li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/database/postgres/row-level-security">Supabase Docs：Row Level Security</a>：沒有 RLS 的 table 可供獲 grant 的 role 讀寫、四類 policy 的寫法、using 與 with check、auth.uid()、view、user_metadata 及 index，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/api/api-keys">Supabase Docs：API keys</a>：publishable key 和 secret key 取代 anon 和 service_role key、各自對應的 Postgres role、apikey 標頭，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/api/securing-your-api">Supabase Docs：Securing your API</a>：grant 與 RLS 兩層、public 內新 table 的預設權限、經 Dashboard 建立的 table 預設啟用 RLS、42501 的 hint，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://github.com/orgs/supabase/discussions/45329">Supabase GitHub Discussion #45329</a>：2026 年 4 月 28 日公布新 table 不再自動開放給 Data API 及其時間表，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/database/database-advisors">Supabase Docs：Advisors</a>：Security Advisor 的 0010、0013、0015、0024 各項檢查及級別，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/database/postgres/roles">Supabase Docs：Postgres Roles</a>：Dashboard 內的查詢以 postgres role 執行，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/storage/security/access-control">Supabase Docs：Control access to Storage files</a>：Storage 的權限由 storage.objects 的 policy 控制，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://www.cve.org/CVERecord?id=CVE-2025-48757">CVE-2025-48757</a>：CVE 紀錄原文及 Lovable 的異議，2025 年 5 月 30 日公布，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://github.com/supabase/supabase/blob/master/docker/docker-compose.yml">supabase/supabase：docker/docker-compose.yml</a>：測試所用三個映像的版本，以及掛載的 privileges.sql，2026 年 12 月 23 日查閱</li></ol></footer></div></div>
+</article>
+<section class="sc"><div class="w aend"><div><h2>想有人再看一次？</h2><p>說明系統用甚麼寫成、放在哪裏，我們會先告訴你可以檢查甚麼。</p><a class="btn" href="/contact/">免費諮詢 <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div><h3 class="r">相關服務</h3><ul><li><a href="/ai-code-review/"><b>AI 程式碼審查</b><span>HK$4,800 起</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div></section>
+<section class="sc last"><div class="w"><div class="sh"><h2>接着看</h2></div><ul class="bl"><li><a href="/blog/check-ai-built-app-before-launch/"><em>安全</em><div><h3><span class="s">AI 寫的系統</span><span class="s">上線前，</span><span class="s">不用寫程式的</span><span class="s">六項檢查</span></h3><p>只用瀏覽器查出的六個錯漏</p></div><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/blog/website-system-cost-hong-kong/"><em>價錢</em><div><h3><span class="s">香港網頁設計收費、</span><span class="s">系統開發收費：</span><span class="s">四種規模要幾錢，</span><span class="s">報價單逐行拆解</span></h3><p>報價相差二十倍，差在哪幾行</p></div><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/blog/odoo-zoho-custom-cost/"><em>價錢</em><div><h3><span class="s">Odoo 收費比較：</span><span class="s">Odoo、Zoho</span> <span class="s">還是度身訂造，</span><span class="s">香港十人公司</span><span class="s">三年要幾錢</span></h3><p>標價以外，還要付哪幾筆</p></div><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="fc"><div class="fb"><a class="wm" href="/">Byteraft</a><p>Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構做網站、訂單及庫存系統、手機 App 和 AI 方案，並負責日後的寄存和保養。</p><a class="ml" href="mailto:hello@byteraft.io">hello@byteraft.io</a></div>
+<div><h2>服務</h2><ul class="two"><li><a href="/web-design/">網頁設計</a></li><li><a href="/custom-systems/">系統開發</a></li><li><a href="/order-management-system/">訂單管理系統</a></li><li><a href="/app-development/">App 開發</a></li><li><a href="/ai-solutions/">AI 方案</a></li><li><a href="/ai-training/">AI 培訓</a></li><li><a href="/ai-code-review/">AI 程式碼審查</a></li><li><a href="/ai-code-review/#hosting">寄存及登入管理</a></li><li><a href="/app-performance-optimization/">App 效能優化</a></li><li><a href="/it-support/">IT 支援及保養</a></li></ul></div>
+<div><h2>公司</h2><ul><li><a href="/work/">案例</a></li><li><a href="/pricing/">收費</a></li><li><a href="/about/">關於我們</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/faq/">常見問題</a></li><li><a href="/contractor-partners/">承辦商合作</a></li><li><a href="/contact/">聯絡我們</a></li></ul></div>
+<div><h2>地區及語言</h2><ul><li><a href="/blog/supabase-rls-guide/" aria-current="true">香港</a></li><li><a href="/tw/" hreflang="zh-Hant-TW">台灣站</a></li><li><a href="/blog/supabase-rls-guide/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" aria-current="true">繁體中文</a></li><li><a href="/en/blog/supabase-rls-guide/" hreflang="en-HK" lang="en-HK">English</a></li><li><a href="/zh-hans/blog/supabase-rls-guide/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></div></div>
+<div class="fe"><p>© 2026 Byteraft Limited. 香港</p><a href="/privacy/">私隱政策</a><a href="/legal/">使用條款</a></div></div></footer>
+<script src="/assets/site.js?v=c696b018a6" defer></script>
+</body>
+</html>

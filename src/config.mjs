@@ -7,7 +7,7 @@ export const COMPANY = 'Byteraft Limited';
 export const OWNER = {
   whatsapp: '', // digits with the country code, e.g. '85291234567': adds the button to the header, contact area and phone bar
   formUrl: '', // where the enquiry form sends. Empty: the visitor sends the finished enquiry from their own email
-  reply: { 'zh-Hant': '', en: '' }, // a reply time you can promise in Hong Kong, e.g. '一個工作天內回覆' / 'We reply within one working day'
+  reply: { 'zh-Hant': '', 'zh-Hans': '', en: '' }, // how fast you promise to answer in Hong Kong, e.g. '一個工作天', '一个工作日', 'one working day': the enquiry forms then say so
   phone: '', // e.g. '+852 2123 4567'
   brNumber: '', // business registration number
   address: { 'zh-Hant': '', en: '' },
@@ -69,9 +69,6 @@ const HK = Object.keys(ROUTES).filter((r) => !['outsource', 'startup'].includes(
 export const hasRoute = (key, route) => (route in ROUTES) && (lang(key).site === 'tw' ? TW : HK).includes(route);
 export const href = (key, route) => { const [r, hash] = route.split('#'); return '/' + lang(key).prefix + ROUTES[r] + (hash ? '#' + hash : ''); };
 export const abs = (key, route) => ORIGIN + href(key, route);
-
-/* Pages whose top is a photograph: their share picture is a JPEG, all others are PNG drawings (make-images.mjs). */
-export const PHOTO_TOPS = ['work', 'alpha'];
 
 // The services menu: what the visitor wants, the service, then the special case of that service.
 export const MENU = [

@@ -23,13 +23,13 @@ export const localLinks = (html, key) => html.replace(/href="(?:\/en|\/zh-hans)?
 
 export function postParts(p, key, art, label) {
   let body = localLinks(p.body, key).replace(/<a href="(https?:)/g, '<a class="tx" rel="noopener" href="$1').replace(/<a href="\//g, '<a class="tx" href="/');
-  const toc = [...body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], strip(m[2])]);
+  const toc = [...body.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map((m) => [m[1], br(strip(m[2]))]);
   body = body.replace(/<(h[23])([^>]*)>([\s\S]*?)<\/\1>/g, (_, h, at, s) => `<${h}${at}>${br(s)}</${h}>`);
   // A table made of words becomes stacked rows on a phone: the first cell is the title, the others follow with their column
   // heading as the label. A table of short figures stays a table; if it is wider than the phone it scrolls inside its own
   // frame, and the frame can be reached with the keyboard.
   const wide = (s) => [...strip(s)].reduce((a, c) => a + (c.codePointAt(0) < 0x250 ? .52 : 1), 0);
-  let n = 0; body = body.replace(/<table>([\s\S]*?)<\/table>/g, (_, s) => { n++;
+  let n = 0; body = body.replace(/<table>([\s\S]*?)<\/table>/g, (_, raw) => { n++; const s = raw.replace(/(<th\b[^>]*>)([^<]*\|[^<]*)(<\/th>)/g, (x, a, t, z) => a + br(t) + z);
     const heads = [.../<tr>([\s\S]*?)<\/tr>/.exec(s)[1].matchAll(/<t[hd]\b[^>]*>([\s\S]*?)<\/t[hd]>/g)].map((m) => strip(m[1]).trim());
     const cells = [...s.slice(s.indexOf('<tbody')).matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g)].map((m) => wide(m[1]));
     if (heads.length > 2 && cells.filter((w) => w > 11).length * 4 >= cells.length) {
