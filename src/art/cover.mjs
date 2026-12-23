@@ -6,6 +6,7 @@ export const WORDS = {
   2: { 'zh-Hant': ['Odoo', 'Zoho', '訂造？'], en: ['Odoo', 'Zoho', 'Custom?'] },
   3: { 'zh-Hant': ['買 CRM', '還是訂造？'], en: ['Buy a CRM', 'or build it?'] },
   5: { 'zh-Hant': ['Shopify', '還是', 'SHOPLINE？'], en: ['Shopify', 'or', 'SHOPLINE?'] },
+  9: { 'zh-Hant': ['WhatsApp', '租用平台', '還是接駁？'], en: ['WhatsApp:', 'rent or', 'connect?'] },
   13: { 'zh-Hant': ['Wix', 'WordPress', '還是找人做？'], en: ['Wix', 'WordPress', 'or a studio?'] },
   17: { 'zh-Hant': ['香港公司', '正式用得到'], en: ['Open to', 'Hong Kong', 'companies'] },
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
