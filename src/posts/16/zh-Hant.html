@@ -1,0 +1,123 @@
+---
+title: 網站寄存比較：|Vercel、Cloudflare|和 AWS 香港區，|先看訪客在哪裏
+seo: 網站寄存比較：Vercel、Cloudflare、AWS 香港區 | Byteraft
+description: 固定內容的公司網站用 Cloudflare 免費計劃已經足夠，Next.js 系統選 Vercel Pro，資料要留在香港才用 AWS。附小型系統每月 US$5 至 US$46 的計法。
+short: 程式預設在美國運行，在哪裏改
+ask: 不知道系統|實際在哪裏運行？
+askp: 寫下網站或系統用甚麼寫成、資料庫開設在哪個地區，以及有沒有內地訪客。首次諮詢免費。
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>固定內容的公司網站放在 Cloudflare，免費計劃已經足夠。用 Next.js 寫成、公司又沒有人看管伺服器的系統，選 Vercel Pro，但要自己更改一項設定：新項目的伺服器程式（functions）預設在美國華盛頓執行，訪客全在香港也一樣。合約訂明資料要留在香港，或者程式需要一部完整伺服器的，用 AWS 香港區。訪客主要在中國內地的話，三家的一般計劃都不合適。</p>
+<p>月費不足以左右這個決定。同一個小型系統放在三家，每月由約 HK$40 到約 HK$360，最多相差約 HK$320。應該先問有沒有內地訪客，再問資料可以放在哪裏、伺服器由誰更新，最後才比較價錢。</p>
+<table>
+<thead><tr><th scope="col">寄存</th><th scope="col">適合</th><th scope="col">程式</th><th scope="col">資料庫</th><th scope="col">月費</th></tr></thead>
+<tbody>
+<tr><th scope="row">Vercel</th><td>用 Next.js 寫成、公司沒有人看管伺服器的系統</td><td>預設在華盛頓，可以改到香港或新加坡</td><td>由 Neon、Supabase 等夥伴提供，兩家都沒有香港，有新加坡</td><td>US$20 起，免費計劃只限非商業用途</td></tr>
+<tr><th scope="row">Cloudflare</th><td>固定內容的公司網站，或專為 Workers 寫的小型系統</td><td>預設在最接近訪客的機房</td><td>自家的 D1 可以提示亞太，不能指定城市</td><td>US$0，程式每日限 100,000 次、每次限 10 毫秒 CPU；不夠用的，US$5 起</td></tr>
+<tr><th scope="row">AWS|香港區</th><td>資料要留在香港，或現有程式需要一部完整的伺服器</td><td>在香港，要先在帳戶啟用這個 region</td><td>RDS 或 Lightsail，都可以放在香港</td><td>按大小和用量，小型伺服器連資料庫約 US$27 至 US$46</td></tr>
+<tr><th scope="row">內地的|雲端服務</th><td>訪客主要在內地</td><td>在內地的機房</td><td>在內地的機房</td><td>先辦妥 ICP 備案，再取價</td></tr>
+</tbody>
+</table>
+<p>以上按各家公司 2026 年 12 月 23 日的說明文件和公開價目表整理，我們沒有開設帳戶，也沒有量度過速度。港元一律以 US$1 兌 HK$7.8 計算。</p>
+
+<h2 id="mainland-china">內地訪客要另作安排</h2>
+<p>Vercel 的說明文件寫得最直接：它在內地沒有機房，網站在當地可能載入緩慢，甚至打不開，也不保證可以使用。同一頁還指出，網站只要放在內地以外，就沒有方法令內地訪客穩定地打開。這句話並非只適用於 Vercel，伺服器放在香港也是一樣。</p>
+<p>Cloudflare 和 AWS 在內地有機房，但一般計劃並不包括。Cloudflare 的 China Network 由京東雲營運，只供 Enterprise 客戶另外訂購，每個域名都要先取得 ICP 備案或許可證。AWS 的北京和寧夏兩區由內地公司營運，要另開帳戶，並提交內地的營業執照。AWS 在當地的 CDN 服務 CloudFront 更已停收新客戶，2027 年 5 月 31 日終止。</p>
+<p>備案的資格也要先查清楚。按 Cloudflare 的說明，只作介紹用途的網站要辦備案，申請人可以是內地代表處、外資企業、合資企業、當地公司或個人。賣貨或收費的網站還要申請許可證，外資佔一半或以上的公司並不合資格。只在香港註冊的公司，兩張名單都沒有列出，所以生意以內地客人為主的，第一步是找到可以申請備案的內地機構，之後才選伺服器。</p>
+<p>內地訪客只佔少數的，網站可以留在原處，先做兩件不用增加機器的事。一是用公司自己的域名，不用 vercel.app 一類的網址。二是把字型、統計程式等檔案放在自己的網站，因為只要有一個檔案來自內地已封鎖的服務，整頁就可能停下來等候。封鎖按域名而定，各家網絡供應商的情況不同，又會隨時改變，所以要請內地的客戶或同事定期打開一次。</p>
+
+<h2 id="region">程式應該|跟着資料庫走</h2>
+<p>訪客和資料之間隔着兩層。前面是邊緣節點（edge location），存有圖片和固定網頁的副本，由接近訪客的一個直接送出。後面是執行程式的機房和資料庫，登入、搜尋和儲存都要去到那裏才有結果。登入之後的畫面每人不同，節點沒有副本可以送出，前面一層就算設在香港，只要後面的程式留在外地，每一步仍然要走一次遠路。</p>
+{{fig:front-and-back}}
+<p>以一頁要依次查五次資料庫的訂單為例，資料庫在新加坡，程式留在華盛頓，請求先由香港去華盛頓一次，再在華盛頓與新加坡之間來回五次。把程式改到香港，五次查詢仍然要逐次來回新加坡。改到新加坡的話，離開香港的只有一次來回，五次查詢都在同一個城市完成。</p>
+<p>因此資料庫在新加坡的系統，程式也應該選新加坡，選香港反而要多來回幾次。Vercel 和 Cloudflare 的文件都建議程式貼近資料庫。先後次序同樣重要：Neon 和 Supabase 的資料庫開設之後不能更改地區，要先選定資料庫，再設定程式。</p>
+<h3>Vercel 的|Function Regions</h3>
+<p>在項目的 Settings 選 Functions，打開 Function Regions 更改，或者在 vercel.json 加入以下設定。sin1 是新加坡，hkg1 是香港，iad1 就是預設的華盛頓。只有用 Edge runtime 的 function 例外，預設在最接近訪客的 region 執行。部署之後，在 deployment summary 核對每個 function 的 region。</p>
+<pre><code>{
+  "regions": ["sin1"]
+}</code></pre>
+<h3>Cloudflare 的 placement</h3>
+<p>Worker 預設在最接近訪客的機房執行，資料庫較遠的，要把程式移過去。自動的 Smart Placement 要有來自多個地區的流量才能判斷，也不會把 Worker 移到平日沒有流量的地方，訪客全在香港的系統未必用得着。較穩妥的做法是在 wrangler.toml 寫明資料庫所在的 region，以下是 AWS 新加坡區的寫法，Neon 和 Supabase 的新加坡機房都屬於這一區。</p>
+<pre><code>[placement]
+region = "aws:ap-southeast-1"</code></pre>
+<h3>AWS 的香港區|預設關閉</h3>
+<p>AWS 的伺服器和資料庫由公司自己選 region，兩樣選同一個就可以。不過香港區 ap-east-1 未啟用之前，Console 的地區選單不會顯示。要先按右上角的帳戶名稱，選 Account，在 AWS Regions 一欄啟用，一般等幾分鐘，有時要幾小時。</p>
+<p>三家也可以合用。Cloudflare 可以只做前面一層，後面接 AWS 的伺服器；Vercel 則不建議在它前面再加一層代理，因為會看不清楚流量的來源。</p>
+
+<h2 id="stay-in-hong-kong">資料必須|留在香港時</h2>
+<p>客戶合約如果要求資料留在香港，三家之中只有 AWS 自己在香港同時提供伺服器和資料庫。按 AWS 的說明，除非是提供客戶啟用的服務所需，或者法律要求，否則不會把內容移到或複製到所選的 region 以外。Vercel 的程式可以設在香港，資料庫卻要另外在香港找；Cloudflare 的 D1 則不能指定城市。</p>
+<p>簽約前要問清楚，「留在香港」指的是儲存、處理還是備份。圖片和固定網頁會在各地節點留下副本，含有個人資料的頁面就不應該讓 CDN 儲存。如果合約連流量在哪裏解密也有規定，Cloudflare 的 Enterprise 客戶可以加購 Regional Services，限定只用香港的機房，其他計劃沒有這個選擇。</p>
+
+<h2 id="cost">小型系統每月|約 US$5 至 US$46</h2>
+<p>以下兩個例子都是虛構的，三家用同一組假設，由一人負責部署，域名、DNS、電郵和人手不計算在內。</p>
+<ul>
+<li>公司網站：每月 10,000 次到訪，每次看三頁，每頁 1.5 MB、25 個檔案，合共送出 45 GB、750,000 次請求；另有 100 份查詢表格，沒有資料庫。</li>
+<li>有登入功能的系統：每月打開 60,000 頁，每頁 0.5 MB、10 個檔案，合共送出 30 GB、600,000 次請求；程式執行 240,000 次，每次用 50 毫秒 CPU；資料庫 5 GB。</li>
+</ul>
+<table>
+<thead><tr><th scope="col">每月</th><th scope="col">Vercel</th><th scope="col">Cloudflare</th><th scope="col">AWS 香港區</th></tr></thead>
+<tbody>
+<tr><th scope="row">公司網站</th><td>US$20</td><td>US$0</td><td>不足 US$1</td></tr>
+<tr><th scope="row">系統的|程式</th><td>US$20</td><td>US$5</td><td>US$22.70</td></tr>
+<tr><th scope="row">系統的|資料庫</th><td>US$25</td><td>已包括</td><td>US$23.44</td></tr>
+<tr><th scope="row">系統合計</th><td>US$45<br>約 HK$350</td><td>US$5<br>約 HK$40</td><td>US$46.14<br>約 HK$360</td></tr>
+</tbody>
+</table>
+<p>表內的 Vercel 用 Pro 計劃，資料庫用新加坡的 Supabase Pro。Cloudflare 的公司網站用免費計劃，系統用 Workers Paid 和 D1。AWS 的公司網站放在 S3 和 CloudFront。系統用一部 t4g.small 伺服器（2 GB 記憶體）和一個 db.t4g.micro 的 PostgreSQL，各有 20 GB 硬碟，另加公開 IPv4 地址，每月以 730 小時計算，沒有後備機。</p>
+<p>AWS 還有較便宜的 Lightsail，同樣可以選香港，2 GB 記憶體的伺服器連 1 GB 記憶體的資料庫，固定月費合共 US$27（約 HK$210）。香港區的數據額度只有標準的一半，但這部伺服器每月仍包 1.5 TB，遠多於例子所需的 30 GB。</p>
+<p>Vercel 的公司網站由 Pro 起計，因為免費計劃 Hobby 的條款只准個人或非商業用途，還容許 Vercel 用項目內容訓練 AI，除非自行關閉。Cloudflare 的條款沒有非商業的限制，只是價目頁把免費計劃形容為適合不影響生意的個人項目，條款又禁止用免費服務的網站收集信用卡資料。</p>
+<p>到訪人數急升時，帳單的走勢並不相同。Vercel Pro 每月包括 1 TB 數據和 1,000,000 次請求，偶然一日急升不會加錢，持續超出才升級，每月多付 US$20；這是 Flat Rate CDN 的條件，要在 Billing 一頁確認已經開啟。Cloudflare 不收數據傳輸費。AWS 香港區每月首 100 GB 免費，其後每 GB 收 US$0.12，由伺服器直接送出 500 GB 就要 US$48（約 HK$375）。前面加上 CloudFront，每月 1 TB 之內都不收費。</p>
+<p>程式的用量另外計算。Vercel Pro 的月費已包括 US$20 額度，例子中的系統只用去約 US$4。額度用到 75% 會收到通知，用完之後按用量收費。新帳戶另有 US$200 的預設預算，但到了這個數目也只會通知，網站照樣運行、照樣收費。想在超出預算時自動暫停網站，要到 Spend Management 開啟 Pause production deployments。AWS 的警報同樣要自己到 AWS Budgets 設定。</p>
+
+<h2 id="five-dollars">US$5 的系統|要專為 Cloudflare 寫</h2>
+<p>系統放在 Cloudflare，每月比 Vercel 便宜約 HK$310，前提是程式在 Workers 執行，資料放在 D1。D1 沿用 SQLite 的 SQL，每個資料庫最多 10 GB，不能再加。現有系統用 PostgreSQL 的話，資料庫要另外租用，加上 Supabase Pro 便是 US$30（約 HK$235）。</p>
+<p>用 Next.js 寫成的系統還要多做一步。Cloudflare 現時建議用自己開發的 vinext 轉換，文件註明這個工具仍屬 beta，正式系統採用之前，要先用 npx vinext check 檢查是否相容。Next.js 由 Vercel 維護，部署到 Vercel 毋須額外設定。所以現有的 Next.js 系統留在 Vercel 較省工夫，由零開始寫、又有工程師跟進的，選 Cloudflare 才划算。</p>
+
+<h2 id="updates">伺服器由誰更新</h2>
+<p>用 Vercel 和 Cloudflare，公司接觸不到伺服器，只需要更新自己的程式和套件。在 AWS 租用 EC2 伺服器就不同，AWS 的責任分工寫明，作業系統和應用程式的修補由客戶負責，上表的 US$46.14 並不包括這份工夫。</p>
+<p>備份也要逐家看清楚。Supabase Pro 每日備份，保留七日；D1 的付費計劃可以還原到 30 日內的任何時間。RDS 會自動備份，但保留多少日要看怎樣開設：在 Console 開設的預設七日，用 CLI 或 API 開設而沒有寫明日數的，只有一日。由 script 代為開設的資料庫，應該打開設定看一次。</p>
+<p>現有網站用 WordPress 的公司，Vercel 和 Cloudflare Workers 都不合用，因為 WordPress 用 PHP 寫成，兩家的官方語言名單都沒有 PHP。Lightsail 有現成的 WordPress 範本，不過日後仍要自己更新；公司沒有人懂得更新，交給代管 WordPress 的寄存公司更合適。</p>
+<p>固定內容的網站放到 Cloudflare 之後，沒有伺服器要看管，不必為寄存另外付月費請人。要人看管的是自己租用的伺服器和資料庫，更新、備份和監察可以交給<a href="/it-support/">IT 支援及保養</a>。用 AI 工具寫成的系統，Byteraft 可以先做<a href="/ai-code-review/">AI 程式碼審查</a>，高風險的問題修正之後，再代為寄存。寄存和每月保養都按用量和範圍報價，沒有公開價錢。</p>
+
+<h2 id="check">上線後|核對一行標頭</h2>
+<p>設定改好之後，程式實際在哪裏執行，由回應的標頭就看得出來。以下指令要用需要執行程式的網址，例如系統的 API，不要用首頁，因為首頁可能由節點直接送出。</p>
+<pre><code>curl -s -o /dev/null -D - \
+  https://example.com/api/health \
+  | grep -iE 'x-vercel-id|cf-placement'</code></pre>
+<ul>
+<li>Vercel：x-vercel-id 列出請求經過的 region，以及執行程式的 region。看到 iad1，程式仍然在華盛頓；資料庫在新加坡的，應該看到 sin1。</li>
+<li>Cloudflare：cf-placement 顯示 remote-SIN，程式已經移到新加坡附近；顯示 local-HKG，程式仍然在香港執行。設定了 placement 才會有這一行，Cloudflare 日後也可能把它取消。</li>
+<li>AWS：在 Console 分別打開 EC2 和 RDS，兩頁的 region 都應該是 ap-east-1。</li>
+</ul>
+<p>程式的 region 隨時可以更改，資料庫的卻不可以，選錯了要另開一個，再把資料搬過去。這次核對應該趕在輸入第一筆客戶資料之前做。</p>
+<!-- sources -->
+<li><a href="https://vercel.com/docs/functions/configuring-functions/region">Vercel：Configuring Regions for Vercel Functions</a>：預設 region 和更改的位置，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/regions">Vercel：Global network and regions</a>：region 代號、內地訪客和程式貼近資料庫的建議，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/plans/pro-plan">Vercel：Pro Plan</a>：月費、用量額度和預設通知金額，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/pricing/flat-rate-cdn">Vercel：Flat Rate CDN</a>：每月包括的數據和請求，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/legal/terms">Vercel：Terms of Service</a>：Hobby 計劃的用途限制和 AI 訓練，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/spend-management">Vercel：Spend Management</a>：超出預算時暫停網站，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/headers/response-headers">Vercel：Response headers</a>：x-vercel-id 的內容，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/frameworks/full-stack/nextjs">Vercel：Next.js on Vercel</a>：Next.js 由誰維護和怎樣部署，2026 年 12 月 23 日查閱</li>
+<li><a href="https://neon.com/docs/introduction/regions">Neon：Regions</a>和<a href="https://supabase.com/docs/guides/platform/regions">Supabase：Available regions</a>：地區名單，開設後不能更改，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/pricing">Supabase：Pricing</a>：Pro 計劃的月費、容量和備份，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/workers/platform/pricing/">Cloudflare：Workers Pricing</a>：Workers、D1 和靜態檔案的收費，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/workers/configuration/placement/">Cloudflare：Placement</a>：Worker 預設在哪裏執行、更改方法和 cf-placement，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/d1/configuration/data-location/">Cloudflare：D1 Data location</a>和<a href="https://developers.cloudflare.com/d1/platform/limits/">D1 Limits</a>：可以提示的地區、容量上限和還原日數，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/workers/framework-guides/web-apps/nextjs/">Cloudflare：Next.js</a>：用 vinext 轉換和 beta 說明，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/china-network/">Cloudflare：China Network</a>：營運者、訂購資格和 ICP 要求，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/china-network/concepts/icp/">Cloudflare：Internet Content Provider (ICP)</a>：備案和許可證的分別及申請資格，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/data-localization/region-support/">Cloudflare：Region support</a>：Regional Services 可以選香港，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.cloudflare.com/plans/">Cloudflare：Plans</a>和<a href="https://www.cloudflare.com/terms/">Self-Serve Subscription Agreement</a>：免費計劃的用途和信用卡資料的限制，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/functions/runtimes">Vercel：Runtimes</a>和<a href="https://developers.cloudflare.com/workers/languages/">Cloudflare：Languages</a>：官方支援的語言，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-regions.html">AWS：Enable or disable AWS Regions</a>：啟用香港區的步驟和時間，2026 年 12 月 23 日查閱</li>
+<li><a href="https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/current/ap-east-1/index.csv">AWS：香港區公開價目檔</a>：EC2 的單價，RDS 和數據傳輸的單價在同一系列的檔案，2026 年 12 月 23 日查閱</li>
+<li><a href="https://aws.amazon.com/lightsail/pricing/">AWS：Lightsail pricing</a>和<a href="https://docs.aws.amazon.com/lightsail/latest/userguide/compare-options-choose-lightsail-instance-image.html">instance images</a>：固定月費和 WordPress 範本，2026 年 12 月 23 日查閱</li>
+<li><a href="https://aws.amazon.com/cloudfront/pricing/pay-as-you-go/">AWS：CloudFront pay-as-you-go pricing</a>：每月免費的數據和請求，2026 年 12 月 23 日查閱</li>
+<li><a href="https://aws.amazon.com/compliance/data-privacy-faq/">AWS：Data Privacy FAQ</a>：內容不會移到所選 region 以外，2026 年 12 月 23 日查閱</li>
+<li><a href="https://aws.amazon.com/compliance/shared-responsibility-model/">AWS：Shared Responsibility Model</a>：修補工作由誰負責，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.BackupRetention.html">AWS：Backup retention period</a>：RDS 備份預設保留的日數，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html">AWS：AWS Budgets</a>：用量警報要自行設定，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.amazonaws.cn/en/about-aws/china/faqs/">AWS 中國：FAQs</a>：內地兩區的開戶要求和 ICP，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.amazonaws.cn/en/cloudfront/">AWS 中國：Amazon CloudFront</a>：停收新客戶和終止服務的日期，2026 年 12 月 23 日查閱</li>
