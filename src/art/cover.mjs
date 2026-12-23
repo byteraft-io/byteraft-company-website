@@ -7,6 +7,7 @@ export const WORDS = {
   3: { 'zh-Hant': ['買 CRM', '還是訂造？'], en: ['Buy a CRM', 'or build it?'] },
   4: { 'zh-Hant': ['可以', '分判嗎？'], en: ['May you', 'subcontract', 'at all?'] },
   5: { 'zh-Hant': ['Shopify', '還是', 'SHOPLINE？'], en: ['Shopify', 'or', 'SHOPLINE?'] },
+  6: { 'zh-Hant': ['這 HK$400，', '誰付的？'], en: ['Who paid', 'this', 'HK$400?'] },
   7: { 'zh-Hant': ['一張單', '打五次？'], en: ['One order,', 'typed', 'five times'] },
   9: { 'zh-Hant': ['WhatsApp', '租用平台', '還是接駁？'], en: ['WhatsApp:', 'rent or', 'connect?'] },
   10: { 'zh-Hant': ['免費版', '夠用嗎？'], en: ['Is the', 'free app', 'enough?'] },
