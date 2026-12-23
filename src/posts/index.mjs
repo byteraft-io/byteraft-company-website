@@ -15,7 +15,7 @@ export const POSTS = [
   { no: 7, n: 13, slug: 'whatsapp-excel-orders', topic: 'shop', reader: 'owner', services: ['orders'], more: [8, 2, 30] },
   { no: 8, slug: 'shop-online-stock-mismatch', topic: 'shop', reader: 'owner', services: ['orders'], more: [7, 5, 6] },
   { no: 9, n: 10, slug: 'whatsapp-crm-comparison', topic: 'talk', reader: 'owner', services: ['systems', 'ai'], more: [10, 3, 12] },
-  { no: 10, slug: 'whatsapp-auto-reply-cost', topic: 'talk', reader: 'owner', services: ['ai'], more: [9, 12, 7] },
+  { no: 10, n: 15, slug: 'whatsapp-auto-reply-cost', topic: 'talk', reader: 'owner', services: ['ai'], more: [9, 12, 7] },
   { no: 11, n: 11, slug: 'booking-system-comparison', topic: 'talk', reader: 'owner', services: ['web', 'systems'], more: [13, 10, 26] },
   { no: 12, slug: 'ai-chat-handover', topic: 'talk', reader: 'owner', services: ['ai'], more: [10, 17, 18] },
   { no: 13, n: 8, slug: 'wix-wordpress-or-custom-website', topic: 'site', reader: 'owner', services: ['web'], more: [1, 15, 14] },
@@ -41,6 +41,8 @@ export const POSTS = [
 ];
 // The top of the blog's front page: the first of these that is published stands with its cover, up to three more under it.
 // Both lists always show the same number, so the page looks finished with two articles and with thirty-two.
+/** Colour of the cover: articles that stand under each other in a topic never share one, whichever of them is published first. */
+export const tone = (p) => (POSTS.filter((x) => x.topic === p.topic).findIndex((x) => x.no === p.no) + 2 * TOPICS.indexOf(p.topic)) % 3;
 /** The number a reader sees. Planned articles, shown only in a preview, have none yet. */
 export const number = (p) => (p.n ? String(p.n).padStart(2, '0') : '–');
 { const used = POSTS.map((p) => p.n).filter(Boolean).sort((a, b) => a - b); if (used.some((x, i) => x !== i + 1)) throw new Error('article numbers must run from 1 without gaps or repeats: ' + used.join(' ')); }

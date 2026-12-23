@@ -6,7 +6,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import common from '../copy/common.mjs';
 import form from '../copy/form.mjs';
 import blog from '../copy/blog.mjs';
-import { POSTS } from '../posts/index.mjs';
+import { POSTS, tone } from '../posts/index.mjs';
 import { readPost } from './post.mjs';
 import { toHans } from './hans.mjs';
 import { WORDS, cover } from '../art/cover.mjs';
@@ -40,4 +40,4 @@ const cache = {};
 export const postsIn = (k) => (cache[k] ||= (() => { const w = k === 'zh-TW' ? {} : words('posts', k) || {}; return POSTS.filter((p) => w[p.no] || (soon[p.no] && k === 'zh-Hant')).map((p) => (w[p.no] ? { ...p, ...w[p.no], topicName: words('blog', k).topics[p.topic][0] } : { ...p, ...soon[p.no], topicName: words('blog', k).topics[p.topic][0], soon: true })); })());
 /** What stands between the paragraphs of one article, in one language. */
 export const artOf = (no, k) => { const a = arts[no]; const t = a && (words('art', k) || {})[no]; if (!t) return null; return { fig: (name) => a.figs && a.figs[name] && a.figs[name](t.figs[name], k), calc: () => a.calc && a.calc(t.calc, k), css: a.css || '', js: a.js || [] }; };
-export const coverOf = (p, k) => cover(p.n || p.no, (words('covers', k) || {})[p.no] || [p.topicName || '']);
+export const coverOf = (p, k) => cover(tone(p), (words('covers', k) || {})[p.no] || [p.topicName || '']);

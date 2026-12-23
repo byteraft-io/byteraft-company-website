@@ -8,6 +8,7 @@ export const WORDS = {
   5: { 'zh-Hant': ['Shopify', '還是', 'SHOPLINE？'], en: ['Shopify', 'or', 'SHOPLINE?'] },
   7: { 'zh-Hant': ['一張單', '打五次？'], en: ['One order,', 'typed', 'five times'] },
   9: { 'zh-Hant': ['WhatsApp', '租用平台', '還是接駁？'], en: ['WhatsApp:', 'rent or', 'connect?'] },
+  10: { 'zh-Hant': ['免費版', '夠用嗎？'], en: ['Is the', 'free app', 'enough?'] },
   11: { 'zh-Hant': ['同一部機', '訂給兩個人？'], en: ['One machine,', 'booked', 'twice?'] },
   13: { 'zh-Hant': ['Wix', 'WordPress', '還是找人做？'], en: ['Wix', 'WordPress', 'or a studio?'] },
   17: { 'zh-Hant': ['香港公司', '正式用得到'], en: ['Open to', 'Hong Kong', 'companies'] },
@@ -18,5 +19,5 @@ export const WORDS = {
   23: { 'zh-Hant': ['誰讀到', '這一列？'], en: ['Who can', 'read this', 'row?'] },
 };
 const wide = (s) => [...s].reduce((n, c) => n + (c.codePointAt(0) < 0x250 ? .58 : 1.02), 0);
-/** n decides the colour, words come from the article itself. Sizes are in hundredths of the cover's width. */
-export const cover = (n, words) => { const size = Math.min(86 / Math.max(...words.map(wide)), 40 / (words.length * 1.16)); return `<div class="cv ${TONE[(n - 1) % 3]}" aria-hidden="true"><div class="b" style="font-size:${size.toFixed(1)}cqw">${words.map((w) => `<span>${w}</span>`).join('')}</div></div>`; };
+/** tone decides the colour (0 orange, 1 white, 2 black; see `tone` in posts/index.mjs), words come from the article itself. Sizes are in hundredths of the cover's width. */
+export const cover = (tone, words) => { const size = Math.min(86 / Math.max(...words.map(wide)), 40 / (words.length * 1.16)); return `<div class="cv ${TONE[tone]}" aria-hidden="true"><div class="b" style="font-size:${size.toFixed(1)}cqw">${words.map((w) => `<span>${w}</span>`).join('')}</div></div>`; };
