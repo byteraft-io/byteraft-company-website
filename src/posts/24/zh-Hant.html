@@ -1,0 +1,190 @@
+---
+title: 把 AI 寫的 App|搬到自己的寄存：|先搬程式和域名，|資料庫留到最後
+seo: Lovable 部署到自己的寄存：AI app 搬遷步驟和實測 | Byteraft
+description: 由 Lovable、Bolt 或 v0 搬到公司帳戶，程式碼、資料表、檔案和密碼都帶得走。實測 1,200 個預約：匯出沒有出錯，還原卻有 21 個錯誤，之後任何用戶都讀得到全部預約。
+short: 搬得走的部分，和不能回頭的一刻
+ask: App 要搬到|公司自己的帳戶？
+askp: 寫下 App 用哪個工具做、資料庫現時在誰的帳戶、打算搬到哪裏，密碼和連線字串不要傳來。首次諮詢免費。
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>程式碼、資料表、客人上載的檔案，連同登入密碼，都可以由 Lovable、Bolt 或 v0 搬到公司自己的帳戶。先搬程式和域名，新舊兩個寄存暫時共用原來的資料庫，網址不變，客人不會察覺。資料庫留到最後，只有那一晚要停止寫入，貼出一段短通告。</p>
+<p>最容易漏看的是權限。我們試搬了一個有 1,200 個預約的 Supabase 資料庫，匯出沒有出錯，還原到一般的 Postgres 卻有 21 個錯誤。補好之後，App 用資料庫擁有者的身份一連線，任何用戶都讀得到全部預約。因此要先用副本試搬，以兩個帳戶登入核對，才定出正式搬遷的日子。</p>
+<h2 id="accounts">搬之前要齊備的帳戶</h2>
+<p>每個帳戶都要在公司名下，誰應該持有哪一個，可以照<a href="/blog/domain-hosting-email-ownership/">另一張清單</a>核對。Google 和電郵服務最易漏掉，因為 Lovable 平時可以代辦。</p>
+<table>
+<thead><tr><th>帳戶</th><th>放甚麼</th><th>搬之前</th></tr></thead>
+<tbody>
+<tr><th scope="row">GitHub</th><td>程式碼和 migration 檔</td><td>確認最新版本已經同步，並在另一部電腦啟動過</td></tr>
+<tr><th scope="row">寄存</th><td>執行中的 App 和環境變數</td><td>用臨時網址部署一份；未選好的，先看<a href="/blog/hosting-vercel-cloudflare-aws/">三家寄存的分別</a></td></tr>
+<tr><th scope="row">域名</th><td>把網址指向寄存的 DNS 紀錄</td><td>抄下全部現有紀錄，再調低 TTL</td></tr>
+<tr><th scope="row">資料庫</th><td>資料表、用戶和檔案</td><td>要匯出再還原的，開兩個空白的，一個供試搬用</td></tr>
+<tr><th scope="row">Google Cloud</th><td>「用 Google 登入」的 OAuth client</td><td>加入新的 callback 網址，舊的暫時保留</td></tr>
+<tr><th scope="row">電郵服務</th><td>確認註冊和重設密碼的電郵</td><td>驗證公司的域名，取得 SMTP 設定</td></tr>
+<tr><th scope="row">外間服務</th><td>付款、短訊和 AI 的 API key</td><td>列出每條 key 和 webhook 用在哪裏，準備換新</td></tr>
+</tbody>
+</table>
+<p>連線字串、密碼和 API key 只放在寄存的環境變數和密碼管理工具，不要貼在 WhatsApp、電郵或程式碼內。匯出檔載有客人的姓名、電話和密碼雜湊值，同樣不可以放進 repository。萬一有 key 上了 GitHub，第一步是撤銷或更換，單是刪走檔案，歷史紀錄裏仍然找得到。</p>
+<h2 id="code-first">先搬程式和域名</h2>
+<p>三家的程式碼都可以同步到公司的 GitHub；想直接下載 ZIP，Lovable 要用付費計劃，Bolt 要用電腦版。部署到新寄存時，環境變數仍然填原來資料庫的網址和 key，讀寫的便是同一批資料。Lovable 的文件支援這樣分開搬，AI 功能和 connectors 暫時經它運行，資料庫搬走時才換成公司自己的帳戶。用 Bolt 內置資料庫的，先照下一節把它轉到公司名下，再換寄存。</p>
+<p>臨時網址要先加入登入設定的 Redirect URLs，否則用 Google 登入之後會跳回舊網址。全部試妥，才更改域名。TTL 是各地 DNS 伺服器可以沿用舊答案的秒數，原本是一日的，最少要早一日調低到 300 秒，新寄存萬一有問題，一般幾分鐘便改得回來。</p>
+<p>只改指向 App 的 A 或 CNAME 紀錄，MX 不要動，公司電郵便不受影響。DNS 更新期間，客人有的到舊寄存，有的到新寄存，但資料庫只有一個，預約不會散落兩邊。</p>
+<h2 id="database-route">資料庫不一定要匯出</h2>
+<p>怎樣搬，看資料庫現時在哪裏。這三種情況毋須匯出：</p>
+<ul>
+<li><b>Bolt 的資料庫</b>：付費計劃按 Claim，資料庫便連同資料成為公司 Supabase 帳戶內的 project，條件見<a href="/blog/lovable-bolt-v0-comparison/">三個工具的比較</a>。</li>
+<li><b>v0 接駁的資料庫</b>：由連接 v0 的 Vercel 帳戶開設。帳戶屬公司的話，資料庫可以留在原處，新寄存填上同一組環境變數。日後不要在 Vercel 移除這個 integration，否則資料庫會連資料一併刪除。</li>
+<li><b>自行接駁的 Supabase</b>：project 在同事私人帳戶的，先把他加入公司的 organization，由他以 Owner 身份整個轉過去，資料、網址和 API key 都不變。</li>
+</ul>
+<p>Lovable 的內置資料庫才要匯出再還原。每 24 小時只可以匯出一次，試搬和正式搬遷不能排在同一日。支援的目的地只有 Supabase，由 Supabase 代管或公司自行寄存都可以。開一個公司自己的 project 是最短的路，因為登入功能和 App 倚賴的 role 本來就有。</p>
+<p>還原時照它的指引，先按次序執行 repository 內的 migration 檔，建好資料表和規則。然後用 PostgreSQL 16 或以上的 <code>pg_restore</code>，由匯出檔只取資料。遇到衝突不要貿然加上 <code>--clean</code>，這個選項會先刪走同名的物件。</p>
+<p>搬到一般的 Postgres，例如 AWS RDS，Lovable 並不支援，登入和檔案儲存要由工程師補上。我們試搬的就是這條路。</p>
+<h2 id="restore-errors">匯出成功，|還原出現 21 個錯誤</h2>
+<p>測試在 2026 年 12 月 23 日做，全程在我們自己的電腦。來源是 Supabase 的 Postgres 17.6 和 Auth 映像，載有虛構的物理治療預約，兩個用戶各有 700 和 500 個。目的地是一般的 Postgres 17.12。上載的檔案、定時工作、Edge Functions 和 Google 登入都不在測試之內。</p>
+<pre><code>$ pg_dump --schema=public \
+    --format=custom \
+    --file=app.dump "$OLD_DB_URL"
+exit code 0
+
+$ pg_restore --no-owner \
+    --dbname="$NEW_DB_URL" app.dump
+schema "auth" does not exist
+role "authenticated" does not exist
+role "anon" does not exist
+errors ignored on restore: 21
+exit code 1</code></pre>
+<p>輸出只節錄四行，並略去行首的字樣。匯出的 exit code 0 只代表檔案寫好了。新資料庫收到三種治療的價目，1,200 個預約卻一個也沒有。</p>
+<p>除了一個無關重要的，21 個錯誤只有兩個起因。<code>bookings</code> 引用 <code>auth.users</code> 和 <code>auth.uid()</code>，而 <code>auth</code> schema 不在只含 <code>public</code> 的檔案內，這個資料表便建不成。兩條 policy（讀寫規則）寫給 <code>anon</code> 和 <code>authenticated</code>，一般的 Postgres 沒有這兩個 role，規則也就沒有過來。</p>
+<p>我們重新開一個空白的資料庫，先補回 role 和 <code>auth</code> schema：</p>
+<pre><code>create role anon;
+create role authenticated;
+create role service_role;
+create schema auth;
+create table auth.users (
+  id uuid primary key, email text);
+create function auth.uid()
+returns uuid language sql stable
+as $$
+select nullif(current_setting(
+  'request.jwt.claim.sub', true
+), '')::uuid
+$$;</code></pre>
+<p>抄入用戶的 id 和電郵之後，再還原一次。<code>site</code> 是新資料庫擁有者的 role，這次 1,200 個預約和兩條 policy 全部到齊：</p>
+<pre><code>$ pg_restore --role=site \
+    --no-owner --no-privileges \
+    --schema=public \
+    --dbname="$NEW_DB_URL" app.dump
+exit code 0</code></pre>
+<h2 id="owner-sees-all">規則還原了，|卻沒有執行</h2>
+<p>App 如果用資料表擁有者的 role 連線，Postgres 一般不會執行 Row Level Security（RLS）。這是 PostgreSQL 文件列明的設計。用 <code>--no-owner</code> 還原，資料表便屬於執行還原的 role；之後把同一條連線字串交給 App，App 就成了擁有者。Supabase 的 <code>postgres</code> role 同樣略過 RLS。</p>
+<table>
+<thead><tr><th>App 的 role</th><th>讀到的預約</th></tr></thead>
+<tbody>
+<tr><th scope="row">資料表的|擁有者</th><td>1,200，不論誰登入</td></tr>
+<tr><th scope="row">另開的 role</th><td>0</td></tr>
+<tr><th scope="row">另開的 role，|已修正</th><td>用戶 A 700，用戶 B 500，未登入 0</td></tr>
+</tbody>
+</table>
+<p>測試中另開的 role 叫 <code>app</code>，已經有資料表的讀寫權限，讀到 0 個是因為 policy 只寫給 <code>authenticated</code>。這時不要為了讓畫面有資料而放寬 policy。只須讓 <code>app</code> 加入 <code>authenticated</code>，再在每個 transaction 開始時說明替哪個用戶工作：</p>
+<pre><code>grant authenticated to app;
+
+begin;
+select set_config(
+  'request.jwt.claim.sub',
+  '&lt;用戶的 id&gt;', true);
+select count(*)
+  from public.bookings;
+commit;</code></pre>
+<p>最後的 <code>true</code> 令設定只在這個 transaction 有效，下一位用戶不會沿用。修正之後，用戶 B 以 A 的名義加預約，資料庫回應 <code>new row violates row-level security policy</code>。</p>
+<p>搬到公司自己的 Supabase，App 經 API 讀寫的部分會按用戶有沒有登入使用 <code>authenticated</code> 或 <code>anon</code>，policy 照常執行。權限仍然要試，因為 Supabase 的文件提醒，還原的資料表會得到新 project 的預設權限，可能比原來寬。兩條路都可以照 <a href="/blog/supabase-rls-guide/">Supabase RLS 教學</a>用兩個帳戶逐項核對。</p>
+<h2 id="not-in-the-file">Google 登入、電郵|和檔案要另外搬</h2>
+<ul>
+<li><b>密碼</b>：以 bcrypt 雜湊值存放在 <code>auth.users</code>，只匯出 <code>public</code> 便沒有這一欄。測試中抄到新資料庫之後，原來的密碼通過，錯的不通過，客人只須重新登入一次。Lovable 的完整匯出包括在內，不過較新的 App 可能用另一種用戶帳戶，要在 Users 一頁另外匯出。</li>
+<li><b>Google 登入</b>：換了 Supabase project，callback 網址便不同，沒有預先加入 OAuth client，Google 會顯示 <code>redirect_uri_mismatch</code>。修改要五分鐘至幾小時才生效，應該早一日加入。Lovable 預設用自己的 Google 憑證，搬走時要換成公司的。這類客人還原之後能否認回原來的資料，試搬時要用真的 Google 帳戶試一次。</li>
+<li><b>電郵</b>：Supabase 自帶的電郵只寄給 project 團隊的成員，每小時兩封。未設定公司的 SMTP 之前，忘記密碼的客人收不到電郵。</li>
+<li><b>檔案</b>：資料庫備份只有檔案的紀錄，沒有檔案本身。Lovable 要在 Storage 逐個 bucket 下載，再上載到新的一邊。</li>
+<li><b>Edge Functions 和密鑰</b>：程式在 repository 內，用 <code>supabase functions deploy</code> 重新部署；密鑰逐條輸入，付款等服務的 webhook 改到新網址。</li>
+<li><b>定時工作</b>：在新的一邊重新建立，開放之前不要啟動，否則兩邊同時運行，客人可能收到兩次提示。</li>
+</ul>
+<h2 id="test-backup">截短的備份|照樣列得出內容</h2>
+<p>新資料庫的第一份備份，要在開放之前還原一次。我們把一份備份檔只留下首六成，<code>pg_restore --list</code> 仍然列出每個資料表，exit code 也是 0。真正還原時才出現 <code>could not read from input file: end of file</code>，預約一個也沒有。完整的一份還原之後，1,200 個預約的 checksum 與原本一致。</p>
+<pre><code>pg_dump --format=custom \
+  --file=backup.dump "$NEW_DB_URL"
+
+pg_restore --exit-on-error \
+  --dbname="$TRIAL_DB_URL" \
+  backup.dump
+
+psql "$TRIAL_DB_URL" -c \
+  'select count(*) from bookings'</code></pre>
+<p><code>TRIAL_DB_URL</code> 是一個空白的資料庫，放在另一部伺服器的話，要先開設同樣的 role。還原的 exit code 是 0，每個資料表的數目又與正式資料庫相同，才算合格。</p>
+<p>資料庫在 Supabase 的，官方指引用 CLI 匯出三個檔案，電腦要先裝有 Docker：</p>
+<pre><code>supabase db dump \
+  --remote="$NEW_DB_URL" \
+  -f roles.sql --role-only
+
+supabase db dump \
+  --remote="$NEW_DB_URL" \
+  -f schema.sql
+
+supabase db dump \
+  --remote="$NEW_DB_URL" \
+  -f data.sql \
+  --use-copy --data-only \
+  -x storage.buckets_vectors \
+  -x storage.vector_indexes</code></pre>
+<p>匯出之後在 <code>data.sql</code> 搜尋 <code>encrypted_password</code>，找不到就是沒有包括用戶。還原時照官方指引保留 <code>ON_ERROR_STOP=1</code>，遇到錯誤才會停下來。備份另存一份在 Supabase 以外，因為刪除 project 會連它的備份一併刪除。</p>
+<h2 id="move-night">停止寫入的一晚</h2>
+<p>要匯出再還原的 App 才有這一晚。選一個少人使用的晚上，通告貼多久，由試搬時量度到的時間決定。</p>
+{{fig:move-night}}
+<ol>
+<li><b>停止寫入</b>：在新寄存換上通告，停下定時工作和 webhook，在登入設定關上新用戶註冊，再到舊資料庫的 SQL editor 執行下面的 <code>revoke</code>。早上打開了一直未關的瀏覽器看不到通告，沒有這一步仍然會寫進去。</li>
+<li><b>匯出</b>：記下每個資料表的數目，取得最後一份資料，連同試搬之後新增的檔案一併下載，然後暫停舊資料庫。Lovable 的暫停在 Database settings，按 Wake up 可以恢復。</li>
+<li><b>還原和核對</b>：照試搬的步驟還原到空白的新資料庫，不要沿用試搬的那個，再逐個資料表核對數目。</li>
+<li><b>接上新資料庫</b>：更改環境變數內的網址和 key，重新 build 和部署。這兩個值在 build 的時候寫進網頁，只改設定不會生效。</li>
+<li><b>試用</b>：在臨時網址用兩個帳戶登入，試過新增、上載和重設密碼，才換走通告，啟動定時工作。</li>
+</ol>
+<p>第一段指令關上 App 進入舊資料庫的路，要退回時才用第二段打開：</p>
+<pre><code>revoke usage on schema public
+  from public, anon,
+  authenticated, service_role;
+
+grant usage on schema public
+  to public, anon,
+  authenticated, service_role;</code></pre>
+<p>我們起初只收回 <code>anon</code> 和 <code>authenticated</code> 對資料表的寫入權限，開着的瀏覽器確實寫不進去。但標明 <code>security definer</code> 的 function 照樣加得到預約，Edge Functions 常用的 <code>service_role</code> key 也一樣。改用上面的指令，三條路都收到 <code>permission denied for schema public</code>，<code>pg_dump</code> 則照常匯出。直接用連線字串寫入的程式不受這條指令限制，要逐個停下。</p>
+<p>開放之前出錯，恢復舊資料庫，執行 <code>grant</code>，重新部署上一個版本便可以。客人的第一個新預約寫進新資料庫之後，便沒有簡單的回頭路：舊資料庫欠了這一個，退回去就要逐筆補抄。換走通告之後的幾小時，要有同事看着。</p>
+<h2 id="retire-old">舊資料庫最後才刪</h2>
+<p>開放之後，舊資料庫保持暫停。<code>lovable.app</code> 的舊網址仍然顯示最後一次發布的版本，要取消發布，舊環境用過的 API key 也要換新。新的一邊照<a href="/blog/system-acceptance-checklist/">驗收清單</a>試過，再備份和還原一次。</p>
+<p>有同事讀得懂 policy 和連線設定的公司，照以上次序自己做得來。沒有的話，Byteraft 的 <a href="/ai-code-review/">AI 程式碼審查</a>由 HK$4,800 起，以有登入功能和一個資料庫的預約系統計算，交一份按風險排列的書面報告。收費不包括代為修正，審查也不是滲透測試。高風險的問題修正之後，可以交給我們<a href="/ai-code-review/#hosting">寄存</a>，按用量和範圍報價。</p>
+<p>在 Lovable 移除資料庫，會把它的備份、用戶帳戶、上載的檔案，以及存放在裏面的匯出檔一併刪除，不能復原。按下去之前，匯出檔要已經下載到公司，並且在空白的資料庫還原過一次。</p>
+<!-- sources -->
+<li><a href="https://docs.lovable.dev/tips-tricks/external-deployment-hosting">Lovable Docs：Deploy and migrate your Lovable app to your own hosting</a>：下載程式碼、分開搬的做法、migration 檔和匯出檔的還原次序、停止寫入、定時工作和舊網址，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership">Lovable Docs：Host your Lovable app yourself</a>：支援的目的地只有 Supabase，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/features/database-backups">Lovable Docs：Back up, restore, and export your project’s database</a>：匯出檔的內容、每 24 小時一次、PostgreSQL 16 或以上，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/features/database">Lovable Docs：Database</a>：SQL editor 的位置，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/features/database-pause-remove">Lovable Docs：Pause, resume, or remove your project’s database</a>：暫停和移除各有甚麼後果，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/features/authentication-users">Lovable Docs：Manage your app’s users</a>：較新的用戶帳戶另外匯出，以及關上新用戶註冊，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.lovable.dev/features/google-auth">Lovable Docs：Add Google authentication to your app</a>：預設使用 Lovable 的 Google 憑證，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.bolt.new/integrations/supabase">Bolt Help：Supabase for databases</a>：按 Claim 把資料庫連同資料轉到公司的 Supabase，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.bolt.new/managing-projects/rollback-backup">Bolt Help：Backups, restore, and version history</a>：在電腦下載 ZIP，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.bolt.new/integrations/git">Bolt Help：GitHub for version control</a>：程式碼同步到 GitHub，2026 年 12 月 23 日查閱</li>
+<li><a href="https://v0.app/docs/github">v0 Docs：GitHub</a>和<a href="https://v0.app/docs/databases">Databases</a>：repository 的擁有者，以及資料庫由 Vercel 帳戶開設，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/integrations/install-an-integration/product-integration">Vercel：Add a Native Integration</a>：移除 integration 會連資料庫的資料一併刪除，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore">Supabase Docs：Backup and Restore using the CLI</a>：匯出三個檔案、還原指令，以及要另外搬的部分，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/reference/cli/supabase-db-dump">Supabase CLI：supabase db dump</a>：--remote 的用法，以及還原後的預設權限，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/platform/project-transfer">Supabase Docs：Transfer a project</a>：轉到另一個 organization 的條件，以及資料、網址和 API key 不變，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/troubleshooting/migrating-auth-users-between-projects">Supabase：Migrating Auth Users Between Supabase Projects</a>：用戶和密碼雜湊值可以搬走，用戶要重新登入，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/database/postgres/roles">Supabase Docs：Postgres Roles</a>：API 使用的 role，以及 postgres role 略過 RLS，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/auth/redirect-urls">Supabase Docs：Redirect URLs</a>：登入之後可以返回的網址，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/auth/social-login/auth-google">Supabase Docs：Sign in with Google</a>：在 OAuth client 加入 project 的 callback 網址，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/auth/auth-smtp">Supabase Docs：Send emails with custom SMTP</a>：自帶電郵服務的對象和數量限制，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/platform/backups">Supabase Docs：Database Backups</a>：備份不包括檔案，刪除 project 會連備份一併刪除，2026 年 12 月 23 日查閱</li>
+<li><a href="https://supabase.com/docs/guides/getting-started/api-keys">Supabase Docs：API keys</a>：secret key 不可以經聊天、電郵或短訊傳送，也不可以放進程式碼，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.postgresql.org/docs/17/ddl-rowsecurity.html">PostgreSQL 17：Row Security Policies</a>：資料表擁有者一般不受 RLS 約束，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.postgresql.org/docs/17/app-pgdump.html">PostgreSQL 17：pg_dump</a>和<a href="https://www.postgresql.org/docs/17/app-pgrestore.html">pg_restore</a>：只匯出一個 schema 的限制、--exit-on-error 和 --list，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.postgresql.org/docs/17/functions-admin.html">PostgreSQL 17：System Administration Functions</a>：set_config 的設定只在一個 transaction 有效，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.google.com/cloud/answer/15549257">Google Cloud 說明：Manage OAuth Clients</a>：redirect_uri_mismatch 和修改生效的時間，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub Docs：Removing sensitive data from a repository</a>：外洩的密鑰要先撤銷或更換，2026 年 12 月 23 日查閱</li>
+<li><a href="https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/">Cloudflare：Time to Live (TTL)</a>和 <a href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html">AWS：Making Route 53 the DNS service for a domain that’s in use</a>：TTL 的作用，以及更改之前先調低，2026 年 12 月 23 日查閱</li>
+<li><a href="https://vercel.com/docs/domains/managing-dns-records">Vercel：Managing DNS Records</a>：MX 紀錄負責收電郵，2026 年 12 月 23 日查閱</li>

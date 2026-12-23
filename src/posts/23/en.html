@@ -12,9 +12,11 @@ checked: 2026-12-23
 <h2 id="check">One query lists every table without RLS</h2>
 <p>Run this in the SQL Editor. It lists tables in <code>public</code> that have RLS off, and whether <code>anon</code>, the role a request without a login runs as, may read or write each one.</p>
 <pre><code>select c.relname as table_name,
-  has_table_privilege('anon', c.oid, 'select') as anon_read,
   has_table_privilege('anon', c.oid,
-    'insert, update, delete') as anon_write
+    'select') as anon_read,
+  has_table_privilege('anon', c.oid,
+    'insert, update, delete')
+    as anon_write
 from pg_class c
 join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public'
@@ -50,9 +52,11 @@ HTTP 200
 
 <h2 id="fix">Close it: enable RLS, revoke the grants, write four policies</h2>
 <p>One statement enables it.</p>
-<pre><code>alter table public.bookings enable row level security;</code></pre>
+<pre><code>alter table public.bookings
+  enable row level security;</code></pre>
 <p>With RLS on and no policy, the same curl returned HTTP 200 and <code>[]</code>. Nothing reports an error, so the app shows "no bookings". The rest follows the order in Supabase's docs: revoke every grant from both client roles, grant back what logged-in users need, write one policy per operation, index the owner column.</p>
-<pre><code>revoke all on table public.bookings from anon, authenticated;
+<pre><code>revoke all on table public.bookings
+  from anon, authenticated;
 grant select, insert, update, delete
   on table public.bookings to authenticated;
 
@@ -137,7 +141,9 @@ from public.bookings;</code></pre>
 on public.bookings for select
 to authenticated
 using (
-  (select auth.jwt()) -&gt; 'user_metadata' -&gt;&gt; 'role' = 'staff'
+  (select auth.jwt())
+    -&gt; 'user_metadata'
+    -&gt;&gt; 'role' = 'staff'
 );
 
 $ curl -s -X PUT "$AUTH/user" \

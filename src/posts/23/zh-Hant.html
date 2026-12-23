@@ -13,7 +13,8 @@ checked: 2026-12-23
 <h2 id="setup">測試環境：三個映像，|一個 bookings table</h2>
 <p>測試用的是一間虛構物理治療中心的 bookings table：兩個病人帳戶，A（陳大文）和 B（李美玲），各有兩個預約。</p>
 <pre><code>create table public.bookings (
-  id bigint generated always as identity primary key,
+  id bigint generated always
+    as identity primary key,
   user_id uuid not null default auth.uid()
     references auth.users (id),
   name text not null,
@@ -53,9 +54,11 @@ HTTP 401
 }</code></pre>
 <p>改動只影響其後新建的 table，舊 table 的 grant 維持不變，舊 project 因此仍然要執行下面的查詢。查詢列出 public 內未啟用 RLS 的 table 和 anon 的讀寫 grant。</p>
 <pre><code>select c.relname as table_name,
-  has_table_privilege('anon', c.oid, 'select') as anon_read,
   has_table_privilege('anon', c.oid,
-    'insert, update, delete') as anon_write
+    'select') as anon_read,
+  has_table_privilege('anon', c.oid,
+    'insert, update, delete')
+    as anon_write
 from pg_class c
 join pg_namespace n on n.oid = c.relnamespace
 where n.nspname = 'public'
@@ -71,7 +74,8 @@ order by 1;
 
 <h2 id="no-policy">啟用 RLS|而未寫 policy：|得到空白清單，沒有錯誤</h2>
 <p>啟用只需要一句 SQL，在 Dashboard 則是 Database &gt; Policies 頁內的 Enable RLS。啟用後不加任何 policy，再發出同一個請求：</p>
-<pre><code>alter table public.bookings enable row level security;
+<pre><code>alter table public.bookings
+  enable row level security;
 
 $ curl -s "$API/bookings?select=id,name,phone,item" \
   -H "apikey: $KEY" \
@@ -108,7 +112,8 @@ HTTP 200
 <pre><code>drop policy "Logged-in users can read bookings"
   on public.bookings;
 
-revoke all on table public.bookings from anon, authenticated;
+revoke all on table public.bookings
+  from anon, authenticated;
 grant select, insert, update, delete
   on table public.bookings to authenticated;
 
@@ -170,8 +175,11 @@ HTTP 200
 <p>B 嘗試改掉 A 的預約 id 1 的電話，得到 200 和空陣列；拿走 Prefer 標頭的話是 204，與 B 成功修改自己預約時得到的 204 沒有分別，delete 亦然。using 把不屬於自己的列篩走，Postgres 當作沒有符合條件的列，不會報錯，文件的說法是「raises nothing, matches zero rows」。</p>
 <p>前端因此不能單憑沒有 error 就顯示「已更新」，要檢查回傳了多少列；測試亦要事後在資料庫確認那一列沒有變動。我們其後以 postgres role 查看，A 的兩個預約原封不動。</p>
 <p>本來就打算公開的 table，例如治療項目和收費，同樣要啟用 RLS，只是 grant 和 policy 只開放 select 給 anon 和 authenticated，寫入仍然留給伺服器端：</p>
-<pre><code>alter table public.treatments enable row level security;
-revoke all on table public.treatments from anon, authenticated;
+<pre><code>alter table public.treatments
+  enable row level security;
+revoke all
+  on table public.treatments
+  from anon, authenticated;
 grant select on table public.treatments
   to anon, authenticated;
 
@@ -207,7 +215,9 @@ HTTP 200
 on public.bookings for select
 to authenticated
 using (
-  (select auth.jwt()) -&gt; 'user_metadata' -&gt;&gt; 'role' = 'staff'
+  (select auth.jwt())
+    -&gt; 'user_metadata'
+    -&gt;&gt; 'role' = 'staff'
 );
 
 $ curl -s -X PUT "$AUTH/user" \

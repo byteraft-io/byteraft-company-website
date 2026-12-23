@@ -24,7 +24,7 @@
 .txt :is(td,th) small,.txt figure small{display:block}
 .txt code{font:.9em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:var(--sf);border-radius:5px;padding:.15em .4em;overflow-wrap:anywhere}
 .print pre{background:#12161e;color:#e8ecf3;border-radius:14px;padding:22px 24px;overflow:auto;font:15.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;tab-size:2}
-.print pre code{background:none;padding:0;font:inherit}
+.print pre code{background:none;padding:0;font:inherit}@media(max-width:700px){.print pre{padding:18px 16px;font-size:14.5px}}
 .txt blockquote{margin:0 0 1.15em;border-left:3px solid var(--o);padding:.1em 0 .1em 1.2em}
 /* drawings and pictures between the paragraphs */
 .txt figure{margin:2.2em 0 2.5em}.txt figure h3{margin:0 0 18px;font-size:23px}.txt figure p{margin:0}.txt figcaption{font-size:15px;line-height:1.7;color:var(--mu);margin-top:14px}

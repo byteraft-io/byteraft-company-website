@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lovable 部署到自己的寄存：AI app 搬遷步驟和實測 | Byteraft</title>
+<meta name="description" content="由 Lovable、Bolt 或 v0 搬到公司帳戶，程式碼、資料表、檔案和密碼都帶得走。實測 1,200 個預約：匯出沒有出錯，還原卻有 21 個錯誤，之後任何用戶都讀得到全部預約。">
+<meta name="robots" content="max-image-preview:large">
+<link rel="canonical" href="https://www.byteraft.io/blog/move-ai-app-to-own-hosting/">
+<link rel="alternate" hreflang="zh-HK" href="https://www.byteraft.io/blog/move-ai-app-to-own-hosting/">
+<link rel="alternate" hreflang="zh-Hant" href="https://www.byteraft.io/blog/move-ai-app-to-own-hosting/">
+<link rel="alternate" hreflang="en" href="https://www.byteraft.io/en/blog/move-ai-app-to-own-hosting/">
+<link rel="alternate" hreflang="zh-Hans" href="https://www.byteraft.io/zh-hans/blog/move-ai-app-to-own-hosting/">
+<link rel="alternate" hreflang="x-default" href="https://www.byteraft.io/blog/move-ai-app-to-own-hosting/">
+<meta name="theme-color" content="#0d1016">
+<meta property="og:type" content="article">
+<meta property="article:published_time" content="2026-12-23">
+<meta property="article:modified_time" content="2026-12-23">
+<meta property="og:site_name" content="Byteraft">
+<meta property="og:url" content="https://www.byteraft.io/blog/move-ai-app-to-own-hosting/">
+<meta property="og:title" content="把 AI 寫的 App 搬到自己的寄存：先搬程式和域名，資料庫留到最後">
+<meta property="og:description" content="由 Lovable、Bolt 或 v0 搬到公司帳戶，程式碼、資料表、檔案和密碼都帶得走。實測 1,200 個預約：匯出沒有出錯，還原卻有 21 個錯誤，之後任何用戶都讀得到全部預約。">
+<meta property="og:image" content="https://www.byteraft.io/assets/share/blog-move-ai-app-to-own-hosting-zh-hant.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_HK">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/site.css?v=08dd54867d">
+<link rel="preload" href="/assets/fonts/latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/b-df65a7836d.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:Bc;font-weight:600;font-display:swap;src:url(/assets/fonts/b-d3550440e9.woff2) format("woff2")}@font-face{font-family:Quo;font-weight:400;font-display:swap;src:url(/assets/fonts/r-7163a2c533.woff2) format("woff2");unicode-range:U+7B80}@font-face{font-family:Rc;font-weight:400;font-display:swap;src:url(/assets/fonts/r-64c33bec55.woff2) format("woff2")}@font-face{font-family:Bp;font-weight:600;font-display:swap;src:url(/assets/fonts/b-df65a7836d.woff2) format("woff2")}@font-face{font-family:Rp;font-weight:400;font-display:swap;src:url(/assets/fonts/r-276e41d279.woff2) format("woff2")}.ahead h1{font-size:60px;line-height:1.3;max-width:19em}.ahead h1.long{font-size:50px}.afacts{display:flex;flex-wrap:wrap;gap:10px 40px;margin-top:30px;font-size:16px}.afacts div{display:flex;gap:10px}.afacts dt{color:var(--mu)}.ab{padding-top:76px}.ag{display:grid;grid-template-columns:270px minmax(0,740px);gap:0 90px}.ag>*{grid-column:2}.toc{grid-column:1;grid-row:1/span 3}.toc>div{position:sticky;top:calc(var(--head) + 32px);max-height:calc(100vh - 150px);overflow:auto}.toc p{font-size:16px;margin-bottom:8px}.toc a{display:block;text-wrap:pretty;padding:7px 0;color:var(--mu);font-size:15.5px;line-height:1.55}.toc a:hover{color:var(--ac)}.txt{font-size:18px;line-height:1.9}.txt>*{margin:0 0 1.15em}.lead1>p:first-child{font-size:22px;line-height:1.8}.txt h2{font-size:34px;line-height:1.4;margin:2.1em 0 .7em;letter-spacing:0}.txt h3{font-size:24px;line-height:1.5;margin:1.9em 0 .5em}.txt h2+h3{margin-top:0}.txt :is(ul,ol):not([class]){padding-left:1.3em}.txt ul:not([class]) li{list-style:disc;margin-bottom:.5em}.txt ol:not([class]) li{list-style:decimal;margin-bottom:.5em}.txt li::marker{color:var(--o)}.txt small{font-size:15.5px;color:var(--mu);line-height:1.75;display:block}.txt :is(td,th) small,.txt figure small{display:block}.txt code{font:.9em/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;background:var(--sf);border-radius:5px;padding:.15em .4em;overflow-wrap:anywhere}.print pre{background:#12161e;color:#e8ecf3;border-radius:14px;padding:22px 24px;overflow:auto;font:15.5px/1.75 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;tab-size:2}.print pre code{background:none;padding:0;font:inherit}@media(max-width:700px){.print pre{padding:18px 16px;font-size:14.5px}}.txt blockquote{margin:0 0 1.15em;border-left:3px solid var(--o);padding:.1em 0 .1em 1.2em}.txt figure{margin:2.2em 0 2.5em}.txt figure h3{margin:0 0 18px;font-size:23px}.txt figure p{margin:0}.txt figcaption{font-size:15px;line-height:1.7;color:var(--mu);margin-top:14px}.tw{overflow-x:auto;margin:1.6em 0 1.9em!important}.tw table{font-size:16px;line-height:1.65}.tw :is(th,td){padding:14px 18px 14px 0;border-top:1px solid var(--ln);min-width:5.5em}.tw thead th{border-top:0;color:var(--mu);font-size:15px;padding-bottom:10px}.tw tbody tr:first-child>*{border-top:2px solid var(--l2)}.tw tr:last-child>*{border-bottom:1px solid var(--ln)}.asrc{margin-top:40px;border-top:2px solid var(--l2);padding-top:26px}.asrc h2{font-size:24px;letter-spacing:0}.asrc summary{display:flex;align-items:baseline;gap:14px;cursor:pointer;list-style:none}.asrc summary::-webkit-details-marker{display:none}.asrc summary::after{content:"";width:11px;height:11px;border:solid var(--o);border-width:0 2.5px 2.5px 0;transform:rotate(45deg);margin-left:auto}.asrc details[open] summary::after{transform:rotate(225deg)}.asrc ol{padding-left:1.5em;margin-top:16px;font-size:15.5px;line-height:1.75;color:var(--mu)}.asrc ol li{list-style:decimal;margin-bottom:.5em;overflow-wrap:anywhere}.aend{display:grid;grid-template-columns:7fr 5fr;gap:56px;align-items:start}.aend p{color:var(--mu);font-size:19px;margin:16px 0 28px;max-width:28em}.aend h3{font:400 16px/1.6 var(--fr);color:var(--mu);margin-bottom:8px}.aend li a{display:grid;grid-template-columns:1fr auto auto;gap:16px;align-items:center;border-top:1px solid var(--ln);padding:18px 0}.aend li:last-child a{border-bottom:1px solid var(--ln)}.aend li b{font-size:22px}.aend li a:hover b{color:var(--ac)}.aend li span{color:var(--mu)}@media(max-width:1120px){.ag{grid-template-columns:minmax(0,740px);justify-content:center}.ag>*,.toc{grid-column:1;grid-row:auto}.toc>div{position:static;max-height:none;border:solid var(--ln);border-width:1px 0;padding:20px 0;margin:8px 0 34px}}@media(max-width:999px){.ahead h1,.ahead h1.long{font-size:34px}.afacts{gap:4px 24px;margin-top:20px;font-size:15px}.ab{padding-top:44px}.txt{font-size:17px}.lead1>p:first-child{font-size:19px}.txt h2{font-size:27px}.txt h3{font-size:21px}.aend{grid-template-columns:1fr;gap:34px}}@media(max-width:700px){.tw.words,.tw.words :is(table,tbody,tr,td,th){display:block}.tw.words thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tw.words tr{border-top:1px solid var(--ln);padding:16px 0}.tw.words tbody tr:first-child{border-top:2px solid var(--l2)}.tw.words tr:last-child{border-bottom:1px solid var(--ln)}.tw.words tbody tr>*{border:0!important;padding:3px 0;min-width:0}.tw.words tbody th{font-size:18px}.tw.words td::before{content:attr(data-h);display:block;color:var(--mu);font-size:14.5px;margin-top:6px}.tw.words.side td{display:grid;grid-template-columns:calc(var(--lab)*14.5/16) minmax(0,1fr);column-gap:16px;align-items:baseline}.tw.words.side td::before{margin-top:0;white-space:nowrap}.tw.words.side tbody th{padding-bottom:5px}}@media(max-width:500px){.tw.c4:not(.words) :is(table,thead,tbody){display:block}.tw.c4:not(.words) tr{display:grid;grid-template-columns:repeat(3,1fr);gap:0 12px;border-top:1px solid var(--ln)}.tw.c4:not(.words) thead tr{border-top:0}.tw.c4:not(.words) tbody tr:first-child{border-top:2px solid var(--l2)}.tw.c4:not(.words) tbody tr:last-child{border-bottom:1px solid var(--ln)}.tw.c4:not(.words) tr>*{border:0!important;min-width:0;padding:0 0 13px}.tw.c4:not(.words) thead th{align-self:end;line-height:1.45;padding-bottom:9px}.tw.c4:not(.words) thead th:first-child{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.tw.c4:not(.words) tbody th{grid-column:1/-1;font-size:17px;padding:12px 0 2px}}@media(max-width:360px){.ahead h1,.ahead h1.long{font-size:30px}}.mv{background:var(--sf);border-radius:18px;padding:28px 34px 26px}.mv-g{--n:78px;display:grid;grid-template-columns:var(--n) minmax(0,1.2fr) 26px minmax(0,4.6fr) 18px minmax(0,1.25fr);font-size:14.5px;line-height:1.35;color:#12161e}:lang(en) .mv-g{--n:92px}.txt .mv p{margin:0;max-width:none}.txt .mv .mv-n{grid-column:1;align-self:center;padding-right:12px;font-size:15px;line-height:1.35}.mv-1{grid-row:3}.mv-2{grid-row:4}.txt .mv .mv-h{grid-row:2;font-size:15px;line-height:1.4;color:#4d535d;padding-bottom:7px}.mv-h1,.mv-c1,.mv-w1{grid-column:2}.mv-h2,.mv-c2,.mv-w2,.mv-r1{grid-column:4}.mv-h3,.mv-c3,.mv-w3,.mv-r2{grid-column:6}.mv-c{grid-row:3;display:grid;min-height:60px;font-size:15.5px}.mv-w{grid-row:4;display:grid;gap:4px;min-height:108px;margin-top:8px}.mv-w2{grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.mv-b{display:grid;place-content:center;justify-items:center;text-align:center;border-radius:7px;padding:7px 2px}.mv-b>b{margin-bottom:3px;font-size:16px}.mv-c .mv-b{background:#fff}.mv-c2 .mv-b{background:#ff5a36}.mv-w .mv-b{background:#12161e;color:#fff}.mv-w3 .mv-b{background:none;border:1.5px dashed #7d8490;color:#3d434d}:lang(en) .mv-w{font-size:13.5px}.mv-x{position:relative;grid-column:3;align-self:center;justify-self:center;width:4px;height:4px;border-radius:50%;background:#7d8490;box-shadow:-7px 0 #7d8490,7px 0 #7d8490}.mv-x1{grid-row:3}.mv-x2{grid-row:4;top:4px}.mv-l{grid-column:5;grid-row:2/6;justify-self:center;width:4px;border-radius:2px;background:#12161e}.txt .mv .mv-f{grid-column:5;grid-row:1;justify-self:center;white-space:nowrap;background:#12161e;color:#fff;border-radius:99px;padding:5px 15px;font-size:15px;line-height:1.5}.txt .mv .mv-r{grid-row:5;font-size:15.5px;line-height:1.4;padding-top:10px}.txt .mv .mv-r1::before{content:"";display:block;height:9px;margin-bottom:8px;border:solid #12161e;border-width:0 2px 2px}.txt .mv .mv-r2{padding-top:25px;color:#b3340f}@media(min-width:1360px){.txt .mv{margin-right:-140px}:lang(en) .mv-w{font-size:14.5px}}@media(max-width:760px){.mv{padding:22px 14px 20px}.mv-g,:lang(en) .mv-g{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;font-size:15px}.txt .mv .mv-1{grid-area:1/1}.txt .mv .mv-2{grid-area:1/2}.txt .mv .mv-n{padding:0}.txt .mv .mv-h{padding:14px 0 6px;font-size:14.5px}.txt .mv .mv-h1{grid-area:2/1/3/3;padding-top:10px}.txt .mv .mv-h2{grid-area:4/1/5/3}.txt .mv .mv-h3{grid-area:9/1/10/3;padding-top:4px}.mv-c1{grid-area:3/1}.mv-w1{grid-area:3/2}.mv-c2{grid-area:5/1}.mv-w2{grid-area:5/2}.mv-c3{grid-area:10/1}.mv-w3{grid-area:10/2}.mv-c,.mv-w,:lang(en) .mv-w{min-height:0;margin:0;font-size:15px}.mv-w2{grid-auto-flow:row}.mv-b{padding:9px 6px}.mv-w2 .mv-b{grid-template-columns:auto 1fr;gap:9px;place-content:center stretch;align-items:baseline;justify-items:start;text-align:left;padding:9px 11px}.mv-b>b{margin:0;font-size:15px}.mv-x{display:none}.txt .mv .mv-r1{grid-area:6/1/7/3;padding:12px 0 8px;text-align:center}.txt .mv .mv-r1::before{display:none}.mv-l{grid-area:7/1/8/3;justify-self:stretch;align-self:center;width:auto;height:4px}.txt .mv .mv-f{grid-area:7/1/8/3;z-index:1}.txt .mv .mv-r2{grid-area:8/1/9/3;padding:8px 0 0;text-align:center}}@media(max-width:360px){.mv-g,:lang(en) .mv-g{column-gap:8px}.mv-c,.mv-w,:lang(en) .mv-w{font-size:14px}.mv-w2 .mv-b{padding:8px;gap:7px}}</style>
+<script>document.documentElement.className='js'</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":["Organization","ProfessionalService"],"@id":"https://www.byteraft.io/#org","name":"Byteraft Limited","alternateName":"Byteraft","url":"https://www.byteraft.io/","logo":"https://www.byteraft.io/assets/logo.png","image":"https://www.byteraft.io/assets/share/home-zh-hant.jpg","email":"hello@byteraft.io","description":"Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構做網站、訂單及庫存系統、手機 App 和 AI 方案，並負責日後的寄存和保養。","address":{"@type":"PostalAddress","addressRegion":"Hong Kong","addressCountry":"HK"},"areaServed":[{"@type":"Country","name":"Hong Kong"},{"@type":"Country","name":"Taiwan"}],"contactPoint":{"@type":"ContactPoint","email":"hello@byteraft.io","contactType":"customer service","availableLanguage":["Chinese","English"]},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"網頁設計","url":"https://www.byteraft.io/web-design/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"系統開發","url":"https://www.byteraft.io/custom-systems/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"訂單管理系統","url":"https://www.byteraft.io/order-management-system/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 開發","url":"https://www.byteraft.io/app-development/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 方案","url":"https://www.byteraft.io/ai-solutions/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 培訓","url":"https://www.byteraft.io/ai-training/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"AI 程式碼審查","url":"https://www.byteraft.io/ai-code-review/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"App 效能優化","url":"https://www.byteraft.io/app-performance-optimization/"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"IT 支援及保養","url":"https://www.byteraft.io/it-support/"}}]},{"@type":"WebSite","@id":"https://www.byteraft.io/#website","url":"https://www.byteraft.io/","name":"Byteraft","publisher":{"@id":"https://www.byteraft.io/#org"},"inLanguage":"zh-Hant-HK"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Byteraft","item":"https://www.byteraft.io/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://www.byteraft.io/blog/"},{"@type":"ListItem","position":3,"name":"把 AI 寫的 App 搬到自己的寄存：先搬程式和域名，資料庫留到最後","item":"https://www.byteraft.io/blog/move-ai-app-to-own-hosting/"}]},{"@type":"BlogPosting","@id":"https://www.byteraft.io/blog/move-ai-app-to-own-hosting/#article","headline":"把 AI 寫的 App 搬到自己的寄存：先搬程式和域名，資料庫留到最後","description":"由 Lovable、Bolt 或 v0 搬到公司帳戶，程式碼、資料表、檔案和密碼都帶得走。實測 1,200 個預約：匯出沒有出錯，還原卻有 21 個錯誤，之後任何用戶都讀得到全部預約。","image":["https://www.byteraft.io/assets/share/blog-move-ai-app-to-own-hosting-zh-hant.jpg"],"datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"zh-Hant-HK","articleSection":"用 AI 寫好的系統，公開之前","author":{"@type":"Organization","@id":"https://www.byteraft.io/#org","name":"Byteraft","url":"https://www.byteraft.io/"},"publisher":{"@id":"https://www.byteraft.io/#org"},"mainEntityOfPage":"https://www.byteraft.io/blog/move-ai-app-to-own-hosting/","isPartOf":{"@id":"https://www.byteraft.io/blog/#blog"}}]}</script>
+</head>
+<body class="p-blog">
+<a class="skip" href="#main">跳到主要內容</a>
+<header class="hd"><div class="w"><a class="wm" href="/">Byteraft</a><nav class="nav" aria-label="主選單"><button type="button" class="nb r" popovertarget="menu" aria-controls="menu" aria-expanded="false">服務<svg class="dn" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></button><a href="/pricing/">收費</a><a href="/work/">案例</a><a href="/blog/" aria-current="true">Blog</a><a href="/about/">關於我們</a></nav>
+<div class="hr"><nav class="lg" aria-label="語言"><a href="/blog/move-ai-app-to-own-hosting/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文" aria-current="true">繁</a><a href="/en/blog/move-ai-app-to-own-hosting/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/blog/move-ai-app-to-own-hosting/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav><a class="btn" href="/contact/">免費諮詢</a></div><button type="button" class="bg" popovertarget="menu" aria-controls="menu" aria-expanded="false" aria-label="選單"><i></i><i></i></button></div>
+<div id="menu" class="mega" popover><nav class="mw" aria-label="服務"><div class="m0"><a class="b" href="/pricing/">收費</a><a class="b" href="/work/">案例</a><a class="b" href="/blog/" aria-current="page">Blog</a><a class="b" href="/about/">關於我們</a></div><div class="mc"><h2 class="r">做新的網站或系統</h2><ul><li><a href="/web-design/"><b>網頁設計</b><span>公司網站、中英文版本</span><em>HK$18,000 起</em></a></li><li><a href="/custom-systems/"><b>系統開發</b><span>預約、庫存、客戶管理</span></a></li><li><a href="/order-management-system/"><b>訂單管理系統</b><span>落單、庫存、送貨單</span><em>HK$68,000 起</em></a></li><li><a href="/app-development/"><b>App 開發</b><span>iOS 及 Android</span></a></li></ul></div><div class="mc"><h2 class="r">在公司用 AI</h2><ul><li><a href="/ai-solutions/"><b>AI 方案</b><span>AI 客服、文件自動化</span></a></li><li><a href="/ai-training/"><b>AI 培訓</b><span>教同事安全使用 AI</span></a></li></ul></div><div class="mc"><h2 class="r"><span class="s">已有系統，</span><span class="s">需要人跟進</span></h2><ul><li><a href="/ai-code-review/"><b>AI 程式碼審查</b><span>檢查用 AI 寫的系統</span><em>HK$4,800 起</em></a></li><li><a href="/ai-code-review/#hosting"><b>寄存及登入管理</b><span>審查後由我們代管</span></a></li><li><a href="/app-performance-optimization/"><b>App 效能優化</b><span>找出太慢的原因</span></a></li><li><a href="/it-support/"><b>IT 支援及保養</b><span>寄存、備份、更新</span></a></li></ul></div>
+<div class="mh"><h2>未決定做哪一項？</h2><p>用幾句話說明你的情況，我們會建議應該先做哪一項。首次諮詢免費。</p><a class="btn" href="/contact/">免費諮詢</a><a class="tl" href="/services/">所有服務 <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="tl" href="/contractor-partners/">承辦商合作 <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<div class="m9"><nav class="lg" aria-label="語言"><a href="/blog/move-ai-app-to-own-hosting/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" title="繁體中文" aria-current="true">繁</a><a href="/en/blog/move-ai-app-to-own-hosting/" hreflang="en-HK" lang="en-HK" title="English">EN</a><a href="/zh-hans/blog/move-ai-app-to-own-hosting/" hreflang="zh-Hans" lang="zh-Hans" title="简体中文">简</a></nav><span><a href="/tw/" hreflang="zh-Hant-TW">台灣站</a></span></div></nav></div></header>
+<main id="main">
+<article class="art tech"><header class="top ahead"><div class="w"><nav class="crumb" aria-label="你在這裡"><ol><li><a href="/">首頁</a></li><li><a href="/blog/">Blog</a></li><li><a href="/blog/#made">安全</a></li></ol></nav>
+<h1 class="long"><span class="s">把 AI 寫的 App</span> <span class="s">搬到自己的寄存：</span><span class="s">先搬程式和域名，</span><span class="s">資料庫留到最後</span></h1><dl class="afacts"><div><dt>發布</dt><dd><time datetime="2026-12-23">2026 年 12 月 23 日</time></dd></div><div><dt>資料核對</dt><dd><time datetime="2026-12-23">2026 年 12 月 23 日</time></dd></div><div><dt>讀者</dt><dd>IT、開發</dd></div></dl></div></header>
+<div class="wt t0 ab"><div class="w ag"><nav class="toc" aria-labelledby="toc"><div><p class="b" id="toc">內容</p><ol><li><a href="#accounts">搬之前要齊備的帳戶</a></li><li><a href="#code-first">先搬程式和域名</a></li><li><a href="#database-route">資料庫不一定要匯出</a></li><li><a href="#restore-errors"><span class="s">匯出成功，</span><span class="s">還原出現 21 個錯誤</span></a></li><li><a href="#owner-sees-all"><span class="s">規則還原了，</span><span class="s">卻沒有執行</span></a></li><li><a href="#not-in-the-file"><span class="s">Google 登入、電郵</span><span class="s">和檔案要另外搬</span></a></li><li><a href="#test-backup"><span class="s">截短的備份</span><span class="s">照樣列得出內容</span></a></li><li><a href="#move-night">停止寫入的一晚</a></li><li><a href="#retire-old">舊資料庫最後才刪</a></li></ol></div></nav>
+<div class="txt lead1">
+<p>程式碼、資料表、客人上載的檔案，連同登入密碼，都可以由 Lovable、Bolt 或 v0 搬到公司自己的帳戶。先搬程式和域名，新舊兩個寄存暫時共用原來的資料庫，網址不變，客人不會察覺。資料庫留到最後，只有那一晚要停止寫入，貼出一段短通告。</p>
+<p>最容易漏看的是權限。我們試搬了一個有 1,200 個預約的 Supabase 資料庫，匯出沒有出錯，還原到一般的 Postgres 卻有 21 個錯誤。補好之後，App 用資料庫擁有者的身份一連線，任何用戶都讀得到全部預約。因此要先用副本試搬，以兩個帳戶登入核對，才定出正式搬遷的日子。</p>
+</div>
+<div class="txt">
+<h2 id="accounts">搬之前要齊備的帳戶</h2>
+<p>每個帳戶都要在公司名下，誰應該持有哪一個，可以照<a class="tx" href="/blog/domain-hosting-email-ownership/">另一張清單</a>核對。Google 和電郵服務最易漏掉，因為 Lovable 平時可以代辦。</p>
+<div class="tw words c3 side" style="--lab:3.3em"><table>
+<thead><tr><th scope="col">帳戶</th><th scope="col">放甚麼</th><th scope="col">搬之前</th></tr></thead>
+<tbody>
+<tr><th scope="row">GitHub</th><td data-h="放甚麼"><span>程式碼和 migration 檔</span></td><td data-h="搬之前"><span>確認最新版本已經同步，並在另一部電腦啟動過</span></td></tr>
+<tr><th scope="row">寄存</th><td data-h="放甚麼"><span>執行中的 App 和環境變數</span></td><td data-h="搬之前"><span>用臨時網址部署一份；未選好的，先看<a class="tx" href="/blog/hosting-vercel-cloudflare-aws/">三家寄存的分別</a></span></td></tr>
+<tr><th scope="row">域名</th><td data-h="放甚麼"><span>把網址指向寄存的 DNS 紀錄</span></td><td data-h="搬之前"><span>抄下全部現有紀錄，再調低 TTL</span></td></tr>
+<tr><th scope="row">資料庫</th><td data-h="放甚麼"><span>資料表、用戶和檔案</span></td><td data-h="搬之前"><span>要匯出再還原的，開兩個空白的，一個供試搬用</span></td></tr>
+<tr><th scope="row">Google Cloud</th><td data-h="放甚麼"><span>「用 Google 登入」的 OAuth client</span></td><td data-h="搬之前"><span>加入新的 callback 網址，舊的暫時保留</span></td></tr>
+<tr><th scope="row">電郵服務</th><td data-h="放甚麼"><span>確認註冊和重設密碼的電郵</span></td><td data-h="搬之前"><span>驗證公司的域名，取得 SMTP 設定</span></td></tr>
+<tr><th scope="row">外間服務</th><td data-h="放甚麼"><span>付款、短訊和 AI 的 API key</span></td><td data-h="搬之前"><span>列出每條 key 和 webhook 用在哪裏，準備換新</span></td></tr>
+</tbody>
+</table></div>
+<p>連線字串、密碼和 API key 只放在寄存的環境變數和密碼管理工具，不要貼在 WhatsApp、電郵或程式碼內。匯出檔載有客人的姓名、電話和密碼雜湊值，同樣不可以放進 repository。萬一有 key 上了 GitHub，第一步是撤銷或更換，單是刪走檔案，歷史紀錄裏仍然找得到。</p>
+<h2 id="code-first">先搬程式和域名</h2>
+<p>三家的程式碼都可以同步到公司的 GitHub；想直接下載 ZIP，Lovable 要用付費計劃，Bolt 要用電腦版。部署到新寄存時，環境變數仍然填原來資料庫的網址和 key，讀寫的便是同一批資料。Lovable 的文件支援這樣分開搬，AI 功能和 connectors 暫時經它運行，資料庫搬走時才換成公司自己的帳戶。用 Bolt 內置資料庫的，先照下一節把它轉到公司名下，再換寄存。</p>
+<p>臨時網址要先加入登入設定的 Redirect URLs，否則用 Google 登入之後會跳回舊網址。全部試妥，才更改域名。TTL 是各地 DNS 伺服器可以沿用舊答案的秒數，原本是一日的，最少要早一日調低到 300 秒，新寄存萬一有問題，一般幾分鐘便改得回來。</p>
+<p>只改指向 App 的 A 或 CNAME 紀錄，MX 不要動，公司電郵便不受影響。DNS 更新期間，客人有的到舊寄存，有的到新寄存，但資料庫只有一個，預約不會散落兩邊。</p>
+<h2 id="database-route">資料庫不一定要匯出</h2>
+<p>怎樣搬，看資料庫現時在哪裏。這三種情況毋須匯出：</p>
+<ul>
+<li><b>Bolt 的資料庫</b>：付費計劃按 Claim，資料庫便連同資料成為公司 Supabase 帳戶內的 project，條件見<a class="tx" href="/blog/lovable-bolt-v0-comparison/">三個工具的比較</a>。</li>
+<li><b>v0 接駁的資料庫</b>：由連接 v0 的 Vercel 帳戶開設。帳戶屬公司的話，資料庫可以留在原處，新寄存填上同一組環境變數。日後不要在 Vercel 移除這個 integration，否則資料庫會連資料一併刪除。</li>
+<li><b>自行接駁的 Supabase</b>：project 在同事私人帳戶的，先把他加入公司的 organization，由他以 Owner 身份整個轉過去，資料、網址和 API key 都不變。</li>
+</ul>
+<p>Lovable 的內置資料庫才要匯出再還原。每 24 小時只可以匯出一次，試搬和正式搬遷不能排在同一日。支援的目的地只有 Supabase，由 Supabase 代管或公司自行寄存都可以。開一個公司自己的 project 是最短的路，因為登入功能和 App 倚賴的 role 本來就有。</p>
+<p>還原時照它的指引，先按次序執行 repository 內的 migration 檔，建好資料表和規則。然後用 PostgreSQL 16 或以上的 <code>pg_restore</code>，由匯出檔只取資料。遇到衝突不要貿然加上 <code>--clean</code>，這個選項會先刪走同名的物件。</p>
+<p>搬到一般的 Postgres，例如 AWS RDS，Lovable 並不支援，登入和檔案儲存要由工程師補上。我們試搬的就是這條路。</p>
+<h2 id="restore-errors"><span class="s">匯出成功，</span><span class="s">還原出現 21 個錯誤</span></h2>
+<p>測試在 2026 年 12 月 23 日做，全程在我們自己的電腦。來源是 Supabase 的 Postgres 17.6 和 Auth 映像，載有虛構的物理治療預約，兩個用戶各有 700 和 500 個。目的地是一般的 Postgres 17.12。上載的檔案、定時工作、Edge Functions 和 Google 登入都不在測試之內。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ pg_dump --schema=public \
+    --format=custom \
+    --file=app.dump "$OLD_DB_URL"
+exit code 0
+
+$ pg_restore --no-owner \
+    --dbname="$NEW_DB_URL" app.dump
+schema "auth" does not exist
+role "authenticated" does not exist
+role "anon" does not exist
+errors ignored on restore: 21
+exit code 1</code></pre></div>
+<p>輸出只節錄四行，並略去行首的字樣。匯出的 exit code 0 只代表檔案寫好了。新資料庫收到三種治療的價目，1,200 個預約卻一個也沒有。</p>
+<p>除了一個無關重要的，21 個錯誤只有兩個起因。<code>bookings</code> 引用 <code>auth.users</code> 和 <code>auth.uid()</code>，而 <code>auth</code> schema 不在只含 <code>public</code> 的檔案內，這個資料表便建不成。兩條 policy（讀寫規則）寫給 <code>anon</code> 和 <code>authenticated</code>，一般的 Postgres 沒有這兩個 role，規則也就沒有過來。</p>
+<p>我們重新開一個空白的資料庫，先補回 role 和 <code>auth</code> schema：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>create role anon;
+create role authenticated;
+create role service_role;
+create schema auth;
+create table auth.users (
+  id uuid primary key, email text);
+create function auth.uid()
+returns uuid language sql stable
+as $$
+select nullif(current_setting(
+  'request.jwt.claim.sub', true
+), '')::uuid
+$$;</code></pre></div>
+<p>抄入用戶的 id 和電郵之後，再還原一次。<code>site</code> 是新資料庫擁有者的 role，這次 1,200 個預約和兩條 policy 全部到齊：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>$ pg_restore --role=site \
+    --no-owner --no-privileges \
+    --schema=public \
+    --dbname="$NEW_DB_URL" app.dump
+exit code 0</code></pre></div>
+<h2 id="owner-sees-all"><span class="s">規則還原了，</span><span class="s">卻沒有執行</span></h2>
+<p>App 如果用資料表擁有者的 role 連線，Postgres 一般不會執行 Row Level Security（RLS）。這是 PostgreSQL 文件列明的設計。用 <code>--no-owner</code> 還原，資料表便屬於執行還原的 role；之後把同一條連線字串交給 App，App 就成了擁有者。Supabase 的 <code>postgres</code> role 同樣略過 RLS。</p>
+<div class="tw c2" tabindex="0" role="region" aria-label="表 2：App 的 role"><table role="table">
+<thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">App 的 role</th><th role="columnheader" scope="col">讀到的預約</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th role="rowheader" scope="row"><span class="s">資料表的</span><span class="s">擁有者</span></th><td role="cell">1,200，不論誰登入</td></tr>
+<tr role="row"><th role="rowheader" scope="row">另開的 role</th><td role="cell">0</td></tr>
+<tr role="row"><th role="rowheader" scope="row"><span class="s">另開的 role，</span><span class="s">已修正</span></th><td role="cell">用戶 A 700，用戶 B 500，未登入 0</td></tr>
+</tbody>
+</table></div>
+<p>測試中另開的 role 叫 <code>app</code>，已經有資料表的讀寫權限，讀到 0 個是因為 policy 只寫給 <code>authenticated</code>。這時不要為了讓畫面有資料而放寬 policy。只須讓 <code>app</code> 加入 <code>authenticated</code>，再在每個 transaction 開始時說明替哪個用戶工作：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>grant authenticated to app;
+
+begin;
+select set_config(
+  'request.jwt.claim.sub',
+  '&lt;用戶的 id&gt;', true);
+select count(*)
+  from public.bookings;
+commit;</code></pre></div>
+<p>最後的 <code>true</code> 令設定只在這個 transaction 有效，下一位用戶不會沿用。修正之後，用戶 B 以 A 的名義加預約，資料庫回應 <code>new row violates row-level security policy</code>。</p>
+<p>搬到公司自己的 Supabase，App 經 API 讀寫的部分會按用戶有沒有登入使用 <code>authenticated</code> 或 <code>anon</code>，policy 照常執行。權限仍然要試，因為 Supabase 的文件提醒，還原的資料表會得到新 project 的預設權限，可能比原來寬。兩條路都可以照 <a class="tx" href="/blog/supabase-rls-guide/">Supabase RLS 教學</a>用兩個帳戶逐項核對。</p>
+<h2 id="not-in-the-file"><span class="s">Google 登入、電郵</span><span class="s">和檔案要另外搬</span></h2>
+<ul>
+<li><b>密碼</b>：以 bcrypt 雜湊值存放在 <code>auth.users</code>，只匯出 <code>public</code> 便沒有這一欄。測試中抄到新資料庫之後，原來的密碼通過，錯的不通過，客人只須重新登入一次。Lovable 的完整匯出包括在內，不過較新的 App 可能用另一種用戶帳戶，要在 Users 一頁另外匯出。</li>
+<li><b>Google 登入</b>：換了 Supabase project，callback 網址便不同，沒有預先加入 OAuth client，Google 會顯示 <code>redirect_uri_mismatch</code>。修改要五分鐘至幾小時才生效，應該早一日加入。Lovable 預設用自己的 Google 憑證，搬走時要換成公司的。這類客人還原之後能否認回原來的資料，試搬時要用真的 Google 帳戶試一次。</li>
+<li><b>電郵</b>：Supabase 自帶的電郵只寄給 project 團隊的成員，每小時兩封。未設定公司的 SMTP 之前，忘記密碼的客人收不到電郵。</li>
+<li><b>檔案</b>：資料庫備份只有檔案的紀錄，沒有檔案本身。Lovable 要在 Storage 逐個 bucket 下載，再上載到新的一邊。</li>
+<li><b>Edge Functions 和密鑰</b>：程式在 repository 內，用 <code>supabase functions deploy</code> 重新部署；密鑰逐條輸入，付款等服務的 webhook 改到新網址。</li>
+<li><b>定時工作</b>：在新的一邊重新建立，開放之前不要啟動，否則兩邊同時運行，客人可能收到兩次提示。</li>
+</ul>
+<h2 id="test-backup"><span class="s">截短的備份</span><span class="s">照樣列得出內容</span></h2>
+<p>新資料庫的第一份備份，要在開放之前還原一次。我們把一份備份檔只留下首六成，<code>pg_restore --list</code> 仍然列出每個資料表，exit code 也是 0。真正還原時才出現 <code>could not read from input file: end of file</code>，預約一個也沒有。完整的一份還原之後，1,200 個預約的 checksum 與原本一致。</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>pg_dump --format=custom \
+  --file=backup.dump "$NEW_DB_URL"
+
+pg_restore --exit-on-error \
+  --dbname="$TRIAL_DB_URL" \
+  backup.dump
+
+psql "$TRIAL_DB_URL" -c \
+  'select count(*) from bookings'</code></pre></div>
+<p><code>TRIAL_DB_URL</code> 是一個空白的資料庫，放在另一部伺服器的話，要先開設同樣的 role。還原的 exit code 是 0，每個資料表的數目又與正式資料庫相同，才算合格。</p>
+<p>資料庫在 Supabase 的，官方指引用 CLI 匯出三個檔案，電腦要先裝有 Docker：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>supabase db dump \
+  --remote="$NEW_DB_URL" \
+  -f roles.sql --role-only
+
+supabase db dump \
+  --remote="$NEW_DB_URL" \
+  -f schema.sql
+
+supabase db dump \
+  --remote="$NEW_DB_URL" \
+  -f data.sql \
+  --use-copy --data-only \
+  -x storage.buckets_vectors \
+  -x storage.vector_indexes</code></pre></div>
+<p>匯出之後在 <code>data.sql</code> 搜尋 <code>encrypted_password</code>，找不到就是沒有包括用戶。還原時照官方指引保留 <code>ON_ERROR_STOP=1</code>，遇到錯誤才會停下來。備份另存一份在 Supabase 以外，因為刪除 project 會連它的備份一併刪除。</p>
+<h2 id="move-night">停止寫入的一晚</h2>
+<p>要匯出再還原的 App 才有這一晚。選一個少人使用的晚上，通告貼多久，由試搬時量度到的時間決定。</p>
+<figure class="mv"><div class="mv-g" role="img" aria-label="搬遷的次序，兩條時間線並列。客人看到的一條：早幾日照常使用，當晚看到短通告，之後照常使用。公司做的一條：早幾日更改域名和試搬一次；當晚依次停止寫入、匯出、還原和核對、接上新資料庫、試用；之後舊資料庫保持暫停。通告換走之後的第一個新預約是分界：之前可以退回舊資料庫，之後沒有簡單的回頭路。"><p class="mv-n mv-1 b">客人看到</p><p class="mv-n mv-2 b">公司做</p><p class="mv-h mv-h1">早幾日</p><p class="mv-h mv-h2">當晚</p><p class="mv-h mv-h3">之後</p><div class="mv-c mv-c1"><span class="mv-b"><span>照常使用</span></span></div><div class="mv-c mv-c2"><span class="mv-b b"><span>短通告</span></span></div><div class="mv-c mv-c3"><span class="mv-b"><span>照常使用</span></span></div><div class="mv-w mv-w1"><span class="mv-b"><span><span class="s">更改</span><span class="s">域名</span></span></span><span class="mv-b"><span><span class="s">試搬</span><span class="s">一次</span></span></span></div><div class="mv-w mv-w2"><span class="mv-b"><b>1</b><span><span class="s">停止</span><span class="s">寫入</span></span></span><span class="mv-b"><b>2</b><span>匯出</span></span><span class="mv-b"><b>3</b><span><span class="s">還原</span><span class="s">和核對</span></span></span><span class="mv-b"><b>4</b><span><span class="s">接上新</span><span class="s">資料庫</span></span></span><span class="mv-b"><b>5</b><span>試用</span></span></div><div class="mv-w mv-w3"><span class="mv-b"><span><span class="s">舊資料庫</span><span class="s">保持暫停</span></span></span></div><i class="mv-x mv-x1"></i><i class="mv-x mv-x2"></i><i class="mv-l"></i><p class="mv-f b">第一個新預約</p><p class="mv-r mv-r1">可以退回舊資料庫</p><p class="mv-r mv-r2 b"><span class="s">沒有簡單的</span><span class="s">回頭路</span></p></div><figcaption>短通告只蓋住當晚的五步。更改域名和試搬都在早幾日做，客人看不出分別。</figcaption></figure>
+<ol>
+<li><b>停止寫入</b>：在新寄存換上通告，停下定時工作和 webhook，在登入設定關上新用戶註冊，再到舊資料庫的 SQL editor 執行下面的 <code>revoke</code>。早上打開了一直未關的瀏覽器看不到通告，沒有這一步仍然會寫進去。</li>
+<li><b>匯出</b>：記下每個資料表的數目，取得最後一份資料，連同試搬之後新增的檔案一併下載，然後暫停舊資料庫。Lovable 的暫停在 Database settings，按 Wake up 可以恢復。</li>
+<li><b>還原和核對</b>：照試搬的步驟還原到空白的新資料庫，不要沿用試搬的那個，再逐個資料表核對數目。</li>
+<li><b>接上新資料庫</b>：更改環境變數內的網址和 key，重新 build 和部署。這兩個值在 build 的時候寫進網頁，只改設定不會生效。</li>
+<li><b>試用</b>：在臨時網址用兩個帳戶登入，試過新增、上載和重設密碼，才換走通告，啟動定時工作。</li>
+</ol>
+<p>第一段指令關上 App 進入舊資料庫的路，要退回時才用第二段打開：</p>
+<div class="print"><pre tabindex="0" role="region" aria-label="程式碼"><code>revoke usage on schema public
+  from public, anon,
+  authenticated, service_role;
+
+grant usage on schema public
+  to public, anon,
+  authenticated, service_role;</code></pre></div>
+<p>我們起初只收回 <code>anon</code> 和 <code>authenticated</code> 對資料表的寫入權限，開着的瀏覽器確實寫不進去。但標明 <code>security definer</code> 的 function 照樣加得到預約，Edge Functions 常用的 <code>service_role</code> key 也一樣。改用上面的指令，三條路都收到 <code>permission denied for schema public</code>，<code>pg_dump</code> 則照常匯出。直接用連線字串寫入的程式不受這條指令限制，要逐個停下。</p>
+<p>開放之前出錯，恢復舊資料庫，執行 <code>grant</code>，重新部署上一個版本便可以。客人的第一個新預約寫進新資料庫之後，便沒有簡單的回頭路：舊資料庫欠了這一個，退回去就要逐筆補抄。換走通告之後的幾小時，要有同事看着。</p>
+<h2 id="retire-old">舊資料庫最後才刪</h2>
+<p>開放之後，舊資料庫保持暫停。<code>lovable.app</code> 的舊網址仍然顯示最後一次發布的版本，要取消發布，舊環境用過的 API key 也要換新。新的一邊照<a class="tx" href="/blog/system-acceptance-checklist/">驗收清單</a>試過，再備份和還原一次。</p>
+<p>有同事讀得懂 policy 和連線設定的公司，照以上次序自己做得來。沒有的話，Byteraft 的 <a class="tx" href="/ai-code-review/">AI 程式碼審查</a>由 HK$4,800 起，以有登入功能和一個資料庫的預約系統計算，交一份按風險排列的書面報告。收費不包括代為修正，審查也不是滲透測試。高風險的問題修正之後，可以交給我們<a class="tx" href="/ai-code-review/#hosting">寄存</a>，按用量和範圍報價。</p>
+<p>在 Lovable 移除資料庫，會把它的備份、用戶帳戶、上載的檔案，以及存放在裏面的匯出檔一併刪除，不能復原。按下去之前，匯出檔要已經下載到公司，並且在空白的資料庫還原過一次。</p>
+</div>
+<footer class="asrc"><details open><summary><h2>資料來源</h2><span class="r">29 項</span></summary><ol><li><a class="tx" rel="noopener" href="https://docs.lovable.dev/tips-tricks/external-deployment-hosting">Lovable Docs：Deploy and migrate your Lovable app to your own hosting</a>：下載程式碼、分開搬的做法、migration 檔和匯出檔的還原次序、停止寫入、定時工作和舊網址，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership">Lovable Docs：Host your Lovable app yourself</a>：支援的目的地只有 Supabase，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.lovable.dev/features/database-backups">Lovable Docs：Back up, restore, and export your project’s database</a>：匯出檔的內容、每 24 小時一次、PostgreSQL 16 或以上，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.lovable.dev/features/database">Lovable Docs：Database</a>：SQL editor 的位置，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.lovable.dev/features/database-pause-remove">Lovable Docs：Pause, resume, or remove your project’s database</a>：暫停和移除各有甚麼後果，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.lovable.dev/features/authentication-users">Lovable Docs：Manage your app’s users</a>：較新的用戶帳戶另外匯出，以及關上新用戶註冊，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.lovable.dev/features/google-auth">Lovable Docs：Add Google authentication to your app</a>：預設使用 Lovable 的 Google 憑證，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://support.bolt.new/integrations/supabase">Bolt Help：Supabase for databases</a>：按 Claim 把資料庫連同資料轉到公司的 Supabase，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://support.bolt.new/managing-projects/rollback-backup">Bolt Help：Backups, restore, and version history</a>：在電腦下載 ZIP，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://support.bolt.new/integrations/git">Bolt Help：GitHub for version control</a>：程式碼同步到 GitHub，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://v0.app/docs/github">v0 Docs：GitHub</a>和<a class="tx" rel="noopener" href="https://v0.app/docs/databases">Databases</a>：repository 的擁有者，以及資料庫由 Vercel 帳戶開設，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://vercel.com/docs/integrations/install-an-integration/product-integration">Vercel：Add a Native Integration</a>：移除 integration 會連資料庫的資料一併刪除，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/platform/migrating-within-supabase/backup-restore">Supabase Docs：Backup and Restore using the CLI</a>：匯出三個檔案、還原指令，以及要另外搬的部分，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/reference/cli/supabase-db-dump">Supabase CLI：supabase db dump</a>：--remote 的用法，以及還原後的預設權限，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/platform/project-transfer">Supabase Docs：Transfer a project</a>：轉到另一個 organization 的條件，以及資料、網址和 API key 不變，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/troubleshooting/migrating-auth-users-between-projects">Supabase：Migrating Auth Users Between Supabase Projects</a>：用戶和密碼雜湊值可以搬走，用戶要重新登入，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/database/postgres/roles">Supabase Docs：Postgres Roles</a>：API 使用的 role，以及 postgres role 略過 RLS，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/auth/redirect-urls">Supabase Docs：Redirect URLs</a>：登入之後可以返回的網址，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/auth/social-login/auth-google">Supabase Docs：Sign in with Google</a>：在 OAuth client 加入 project 的 callback 網址，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/auth/auth-smtp">Supabase Docs：Send emails with custom SMTP</a>：自帶電郵服務的對象和數量限制，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/platform/backups">Supabase Docs：Database Backups</a>：備份不包括檔案，刪除 project 會連備份一併刪除，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://supabase.com/docs/guides/getting-started/api-keys">Supabase Docs：API keys</a>：secret key 不可以經聊天、電郵或短訊傳送，也不可以放進程式碼，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://www.postgresql.org/docs/17/ddl-rowsecurity.html">PostgreSQL 17：Row Security Policies</a>：資料表擁有者一般不受 RLS 約束，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://www.postgresql.org/docs/17/app-pgdump.html">PostgreSQL 17：pg_dump</a>和<a class="tx" rel="noopener" href="https://www.postgresql.org/docs/17/app-pgrestore.html">pg_restore</a>：只匯出一個 schema 的限制、--exit-on-error 和 --list，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://www.postgresql.org/docs/17/functions-admin.html">PostgreSQL 17：System Administration Functions</a>：set_config 的設定只在一個 transaction 有效，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://support.google.com/cloud/answer/15549257">Google Cloud 說明：Manage OAuth Clients</a>：redirect_uri_mismatch 和修改生效的時間，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository">GitHub Docs：Removing sensitive data from a repository</a>：外洩的密鑰要先撤銷或更換，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://developers.cloudflare.com/dns/manage-dns-records/reference/ttl/">Cloudflare：Time to Live (TTL)</a>和 <a class="tx" rel="noopener" href="https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/migrate-dns-domain-in-use.html">AWS：Making Route 53 the DNS service for a domain that’s in use</a>：TTL 的作用，以及更改之前先調低，2026 年 12 月 23 日查閱</li>
+<li><a class="tx" rel="noopener" href="https://vercel.com/docs/domains/managing-dns-records">Vercel：Managing DNS Records</a>：MX 紀錄負責收電郵，2026 年 12 月 23 日查閱</li></ol></details></footer></div></div>
+</article>
+<section class="sc"><div class="w aend"><div><h2><span class="s">App 要搬到</span><span class="s">公司自己的帳戶？</span></h2><p>寫下 App 用哪個工具做、資料庫現時在誰的帳戶、打算搬到哪裏，密碼和連線字串不要傳來。首次諮詢免費。</p><a class="btn" href="/contact/">免費諮詢 <svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div><div><h3 class="r">相關服務</h3><ul><li><a href="/ai-code-review/"><b>AI 程式碼審查</b><span>HK$4,800 起</span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div></section>
+<section class="sc last"><div class="w"><div class="sh"><h2>接着看</h2></div><ul class="bl"><li><a href="/blog/lovable-bolt-v0-comparison/"><em>安全</em><div><h3><span class="s">Lovable、Bolt、</span><span class="s">v0 比較：程式碼、</span><span class="s">資料庫和寄存</span><span class="s">最後在誰手上？</span></h3><p>AI 寫的 App，哪些部分帶得走，怎樣帶走</p></div><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/blog/hosting-vercel-cloudflare-aws/"><em>網站</em><div><h3><span class="s">網站寄存比較：</span><span class="s">Vercel、Cloudflare</span> <span class="s">和 AWS 香港區，</span><span class="s">先看訪客在哪裏</span></h3><p>程式預設在美國運行，在哪裏改</p></div><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="/blog/supabase-rls-guide/"><em>安全</em><div><h3><span class="s">Supabase RLS 教學：</span><span class="s">人人讀到全部資料，</span><span class="s">改成各人只讀自己的</span></h3><p>用一條 curl 驗證 RLS，再逐步修正</p></div><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></section>
+</main>
+<footer class="ft"><div class="w"><div class="fc"><div class="fb"><a class="wm" href="/">Byteraft</a><p>Byteraft Limited 是香港的軟件公司，為中小企、社企及非牟利機構做網站、訂單及庫存系統、手機 App 和 AI 方案，並負責日後的寄存和保養。</p><a class="ml" href="mailto:hello@byteraft.io">hello@byteraft.io</a></div>
+<div><h2>服務</h2><ul class="two"><li><a href="/web-design/">網頁設計</a></li><li><a href="/custom-systems/">系統開發</a></li><li><a href="/order-management-system/">訂單管理系統</a></li><li><a href="/app-development/">App 開發</a></li><li><a href="/ai-solutions/">AI 方案</a></li><li><a href="/ai-training/">AI 培訓</a></li><li><a href="/ai-code-review/">AI 程式碼審查</a></li><li><a href="/ai-code-review/#hosting">寄存及登入管理</a></li><li><a href="/app-performance-optimization/">App 效能優化</a></li><li><a href="/it-support/">IT 支援及保養</a></li></ul></div>
+<div><h2>公司</h2><ul><li><a href="/work/">案例</a></li><li><a href="/pricing/">收費</a></li><li><a href="/about/">關於我們</a></li><li><a href="/blog/" aria-current="page">Blog</a></li><li><a href="/faq/">常見問題</a></li><li><a href="/contractor-partners/">承辦商合作</a></li><li><a href="/contact/">聯絡我們</a></li></ul></div>
+<div><h2>地區及語言</h2><ul><li><a href="/blog/move-ai-app-to-own-hosting/" aria-current="true">香港</a></li><li><a href="/tw/" hreflang="zh-Hant-TW">台灣站</a></li><li><a href="/blog/move-ai-app-to-own-hosting/" hreflang="zh-Hant-HK" lang="zh-Hant-HK" aria-current="true">繁體中文</a></li><li><a href="/en/blog/move-ai-app-to-own-hosting/" hreflang="en-HK" lang="en-HK">English</a></li><li><a href="/zh-hans/blog/move-ai-app-to-own-hosting/" hreflang="zh-Hans" lang="zh-Hans">简体中文</a></li></ul></div></div>
+<div class="fe"><p>© 2026 Byteraft Limited. 香港</p><a href="/privacy/">私隱政策</a><a href="/legal/">使用條款</a></div></div></footer>
+<script src="/assets/site.js?v=08dd54867d" defer></script>
+</body>
+</html>

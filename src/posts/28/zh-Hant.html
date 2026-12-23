@@ -26,8 +26,11 @@ askp: 寫下最慢的一頁或一個動作、大約要等多少秒，以及網�
     --output-path=./run-$i \
     --chrome-flags="--headless" --quiet
 done
-jq '.audits["largest-contentful-paint"].numericValue' \
-  run-*.report.json | sort -n | sed -n 3p</code></pre>
+jq '.audits
+  ["largest-contentful-paint"]
+  .numericValue' \
+  run-*.report.json |
+  sort -n | sed -n 3p</code></pre>
 <p>版本要寫死在指令內，因為權重會隨版本改變，例如 CLS 在 Lighthouse 8 只佔 15%。預設設定模擬一部中價手機，處理器慢四倍，線路 1.6 Mbps，每次往返 150 毫秒。本站的數字全部在 12 月 23 日用這個版本量得，新舊兩版由同一部電腦輪流送出，每頁五次取中位數。</p>
 <p>減速方式同樣要前後一致。預設的 simulate 先全速載入一次，再推算慢線路需要多少時間；加上 --throttling-method=devtools，則在載入時真的減慢線路。舊版首頁用前者得 3.08 秒，用後者得 2.34 秒，一個超標、一個合格。<a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md">文件</a>承認兩種方式都有誤差，所以秒數不可以混合比較，差別不大時就兩種都量一次，方向一致才下結論。</p>
 <p>要知道時間花在哪一段，應該用 devtools。報告的 LCP breakdown 把 LCP 分成四段，但預設方式記錄的是全速載入的那一次，舊版首頁的相片看來只用了 4 毫秒下載。改用 devtools 之後，下載一段變成 1.7 秒，佔 LCP 的 73%。</p>
@@ -93,7 +96,8 @@ jq '.audits["largest-contentful-paint"].numericValue' \
 </tbody>
 </table>
 <p>伺服器的回應時間用一條指令就量得到，印出的秒數包括 DNS 和建立連線，<a href="https://web.dev/articles/ttfb">Google 建議</a>在 0.8 秒以內。</p>
-<pre><code>curl -s -o /dev/null -w '%{time_starttransfer}\n' \
+<pre><code>curl -s -o /dev/null \
+  -w '%{time_starttransfer}\n' \
   https://example.com/</code></pre>
 
 <h2 id="app">要登入的系統，|由一次點擊量起</h2>
@@ -111,7 +115,8 @@ Seq Scan on orders (... rows=74 loops=1)
   Rows Removed by Filter: 399926
 Execution Time: 8.152 ms
 
--- 加上 (customer_id, created_at DESC) 的 index
+-- 加上 index
+-- (customer_id, created_at DESC)
 Index Scan using orders_customer_created
   on orders (... rows=20 loops=1)
 Execution Time: 0.023 ms</code></pre>
