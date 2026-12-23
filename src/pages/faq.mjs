@@ -14,7 +14,7 @@ export const copy = {
     name: '常見問題', line: '{n} 條問題，|按你會遇到的次序排列',
     groups: [
       { id: 'start', h: '開始之前', items: [
-        ['第一次聯絡，要準備甚麼？', '用幾句話說明你想解決的問題已經足夠。如有現有網站、表格或畫面截圖，可以一併附上，但請先遮蓋客戶資料，也不要傳送密碼。'],
+        ['第一次聯絡，要準備甚麼？', '用幾句話說明你想解決的問題已經足夠。如果有現成網站，請寫上網址。表格或畫面截圖可以電郵給我們，但請先遮蓋客戶資料，也不要傳送密碼。'],
         ['只有一個想法，還未想清楚功能，可以查詢嗎？', '可以。首次諮詢會先了解誰會使用、要解決甚麼問題，再建議第一階段應該做甚麼。'],
         ['其他公司做到一半的項目，可以接手嗎？', '可以先評估。我們會檢查程式碼、伺服器和帳戶，再告訴你哪些可以保留、哪些需要重做。如果重新開發更划算，也會直接說明。'],
         ['你們會拒絕項目嗎？', '會。如果現成軟件已經合用、時間不可行，或者項目不是我們擅長的範圍，我們會在諮詢時告訴你。'],
@@ -52,7 +52,7 @@ export const copy = {
     name: 'Questions', line: '{n} of them, in the|order they come up',
     groups: [
       { id: 'start', h: 'Before you|start', items: [
-        ['What should I prepare before getting in touch?', 'A few sentences about the problem are enough. You can attach an existing website, spreadsheet or screenshot, but hide customer details first and do not send passwords.'],
+        ['What should I prepare before getting in touch?', 'A few sentences about the problem are enough. If you already have a website, include its address. You can email us spreadsheets or screenshots, but hide customer details first and do not send passwords.'],
         ['I only have an idea and no feature list. Can I still ask?', 'Yes. In the first consultation we work out who will use it and what it should solve, then suggest what to build first.'],
         ['Can you take over a project another company left unfinished?', 'We can assess it. We check the code, servers and accounts, then tell you what can be kept and what needs redoing. If starting again is better value, we will say so.'],
         ['Do you ever turn projects down?', 'Yes. If existing software already does the job, the timing will not work or it is not something we are good at, we tell you during the consultation.'],
@@ -90,7 +90,7 @@ export const copy = {
     name: '常見問題', line: '{n} 個問題，|依你會遇到的順序排列',
     groups: [
       { id: 'start', h: '合作之前', items: [
-        ['第一次聯絡需要準備什麼？', '用幾句話說明想解決的問題就可以。如果有現有的網站、表單或畫面截圖，可以一起附上，但請先遮蔽客戶個資，也不要寄送密碼。'],
+        ['第一次聯絡需要準備什麼？', '用幾句話說明想解決的問題就可以。如果有現成的網站，請寫上網址。表單或畫面截圖可以用 Email 寄給我們，但請先遮蔽客戶個資，也不要寄送密碼。'],
         ['可以接手其他廠商|做到一半的專案嗎？', '可以先評估。我們會檢查程式碼、主機和帳號，再告訴你哪些可以保留、哪些需要重做。如果重新開發比較划算，也會直接說明。'],
         ['你們是香港公司，合約要跟誰簽？', '由我們的台灣分公司和你簽約、收款並開立統一發票。公司資訊請見<a class="tx" href="{legal}">法律聲明</a>。'],
         ['可以到公司開會嗎？', '平常以視訊會議進行。如果需要當面討論，可以在諮詢時提出，我們再一起安排。'],

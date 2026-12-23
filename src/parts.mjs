@@ -53,7 +53,7 @@ export function enquiry(k, { T, text = {}, names, services = MENU.flatMap(flat).
 <div class="fr">${field('org', f.org + opt, input('org', 'text', 'autocomplete="organization"'))}${field('phone', f.phone + opt, input('phone', 'tel', 'autocomplete="tel" inputmode="tel"'))}</div>
 ${names ? `<div class="fd"><label class="b" for="f-need">${f.need}</label><select id="f-need" name="need"><option value="">${f.unsure}</option>${services.map((id) => `<option value="${id}"${id === on ? ' selected' : ''}>${esc(names[id][0])}</option>`).join('')}</select></div>` : ''}
 ${field('message', f.message, `<textarea id="f-message" name="message" rows="4" aria-describedby="f-message-err" placeholder="${esc(f.hint)}" required></textarea>`)}
-<p class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="website" tabindex="-1" autocomplete="off"></label></p>
-<button class="btn" type="submit">${OWNER.formUrl ? f.submitSend : f.submitMail} ${ar}</button><p class="nt">${OWNER.formUrl ? f.noteSend : f.noteMail}</p>
+<p class="trap" aria-hidden="true"><label>Leave this empty<input type="text" name="extra" tabindex="-1" autocomplete="off"></label></p>
+<button class="btn" type="submit">${OWNER.formUrl ? f.submitSend : f.submitMail} ${ar}</button><p class="nt">${OWNER.formUrl ? f.noteSend.replace('{privacy}', `<a class="tx" href="${href(k, 'privacy')}">${f.privacy}</a>`) : f.noteMail}</p>
 </form><div class="done" tabindex="-1" hidden></div></div></div></section>`;
 }

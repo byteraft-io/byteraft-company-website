@@ -107,8 +107,9 @@
   "hint": "例如：现在用 Excel 记录订单，每日要重复输入两次",
   "submitMail": "预览并发送",
   "noteMail": "按下后会显示已填好的咨询内容，由你选择用 Gmail、Outlook 或其他邮箱发出。在你发出之前，我们不会收到任何资料。",
-  "submitSend": "送出咨询",
-  "noteSend": "资料只会用来回复这次咨询。",
+  "submitSend": "提交咨询",
+  "noteSend": "资料只会用来回复这次咨询，详情见{privacy}。",
+  "privacy": "隐私政策",
   "subject": "网站咨询",
   "lName": "姓名",
   "lOrg": "公司或机构",
@@ -119,15 +120,15 @@
   "ready": "咨询已写好，但仍未发出",
   "readyP": "请选择一个方法发送到 {email}。发出之后，我们才会收到。",
   "copy": "复制内容",
-  "copied": "已复制。请贴到邮件，发送到 {email}。",
+  "copied": "已复制。请粘贴到邮件，发送到 {email}。",
   "gmail": "用 Gmail 发出",
   "outlook": "用 Outlook 发出",
   "mail": "用邮件程序发出",
   "edit": "返回修改",
-  "sending": "正在送出",
-  "sent": "已送出",
-  "sentP": "我们已收到你的咨询，会以邮件回复。以下是你送出的内容。",
-  "failed": "未能送出",
+  "sending": "正在提交",
+  "sent": "已提交",
+  "sentP": "我们已收到你的咨询，会以邮件回复。以下是你提交的内容。",
+  "failed": "提交失败",
   "failedP": "你填写的内容仍然保留。可以再试一次，或者用以下方法发送到 {email}。",
   "errName": "请填写姓名。",
   "errEmail": "请填写有效的邮箱地址，让我们可以回复。",
@@ -355,7 +356,7 @@
    "askp": "写下有多少位同事、多少间房和仪器、每日大约多少个预约，以及目前怎样收订金就可以。首次咨询免费。",
    "published": "2026-12-23",
    "checked": "2026-12-23",
-   "body": "<p>如果同一时间只招呼一位客人，不必另买系统，Google 日历的预约页面就做得到。免费版可以开一个页面；要系统自动发邮件提醒，一年约 HK$840，连信用卡订金约 HK$1,300。两位客人有机会争用同一间房或同一台机器的话，应该用 SimplyBook.me，五个人一年约 HK$2,500，WhatsApp 提醒另计。</p>\n<p>Calendly 的预约页面没有中文，订金也收不到港元，适合同外地客人开视频会议的顾问，做街坊生意的店不必考虑。三家的说明都没有写明收得到转数快和 PayMe，用这两种方法收订金，到账款项仍然要由同事自己查。</p>\n{{fig:choose}}\n<h2 id=\"cost\">一个人和五个人的年费</h2>\n<p>Google 和 Calendly 按人头收费，SimplyBook.me 按每月的预约数目收费，人数只设上限。下表以每人一个账户、每日四个预约、每月开工 25 日计算。</p>\n<table>\n<thead><tr><th scope=\"col\">产品</th><th scope=\"col\">每月标价</th><th scope=\"col\">一人一年</th><th scope=\"col\">五人一年</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Google 日历|付费版</th><td>每人 HK$109.8</td><td>约 HK$1,300</td><td>约 HK$6,600</td></tr>\n<tr><th scope=\"row\">Calendly |Standard</th><td>每人 US$10</td><td>约 HK$900</td><td>约 HK$4,700</td></tr>\n<tr><th scope=\"row\">Simply<wbr>Book.me</th><td>€11.9，五人 €24.9</td><td>约 HK$1,200</td><td>约 HK$2,500</td></tr>\n<tr><th scope=\"row\">Simply<wbr>Book.me |连 WhatsApp |提醒</th><td>另加每百则 US$8</td><td>约 HK$1,900</td><td>约 HK$6,200</td></tr>\n</tbody>\n</table>\n<p><small>2026 年 12 月 23 日查阅，以年付计算，WhatsApp 提醒以每个预约一条计。表中的 Google 是官方港元价；Google AI Plus 一年 S$139.99，和 Calendly、SimplyBook.me 的价格一样，都是官网向新加坡显示的，在香港看到的可能略有不同。US$1 兑 HK$7.8，€1 兑 HK$8.37，S$1 兑 HK$6。</small></p>\n<p>打开 Calendly 的价目页，首先见到的是 US$18，因为它默认连 AI 会议记录一并计算，关掉旁边的选项才是 US$10。SimplyBook.me 要看的是预约上限：Basic 每月 100 个，Standard 每月 500 个，表中的预约数目刚好到顶。超出的可以加购，每 100 个 US$4。</p>\n<p>三家都有免费版，用途却很不同。SimplyBook.me 的免费版每月只收 10 个预约，Calendly 的只可以开放一种服务，两者都是试用性质。Google 的免费版不限预约数目，生意简单的店可以一直用下去。</p>\n<h2 id=\"google\">只有一间房，|用 Google 日历就够</h2>\n<p>店内只有一个人做，或者只有一间房，撞期其实很容易避免。Google 的预约页面上，同一个时段只可以订一次，整间店当作一个日历，有人订了三时，其他客人便看不到三时。一人美容室、影楼和私人补习老师，多数属于这一类。</p>\n<p>免费版没有自动提醒，不可以收款，也不可以替不同服务各开一页。一个人做的话，用自己的 Gmail 账户加购就可以。只欠提醒和多几个页面，买 Google AI Plus（附 2 TB 存储空间）；还要收信用卡订金，便要买 Google Workspace Individual。与同事一起用，则要买 Business Standard，年付与 Individual 同价。较便宜的 Business Starter 同样只有一个页面，也没有自动提醒，不要买错。</p>\n<p>五位师傅如果各有自己的房间，也不一定要买五个账户。按说明页，Business Standard 可以把预约时间放在“次要日历”，店主用一个账户替每位师傅各开一个日历，一年仍然是约 HK$1,300。代价是每位师傅各有一条链接，客人要先选定师傅，才看得到时间。</p>\n<p>客人不用有 Google 账户，但一定要填邮件，提醒也只发送到邮件，文字不可以改。补习班的小组班就不适用，因为同一个时段只收一位客人，六人一班要改用 SimplyBook.me，每个时段收多少人可以自己定。设置要在电脑上做，按“建立”再选“预约时间表”，手机版没有这一项。</p>\n<h2 id=\"rooms\">同一台机器订给了两位客人</h2>\n<p>店内有两位美容师、两间房、一台激光机，如果只按美容师的空档开放预约，就有机会在同一时段收下两位激光客人，到场才发现机器只有一台。物理治疗中心只有一张牵引床，情况也一样。Google 写明不可以把预约放进房间或设备的日历，在 Calendly 的说明页也找不到这种设置。</p>\n<p>SimplyBook.me 把房间和仪器当作有数量的资源，功能表上叫 Related Resources。激光疗程登记为需要一间房和一台激光机，机器有人订了，同一时段的激光便不再显示，另一位美容师仍然可以接不用机的疗程。客人不用选房，由系统分配。</p>\n<p>容易忽略的是功能名额。Basic 只可以同时开三项附加功能，房间、网上收款和订金刚好占满，还想加问卷或会籍，就要用 Standard。</p>\n<p>机器只有一台的话，还有一个较简单的方法：激光只在指定的日子做，而且只由一位美容师负责。同一台机器不会有两个人同时开放预约，Google 日历的付费版已经够用。</p>\n<h2 id=\"hongkong\">中文页面、提醒和|港元订金</h2>\n<table>\n<thead><tr><th scope=\"col\">产品</th><th scope=\"col\">中文页面</th><th scope=\"col\">自动提醒</th><th scope=\"col\">港元订金</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Google 日历|付费版</th><td>繁体，跟随客人的浏览器</td><td>邮件</td><td>信用卡、Apple Pay、Google Pay</td></tr>\n<tr><th scope=\"row\">Calendly |Standard</th><td>没有，只有英文和另外七种语言</td><td>邮件；短信每人每月约 83 条</td><td>收不到</td></tr>\n<tr><th scope=\"row\">Simply<wbr>Book.me</th><td>繁体，名单上写作“台湾话”</td><td>邮件；短信和 WhatsApp 另外收费</td><td>信用卡，要连接收款公司</td></tr>\n</tbody>\n</table>\n<p>SimplyBook.me 自己的繁体价目页也夹杂了简体字，所以试用期内应该用手机逐页看一次，不合用的字眼可以自己改。Google 的说明没有提语言，我们没有开户，只用设为香港中文的浏览器打开过一个不存在的预约网址，“找不到预约”页面是繁体中文，换成英文浏览器便是英文。公开链接之前，要用自己的手机看一次客人见到的页面。</p>\n<h3 id=\"whatsapp\">五个人的店，|WhatsApp 提醒比月费贵</h3>\n<p>邮件提醒不另收费，问题是客人看不看。改用 SimplyBook.me 的 WhatsApp 提醒，每月 500 个预约各发一条，一年约 HK$3,700，比 Standard 计划本身还要贵。消息用固定模板，文字不可以改，客人在 WhatsApp 内取消或改期也要扣次数。预付的次数用完，系统会改发邮件，通知不会停。</p>\n<p>短信用同样价格的名额，每条扣半个至一个半，发送到香港扣多少，要登录账户才看得到。每日只有几位客人的话，两样都不必付钱，收工之前由同事用手机逐位发 WhatsApp 便可。</p>\n<h2 id=\"deposit\">订金和失约的客人</h2>\n<p>收信用卡订金，Google 付费版和 SimplyBook.me 都可以连接收款公司 Stripe，客人付了款，预约才算完成。本地信用卡付 HK$200，Stripe 扣去约 HK$9。</p>\n<p>同一笔订金用 PayMe for Business 收，只扣约 HK$2，收款码可以用 WhatsApp 传给客人，条件是店铺有汇丰的商业账户。汇丰、恒生和中银香港的公司账户收转数快<a href=\"/blog/online-payment-reconciliation/\">不用付费</a>。两者都要人工核对，不过 SimplyBook.me 可以设置预约先等店方批准，同事看到款项到账才按确认，客人这时才收到确认邮件。</p>\n\n<p>客人始终没有来，订金可以不退，但 SimplyBook.me 的说明也承认，偶然有客人向发卡银行追讨，店铺没有什么办法。用 Google 收款的话，取消预约不会自动退款，要店主自己到 Stripe 处理。想在失约之后才扣款，就要客人预先登记信用卡，SimplyBook.me 到一年约 HK$5,000 的 Premium 才有这项功能。</p>\n<p>美容和按摩店可以看看 Fresha，房间、WhatsApp 提醒和失约扣款三样都有，条款也把香港列为可以收信用卡的地区。它的香港中文网页向我们显示的是新加坡元，团队计划每人每月 18.95 元，香港的收费要在开户时再核对。</p>\n<p>订金不必人人都收。新客人、周末和两小时以上的疗程才收，熟客照旧，同事要核对的到账款项便少得多。改期的期限和订金怎样处理，要让客人在按确认之前看得到。</p>\n<h2 id=\"diary\">有些店|继续用日记簿就好</h2>\n<p>熟客做完一次就当场约定下一次，用日记簿加 WhatsApp 已经够快。维修和上门服务也不宜让客人自己选时间，因为要先看过照片、问过地址，才知道要半小时还是半天，最多只在网上开放“上门检查”一种预约。</p>\n<p>换系统的时机，手机上看得出来。客人每日不停问“星期六还有位吗”，或者一个月内撞期两次，日记簿便不够用了。</p>\n<h2 id=\"own\">现成系统排不到，|再谈量身定制</h2>\n<p>SimplyBook.me 有七日免费试用，包括 50 个预约。把上个月最忙的一个星期六，由日记簿逐个输入，看看房间有没有撞、套票扣得对不对、订金有没有漏记。全部排得到，买现成的就够。</p>\n<p>排不到的，逐项写下来。转数快订金要自动对上预约，或者每个预约都要直接写进诊所自己的病人记录和账目，就要另外写程序，这张清单便是取报价的范围。我们会按要求在<a href=\"/web-design/\">网站加入网上预约</a>，或者写一套<a href=\"/custom-systems/\">连客户记录的预约系统</a>，两者都没有公开价格，要看过清单才报价。</p>\n<p>单是为了省 WhatsApp 的钱，并不值得另写系统。直接向 WhatsApp 的母公司 Meta 付费，每条提醒约 HK$0.2，以每月 500 条计，一年只省下约 HK$2,500。</p>\n<h2 id=\"switch\">停用日记簿的第一日</h2>\n<p>换系统的第一日最容易撞期，因为日记簿上还有未来几星期的预约。公开链接之前，要先把这些预约全部搬进系统，漏了一个，网上的客人就会订到同一个时段。</p>\n<p>诊所还要留意资料放在哪里。SimplyBook.me 要到最高级的 Enterprise 计划，才可以选择资料存放在哪个地方，所以预约表格只问姓名、联系方法和服务，病情留待见面才问。</p>\n<p>WhatsApp 和电话可以照接，但同事要在挂线之前把时间填进系统，日记簿由当日起停用。最后用自己的手机以客人身份订一次、改一次、取消一次，每次的通知都收得到，才把链接放上 Instagram 和 WhatsApp 的自动回复。</p>",
+   "body": "<p>如果同一时间只招呼一位客人，不必另买系统，Google 日历的预约页面就做得到。免费版可以开一个页面；要系统自动发邮件提醒，一年约 HK$840，连信用卡订金约 HK$1,300。两位客人有机会争用同一间房或同一台机器的话，应该用 SimplyBook.me，五个人一年约 HK$2,500，WhatsApp 提醒另计。</p>\n<p>Calendly 的预约页面没有中文，订金也收不到港元，适合同外地客人开视频会议的顾问，做街坊生意的店不必考虑。三家的说明都没有写明收得到转数快和 PayMe，用这两种方法收订金，到账款项仍然要由同事自己查。</p>\n{{fig:choose}}\n<h2 id=\"cost\">一个人和五个人的年费</h2>\n<p>Google 和 Calendly 按人头收费，SimplyBook.me 按每月的预约数目收费，人数只设上限。下表以每人一个账户、每日四个预约、每月开工 25 日计算。</p>\n<table>\n<thead><tr><th scope=\"col\">产品</th><th scope=\"col\">每月标价</th><th scope=\"col\">一人一年</th><th scope=\"col\">五人一年</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Google 日历|付费版</th><td>每人 HK$109.8</td><td>约 HK$1,300</td><td>约 HK$6,600</td></tr>\n<tr><th scope=\"row\">Calendly |Standard</th><td>每人 US$10</td><td>约 HK$900</td><td>约 HK$4,700</td></tr>\n<tr><th scope=\"row\">Simply<wbr>Book.me</th><td>€11.9，五人 €24.9</td><td>约 HK$1,200</td><td>约 HK$2,500</td></tr>\n<tr><th scope=\"row\">Simply<wbr>Book.me |连 WhatsApp |提醒</th><td>另加每百则 US$8</td><td>约 HK$1,900</td><td>约 HK$6,200</td></tr>\n</tbody>\n</table>\n<p><small>2026 年 12 月 23 日查阅，以年付计算，WhatsApp 提醒以每个预约一条计。表中的 Google 是官方港元价；Google AI Plus 一年 S$139.99，和 Calendly、SimplyBook.me 的价格一样，都是官网向新加坡显示的，在香港看到的可能略有不同。US$1 兑 HK$7.8，€1 兑 HK$8.37，S$1 兑 HK$6。</small></p>\n<p>打开 Calendly 的价目页，首先见到的是 US$18，因为它默认连 AI 会议记录一并计算，关掉旁边的选项才是 US$10。SimplyBook.me 要看的是预约上限：Basic 每月 100 个，Standard 每月 500 个，表中的预约数目刚好到顶。超出的可以加购，每 100 个 US$4。</p>\n<p>三家都有免费版，用途却很不同。SimplyBook.me 的免费版每月只收 10 个预约，Calendly 的只可以开放一种服务，两者都是试用性质。Google 的免费版不限预约数目，生意简单的店可以一直用下去。</p>\n<h2 id=\"google\">只有一间房，|用 Google 日历就够</h2>\n<p>店内只有一个人做，或者只有一间房，撞期其实很容易避免。Google 的预约页面上，同一个时段只可以订一次，整间店当作一个日历，有人订了三时，其他客人便看不到三时。一人美容室、影楼和私人补习老师，多数属于这一类。</p>\n<p>免费版没有自动提醒，不可以收款，也不可以替不同服务各开一页。一个人做的话，用自己的 Gmail 账户加购就可以。只欠提醒和多几个页面，买 Google AI Plus（附 2 TB 存储空间）；还要收信用卡订金，便要买 Google Workspace Individual。与同事一起用，则要买 Business Standard，年付与 Individual 同价。较便宜的 Business Starter 同样只有一个页面，也没有自动提醒，不要买错。</p>\n<p>五位师傅如果各有自己的房间，也不一定要买五个账户。按说明页，Business Standard 可以把预约时间放在“次要日历”，店主用一个账户替每位师傅各开一个日历，一年仍然是约 HK$1,300。代价是每位师傅各有一条链接，客人要先选定师傅，才看得到时间。</p>\n<p>客人不用有 Google 账户，但一定要填邮件，提醒也只发送到邮件，文字不可以改。补习班的小组班就不适用，因为同一个时段只收一位客人，六人一班要改用 SimplyBook.me，每个时段收多少人可以自己定。设置要在电脑上做，按“建立”再选“预约时间表”，手机版没有这一项。</p>\n<h2 id=\"rooms\">同一台机器订给了两位客人</h2>\n<p>店内有两位美容师、两间房、一台激光机，如果只按美容师的空档开放预约，就有机会在同一时段收下两位激光客人，到场才发现机器只有一台。物理治疗中心只有一张牵引床，情况也一样。Google 写明不可以把预约放进房间或设备的日历，在 Calendly 的说明页也找不到这种设置。</p>\n<p>SimplyBook.me 把房间和仪器当作有数量的资源，功能表上叫 Related Resources。激光疗程登记为需要一间房和一台激光机，机器有人订了，同一时段的激光便不再显示，另一位美容师仍然可以接不用机的疗程。客人不用选房，由系统分配。</p>\n<p>容易忽略的是功能名额。Basic 只可以同时开三项附加功能，房间、网上收款和订金刚好占满，还想加问卷或会籍，就要用 Standard。</p>\n<p>机器只有一台的话，还有一个较简单的方法：激光只在指定的日子做，而且只由一位美容师负责。同一台机器不会有两个人同时开放预约，Google 日历的付费版已经够用。</p>\n<h2 id=\"hongkong\">中文页面、提醒和|港元订金</h2>\n<table>\n<thead><tr><th scope=\"col\">产品</th><th scope=\"col\">中文页面</th><th scope=\"col\">自动提醒</th><th scope=\"col\">港元订金</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">Google 日历|付费版</th><td>繁体，跟随客人的浏览器</td><td>邮件</td><td>信用卡、Apple Pay、Google Pay</td></tr>\n<tr><th scope=\"row\">Calendly |Standard</th><td>没有，只有英文和另外七种语言</td><td>邮件；短信每人每月约 83 条</td><td>收不到</td></tr>\n<tr><th scope=\"row\">Simply<wbr>Book.me</th><td>繁体，名单上写作“台湾话”</td><td>邮件；短信和 WhatsApp 另外收费</td><td>信用卡，要连接收款公司</td></tr>\n</tbody>\n</table>\n<p>SimplyBook.me 自己的繁体价目页也夹杂了简体字，所以试用期内应该用手机逐页看一次，不合用的字眼可以自己改。Google 的说明没有提语言，我们没有开户，只用设为香港中文的浏览器打开过一个不存在的预约网址，“找不到预约”页面是繁体中文，换成英文浏览器便是英文。公开链接之前，要用自己的手机看一次客人见到的页面。</p>\n<h3 id=\"whatsapp\">五个人的店，|WhatsApp 提醒比月费贵</h3>\n<p>邮件提醒不另收费，问题是客人看不看。改用 SimplyBook.me 的 WhatsApp 提醒，每月 500 个预约各发一条，一年约 HK$3,700，比 Standard 计划本身还要贵。消息用固定模板，文字不可以改，客人在 WhatsApp 内取消或改期也要扣次数。预付的次数用完，系统会改发邮件，通知不会停。</p>\n<p>短信用同样价格的名额，每条扣半个至一个半，发送到香港扣多少，要登录账户才看得到。每日只有几位客人的话，两样都不必付钱，收工之前由同事用手机逐位发 WhatsApp 便可。</p>\n<h2 id=\"deposit\">订金和失约的客人</h2>\n<p>收信用卡订金，Google 付费版和 SimplyBook.me 都可以连接收款公司 Stripe，客人付了款，预约才算完成。本地信用卡付 HK$200，Stripe 扣去约 HK$9。</p>\n<p>同一笔订金用 PayMe for Business 收，只扣约 HK$2，收款码可以用 WhatsApp 传给客人，条件是店铺有汇丰的商业账户。汇丰、恒生和中银香港的公司账户收转数快<a href=\"/blog/online-payment-reconciliation/\">不用付费</a>。两者都要人工核对，不过 SimplyBook.me 可以设置预约先等店方批准，同事看到款项到账才按确认，客人这时才收到确认邮件。</p>\n\n<p>客人始终没有来，订金可以不退，但 SimplyBook.me 的说明也承认，偶然有客人向发卡银行追讨，店铺没有什么办法。用 Google 收款的话，取消预约不会自动退款，要店主自己到 Stripe 处理。想在失约之后才扣款，就要客人预先登记信用卡，SimplyBook.me 到一年约 HK$5,000 的 Premium 才有这项功能。</p>\n<p>美容和按摩店可以看看 Fresha，房间、WhatsApp 提醒和失约扣款三样都有，条款也把香港列为可以收信用卡的地区。它的香港中文网页向我们显示的是新加坡元，团队计划每人每月 18.95 元，香港的收费要在开户时再核对。</p>\n<p>订金不必人人都收。新客人、周末和两小时以上的疗程才收，熟客照旧，同事要核对的到账款项便少得多。改期的期限和订金怎样处理，要让客人在按确认之前看得到。</p>\n<h2 id=\"diary\">有些店|继续用日记簿就好</h2>\n<p>熟客做完一次就当场约定下一次，用日记簿加 WhatsApp 已经够快。维修和上门服务也不宜让客人自己选时间，因为要先看过照片、问过地址，才知道要半小时还是半天，最多只在网上开放“上门检查”一种预约。</p>\n<p>换系统的时机，手机上看得出来。客人每日不停问“星期六还有位吗”，或者一个月内撞期两次，日记簿便不够用了。</p>\n<h2 id=\"own\">现成系统排不到，|再谈量身定制</h2>\n<p>SimplyBook.me 有七日免费试用，包括 50 个预约。把上个月最忙的一个星期六，由日记簿逐个输入，看看房间有没有撞、套票扣得对不对、订金有没有漏记。全部排得到，买现成的就够。</p>\n<p>排不到的，逐项写下来。转数快订金要自动对上预约，或者每个预约都要直接写进诊所自己的病人记录和账目，就要另外写程序，这张清单便是取报价的范围。我们会按要求在<a href=\"/web-design/\">网站加入网上预约</a>，或者写一套<a href=\"/custom-systems/\">连客户记录的预约系统</a>，两者都没有公开价格，要看过清单才报价。</p>\n<p>单是为了省 WhatsApp 的钱，并不值得另写系统。直接向 WhatsApp 的母公司 Meta 付费，每条提醒约 HK$0.2，以每月 500 条计，一年只省下约 HK$2,500。</p>\n<h2 id=\"switch\">停用日记簿的第一日</h2>\n<p>换系统的第一日最容易撞期，因为日记簿上还有未来几星期的预约。公开链接之前，要先把这些预约全部搬进系统，漏了一个，网上的客人就会订到同一个时段。</p>\n<p>诊所还要留意资料放在哪里。SimplyBook.me 要到最高级的 Enterprise 计划，才可以选择资料存放在哪个地方，所以预约表格只问姓名、联系方式和服务，病情留待见面才问。</p>\n<p>WhatsApp 和电话可以照接，但同事要在挂线之前把时间填进系统，日记簿由当日起停用。最后用自己的手机以客人身份订一次、改一次、取消一次，每次的通知都收得到，才把链接放上 Instagram 和 WhatsApp 的自动回复。</p>",
    "sources": "<li><a href=\"https://support.google.com/calendar/answer/16287038?hl=zh-HK\">Google 日历说明：比较预约时间表的付费功能</a>：免费版只有一个页面，各计划的提醒、收款和附属日历，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/calendar/answer/10729749?hl=zh-HK\">Google 日历说明：建立预约时间表</a>：必填邮件、提醒文字不能改、不可放进资源日历、只可在电脑设置，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/calendar/answer/16287054?hl=en\">Google Calendar Help：Check your availability across calendars</a>：同一个时段只可以订一次，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/calendar/answer/13762729?hl=en\">Google Calendar Help：Require payments for appointments</a>：连接 Stripe、可用的付款方法，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.google.com/googleone/answer/12351029?hl=en\">Google One Help：Use Google Workspace premium features</a>：免费版不限预约数目，2 TB 或以上的 AI 计划包括自动邮件提醒，香港可以使用，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://one.google.com/about/plans?hl=zh-HK\">Google One 计划</a>：Google AI Plus 的年费和进阶预约功能，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://workspace.google.com/intl/zh-HK/individual/\">Google Workspace Individual 香港网页</a>：年付每月 HK$109.80，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://knowledge.workspace.google.com/admin/billing/ai-features-and-pricing-updates-for-google-workspace-business-editions\">Google Workspace Help：Google Workspace Business editions 的功能和价格</a>：Business Standard 的港元价，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://calendly.com/pricing\">Calendly：Pricing</a>：Standard 的价格、默认连 AI 会议记录、免费版只有一种服务，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://calendly.com/help/how-to-change-your-event-type-language\">Calendly Help：How to change your event type language</a>：预约页面的语言，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://calendly.com/help/calendly-stripe\">Calendly Help：Calendly + Stripe</a>和 <a href=\"https://calendly.com/help/calendly-paypal\">Calendly + PayPal</a>：只收澳元、加元、欧元、英镑和美元，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://calendly.com/help/sms-credit-limits\">Calendly Help：SMS credit limits</a>：每人每月 250 个名额，发送到香港每条扣三个，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://simplybook.me/en/pricing\">SimplyBook.me：Pricing</a>：各计划的价格、预约上限、附加功能名额、WhatsApp 收费、语言名单、试用期和存放资料的地点，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.simplybook.me/wiki/Related_Resources_custom_feature\">SimplyBook.me Help：Related Resources</a>：房间和仪器不足时不显示时段，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.simplybook.me/wiki/Custom_Features\">SimplyBook.me Help：Custom Features</a>：哪些附加功能不占名额，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.simplybook.me/wiki/Adjusting_notifications\">SimplyBook.me Help：Adjusting notifications</a>、<a href=\"https://simplybook.me/en/whatsapp-notifications\">WhatsApp Notifications</a>和 <a href=\"https://help.simplybook.me/wiki/SMS_Pricing\">SMS Pricing</a>：每条扣多少名额、固定模板、用完改发邮件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.simplybook.me/wiki/Accept_deposits_custom_feature\">SimplyBook.me Help：Accept deposits</a>：订金不退和客人向银行追讨，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.simplybook.me/wiki/Approve_Bookings_custom_feature\">SimplyBook.me Help：Approve Bookings</a>：批准之后才发出确认邮件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://help.simplybook.me/wiki/SBPay.me_integration\">SimplyBook.me Help：SBPay.me integration</a>和 <a href=\"https://help.simplybook.me/wiki/Accept_payments_custom_feature\">Accept payments</a>：收款公司名单、登记信用卡要用 Premium，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://stripe.com/en-hk/pricing\">Stripe 香港：Pricing</a>：本地信用卡每笔 3.4% 另加 HK$2.35，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://payme.hsbc.com.hk/en/business\">PayMe for Business</a>：每笔 1.2%、用 WhatsApp 传收款码、开户条件，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing\">Meta：WhatsApp Business Platform 收费</a>：发送到香港的提醒每条 US$0.026，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.fresha.com/zh-HK/pricing\">Fresha：定价计划</a>和 <a href=\"https://www.fresha.com/for-business/features/scheduling\">Scheduling</a>：价格、房间和仪器，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://terms.fresha.com/payment-processors\">Fresha：Payment processor terms</a>和 <a href=\"https://www.fresha.com/help-center/knowledge-base/payments/617-charge-no-show-and-cancellation-fees\">Charge no-show and cancellation fees</a>：香港在收款地区之列、失约扣款，2026 年 12 月 23 日查阅</li>"
   },
   "12": {
@@ -392,7 +393,7 @@
    "published": "2026-12-23",
    "checked": "2026-12-23",
    "body": "<p>网站有没有人维护，从界面看不出来，要看账单附了什么证据。备份、更新、监控和续期四行不可缺少，每行都应该附上日期或记录，证明有人做过。SSL 证书（令网址以 https 开头的证书）和代办域名续费的成本可以很低，搜索引擎登记更是免费，账单上有这几行，付款前就要先问。加页面、改内容和加功能不属于维护，分开收费是合理的。</p>\n<p>用 WordPress 制作的网站，还要多问一句：背后的软件 PHP 有没有更新。PHP 装在托管公司出租的服务器上，由供应商看管，其中一个仍然很多人用的旧版，安全更新到 2026 年 12 月 31 日为止。要问的日期和版本，见下文。</p>\n<h2 id=\"tasks\">账单上应有的工作和证据</h2>\n<p>以下次数是我们的建议，按内容不常改动的公司网站而定，每日都有网上订单的话，备份要更密。</p>\n<table>\n<thead><tr><th scope=\"col\">工作</th><th scope=\"col\">多久</th><th scope=\"col\">证据</th></tr></thead>\n<tbody>\n<tr><th scope=\"row\">备份</th><td>每日一次，另存一份在托管公司以外</td><td>最近一份的日期和存放位置</td></tr>\n<tr><th scope=\"row\">试恢复|备份</th><td>每季一次</td><td>恢复出来的网站截图，带日期</td></tr>\n<tr><th scope=\"row\">更新|网站软件</th><td>每月一次，紧急补丁当天跟进</td><td>更新日期，由哪一版升到哪一版</td></tr>\n<tr><th scope=\"row\">监控中断</th><td>每五分钟自动检查，多久内处理写进合同</td><td>每次中断和恢复的时间，没有停过也写明零次</td></tr>\n<tr><th scope=\"row\">试填|咨询表单</th><td>每月一次</td><td>公司邮箱收到的测试邮件</td></tr>\n<tr><th scope=\"row\">域名、托管|和证书续期</th><td>每月查看，到期前一个月办妥</td><td>续期后的新到期日</td></tr>\n<tr><th scope=\"row\">停用|旧登录</th><td>有人离职当天</td><td>目前有权登录的名单</td></tr>\n</tbody>\n</table>\n<p>供应商平时有没有跟进，用 2026 年 10 月的一次紧急更新就试得出。PHP 在 10 月 21 日修补了两个漏洞，黑客无须登录就可以借此入侵网站。WordPress 官方同日说明，这次没有 WordPress 的更新可装，要更新的是服务器上的 PHP。11 月 19 日和 12 月 17 日，PHP 又各推出一次安全更新。有人看管的网站，这三次更新分别在哪一天安装，都应该有记录可查。</p>\n<p>再问目前用的是哪一版，答案应该是 8.3 或更新。8.2 版的安全更新到 2026 年 12 月 31 日为止，按 WordPress.org 的统计，约一半 WordPress 网站仍在用这一版或更旧的。限期过后网站照常打得开，但 PHP 官方不会再修补新发现的漏洞。</p>\n<p>WordPress 本身一般会自动安装安全更新，插件（加装的功能，例如咨询表单）就要有人逐个设置才会。设置之后，无论更新成功还是失败，WordPress 默认都会发邮件通知，请供应商转发一份到公司，比月底补写一句“已更新”可靠得多。</p>\n<h2 id=\"bill\">HK$8,800 的账单，|只有三行附证据</h2>\n<p>以一家虚构的装修公司为例，2026 年度的维护账单有七行，共 HK$8,800，托管费另单计算。备份、更新和改内容三行附有证据，共 HK$5,700，可以照付；余下四行共 HK$3,100，付款之前要逐行追问。账单上的金额都是虚构的，不能当作市场价。</p>\n{{fig:bill}}\n<p>第 1 行备份证据齐全，仍然可以多问一句。托管计划本身可能已包备份，例如 Hostinger 最便宜的 WordPress 计划每星期备份一次，供应商收的，应该是另存一份和试恢复的工作。</p>\n<p>第 3 行监控，是定时打开网站看有没有中断。检查的工具可以是免费的，UptimeRobot 的免费计划每五分钟检查一次，商业网站也可以用，因此付钱买的是收到警报之后有人处理。供应商补得出中断记录，即使写着零次，这一行就应该付。</p>\n<h3 id=\"ssl\">证书一年要换不止一次</h3>\n<p>网址开头的 https 靠一张有限期的证书，账单上的 SSL 就是指它。第 4 行收的是一年的钱，但 2026 年 3 月 15 日起签发的证书，有效期最长只有 200 天，一年最少要用两张。上限在 2027 年 3 月 15 日减至 100 天，2029 年 3 月 15 日再减至 47 天，到时一年最少要八张，靠人工更换并不实际。</p>\n<p>更换的工作因此应该交给软件。非营利机构 Let's Encrypt 的证书不收费，托管计划也可能附送，上述 Hostinger 的计划便包括在内。要问供应商的是证书由谁签发、有没有付过钱、下次到期是哪一日。买了要核实公司身份的收费证书，应该有发票；只是代为打理免费证书，就应该写明是行政费。</p>\n<h3 id=\"domain\">域名照价付，搜索引擎登记不必付</h3>\n<p>第 5 行的 .com.hk 域名，注册商 HKDNR 每年收 HK$200，样本收 HK$600，多出的 HK$400 是代办费，应该分开列明。第 6 行搜索引擎登记可以删去，因为 Google 说明，搜索结果大多数网页都是自动找到的，不是由人提交，也不接受付费来提高排名。</p>\n<p>供应商补不出过去一年的证据，不必急于更换，先约定由下一期起每月附上；三个月后仍然交不出，再向其他公司取报价。</p>\n<h2 id=\"extra\">不属于维护的工作</h2>\n<p>维护做完，网站应该与昨天一模一样，看得出分别的就是改动。加页面、改价格、翻译、改版和加网上付款都属于这一类，按时长或按件收费都合理。样本第 7 行写明六小时，又附上每次修改的日期，是清楚的写法；用不完的时长会不会作废，签约时就要写下来。</p>\n<p>介于两者之间的是大升级。由 PHP 8.2 转到较新的版本，每一页都要重新试过，旧插件也可能要更换，供应商另外报价并不过分，不过提醒客户属于维护的工作，应该在旧版停止修补之前做。有些软件商会为旧版继续提供补丁，托管公司用了这类服务而不升级的话，就请它书面确认。</p>\n<p>我们的<a href=\"/it-support/\">IT 支持及维护</a>也这样划分。每月的记录写明做过什么、出过什么事和有什么要客户决定，遇到已经停止更新的旧程序，就建议升级并附上报价。我们按网站或系统的数量、维护范围和处理速度报价，没有公开价格。</p>\n<h2 id=\"check\">不用登录也查得到的事</h2>\n<p>有几样证据无须等供应商回复，在公司的电脑上就查得到。</p>\n<ul>\n<li>域名到期日：.com 一类的域名，在国际域名机构 ICANN 的查询网页输入网址就看得到。.hk 和 .com.hk 则请供应商传来注册商的收据。</li>\n<li>证书到期日：用 Chrome 打开网站，点击网址左边的图标，选“连接是安全的”，再打开证书。用免费证书的，两个月后再看一次，日期应该已经延后。</li>\n<li>陌生的页面：在 Google 输入 site: 再紧接公司网址，例如 site:example.com，会列出 Google 找到的页面。当中如果有卖冒牌货的日文页面，就是网站遭人入侵的迹象，要当天请人检查。</li>\n<li>咨询表单：自己填一次，看公司邮箱收不收得到。</li>\n</ul>\n<h2 id=\"no-contract\">平台托管的网站，|不必另买维护</h2>\n<p>网站开在 Wix 或 Squarespace，托管和证书已经包在月费之内，Wix 更写明会自动更新，用户无须维护服务器。余下的工作多半是改内容，按次付款便可。只有几页固定文字和照片、背后没有 WordPress 一类软件的网站，只要托管公司会自动更换证书，同样不必签维护合同。</p>\n<p>不签合同，仍然要每月试填一次咨询表单，在公司另存一份文字和照片原稿，并且准时续付域名和平台的费用。</p>\n<p>三件事之中，域名最不能忘记。以 .com 为例，ICANN 规定注册商在到期前约一个月和约一星期各提醒一次。域名过期后会停止运作，用同一个域名的公司邮箱也可能收不到信，所以登记时留下的联系邮箱，要由公司持有，又不可以属于这个域名。</p>",
-   "sources": "<li><a href=\"https://www.php.net/supported-versions.php\">PHP：Supported Versions</a>：8.2 版的安全更新到 2026 年 12 月 31 日为止，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.php.net/archive/2026.php\">PHP：News Archive 2026</a>：10 月 21 日的紧急更新和两个漏洞，11 月 19 日和 12 月 17 日的安全更新，部分软件商为旧版继续提供补丁，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/news/2026/10/critical-php-security-release/\">WordPress News：Critical PHP Security Release</a>：这次没有 WordPress 的更新，要更新服务器上的 PHP，2026 年 10 月 21 日发布，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/about/requirements/\">WordPress.org：Requirements</a>：建议使用 PHP 8.3 或更新的版本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/about/stats/\">WordPress.org：Statistics</a>：51.1% 的 WordPress 网站使用 PHP 8.2 或更旧的版本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/documentation/article/updating-wordpress/\">WordPress.org：Updating WordPress</a>：本身的安全更新会自动安装，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/documentation/article/plugins-themes-auto-updates/\">WordPress.org：Plugin and themes auto-updates</a>：插件要逐个开启自动更新，更新后发邮件通知，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://cabforum.org/working-groups/server/baseline-requirements/requirements/\">CA/Browser Forum：Baseline Requirements</a>：第 6.3.2 节，证书有效期的上限 200 天、100 天和 47 天，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://letsencrypt.org/docs/faq/\">Let's Encrypt：FAQ</a>：非牟利、证书不收费、有效期 90 天并建议每 60 天更换、托管公司可能收取少量行政费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.hostinger.com/wordpress-hosting\">Hostinger：Hosting for WordPress</a>：Premium 计划包括每星期备份和证书，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://uptimerobot.com/pricing/\">UptimeRobot Pricing</a>：免费计划每五分钟检查一次，可用于商业网站，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.hkdnr.hk/zho/change-zho/feeschedule/\">HKDNR 收费及付款方法</a>：.com.hk 一年的注册和续用费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/search/docs/fundamentals/how-search-works?hl=zh-tw\">Google 搜索中心：Google 搜索的运作方式</a>：网页大多自动找到，不接受付费提高排名，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://lookup.icann.org/en\">ICANN Lookup</a>：免费查询域名的登记和到期日，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.icann.org/en/contracted-parties/consensus-policies/expired-registration-recovery-policy/expired-registration-recovery-policy-28-02-2013-en\">ICANN：Expired Registration Recovery Policy</a>：到期前两次提醒、过期后域名停止运作、提醒应发到其他联系方法，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site\">Google 搜索中心：site: search operator</a>：列出 Google 找到的网页，协助发现网站上的垃圾内容，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/fix-the-japanese-keyword-hack\">web.dev：Fix the Japanese keyword hack</a>：黑客加入的日文页面和冒牌货链接，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.wix.com/trust-center/faq\">Wix Trust Center：FAQ</a>：用户无须维护服务器，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.wix.com/free/web-hosting\">Wix：Free Web Hosting</a>：托管包括在内，自动更新，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.wix.com/en/article/about-ssl-and-https\">Wix Help Center：About HTTPS and SSL</a>：证书不另收费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.squarespace.com/hc/en-us/articles/207155658-Is-hosting-included\">Squarespace Help Center：Is hosting included?</a>：所有计划包括托管，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.squarespace.com/hc/en-us/articles/205815898-Check-your-domain-s-SSL-certificate-status-and-settings\">Squarespace Help Center：SSL certificate status and settings</a>：证书免费并自动设置，2026 年 12 月 23 日查阅</li>"
+   "sources": "<li><a href=\"https://www.php.net/supported-versions.php\">PHP：Supported Versions</a>：8.2 版的安全更新到 2026 年 12 月 31 日为止，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.php.net/archive/2026.php\">PHP：News Archive 2026</a>：10 月 21 日的紧急更新和两个漏洞，11 月 19 日和 12 月 17 日的安全更新，部分软件商为旧版继续提供补丁，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/news/2026/10/critical-php-security-release/\">WordPress News：Critical PHP Security Release</a>：这次没有 WordPress 的更新，要更新服务器上的 PHP，2026 年 10 月 21 日发布，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/about/requirements/\">WordPress.org：Requirements</a>：建议使用 PHP 8.3 或更新的版本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/about/stats/\">WordPress.org：Statistics</a>：51.1% 的 WordPress 网站使用 PHP 8.2 或更旧的版本，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/documentation/article/updating-wordpress/\">WordPress.org：Updating WordPress</a>：本身的安全更新会自动安装，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://wordpress.org/documentation/article/plugins-themes-auto-updates/\">WordPress.org：Plugin and themes auto-updates</a>：插件要逐个开启自动更新，更新后发邮件通知，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://cabforum.org/working-groups/server/baseline-requirements/requirements/\">CA/Browser Forum：Baseline Requirements</a>：第 6.3.2 节，证书有效期的上限 200 天、100 天和 47 天，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://letsencrypt.org/docs/faq/\">Let's Encrypt：FAQ</a>：非牟利、证书不收费、有效期 90 天并建议每 60 天更换、托管公司可能收取少量行政费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.hostinger.com/wordpress-hosting\">Hostinger：Hosting for WordPress</a>：Premium 计划包括每星期备份和证书，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://uptimerobot.com/pricing/\">UptimeRobot Pricing</a>：免费计划每五分钟检查一次，可用于商业网站，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.hkdnr.hk/zho/change-zho/feeschedule/\">HKDNR 收费及付款方法</a>：.com.hk 一年的注册和续用费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/search/docs/fundamentals/how-search-works?hl=zh-tw\">Google 搜索中心：Google 搜索的运作方式</a>：网页大多自动找到，不接受付费提高排名，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://lookup.icann.org/en\">ICANN Lookup</a>：免费查询域名的登记和到期日，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.icann.org/en/contracted-parties/consensus-policies/expired-registration-recovery-policy/expired-registration-recovery-policy-28-02-2013-en\">ICANN：Expired Registration Recovery Policy</a>：到期前两次提醒、过期后域名停止运作、提醒应发到其他联系方式，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://developers.google.com/search/docs/monitor-debug/search-operators/all-search-site\">Google 搜索中心：site: search operator</a>：列出 Google 找到的网页，协助发现网站上的垃圾内容，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://web.dev/articles/fix-the-japanese-keyword-hack\">web.dev：Fix the Japanese keyword hack</a>：黑客加入的日文页面和冒牌货链接，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.wix.com/trust-center/faq\">Wix Trust Center：FAQ</a>：用户无须维护服务器，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://www.wix.com/free/web-hosting\">Wix：Free Web Hosting</a>：托管包括在内，自动更新，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.wix.com/en/article/about-ssl-and-https\">Wix Help Center：About HTTPS and SSL</a>：证书不另收费，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.squarespace.com/hc/en-us/articles/207155658-Is-hosting-included\">Squarespace Help Center：Is hosting included?</a>：所有计划包括托管，2026 年 12 月 23 日查阅</li>\n<li><a href=\"https://support.squarespace.com/hc/en-us/articles/205815898-Check-your-domain-s-SSL-certificate-status-and-settings\">Squarespace Help Center：SSL certificate status and settings</a>：证书免费并自动设置，2026 年 12 月 23 日查阅</li>"
   },
   "15": {
    "title": "域名、网站托管|和公司邮箱|在谁的名下？|一页交接清单",
@@ -3625,9 +3626,9 @@
   "title": "联系我们｜网站、系统开发及 IT 支持免费咨询｜Byteraft",
   "description": "写下你想解决的问题，我们会以邮件回复，并安排一次免费咨询。网页设计、订单及库存系统、手机 App、AI 方案和 IT 支持都可以咨询，也可以直接发邮件至 hello@byteraft.io。",
   "name": "联系我们",
-  "p": "用几句话说明想解决的问题就可以，首次咨询免费。也可以直接邮件给我们。",
+  "p": "用几句话说明想解决的问题就可以，首次咨询免费。也可以直接发邮件给我们。",
   "next": {
-   "h": "发出之后",
+   "h": "送出之后",
    "copies": [
     [
      "以邮件回复",
@@ -3647,15 +3648,15 @@
    "h": "填写咨询时，|留意三件事",
    "rows": [
     [
-     "现有的东西可以附上",
-     "网站地址、表格或屏幕截图都有帮助，发出前请遮盖客户资料。"
+     "有现成网站，请写上网址",
+     "表格或屏幕截图也有帮助，可以另外发邮件给我们，发送前请遮盖客户资料。"
     ],
     [
-     "不要发送密码和密钥",
+     "不要写上密码和密钥",
      "需要登录你的系统时，我们会另外说明安全的方法。"
     ],
     [
-     "有赶急的日期，请写明",
+     "有截止日期，请写明",
      "我们会先看时间是否做得到，才谈其他细节。"
     ]
    ]
@@ -3673,7 +3674,7 @@
     "items": [
      [
       "第一次联系，要准备什么？",
-      "用几句话说明你想解决的问题已经足够。如有现有网站、表格或屏幕截图，可以一并附上，但请先遮盖客户资料，也不要发送密码。"
+      "用几句话说明你想解决的问题已经足够。如果有现成网站，请写上网址。表格或屏幕截图可以用邮件发给我们，但请先遮盖客户资料，也不要发送密码。"
      ],
      [
       "只有一个想法，还未想清楚功能，可以咨询吗？",
@@ -4905,7 +4906,7 @@
  },
  "privacy": {
   "title": "隐私政策｜不追踪访客，不使用 Cookie｜Byteraft",
-  "description": "Byteraft 网站的隐私政策：不使用 Cookie、分析工具或追踪程序。咨询由你用自己的邮箱发出，发出之前，我们不会收到任何资料。",
+  "description": "Byteraft 网站的隐私政策：不使用 Cookie、分析工具或追踪程序。咨询表单的内容只用来回复你。",
   "name": "隐私政策",
   "updated": "最后更新：2026 年 12 月",
   "lede": "本网站不追踪访客，也不使用 Cookie。下表列出什么时候我们会收到你的资料。",
@@ -4920,12 +4921,12 @@
      "没有"
     ],
     [
-     "填写咨询表单，|还未发出",
+     "填写咨询表单，|还未提交",
      "没有"
     ],
     [
-     "用自己的邮箱|发出咨询",
-     "邮件的内容"
+     "提交咨询，|或发邮件给我们",
+     "你填写的内容"
     ]
    ]
   },
@@ -4940,15 +4941,15 @@
    ],
    [
     "咨询表单",
-    "<p>表格不会把资料发送给我们。按下“预览并发送”之后，你会看到写好的咨询，再选择复制内容、用 Gmail、用 Outlook，或用邮件程序发送到 {email}。</p><p>选择 Gmail 或 Outlook 时，内容会带到你自己的邮箱账户，受 Google 或 Microsoft 的隐私政策约束。在你发出之前，我们不会收到任何资料。</p>"
+    "<p>按下“提交咨询”之后，你填写的内容和所在页面的网址，会经 Google 的服务发送到我们的公司邮箱，并记录在一份只有我们可以打开的咨询记录表。</p><p>表单也会发送你用了多少秒填写，只用来分辨自动发出的垃圾消息，不会记录。我们不会收集你的 IP 地址或浏览记录。Google 在运营其服务时，可能会记录基本的服务器请求资料（例如 IP 地址），这部分受 Google 的隐私政策约束。</p>"
    ],
    [
     "你发给我们的资料",
-    "我们只会用你提供的资料（例如姓名、联系方法、公司和项目内容）回复你的咨询，以及在合作时提供服务。我们不会出售或向第三方提供这些资料。"
+    "我们只会用你提供的资料（例如姓名、联系方式、公司和项目内容）回复你的咨询，以及在合作时提供服务。我们不会出售或向第三方提供这些资料。"
    ],
    [
     "收集和保留|个人资料",
-    "<p>收集及使用这些资料的是 Byteraft Limited。我们按香港《个人资料（隐私）条例》处理个人资料：</p><ul><li><b>是否必须提供：</b>你可以自行决定提供什么资料，但没有联系方法，我们便无法回复。</li><li><b>存放地点：</b>我们的公司邮箱使用 Google Workspace，资料可能存放在香港以外的服务器。Google 只作为邮件服务供应商处理这些资料。</li><li><b>保留时间：</b>只保留至不再需要用于回复咨询、履行合同或符合法律要求为止。</li><li><b>推广：</b>未经你同意，我们不会使用你的资料作直接促销。</li></ul>"
+    "<p>收集及使用这些资料的是 Byteraft Limited。我们按香港《个人资料（隐私）条例》处理个人资料：</p><ul><li><b>是否必须提供：</b>你可以自行决定提供什么资料，但没有联系方式，我们便无法回复。</li><li><b>存放地点：</b>我们的公司邮箱和咨询记录表都使用 Google Workspace，资料可能存放在香港以外的服务器。Google 只作为服务供应商处理这些资料。</li><li><b>保留时间：</b>只保留至不再需要用于回复咨询、履行合同或符合法律要求为止。</li><li><b>推广：</b>未经你同意，我们不会使用你的资料作直接促销。</li></ul>"
    ],
    [
     "查阅、更正及删除",
@@ -5435,7 +5436,7 @@
     "卖出或领用时，系统实时扣减。",
     "低于补货线的货品，自动列入清单。",
     "店长核对数量，按下确认。",
-    "系统把订货单邮件给供应商。"
+    "系统把订货单用邮件发给供应商。"
    ],
    "tests": [
     "卖出一罐淡奶，结存减一。",
@@ -5611,7 +5612,7 @@
   "description": "为香港公司设计五页中英文网站，连手机版、咨询表单和基本搜索设置，HK$18,000 起。页内有可以打开的演示网站，域名和全部文件归你所有。首次咨询免费。",
   "name": "网页设计",
   "line": "做一个客人|看得明白的公司网站",
-  "lede": "很多客人先在手机上搜索你的公司，再决定是否联系。我们把服务、价格和联系方法写清楚，客人看完就可以咨询或预约。",
+  "lede": "很多客人先在手机上搜索你的公司，再决定是否联系。我们把服务、价格和联系方式写清楚，客人看完就可以咨询或预约。",
   "open": "看演示网站",
   "alt": "手提电脑和手机上的演示网站“廿四度冷气”，界面是空调清洗、维修和安装的首页",
   "facts": {
@@ -5627,7 +5628,7 @@
     ],
     [
      "我们需要",
-     "你的服务、价格和联系方法。有现成网站、宣传单或照片的话，一并传来就可以。"
+     "你的服务、价格和联系方式。有现成网站、宣传单或照片的话，一并传来就可以。"
     ],
     [
      "时间取决于",

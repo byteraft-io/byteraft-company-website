@@ -22,7 +22,7 @@
       var pick = form.elements.need; var needs = pick ? pick.options[pick.selectedIndex].textContent : '';
       var sep = S.lang === 'en' ? ': ' : '：'; var lines = [S.lName + sep + v('name'), S.lOrg + sep + (v('org') || S.none), S.lEmail + sep + v('email'), S.lPhone + sep + (v('phone') || S.none)];
       if (form.elements.need) lines.push(S.lNeed + sep + (needs || S.none));
-      return { subject: S.subject + ' · ' + (v('org') || v('name')), text: lines.join('\n') + '\n\n' + v('message'), fields: { name: v('name'), org: v('org'), email: v('email'), phone: v('phone'), need: needs, message: v('message'), page: location.pathname, website: v('website'), seconds: Math.round((Date.now() - began) / 1000) } };
+      return { subject: S.subject + ' · ' + (v('org') || v('name')), text: lines.join('\n') + '\n\n' + v('message'), fields: { name: v('name'), org: v('org'), email: v('email'), phone: v('phone'), need: needs, message: v('message'), page: location.pathname, website: v('extra') /* the box people cannot see; browsers fill in one called website by themselves */, seconds: Math.round((Date.now() - began) / 1000) } };
     };
     // The finished enquiry. `kind`: ready (nothing sent yet), sent, failed.
     var result = function (kind, m) {

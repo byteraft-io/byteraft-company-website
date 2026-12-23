@@ -268,10 +268,12 @@ h1{font-size:76px;line-height:1.24}
 .err{color:#ffaaa2;font-size:15.5px;margin-top:6px}
 .enq .btn{font-size:18px;width:100%}
 .enq .nt,.done p{font-size:15px;color:var(--mu);line-height:1.65}
+.enq .nt a{white-space:nowrap}
 .trap{position:absolute;left:-9999px}
 .done h3{font-size:26px}
 .done p{font-size:16.5px;margin-top:8px}
 .done pre{font:400 16px/1.7 var(--fr);white-space:pre-wrap;background:var(--k);border-radius:12px;padding:18px 20px;margin:20px 0;max-height:300px;overflow:auto}
+.done.sent pre{margin-bottom:0}
 .done:focus{outline:0}
 .ways{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ways>*{font:600 16px/1.4 var(--fb);border-radius:99px;padding:13px 16px;text-align:center;box-shadow:inset 0 0 0 1.5px #58606e}

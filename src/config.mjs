@@ -6,7 +6,7 @@ export const COMPANY = 'Byteraft Limited';
 /* Fill these in when you have them, then run the build. An empty field stays off the site and leaves no gap. */
 export const OWNER = {
   whatsapp: '', // digits with the country code, e.g. '85291234567': adds the button to the header, contact area and phone bar
-  formUrl: '', // where the enquiry form sends. Empty: the visitor sends the finished enquiry from their own email
+  formUrl: 'https://script.google.com/macros/s/AKfycbx3a1yYSuhHvHHvQvjLRrsNk5zORqz2j4UkFiJKK7xGUxbteSPMjQZa7PhidYOR3JOYSQ/exec', // where the enquiry form sends: the script Code.gs in the company's Google Workspace. Empty: the visitor sends the finished enquiry from their own email
   reply: { 'zh-Hant': '', 'zh-Hans': '', en: '' }, // how fast you promise to answer in Hong Kong, e.g. '一個工作天', '一个工作日', 'one working day': the enquiry forms then say so
   phone: '', // e.g. '+852 2123 4567'
   brNumber: '', // business registration number
