@@ -19,7 +19,7 @@ function result(v, W) {
   const fill = (t) => t.replace('{p}', v.people).replace('{people}', v.people === 1 ? W.one : W.many.replace('{p}', v.people)).replace('{c}', num(v.chats)).replace('{promo}', (v.promo ? W.promo : W.none).replace('{m}', num(v.promo))).replace('{A}', A.name).replace('{B}', best[1] ? best[1].name : '').replace('{T}', money(low)).replace('{F}', money(A.F)).replace('{G}', money(A.G)).replace('{R}', money(A.R));
   return {
     rows: list.map((r) => [`${r.name} ${r.plan}<small class="r">${W.split.replace('{F}', r.open || !W.bare ? sum(r, r.F) : money(r.F)).replace('{G}', W.bare ? money(r.G) : W.about.replace('{x}', money(r.G)))}</small>`, sum(r, r.T)]),
-    say: [fill(best[1] ? W.say.two : W.say.low), fill(A.G ? W.say.parts : W.say.fee), ...(A.R ? [fill(W.say.reply)] : []), ...(v.people <= 5 && !v.promo ? [W.say.free] : []), ...(v.people > 5 || v.chats > 1000 ? [W.say.more] : [])],
+    say: [fill(best[1] ? W.say.two : W.say.low), fill(A.G ? W.say.parts : W.say.fee), ...(A.R ? [fill(W.say.reply)] : []), ...(v.people <= 5 && !v.promo ? [W.say.free] : []), ...((v.people === 6 || v.people === 7) && !v.promo ? [W.say.meta] : []), ...(v.people > 5 || v.chats > 1000 ? [W.say.more] : [])],
   };
 }
 

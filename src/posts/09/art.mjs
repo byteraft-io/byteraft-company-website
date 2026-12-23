@@ -13,18 +13,18 @@ export const figs = { number: (t) => `<figure class="wa"><h3>${br(t.h)}</h3><div
 const W = {
   'zh-Hant': { name: '按人數和用量計每月帳單', h: '按人數和用量|計每月帳單', cols: ['平台', '每月合計'],
     fields: { people: { label: '回覆客人的同事', less: '減少一位', more: '增加一位' }, chats: { label: '每月新對話', small: '每日約 30 個，即每月約 800 個', less: '減少 100 個', more: '增加 100 個' }, promo: { label: '每月推廣訊息', small: '沒有就選 0', less: '減少 100 則', more: '增加 100 則' } },
-    note: '每個對話以回覆五則計，每位客人只計一個對話，月費以年繳計，訊息費按各平台自己的收費表。Omnichat 沒有公開價，不在表內。各官網 2026 年 12 月 23 日查閱，WATI 為向新加坡顯示的價錢；US$1 = HK$7.8，S$1 = HK$6。',
+    note: '每個對話以回覆五則計，每位客人只計一個對話，月費以年繳計，訊息費按各平台自己的收費表。SleekFlow Pro 可以加購用戶，但沒有公開單價，四位同事起按 Premium 計算。Omnichat 沒有公開價，不在表內。各官網 2026 年 12 月 23 日查閱，WATI 為向新加坡顯示的價錢；US$1 = HK$7.8，S$1 = HK$6。',
     out: { about: '約 {x}', open: '約 {x} 起', split: '月費{F}，<span class="s">訊息費{G}</span>', one: '', many: '', promo: '和 {m} 則推廣', none: '、不發推廣', say: {
       low: '{p} 位同事、每月 {c} 個對話{promo}，有公開價的三間以 {A} 最低，每月約 {T}。', two: '{p} 位同事、每月 {c} 個對話{promo}，有公開價的三間以 {A} 和 {B} 最低，每月同樣約 {T}。',
       parts: '當中月費約 {F}，訊息費約 {G}。', fee: '全部是月費，回覆仍在每月 1,000 則的免費額之內。', reply: '回覆佔約 {R}，號碼由手機和平台共用的話，改在手機 App 打字就不用付。',
-      free: '五個人以內又不群發，免費 App 已經可以一起回覆，應該先用免費 App。', more: 'SleekFlow 的 Premium 包 5 位同事和每月 1,000 位客人，超出的要加購，價目頁沒有列出單價。' } } },
+      free: '五個人以內又不群發，免費 App 已經可以一起回覆，應該先用免費 App。', meta: '六至七位同事又不群發，先看 App 內 Meta One 的進階計劃開放了沒有，香港月費由 HK$279 起。', more: 'SleekFlow 的 Premium 包 5 位同事和每月 1,000 位客人，超出的要加購，價目頁沒有列出單價。' } } },
   en: { name: 'Your monthly bill, by people and volume', h: 'Your monthly bill,|by people and volume', cols: ['Platform', 'Total a month'],
     fields: { people: { label: 'People answering customers', less: 'One person fewer', more: 'One person more' }, chats: { label: 'New conversations a month', small: 'About 30 a day makes 800 a month.', less: '100 fewer', more: '100 more' }, promo: { label: 'Promotional messages a month', small: 'Set it to 0 if you send none.', less: '100 fewer', more: '100 more' } },
-    note: 'Counts five replies to a conversation and one conversation per customer, with fees paid yearly and messages at each platform’s own rates. Omnichat publishes no price, so it isn’t in the table. Read on each maker’s page on 23 December 2026; WATI’s is its Singapore price. US$1 = HK$7.8, S$1 = HK$6.',
+    note: 'Counts five replies to a conversation and one conversation per customer, with fees paid yearly and messages at each platform’s own rates. SleekFlow Pro can be extended at a price the page doesn’t give, so from four people on this uses Premium. Omnichat publishes no price, so it isn’t in the table. Read on each maker’s page on 23 December 2026; WATI’s is its Singapore price. US$1 = HK$7.8, S$1 = HK$6.',
     out: { about: 'about {x}', open: 'from {x}', bare: 1, split: 'Fee {F}, messages {G}', one: 'one person', many: '{p} people', promo: ' and {m} promotional messages', none: '', say: {
       low: 'For {people}, {c} conversations{promo} a month, {A} is the lowest of the three with a published price, at about {T} a month.', two: 'For {people}, {c} conversations{promo} a month, {A} and {B} are equally low, at about {T} a month.',
       parts: 'About {F} of that is the fee and {G} is messages.', fee: 'All of it is the fee, because your replies stay within the free 1,000 a month.', reply: 'Replies make up about {R}. If the phone and the platform share the number, replies typed in the phone app are free.',
-      free: 'With five people or fewer and no promotions, the free app already lets everyone answer, so start there.', more: 'SleekFlow’s Premium plan includes five people and 1,000 customers a month. More of either costs extra, and the page gives no price.' } } },
+      free: 'With five people or fewer and no promotions, the free app already lets everyone answer, so start there.', meta: 'With six or seven people and no promotions, first see whether Meta One’s Advanced plan is open in your app, from HK$279 a month in Hong Kong.', more: 'SleekFlow’s Premium plan includes five people and 1,000 customers a month. More of either costs extra, and the page gives no price.' } } },
 };
 export const calc = (t) => calcHtml(sums, t);
 export const words = Object.fromEntries(['zh-Hant', 'en'].map((k) => [k, { figs: { number: F[k] }, calc: W[k] }]));
