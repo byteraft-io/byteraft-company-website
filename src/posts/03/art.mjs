@@ -51,5 +51,5 @@ const W = {
 };
 export const calc = (t) => calcHtml(sums, t);
 export const words = { 'zh-Hant': { cover: C['zh-Hant'], calc: W['zh-Hant'] }, en: { cover: C.en, calc: W.en },
-  'zh-Hans': { cover: { who: { 1: '林太' }, ask: '哪个正确?', says: '一张客户资料卡样本。客户是林太，9 月 12 日阿明报价 3,800 元，9 月 14 日阿芳报价 3,500 元。两个价钱用红笔圈着，写着：哪个正确' } } };
+  'zh-Hans': { cover: { who: { 1: '林太' }, rows: { 0: { 0: '9/12' }, 1: { 0: '9/14' } }, ask: '哪个正确?', says: '一张客户资料卡样本。客户是林太，9 月 12 日阿明报价 3,800 元，9 月 14 日阿芳报价 3,500 元。两个价钱用红笔圈着，写着：哪个正确' } } };
 export const js = ['calc-03'];
