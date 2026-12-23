@@ -17,7 +17,7 @@ export const list = (rows, cls = 'li') => `<dl class="${cls}">${rows.map(([a, b]
 export const cols = (rows, n) => `<ul class="co" style="--n:${n}">${rows.map(([a, b]) => `<li><h3>${br(a)}</h3><p>${b}</p></li>`).join('')}</ul>`;
 /** A comparison. The first column names the row; `up` is the column that is lit. On a phone every row becomes a block. */
 export const table = (heads, rows, { up = -1, label = '', cls = '' } = {}) => `<table class="tb${cls ? ' ' + cls : ''}"${label ? ` aria-label="${label}"` : ''}><thead><tr>${heads.map((h, i) => `<th scope="col"${i === up ? ' class="up"' : ''}>${h ? (h.includes('|') ? br(h) : h) : '<span class="sr">·</span>'}</th>`).join('')}</tr></thead><tbody>
-${rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td${heads[i] ? ` data-h="${esc(plain(nobr(heads[i])))}"` : ''}${i === up ? ' class="up"' : ''}>${x}</td>` : `<td><b>${br(x)}</b></td>`)).join('')}</tr>`).join('\n')}</tbody></table>`;
+${rows.map((r) => `<tr>${r.map((x, i) => (i ? `<td${heads[i] ? ` data-h="${esc(plain(nobr(heads[i].replace(/<span class="tag">.*?<\/span>/, ''))))}"` : ''}${i === up ? ' class="up"' : ''}>${x}</td>` : `<td><b>${br(x)}</b></td>`)).join('')}</tr>`).join('\n')}</tbody></table>`;
 
 /* ---------- pictures ---------- */
 const PIC = join(dirname(dirname(fileURLToPath(import.meta.url))), 'assets/pic'); const SHORT = { 'zh-Hant': 'zh', en: 'en', 'zh-Hans': 'hans', 'zh-TW': 'tw' };

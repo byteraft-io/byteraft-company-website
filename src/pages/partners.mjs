@@ -17,7 +17,7 @@ export const copy = {
       ['合作對象', 'IT 承辦商和系統整合商。工作要有明確範圍，可以是整個系統或一個模組。'],
       ['參與階段', '投標前或中標後。投標前可以提供技術方案、工作量估算和示範。'],
       ['保密', '可以先簽保密協議，再交換文件。簽署之前，請勿傳送限閱或機密標書。'],
-      ['程式碼', '協議和所需的保密協議簽妥之後，可以由第一日起在你的程式碼庫開發。每個里程碑驗收並付款後，便交接該部分的程式碼。']] },
+      ['程式碼', '協議和所需的保密協議簽妥之後，可以由第一日起在你的程式碼庫開發。每個里程碑驗收並付款後，便正式交接該部分的程式碼。']] },
     kinds: { h: '整個系統，|或者一個模組', list: [
       ['文件處理 AI', '從表格、PDF 和掃描文件抽取資料，並讓人手覆核結果，做法見 <a class="tx" href="{ai}">AI 方案</a>。'],
       ['AI 功能', '在新系統或現有系統加入搜尋、摘要、分類或問答，並按指定的部署環境設計。'],
@@ -34,7 +34,7 @@ export const copy = {
     scope: { h: '每個里程碑，|都寫明怎樣才算完成', p: '以一個「申請表格資料抽取」模組為例，內容是虛構的。協議會用同一格式，逐個里程碑列明。', m: '里程碑', give: '交付', done: '驗收', list: [
       ['資料欄位', '欄位清單，連同 20 份測試表格的標準答案。', '雙方逐欄核對，並簽署確認。'],
       ['抽取模組', '可以在測試環境運行的模組，連同程式碼和 API 文件。', '用另外 200 份表格測試，準確率達到協議訂明的數字。'],
-      ['覆核畫面', '人手覆核和更改資料的畫面。', '每項更改都查得到由誰在何時作出。'],
+      ['覆核畫面', '人手覆核和更改資料的畫面，連同程式碼。', '每項更改都查得到由誰在何時作出。'],
       ['接駁及交接', '全部程式碼、部署文件和開源組件清單。', '由你的工程師按文件在新環境重新部署一次。']] },
     faqH: '簽協議之前，|承辦商會問', faqMore: '全部常見問題',
     faq: [
@@ -55,7 +55,7 @@ export const copy = {
       ['Who for', 'IT contractors and system integrators, for work with a defined scope: a whole system or a single module.'],
       ['When', 'Before the bid or after the award. Before the bid we can supply the technical write-up, an effort estimate and a demo.'],
       ['NDA', 'We can sign one before you share documents. Until then, please do not send restricted tender papers.'],
-      ['Code', 'Once the agreement and any NDA are signed, we can work in your repository from day one. Each milestone is handed over once it is accepted and paid for.']] },
+      ['Code', 'Once the agreement and any NDA are signed, we can work in your repository from day one. Each milestone is formally handed over once it is accepted and paid for.']] },
     kinds: { h: 'A whole system,|or one module', list: [
       ['Document AI', 'Extract data from forms, PDFs and scans, with a step for people to check the results. See <a class="tx" href="{ai}">AI solutions</a>.'],
       ['AI features', 'Search, summaries, classification or question answering in a new or existing system, designed for the hosting environment you specify.'],
@@ -72,7 +72,7 @@ export const copy = {
     scope: { h: 'Every milestone says|what counts as done', p: 'A made-up example: a module that extracts data from application forms. The agreement lists each milestone the same way.', m: 'Milestone', give: 'We deliver', done: 'Accepted when', list: [
       ['Data fields', 'A list of fields, with the right answers for 20 test forms.', 'Both sides have checked it field by field and signed.'],
       ['Extraction', 'A module in the test environment, with its source code and API document.', 'It reaches the accuracy in the agreement on another 200 forms.'],
-      ['Review screen', 'The screen where people check and correct the data.', 'Every correction shows who made it and when.'],
+      ['Review screen', 'The screen where people check and correct the data, with its source code.', 'Every correction shows who made it and when.'],
       ['Handover', 'The complete source code, deployment guide and a list of open-source parts.', 'Your engineer has deployed it once, using only the guide.']] },
     faqH: 'Before signing,|contractors ask', faqMore: 'All questions',
     faq: [
