@@ -70,7 +70,7 @@ export function render(t, x) {
 <section class="or"><div class="w sp rc"><div><h2>${br(s.h)}</h2><p>${s.p}</p></div><dl class="df">${s.out.map(([a, b]) => `<div><dt class="b">${a}</dt><dd>${b}</dd></div>`).join('')}<div class="q"><dt class="b">${s.doubt[0]}</dt><dd><b>${s.doubt[1]}</b><span>${s.doubt[2]}</span></dd></div></dl></div></section>
 <section class="sc"><div class="w">${sh(t.more.h)}${cols(t.more.items, 4)}</div></section>
 ${faq(t.faqH, faqs, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [17, 19, 20])}
+${reading(x, t.read, [9, 10, 12, 20, 17])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'ai' })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'AI customer service and document automation', url: abs(k, 'ai') }), faqLd(faqs)] };
 }

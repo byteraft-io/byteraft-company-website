@@ -74,7 +74,7 @@ export function render(t, x) {
 <div><ol class="log">${m.log.map(([n, h, p]) => `<li><b>${n}${m.day}</b><div><h4>${h}</h4><p>${p}</p></div></li>`).join('')}</ol><div class="dec"><h4>${m.ask}</h4><p>${m.askP}</p><p><span class="b">${m.yes}</span><span class="b">${m.no}</span></p></div></div></div></div></div></section>
 <section class="sc"><div class="w">${sh(t.dev.h, t.dev.p.replace('{partners}', href(k, 'partners')))}${cols(t.dev.list, 4)}</div></section>
 ${faq(t.faqH, faqs, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [14, 15, 24])}
+${reading(x, t.read, [15, 14, 24, 16])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'support' })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'IT support', url: abs(k, 'support') }), faqLd(faqs)] };
 }

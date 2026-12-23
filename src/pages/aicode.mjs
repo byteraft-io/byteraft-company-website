@@ -80,7 +80,7 @@ export function render(t, x) {
 <ol class="rep">${r.rows.map(([lv, name, where, what, fix], i) => `<li><div><span class="bd ${lv === 'h' ? 'no' : 'wa'}">${r.lv[lv]}</span><h4>${name}</h4><p>${where}</p></div><div><dl><div><dt>${r.what}</dt><dd>${what}</dd></div><div><dt>${r.fix}</dt><dd>${fix}</dd></div></dl><div class="cd"><pre tabindex="0" aria-label="${r.before}">${CODE[i][0]}</pre><pre tabindex="0" aria-label="${r.after}">${CODE[i][1]}</pre></div></div></li>`).join('')}</ol></div></div></section>
 <div class="wt"><section class="sc" id="hosting"><div class="w">${sh(h.h, h.p)}${table(['', ...h.cols], h.rows.map((row) => row.map((v) => (v === 1 ? yes : v))), { up: 2 })}<p class="af">${more(h.cta, '#enquiry')}<span>${t.slow[0]} <a class="tx" href="${href(k, 'speed')}">${t.slow[1]}</a></span></p></div></section></div>
 ${faq(t.faqH, faqs, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [21, 22, 23])}
+${reading(x, t.read, [21, 23, 22, 24])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'aicode' })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Source code review of AI-built software', key: 'review', url: abs(k, 'aicode') }), faqLd(faqs)] };
 }

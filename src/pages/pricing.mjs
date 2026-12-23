@@ -98,7 +98,7 @@ export function render(t, x) {
 <section class="sc" id="compare"><div class="w">${sh(m.h, m.p.replace('{date}', day(READ, k)))}<div class="buds">${block('web')}${block('system')}</div></div></section>
 <div class="wt"><section class="sc"><div class="w">${sh(t.rest.h, t.rest.p)}<ul class="ro">${t.rest.list.map(([id, h, big, p]) => `<li><h3><a class="tx" href="${href(k, id === 'hosting' ? 'aicode#hosting' : id)}">${h}</a></h3><b>${big}</b><p>${p}</p></li>`).join('')}</ul></div></section></div>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [1, 2, 3])}
+${reading(x, t.read, [1, 2, 13, 3])}
 ${enquiry(k, { T: F.form, names: c.svc, text: { h: t.end.h, p: t.end.p } })}`;
   const digits = '<b>HK$0123456789,</b><p>' + [m.some, m.all, m.none].join('') + '0123456789</p>';
   return { title: t.title, description: t.description, form: true, body, fonts: digits, crumbs: crumbs(x, [], t.name),

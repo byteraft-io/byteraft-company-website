@@ -64,7 +64,7 @@ export function render(t, x) {
 <div class="wt">${facts(x, t.facts)}</div>
 <section class="sc" id="demo"><div class="w">${sh(t.demo.h, t.demo.p)}<ol class="five">${t.demo.items.map(([q, name, alt], i) => `<li><a href="${at(i)}"><h3>${q}</h3><img src="/assets/work/demo-${L}-m-${PAGES[i]}.webp" width="500" height="868" alt="${alt}" loading="lazy" decoding="async"><span class="tl">${name}<i class="sr">${t.demo.sr}</i> ${ar}</span></a></li>`).join('')}</ol></div></section>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [1, 13, 32])}
+${reading(x, t.read, [1, 13, 5, 32, 11, 26])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'web' })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Web design', key: 'web', url: abs(k, 'web') }), faqLd(t.faq)] };
 }

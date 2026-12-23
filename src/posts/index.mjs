@@ -22,7 +22,7 @@ export const POSTS = [
   { no: 14, slug: 'website-maintenance-checklist', topic: 'site', reader: 'owner', services: ['support'], more: [15, 13, 1] },
   { no: 15, slug: 'domain-hosting-email-ownership', topic: 'site', reader: 'owner', services: ['support'], more: [14, 13, 27] },
   { no: 16, slug: 'hosting-vercel-cloudflare-aws', topic: 'site', reader: 'tech', services: ['support', 'aicode'], more: [24, 28, 32] },
-  { no: 17, slug: 'ai-tools-hong-kong-companies', topic: 'office', reader: 'owner', services: ['training'], more: [18, 12, 21] },
+  { no: 17, n: 9, slug: 'ai-tools-hong-kong-companies', topic: 'office', reader: 'owner', services: ['training'], more: [18, 12, 21] },
   { no: 18, n: 4, slug: 'choosing-ai-training', topic: 'office', reader: 'owner', services: ['training'], more: [17, 12, 21] },
   { no: 19, slug: 'system-acceptance-checklist', topic: 'office', reader: 'tech', services: ['partners', 'support'], more: [4, 32, 16] },
   { no: 20, slug: 'ai-api-cost-hong-kong', topic: 'office', reader: 'tech', services: ['ai'], more: [17, 23, 16] },

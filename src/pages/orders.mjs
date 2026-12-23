@@ -150,7 +150,7 @@ export function render(t, x) {
 <div class="wt"><section class="sc"><div class="w inx"><div><h2>${br(s.h[0].replace('{system}', money(PRICES.system)))}</h2><ul class="ck">${s.yes.map(item).join('')}</ul></div><div class="add"><h2>${br(s.h[1])}</h2><ul class="ck">${s.more.map(item).join('')}</ul></div></div></section></div>
 <section class="sc"><div class="w sp"><div><h2>${br(t.ready.h)}</h2></div><div><p>${t.ready.p}</p><p class="lk">${more(t.ready.more, href(k, 'blog') + 'odoo-zoho-custom-cost/')}</p><p class="lk">${more(s.more2, href(k, 'pricing'))}</p></div></div></section>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [2, 7, 8])}
+${reading(x, t.read, [2, 5, 7, 8, 30, 6])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'orders', after: `<p class="nx">${t.who}<a class="tx" href="${href(k, 'about')}">${t.whoLink}</a>${k === 'en' ? '.' : '。'}</p>` })}`;
   return { title: t.title, description: t.description, form: true, body, fonts: later(t.demo), crumbs: crumbs(x, trail, t.name),
     ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Order management system development', key: 'system', url: abs(k, 'orders') }), faqLd(t.faq)] };

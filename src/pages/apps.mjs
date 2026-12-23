@@ -87,7 +87,7 @@ export function render(t, x) {
 <section class="sc" id="demo"><div class="w">${sh(t.demo.h, t.demo.p)}${demo(t.demo, t.demo.sample)}</div></section>
 <div class="wt"><section class="sc"><div class="w">${sh(w.h, w.p)}${table(['', ...w.cols], w.rows, { up: 2 })}<p class="af">${more(w.more, href(k, 'web'))}</p></div></section></div>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [12, 9, 16])}
+${reading(x, t.read, [25, 26, 27])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'apps' })}`;
   const z = t.demo;
   return { title: t.title, description: t.description, form: true, body, fonts: `<p>${z.a.full}${z.c.add}${z.c.use}${z.c.staff}0123456789:</p><b>${z.b.use}${z.b.found.join('')}→+0123456789</b>`, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Mobile app development', url: abs(k, 'apps') }), faqLd(t.faq)] };

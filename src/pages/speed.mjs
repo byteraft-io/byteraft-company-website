@@ -69,7 +69,7 @@ export function render(t, x) {
 <section class="sc" id="report"><div class="w">${sh(r.h, r.p)}<div class="pan"><div class="sm"><h3>${r.name}</h3><span class="tag">${c.ui.sample}</span></div><div class="in">${table(r.cols, r.rows.map(([a, sec, goal, why, fix, bad]) => [a, `<span class="nu${bad ? '' : ' fine'}" style="--v:${(sec / max * 100).toFixed(0)}%"><b>${sec}</b> ${r.sec}</span>`, goal, why, fix]), { cls: 'spd' })}</div></div></div></section>
 <div class="wt"><section class="sc"><div class="w sp"><div><h2>${br(t.look.h)}</h2></div>${list(t.look.rows)}</div></section></div>
 ${faq(t.faqH, faqs, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [25, 26, 24])}
+${reading(x, t.read, [28, 32, 16])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'speed' })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Website and app performance optimisation', url: abs(k, 'speed') }), faqLd(faqs)] };
 }

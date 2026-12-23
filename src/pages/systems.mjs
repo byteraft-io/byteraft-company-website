@@ -80,7 +80,7 @@ export function render(t, x) {
 <div><h4>${g.now}</h4><p>${g.old}</p></div><div><h4>${g.then}</h4><ol>${g.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div><div class="fin"><h4>${g.test}</h4><ul class="ck">${g.tests.map((s) => `<li>${s}</li>`).join('')}</ul></div>
 <dl>${[[g.who, g.users], [g.out, g.not], [g.sign, g.by]].map(([a, b]) => `<div><dt>${a}</dt><dd class="b">${b}</dd></div>`).join('')}</dl></div></div></section>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [3, 31, 11])}
+${reading(x, t.read, [3, 9, 31, 11, 29])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'systems', after: `<p class="nx">${t.partner}<a class="tx" href="${href(k, 'partners')}">${t.partnerLink}</a>${k === 'en' ? '.' : '。'}</p>` })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'Custom software development', url: abs(k, 'systems') }), faqLd(t.faq)] };
 }

@@ -92,7 +92,7 @@ ${caseBand(k, w)}
 <div class="wt"><section class="sc" id="prices"><div class="w">${sh(t.prices.h, t.prices.p)}<ul class="pr">${t.prices.items.map(([, key, h, eg, inc, a, to]) => `<li><div><h3>${h}</h3><p>${eg}</p>${more(a, href(k, to))}</div><ul class="ck">${inc.map((i) => `<li>${i}</li>`).join('')}</ul>${price(c, k, PRICES[key])}</li>`).join('')}</ul><div class="pn"><span>${t.prices.rest}</span>${more(t.prices.more, href(k, 'pricing'))}</div></div></section>
 <section class="sc"><div class="w">${sh(t.steps.h, t.steps.p)}${steps(t.steps.items)}</div></section></div>
 <section class="sc own"><div class="w"><div class="sh big"><h2>${br(t.own.h)}</h2></div>${cols(t.own.items, 4)}</div></section>
-<section class="sc"><div class="w">${sh(t.blog.h, t.blog.p)}${rows(x, [2, 1, 18, 21])}<p class="pn">${more(t.blog.a, href(k, 'blog'))}</p></div></section>
+<section class="sc"><div class="w">${sh(t.blog.h, t.blog.p)}${rows(x, [2, 1, 13, 5, 17, 18], 5)}<p class="pn">${more(t.blog.a, href(k, 'blog'))}</p></div></section>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
 ${enquiry(k, { T: F.form, names: c.svc })}`;
   return { title: t.title, description: t.description, form: true, body, ld: [faqLd(t.faq)] };

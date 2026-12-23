@@ -67,7 +67,7 @@ export function render(t, x) {
 <section class="sc"><div class="w">${sh(w.h, w.p)}<div class="vs">${one(w.a, 0)}${one(w.b, 1)}</div></div></section>
 <section class="sc"><div class="w">${sh(h.h, h.p)}<div class="yn"><div><h3>${h.yes}</h3><ul class="ck">${h.a.map((i) => `<li>${i}</li>`).join('')}</ul></div><div class="n0"><h3>${h.no}</h3><ul class="ck">${h.b.map((i) => `<li>${i}</li>`).join('')}</ul></div></div></div></section>
 ${faq(t.faqH, faqs, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [18, 20, 22])}
+${reading(x, t.read, [18, 17, 21])}
 ${enquiry(k, { T: F.form, names: c.svc, text: t.form, on: 'training' })}`;
   return { title: t.title, description: t.description, form: true, body, crumbs: crumbs(x, under(c), t.name), ld: [serviceLd(x, { name: t.name, description: t.description, type: 'AI training', url: abs(k, 'training') }), faqLd(faqs)] };
 }
