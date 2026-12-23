@@ -326,7 +326,7 @@ h2{font-size:34px}
 .m9 .lg{margin-left:-8px}
 .hero{padding-top:44px}
 h1,.hero h1{font-size:42px}
-.hero p{font-size:18px;margin:18px auto 26px}
+.hero p{font-size:18px;margin:18px auto 26px}.hero>.dm{padding:0 20px}
 .hi{min-width:0;margin-top:0;left:0;transform:none;-webkit-mask:linear-gradient(#0000,#000 14%,#000 88%,#0000);mask:linear-gradient(#0000,#000 14%,#000 88%,#0000)}
 .top{padding:24px 0 48px}
 .top.pic{min-height:0;display:block;padding-bottom:0}
@@ -336,7 +336,7 @@ h1,.hero h1{font-size:42px}
 .top .ld{font-size:18px;margin-top:12px}
 .top .bt{margin-top:24px}
 .top .pc{position:static;transform:none;width:min(100%,640px);margin:4px auto 0;-webkit-mask:linear-gradient(#0000,#000 14%,#000 88%,#0000);mask:linear-gradient(#0000,#000 14%,#000 88%,#0000)}
-.say{font-size:27px;line-height:1.65}
+.say{font-size:26px;line-height:1.65}
 .gr,.fx,.sp,.fq,.con>.w,.li>*{grid-template-columns:1fr}
 .gr{gap:20px;padding:28px 0 44px}.gr h2,.gr h3{font-size:27px}.gr>div>p{max-width:none}
 .gr li a,.gr li:first-child a{grid-template-columns:1fr auto;gap:0 12px;padding:15px 0}
