@@ -32,7 +32,7 @@ export const POSTS = [
   { no: 24, n: 27, slug: 'move-ai-app-to-own-hosting', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 16, 23] },
   { no: 25, n: 12, slug: 'app-development-cost', topic: 'apps', reader: 'owner', services: ['apps'], more: [26, 27, 1] },
   { no: 26, n: 28, slug: 'app-or-website', topic: 'apps', reader: 'owner', services: ['apps', 'web'], more: [25, 27, 11] },
-  { no: 27, slug: 'app-store-publishing', topic: 'apps', reader: 'owner', services: ['apps'], more: [25, 26, 15] },
+  { no: 27, n: 29, slug: 'app-store-publishing', topic: 'apps', reader: 'owner', services: ['apps'], more: [25, 26, 15] },
   { no: 28, n: 16, slug: 'website-speed-before-after', topic: 'apps', reader: 'tech', services: ['speed'], more: [32, 16, 24] },
   { no: 29, slug: 'accounting-software-comparison', topic: 'books', reader: 'owner', services: ['systems'], more: [30, 31, 6] },
   { no: 30, n: 26, slug: 'quotation-to-invoice', topic: 'books', reader: 'owner', services: ['orders'], more: [29, 7, 2] },

@@ -27,6 +27,7 @@ export const WORDS = {
   28: { 'zh-Hant': ['94 分，', '還是慢？'], en: ['Score 94,', 'and still', 'slow?'] },
   24: { 'zh-Hant': ['資料庫', '最後才搬'], en: ['Move the', 'database', 'last'] },
   26: { 'zh-Hant': ['App', '還是網站？'], en: ['App or', 'website?'] },
+  27: { 'zh-Hant': ['上架帳戶', '誰來開？'], en: ['Whose', 'store', 'account?'] },
   30: { 'zh-Hant': ['報價單', '打過的字，', '不用再打'], en: ['Typed once,', 'printed', 'three times'] },
   21: { 'zh-Hant': ['上線前', '6 項檢查'], en: ['6 checks', 'before', 'launch'] },
   23: { 'zh-Hant': ['誰讀到', '這一列？'], en: ['Who can', 'read this', 'row?'] },
