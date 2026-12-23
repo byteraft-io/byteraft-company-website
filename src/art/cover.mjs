@@ -15,6 +15,7 @@ export const WORDS = {
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
   22: { 'zh-Hant': ['資料庫', '在誰手上？'], en: ['Whose', 'database', 'is it?'] },
   25: { 'zh-Hant': ['App 報價', '相差一倍？'], en: ['Two app', 'quotations'] },
+  28: { 'zh-Hant': ['94 分，', '還是慢？'], en: ['Score 94,', 'and still', 'slow?'] },
   21: { 'zh-Hant': ['上線前', '6 項檢查'], en: ['6 checks', 'before', 'launch'] },
   23: { 'zh-Hant': ['誰讀到', '這一列？'], en: ['Who can', 'read this', 'row?'] },
 };

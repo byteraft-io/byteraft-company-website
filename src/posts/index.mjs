@@ -33,7 +33,7 @@ export const POSTS = [
   { no: 25, n: 12, slug: 'app-development-cost', topic: 'apps', reader: 'owner', services: ['apps'], more: [26, 27, 1] },
   { no: 26, slug: 'app-or-website', topic: 'apps', reader: 'owner', services: ['apps', 'web'], more: [25, 27, 11] },
   { no: 27, slug: 'app-store-publishing', topic: 'apps', reader: 'owner', services: ['apps'], more: [25, 26, 15] },
-  { no: 28, slug: 'website-speed-before-after', topic: 'apps', reader: 'tech', services: ['speed'], more: [32, 16, 24] },
+  { no: 28, n: 16, slug: 'website-speed-before-after', topic: 'apps', reader: 'tech', services: ['speed'], more: [32, 16, 24] },
   { no: 29, slug: 'accounting-software-comparison', topic: 'books', reader: 'owner', services: ['systems'], more: [30, 31, 6] },
   { no: 30, slug: 'quotation-to-invoice', topic: 'books', reader: 'owner', services: ['orders'], more: [29, 7, 2] },
   { no: 31, slug: 'sme-erp-comparison', topic: 'books', reader: 'owner', services: ['systems', 'orders'], more: [2, 29, 3] },

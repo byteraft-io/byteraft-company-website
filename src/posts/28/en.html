@@ -1,0 +1,128 @@
+---
+title: Slow website?|A Lighthouse score of 94|hid a 3-second picture
+seo: Slow website: how to find the cause with Lighthouse | Byteraft
+description: Our old home page scored 94 in Lighthouse, yet its main picture took 3.1 seconds. Before and after figures, the commands, and how to confirm six causes.
+short: How to find the one file that keeps visitors waiting
+published: 2026-12-23
+checked: 2026-12-23
+ask: Slow site, and nobody|can say why?
+askp: Tell us the slowest page or action, roughly how many seconds it takes, and what the site was built with. The first consultation is free.
+---
+<p>Cutting 119 KiB from the heading font on our old home page made its main picture appear 0.15 seconds sooner. Cutting 67 KiB from the picture itself made it appear 0.75 seconds sooner. If people say your website is slow, find out which file they're waiting for before you change anything.</p>
+<p>A speed score won't tell you that. Lighthouse, Google's free testing tool, gave the page 94 out of 100, in the green, while the same report timed the picture at 3.1 seconds. Google's limit for a good page is 2.5. When we relaunched the site this month, all five pages we measured got lighter, and two of them got slower.</p>
+
+<h2 id="one-change">One change at a time</h2>
+<p>The old home page had two heavy files. One was a Chinese font of 180 KiB, holding every character in the site's headings, of which this page needs 203. The other was the photo at the top: 141 KiB, and 960 pixels wide for a phone screen that needs 721. We measured four changed copies, five times each. What counts is Largest Contentful Paint (LCP), the moment the largest item on the screen appears.</p>
+<table>
+<thead>
+<tr><th scope="col">Version</th><th scope="col">LCP,|default</th><th scope="col">LCP,|slowed line</th><th scope="col">Transfer</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Old page</th><td>3.08 s</td><td>2.30 s</td><td>677 KiB</td></tr>
+<tr><th scope="row">Smaller|photo</th><td>2.33 s</td><td>1.72 s</td><td>610 KiB</td></tr>
+<tr><th scope="row">Smaller|font</th><td>2.93 s</td><td>2.35 s</td><td>558 KiB</td></tr>
+<tr><th scope="row">Both</th><td>2.33 s</td><td>1.71 s</td><td>492 KiB</td></tr>
+<tr><th scope="row">No photo</th><td>0.75 s</td><td>1.41 s</td><td>536 KiB</td></tr>
+</tbody>
+</table>
+<p>The default column is Lighthouse's estimate for a slow phone line; in the other, the line really was slowed. Either way, changing both files was no faster than changing the photo alone. On the slowed line the photo starts downloading at 0.6 seconds and the font at 1.5, too late to hold it up much.</p>
+<p>Your site may differ. In <a href="https://web.dev/blog/common-misconceptions-lcp">Google's analysis of sites with a poor LCP</a>, the median one takes 2.27 seconds to send its first byte, and 1.29 more pass before the browser even asks for the picture. The download takes 0.35. Our server only hands out finished files, so the download was most of the wait.</p>
+
+<h2 id="score">A green score can hide a slow picture</h2>
+<p>The score is <a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring">a weighted average</a>: 30% for Total Blocking Time (TBT), 25% each for LCP and Cumulative Layout Shift (CLS), and 10% each for First Contentful Paint and Speed Index. On our old page LCP got 76 points and the rest got 100, which makes exactly 94.</p>
+{{fig:report}}
+<p>By the same formula LCP could drift to about 3.6 seconds with the total still a green 90. Use the score to notice that something has got worse. To decide what to change, read LCP in seconds and look at the item the report names.</p>
+
+<h2 id="commands">The commands we used</h2>
+<p>Two runs on the same page can disagree. <a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md">The Lighthouse documentation</a> says the middle of five is twice as stable as a single run, and tells you never to run two at once on one machine. You'll need Node.js 22 or later, Chrome and jq. The last line prints the middle LCP in milliseconds.</p>
+<pre><code>for i in 1 2 3 4 5; do
+  npx --yes lighthouse@13.9.1 https://example.com/ \
+    --only-categories=performance \
+    --output=json --output=html \
+    --output-path=./run-$i \
+    --chrome-flags="--headless" --quiet
+done
+jq '.audits["largest-contentful-paint"].numericValue' \
+  run-*.report.json | sort -n | sed -n 3p</code></pre>
+<p>Keep the version number, because the weights change between versions. The test plays a mid-range phone: processor four times slower, 1.6 Mbps, 150 ms a round trip. We measured on 23 December 2026, one computer serving the old and the new site in turn.</p>
+<p>By default Lighthouse loads the page at full speed and calculates what a slow line would have done. Add --throttling-method=devtools and the line really is slowed. The first method gave our old home page 3.08 seconds, a fail, and the second 2.34, a pass. <a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md">Both are approximations</a>. Don't mix their figures, and when a difference is small, check that both point the same way.</p>
+<p>Use the second method to see where the time goes. The report splits LCP into four parts, but by default they come from the full-speed load, which had our photo downloading in 4 ms. With the line slowed it was 1.7 seconds, 73% of the LCP.</p>
+
+<h2 id="slower">Two pages got lighter and slower</h2>
+<p>Every page now transfers 24% to 64% less, but two show their largest item later.</p>
+{{fig:five-pages}}
+<p>On the slowed line the same two are slower, by 0.13 and 0.16 seconds, and the article's gain disappears.</p>
+<p>The top of the page makes the difference. The contact page and the article swapped a photo for text, and the home page's picture went from 141 KiB to 36. The price page went the other way, from a paragraph, which appears with the first paint, to an 18 KiB picture that has to be fetched after the HTML. Without it, 1.28 seconds went back to 0.75, the same as the old page. On the slowed line it cost 0.06 seconds, too little to count.</p>
+<p>You can try this without editing a page, by telling Lighthouse to block the file. Add one line to the command, after --only-categories.</p>
+<pre><code>    --blocked-url-patterns="*pricing-s.webp" \</code></pre>
+<p>Blocking the picture gave 0.75 seconds as well. If blocking a file changes neither LCP nor TBT, leave it alone. Put a supplier's domain in the pattern to see what its chat window or tracker costs.</p>
+<p>On the order system page, blocking cleared a suspect. The picture there grew from 17 KiB to 26, and the page now loads two fonts early instead of one. We blamed the fonts, blocked them all, and LCP stayed at 1.43 seconds. We haven't traced the rest.</p>
+<p>We kept both pictures. By either method those pages are done in under 1.7 seconds, and the next hour is better spent on a page that's still over 2.5.</p>
+
+<h2 id="causes">Where each cause shows up</h2>
+<p>Start with the longest of the four parts of LCP.</p>
+<table>
+<thead>
+<tr><th scope="col">Cause</th><th scope="col">Clue</th><th scope="col">Confirm</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Slow server</th><td>Time to first byte is longest, or "Document request latency" fails</td><td>Time the address with curl, five times</td></tr>
+<tr><th scope="row">Slow database query</th><td>Static files answer quickly, pages that need data don't</td><td>EXPLAIN shows a Seq Scan and a large "Rows Removed by Filter"</td></tr>
+<tr><th scope="row">Picture requested late</th><td>Resource load delay is longest</td><td>"LCP request discovery" has a tick missing</td></tr>
+<tr><th scope="row">Picture too heavy</th><td>Resource load duration is longest</td><td>"Improve image delivery" lists it, and blocking it brings LCP down</td></tr>
+<tr><th scope="row">Too much JavaScript</th><td>Element render delay is longest, or TBT is over 200 ms</td><td>The DevTools Performance panel shows tasks over 50 ms, with their files</td></tr>
+<tr><th scope="row">Third-party scripts</th><td>"3rd parties" lists size and running time by domain. It always shows as passed</td><td>Block one domain at a time and measure again</td></tr>
+</tbody>
+</table>
+<p>This prints the server's answer time in seconds, DNS and connection included. <a href="https://web.dev/articles/ttfb">Google suggests</a> 0.8 or less.</p>
+<pre><code>curl -s -o /dev/null -w '%{time_starttransfer}\n' \
+  https://example.com/</code></pre>
+
+<h2 id="login">Systems behind a login</h2>
+<p>When staff call a system slow, they usually mean a search or a save. Lighthouse only times a page opening, and from the command line it stops at your login screen. Use the Network panel in Chrome's DevTools instead: do the thing people complain about, then open the Timing tab of the slowest request.</p>
+<p>If most of that time is "Waiting for server response", look at the server or the database. A long "Content download" means too much data or a slow line. If both are short and the screen still hangs, repeat the action in the Performance panel. An Interaction to Next Paint (INP) above 200 ms points to JavaScript.</p>
+<p>PostgreSQL's log_min_duration_statement logs every statement that takes at least the time you set. With 0 on a test system, you can count how many one click sets off. Give the suspect to EXPLAIN. We tried it on PostgreSQL 17 with 400,000 made-up orders, asking for one customer's latest 20 (output shortened).</p>
+<pre><code>EXPLAIN (ANALYZE, BUFFERS)
+SELECT id, status, total FROM orders
+WHERE customer_id = 4711
+ORDER BY created_at DESC LIMIT 20;
+
+-- without an index
+Seq Scan on orders (... rows=74 loops=1)
+  Filter: (customer_id = 4711)
+  Rows Removed by Filter: 399926
+Execution Time: 8.152 ms
+
+-- with an index on (customer_id, created_at DESC)
+Index Scan using orders_customer_created
+  on orders (... rows=20 loops=1)
+Execution Time: 0.023 ms</code></pre>
+<p>To find 74 orders it read all 400,000. That took only 8 ms because the whole table was in memory, but a page that runs the statement a hundred times takes 0.8 seconds. EXPLAIN ANALYZE really runs the statement, so wrap an UPDATE or DELETE in a transaction and roll it back.</p>
+
+<h2 id="target">Agree the target in seconds</h2>
+<p>Our page times are laboratory figures, with no distance between server and visitor. <a href="https://pagespeed.web.dev/">PageSpeed Insights</a> shows what Chrome users got over the last 28 days, as the time that 75% of visits stayed within. Google's 2.5 seconds is meant for that figure. Pages with few visitors have no data, and iPhone users aren't counted at all. If your site is within 2.5 seconds for LCP, 200 ms for INP and 0.1 for CLS there, don't pay anyone to make it faster.</p>
+<p>Otherwise, write down what counts as finished before the work starts.</p>
+<ul>
+<li>The pages and actions to measure, with addresses, including pages nobody plans to touch</li>
+<li>Tool and version, phone or desktop, slowing method, middle of five runs</li>
+<li>The target in seconds: LCP within 2.5 and a server answer within 0.8 for pages, and the time from click to result for actions</li>
+<li>The old reports, kept next to the new ones</li>
+</ul>
+<p><small>Byteraft quotes <a href="/en/app-performance-optimization/">app and website speed tuning</a> in two steps: the measuring and a report, then the fixes, if you still want them. Afterwards we measure again the same way. We don't promise a speed before measuring.</small></p>
+<!-- sources -->
+<li><a href="https://developer.chrome.com/docs/lighthouse/performance/performance-scoring">Chrome for Developers: Lighthouse performance scoring</a>: the weights of the five measurements, how they changed, 90 or more is green, read 23 December 2026</li>
+<li><a href="https://web.dev/articles/lcp">web.dev: Largest Contentful Paint (LCP)</a>: what LCP is, 2.5 seconds at the 75th percentile, read 23 December 2026</li>
+<li><a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/variability.md">Lighthouse documentation: Score Variability</a>: the middle of five runs, never two at once, read 23 December 2026</li>
+<li><a href="https://github.com/GoogleChrome/lighthouse/blob/main/docs/throttling.md">Lighthouse documentation: Throttling</a>: how the two methods differ, the simulated phone and line, read 23 December 2026</li>
+<li><a href="https://web.dev/blog/common-misconceptions-lcp">web.dev: Common misconceptions about how to optimize LCP</a>: where slow sites spend their time, the median site at its 75th percentile, updated August 2024, read 23 December 2026</li>
+<li><a href="https://developer.chrome.com/docs/performance/insights/document-latency">Chrome for Developers: Document request latency</a>: fails over 600 ms, on a redirect or without compression, read 23 December 2026</li>
+<li><a href="https://developer.chrome.com/docs/performance/insights/third-parties">Chrome for Developers: 3rd parties</a>: always shows as passed, read 23 December 2026</li>
+<li><a href="https://web.dev/articles/tbt">web.dev: Total Blocking Time (TBT)</a>: the 200 ms target and tasks over 50 ms, read 23 December 2026</li>
+<li><a href="https://web.dev/articles/optimize-lcp">web.dev: Optimize Largest Contentful Paint</a>: the four parts of LCP, read 23 December 2026</li>
+<li><a href="https://web.dev/articles/ttfb">web.dev: Time to First Byte (TTFB)</a>: the 0.8 second guide and what it includes, read 23 December 2026</li>
+<li><a href="https://web.dev/articles/vitals">web.dev: Web Vitals</a>: 200 ms for INP and 0.1 for CLS, read 23 December 2026</li>
+<li><a href="https://developer.chrome.com/docs/devtools/network/reference">Chrome DevTools: Network features reference</a>: what each part of the Timing tab means, read 23 December 2026</li>
+<li><a href="https://developers.google.com/speed/docs/insights/v5/about">PageSpeed Insights: About</a>: 28 days, the 75th percentile, pages without enough data, read 23 December 2026</li>
+<li><a href="https://developer.chrome.com/docs/crux/methodology">Chrome UX Report: Methodology</a>: which pages and platforms count, without Chrome on iOS, read 23 December 2026</li>
+<li><a href="https://www.postgresql.org/docs/current/using-explain.html">PostgreSQL documentation: Using EXPLAIN</a>: Seq Scan, Index Scan, EXPLAIN ANALYZE runs the statement, read 23 December 2026</li>
+<li><a href="https://www.postgresql.org/docs/current/runtime-config-logging.html">PostgreSQL documentation: Error Reporting and Logging</a>: log_min_duration_statement, read 23 December 2026</li>
