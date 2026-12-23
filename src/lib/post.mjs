@@ -43,6 +43,8 @@ export function postParts(p, key, art, label) {
     return `<div class="tw c${heads.length}" tabindex="0" role="region" aria-label="${label.table} ${n}${heads[0] ? `：${heads[0]}` : ''}"><table role="table">${s.replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replace(/<tr>/g, '<tr role="row">').replace(/<th scope="(col|row)"/g, '<th role="$1umnheader" scope="$1"').replace(/role="rowumnheader"/g, 'role="rowheader"').replace(/<td\b/g, '<td role="cell"')}</table></div>`; });
   body = body.replace(/<pre>([\s\S]*?)<\/pre>/g, (_, s) => `<div class="print"><pre tabindex="0" role="region" aria-label="${label.code}">${s}</pre></div>`);
   body = body.replace(/\{\{fig:([\w-]+)\}\}/g, (_, name) => { const f = art && art.fig(name); if (!f) throw new Error(`article ${p.no}: no drawing "${name}"`); return f; });
+  // a drawing before the first section heading: its own heading follows the page's title directly, so readers of the outline must hear level 2
+  { const i = body.search(/<h2\b/), n = i < 0 ? body.length : i; body = body.slice(0, n).replace(/<h3(?=[ >])/g, '<h3 aria-level="2"') + body.slice(n); }
   body = body.replace(/\{\{calc\}\}/g, () => { const f = art && art.calc(); if (!f) throw new Error(`article ${p.no}: no calculator`); return f; });
   return { body, toc, sources: p.sources.replace(/<a href=/g, '<a class="tx" rel="noopener" href=') };
 }

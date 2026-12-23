@@ -1,0 +1,69 @@
+---
+title: 域名、網站寄存|和公司電郵|在誰的名下？|一頁交接清單
+seo: 域名、網站寄存、公司電郵在誰名下？查核方法和交接清單 | Byteraft
+description: 域名和公司電郵的最高權限要放在公司自己的帳戶，網站寄存可以留在供應商。.com 過期刪除後只有 30 日可以贖回，附查詢方法、可以複製的帳戶清單和取回步驟。
+short: 先查域名，再逐個帳戶取回
+ask: 查完才發現，|帳戶在別人手上？
+askp: 寫下公司的域名、註冊商的名字，以及哪幾個帳戶登入不到，密碼不要傳來。首次諮詢免費。
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>登記域名的帳戶和公司電郵的最高權限，都必須在公司自己手上。網站寄存（放網站的伺服器）可以留在供應商那裏，條件是公司有一份完整備份。今日只有時間查一項的話，應該先查域名。域名過期而沒有續期，網站和電郵會一起停頓，續期提示卻只寄給登記時填寫的聯絡人，那個人可能是當年的供應商，也可能是已經離職的同事。</p>
+<p>三者之中，域名失去之後也最難補救。寄存公司結業，有備份就可以在另一間重開網站；用 Google Workspace 的公司電郵，管理員失去聯絡，還可以憑域名證明身份，取回管理權。域名卻沒有這樣的退路：.com 過期後一經刪除，只有 30 日可以付費贖回，其後任何人都可以登記。</p>
+<h2 id="public-record">公開紀錄|證明不到域名屬於誰</h2>
+<p>查域名不必問供應商，也毋須開戶。打開國際域名機構 ICANN 的查詢頁 <a href="https://lookup.icann.org/">lookup.icann.org</a> 輸入公司域名，.com、.net 和 .org 的結果會即時顯示，包括註冊商（出售域名的公司）的名字和到期日。以下用我們自己的域名示範。</p>
+{{fig:domain-lookup}}
+<p>最容易誤會的是登記人（Registrant）一欄。圖中寫的是隱私保護服務的名字，公開的聯絡資料也換成了這項服務的，因此單憑公開紀錄，沒有人能證明這個域名屬於我們。即使這一欄寫着貴公司的名字，也只表示登記時填了公司名，登入帳戶的密碼仍然可能在別人手上。真正作準的，是註冊商帳戶之內的登記資料。</p>
+<p>想知道帳戶用了誰的電郵，可以在公司的收件匣搜尋註冊商的名字。ICANN 規定註冊商每年最少一次請登記人核對資料，到期前約一個月和約一星期各提醒一次，過期後五日內再提醒一次。一封也找不到，便要懷疑帳戶用了別人的電郵；找得到，就登入註冊商的網站，看清楚付款的是哪張信用卡，自動續期有沒有開啟。</p>
+<p>.hk 和 .com.hk 由香港互聯網註冊管理有限公司（HKIRC）管理，規矩不同。.com.hk 只限在香港登記的商業機構持有，申請時要交商業登記證副本，當年交的是誰的商業登記證，登記人就是誰。轉名要新舊登記人一同簽署表格，或者有法院命令；登記人的公司如果已經解散，註冊商可以取消這個域名。以上按 HKIRC 註冊政策 1.3 版，我們讀的是註冊商轉載的文本，辦手續之前要先問註冊商有沒有更新。</p>
+<p>想知道 .com.hk 在誰名下，最快是找出上一次的續期收據，看是註冊商（例如 HKDNR）直接開給公司，還是由供應商代收。</p>
+<h2 id="account-list">交接用的帳戶清單</h2>
+<p>下表可以整份複製到 Excel，加一欄寫上現時由誰登入，換供應商或者有同事離職時逐項核對。新公司申請域名和公司電郵，也照「誰持有」一欄開戶，日後便毋須轉名。</p>
+<table>
+<thead><tr><th scope="col">帳戶</th><th scope="col">誰持有</th><th scope="col">怎樣查</th></tr></thead>
+<tbody>
+<tr><th scope="row">域名</th><td>公司</td><td>登入註冊商的網站，看登記人、帳戶電郵和到期日</td></tr>
+<tr><th scope="row">域名設定</th><td>公司；供應商只獲授權修改</td><td>在註冊商的帳戶打開 DNS 一頁，看得到決定網站和電郵去向的紀錄</td></tr>
+<tr><th scope="row">公司電郵</th><td>公司，由兩位同事擔任最高級管理員</td><td>打開 Google 的「超級管理員」或 Microsoft 365 的「全域系統管理員」名單</td></tr>
+<tr><th scope="row">網站寄存</th><td>公司或供應商都可以</td><td>看寄存帳單開給誰，另取一份備份存放在公司</td></tr>
+<tr><th scope="row">網站|管理帳戶</th><td>公司和供應商各用一個</td><td>用公司的帳戶登入，看得到用戶名單才算最高權限</td></tr>
+<tr><th scope="row">Google|商家檔案</th><td>公司是主要擁有者，供應商只做管理員</td><td>看「商家檔案設定」內的「使用者與存取權」</td></tr>
+</tbody>
+</table>
+<p>電郵的名單要用管理員身份才看得到。Google Workspace 在管理控制台的「帳戶」之下選「管理員角色」，再按「查看管理員」；Microsoft 365 在系統管理中心的「角色」之下選「全域系統管理員」，再按「指派的系統管理員」。公司沒有人打得開這一頁，答案已經很清楚：最高權限在別人手上。</p>
+<p>除了寄存，其餘全部由公司登入得到的，毋須找人幫忙。欠了幾項而沒有同事跟進，才考慮連同保養一起交給外面的公司。我們的 <a href="/it-support/">IT 支援及保養</a>接手時先查這類帳戶，欠的逐項取回，轉到客戶公司名下，費用按網站或系統的數量每月報價。</p>
+<h2 id="move-domain">轉名之前，|先決定換不換註冊商</h2>
+<p>供應商用自己的名義登記，不少只是因為當年趕着上線，客戶又沒有空開戶，現在開口取回並不失禮。留在同一間註冊商最省事：公司自己開一個帳戶，請對方把域名轉過來。以我們用的 Namecheap 為例，帳戶之間轉名不收費，網站和電郵不會中斷。已經過期的域名要先續期才轉得到，轉出之後，Namecheap 也不會代為取回。</p>
+<p>想連註冊商也換掉，就要由登記人索取轉移碼（Authorization Code），註冊商最遲五日內交出，轉過去之後年期會再加一年。次序是先轉註冊商，後改登記人，因為登記人的名字或電郵一經更改，註冊商一般要把域名鎖定 60 日，期間不能轉到另一間。</p>
+<h2 id="no-reply">對方沒有回覆，|要看登記人是誰</h2>
+<p>登記人是公司、只是密碼在別人手上的，可以直接向註冊商證明身份，供應商答不答覆都沒有影響；註冊商拒絕轉移的話，還可以向 ICANN 投訴。登記人是供應商或者舊同事，註冊商一般要等法院裁決才會更改。ICANN 寫明無權協助不涉及商標的爭議，只列出三條路：與登記人協商、等域名到期，或者入稟法院，走到最後一步應該先問律師。</p>
+<p>取不回也不等於即時停頓，域名在到期日之前通常照常運作，這段時間應該用來搬遷。公司可以用自己的名義登記一個新域名，把電郵逐步搬過去，再更改名片、單據和 Google 商家檔案。商家檔案在別人手上的，可以向 Google 申請擁有權，現時的擁有者有 3 日時間回應。</p>
+<p>公司電郵反而有正式途徑。用 Google Workspace 的公司，任何一位同事都可以申請升為超級管理員，條件是在域名設定加入 Google 指定的一項紀錄，證明域名屬於公司。Google 會先聯絡原有的管理員，沒有回應才批准。這一步用得着域名，所以域名要在電郵之前取回。Microsoft 365 的說明頁，我們找不到同樣的做法。</p>
+<h2 id="handover-day">交接當日</h2>
+<p>帳戶轉了過來，程式碼、資料和文件卻不會自動跟隨，要另外收取。我們自己完成工作、收齊款項之後，交給客戶的也是帳戶加上這三類。</p>
+<ul>
+<li>程式碼：網站的全部檔案和設計原檔。用 Wix 一類工具做的網站，取得擁有人帳戶便可。</li>
+<li>資料：客戶查詢、訂單和會員紀錄，存成 Excel 打得開的檔案，連同最近一次備份。</li>
+<li>文件：怎樣更改內容，以及網站用了哪些收費服務、何時到期、由誰付款。</li>
+</ul>
+<p>收到帳戶之後不要急於移除對方。先由公司的同事登入，換上公司的信用卡，確認網站打得開、電郵收發正常，才取消供應商的最高權限；仍然請對方保養的，留一個對方自己的帳戶就夠。最容易漏掉的是收驗證碼的手機號碼：密碼改了，驗證碼仍然傳到舊同事的手機，這個帳戶就未算交接完成。</p>
+<!-- sources -->
+<li><a href="https://lookup.icann.org/">ICANN Lookup</a>：.com、.net 和 .org 域名的公開登記資料，以及各欄的名稱，2026 年 12 月 23 日查閱</li>
+<li>.io 註冊局的公開登記資料：byteraft.io 的註冊商、到期日、狀態、Nameservers 和登記人，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/en/contracted-parties/accredited-registrars/privacy-and-proxy-service-providers">ICANN：Information for Privacy and Proxy Service Providers</a>：隱私保護服務以自己的聯絡資料代替客戶的，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/en/contracted-parties/consensus-policies/expired-registration-recovery-policy/expired-registration-recovery-policy-21-02-2024-en">ICANN：Expired Registration Recovery Policy</a>：到期前後的提醒、刪除後 30 日的贖回期，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/resources/pages/domain-name-renewal-expiration-faqs-2018-12-07-en">ICANN：Domain Name Renewals and Expiration</a>：網站和電郵要靠續期維持，贖回期過後先到先得，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/en/contracted-parties/consensus-policies/registration-data-reminder-policy/registration-data-reminder-policy-21-02-2024-en">ICANN：Registration Data Reminder Policy</a>：每年最少一次請登記人核對資料，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/en/contracted-parties/accredited-registrars/resources/domain-name-transfers/policy">ICANN：Transfer Policy</a>：五日內交出轉移碼、轉移後加一年、更改登記人後鎖定 60 日，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/resources/pages/name-holder-faqs-2017-10-10-en">ICANN：Transferring Your Domain Name</a>：登記人可以就轉移遭拒投訴，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/en/resources/compliance/complaints/dndr/disputes">ICANN：About Disputes Over Domain Names</a>：不涉及商標的爭議有哪些做法，ICANN 無權協助，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.icann.org/resources/pages/faqs-2014-01-21-en">ICANN：FAQs</a>：域名誰屬一般由法院裁決，再由註冊商執行，2026 年 12 月 23 日查閱</li>
+<li><a href="https://whois.instra.com/ccTLD_Policies/HK/HKIRC%20Registration%20Policies.pdf">HKIRC：Registration Policies, Procedures and Guidelines，1.3 版</a>：由註冊商 Instra 轉載，.com.hk 的登記資格、續期提示、轉讓和公司解散（第 3.6、19.4、20.1 及 20.3 條），2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.iana.org/domains/root/db/hk.html">IANA：.hk</a>：.hk 由香港互聯網註冊管理有限公司管理，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.namecheap.com/support/knowledgebase/article.aspx/1187/46/how-can-i-move-a-domain-from-one-namecheap-account-to-another/">Namecheap：How can I move a domain from one Namecheap account to another?</a>：帳戶之間轉名的費用、限制和影響，2026 年 12 月 23 日查閱</li>
+<li><a href="https://knowledge.workspace.google.com/admin/users/assign-specific-admin-roles?hl=zh-HK">Google Workspace 說明：指派特定管理員角色</a>：怎樣查看超級管理員名單，2026 年 12 月 23 日查閱</li>
+<li><a href="https://knowledge.workspace.google.com/admin/users/security-best-practices-for-administrator-accounts?hl=zh-HK">Google Workspace 說明：適用於管理員帳戶的安全性最佳做法</a>：應該有多於一位超級管理員，2026 年 12 月 23 日查閱</li>
+<li><a href="https://knowledge.workspace.google.com/admin/users/recovering-administrator-access-to-your-account?hl=zh-HK">Google Workspace 說明：Recovering administrator access to your account</a>：聯絡不上管理員時，以域名證明身份申請升級，2026 年 12 月 23 日查閱</li>
+<li><a href="https://learn.microsoft.com/zh-hk/microsoft-365/identity/assign-admin-roles?view=o365-worldwide">Microsoft Learn：在 Microsoft 365 系統管理中心指派系統管理員角色</a>：怎樣查看全域系統管理員名單，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.google.com/business/answer/3403100?hl=zh-HK">Google 商家檔案說明：管理商家檔案的擁有者和管理員</a>：擁有者和管理員的分別、在哪裏查看，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.google.com/business/answer/4566671?hl=zh-HK">Google 商家檔案說明：要求商家檔案擁有權</a>：申請的方法和 3 日的回應時間，2026 年 12 月 23 日查閱</li>
