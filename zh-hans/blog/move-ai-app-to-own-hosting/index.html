@@ -48,7 +48,7 @@
 <div class="wt t0 ab"><div class="w ag"><nav class="toc" aria-labelledby="toc"><div><p class="b" id="toc">内容</p><ol><li><a href="#accounts">搬之前要齐备的账户</a></li><li><a href="#code-first">先搬程序和域名</a></li><li><a href="#database-route">数据库不一定要导出</a></li><li><a href="#to-supabase"><span class="s">Lovable 的导出文件</span><span class="s">还原到 Supabase</span></a></li><li><a href="#restore-errors"><span class="s">导出成功，</span><span class="s">还原出现 21 个错误</span></a></li><li><a href="#owner-sees-all"><span class="s">App 连接数据库</span><span class="s">用的 role</span></a></li><li><a href="#not-in-the-file"><span class="s">Google 登录、邮件</span><span class="s">和文件要另外搬</span></a></li><li><a href="#test-backup"><span class="s">核对备份文件</span><span class="s">是否完整</span></a></li><li><a href="#move-night">停止写入的一晚</a></li><li><a href="#retire-old">旧数据库最后才删</a></li></ol></div></nav>
 <div class="txt lead1">
 <p>代码、数据表、客人上传的文件，连同登录密码，都可以由 Lovable、Bolt 或 v0 搬到公司自己的账户。先搬程序和域名，新旧两个托管暂时共用原来的数据库，网址不变，客人不会察觉。数据库留到最后，只有那一晚要停止写入，贴出一段短通知。</p>
-<p>最容易漏看的是权限。我们试搬了一个有 1,200 个预约的 Supabase 数据库，导出没有出错，还原到一般的 Postgres 却有 21 个错误。补好之后，App 用数据库所有者的身份一连接，任何用户都读得到全部预约。因此要先用副本试搬，以两个账户登录核对，才定出正式搬迁的日子。</p>
+<p>记录数目相同，不等于搬得齐全。我们试搬一个有 1,200 个预约的 App，直接还原到另一个 Supabase，数目一个不少，客人的电话却不见了。还原到一般的 Postgres，补好 21 个错误之后，任何用户都读得到全部预约。因此要先用副本试搬，以两个账户登录核对，才定出正式搬迁的日子。</p>
 </div>
 <div class="txt">
 <h2 id="accounts">搬之前要齐备的账户</h2>

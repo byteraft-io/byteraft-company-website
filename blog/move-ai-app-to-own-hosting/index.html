@@ -48,7 +48,7 @@
 <div class="wt t0 ab"><div class="w ag"><nav class="toc" aria-labelledby="toc"><div><p class="b" id="toc">內容</p><ol><li><a href="#accounts">搬之前要齊備的帳戶</a></li><li><a href="#code-first">先搬程式和域名</a></li><li><a href="#database-route">資料庫不一定要匯出</a></li><li><a href="#to-supabase"><span class="s">Lovable 的匯出檔</span><span class="s">還原到 Supabase</span></a></li><li><a href="#restore-errors"><span class="s">匯出成功，</span><span class="s">還原出現 21 個錯誤</span></a></li><li><a href="#owner-sees-all"><span class="s">App 連接資料庫</span><span class="s">用的 role</span></a></li><li><a href="#not-in-the-file"><span class="s">Google 登入、電郵</span><span class="s">和檔案要另外搬</span></a></li><li><a href="#test-backup"><span class="s">核對備份檔</span><span class="s">是否完整</span></a></li><li><a href="#move-night">停止寫入的一晚</a></li><li><a href="#retire-old">舊資料庫最後才刪</a></li></ol></div></nav>
 <div class="txt lead1">
 <p>程式碼、資料表、客人上載的檔案，連同登入密碼，都可以由 Lovable、Bolt 或 v0 搬到公司自己的帳戶。先搬程式和域名，新舊兩個寄存暫時共用原來的資料庫，網址不變，客人不會察覺。資料庫留到最後，只有那一晚要停止寫入，貼出一段短通告。</p>
-<p>最容易漏看的是權限。我們試搬了一個有 1,200 個預約的 Supabase 資料庫，匯出沒有出錯，還原到一般的 Postgres 卻有 21 個錯誤。補好之後，App 用資料庫擁有者的身份一連線，任何用戶都讀得到全部預約。因此要先用副本試搬，以兩個帳戶登入核對，才定出正式搬遷的日子。</p>
+<p>紀錄數目相同，不等於搬得齊全。我們試搬一個有 1,200 個預約的 App，直接還原到另一個 Supabase，數目一個不少，客人的電話卻不見了。還原到一般的 Postgres，補好 21 個錯誤之後，任何用戶都讀得到全部預約。因此要先用副本試搬，以兩個帳戶登入核對，才定出正式搬遷的日子。</p>
 </div>
 <div class="txt">
 <h2 id="accounts">搬之前要齊備的帳戶</h2>

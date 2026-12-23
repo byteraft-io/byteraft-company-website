@@ -9,10 +9,10 @@ published: 2026-12-23
 checked: 2026-12-23
 ---
 <p>Code, tables, uploaded files and even passwords can all move from Lovable, Bolt or v0 to your company's own accounts. Move the code and the domain first, with both copies of the app on the old database, and customers won't notice. The database goes last, on one quiet night, behind a short notice.</p>
-<p>What catches people out is who can see the data afterwards. When we moved a small Supabase booking app to plain Postgres, any user could read all 1,200 bookings once the restore had finally run without an error. So make a trial move on a copy, and log in as two customers, before you set a date.</p>
+<p>A matching row count doesn't mean the move worked. In our trials with a small booking app, a plain restore into another Supabase database kept every row and lost the customers' phone numbers. On plain Postgres, once the restore had finally run without an error, any user could read all 1,200 bookings. So make a trial move on a copy, and log in as two customers, before you set a date.</p>
 
 <h2 id="trial-move">21 errors were the easy part</h2>
-<p>On 23 December 2026 we moved made-up bookings, 700 for one user and 500 for another, from Supabase's Postgres 17.6 to plain Postgres 17.12. If you're moving to Supabase instead, you can skip to <a href="#to-supabase">those commands</a>. It ran on our own computer and didn't cover uploaded files, scheduled jobs, Edge Functions, Google logins or any real host.</p>
+<p>On 23 December 2026 we moved made-up bookings, 700 for one user and 500 for another, from Supabase's Postgres 17.6 to plain Postgres 17.12. The test ran on our own computer and didn't cover uploaded files, scheduled jobs, Edge Functions, Google logins or any real host. If you're moving to Supabase instead, you can skip to <a href="#to-supabase">those commands</a>.</p>
 <p>The export ended with exit code 0, which only means that a file was written. Four lines of the restore, shortened:</p>
 <pre><code>$ pg_dump --schema=public \
     --format=custom \
