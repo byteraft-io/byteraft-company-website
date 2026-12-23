@@ -16,12 +16,12 @@ export const copy = {
     name: '所有服務', line: '由目前的情況，|找到合適的一項', heads: ['服務', '常見的情況', '價錢'],
     lede: '可以只做一項，也可以由網站、系統到日後的保養，全部交給同一個團隊。',
     say: {
-      web: '網站很久沒更新，手機看不清', systems: '預約和存貨，分開記在三本簿', orders: 'WhatsApp 落單，月底對不上數', apps: '熟客想用手機預約和儲分',
+      web: '網站很久沒更新，手機看不清', systems: '預約和存貨，分開記在三本簿', orders: 'WhatsApp 落單，月底對不上數', crm: '同事離職，客戶要從頭認識', apps: '熟客想用手機預約和儲分',
       ai: '同一條問題，每天答十幾次', training: '同事想用 AI，不知怎樣開始',
       aicode: '用 AI 寫好了，未敢公開', hosting: '系統寫好了，不知放在哪裏', speed: '找一張單，要等五六秒', support: '網站出事，不知找誰',
     },
     new: '說明想解決的問題就可以，不用準備規格書。', use: '先試行一項工作，看過結果才決定是否繼續。', care: '其他公司做到一半、用 AI 寫好了，或者愈用愈慢，都可以交給我們。',
-    how: { systems: '按流程報價', apps: '按功能報價', ai: '先試行再報價', training: '按人數及時數', hosting: '看過系統再報價', speed: '先量度再報價', support: '按月報價' },
+    how: { systems: '按流程報價', crm: '按流程報價', apps: '按功能報價', ai: '先試行再報價', training: '按人數及時數', hosting: '看過系統再報價', speed: '先量度再報價', support: '按月報價' },
     note: '沒有起步價的服務，我們先了解情況，再提供列明每一項的書面報價。', noteTo: '看三個起步價包括甚麼',
     noHeads: ['你想做的', '可以先用', '甚麼時候足夠'],
     no: { h: '有時候，|不用找我們', p: '訂造的東西要付開發費，之後也要保養。以下幾種情況，現有的方法已經足夠。', rows: [
@@ -40,12 +40,12 @@ export const copy = {
     name: 'Services', line: 'Start from what is|going wrong today', heads: ['Service', 'Sounds familiar?', 'Price'],
     lede: 'Take one service on its own, or have one team build it and look after it.',
     say: {
-      web: 'Old site, unreadable on a phone', systems: 'Bookings and stock in three notebooks', orders: 'WhatsApp orders, totals never match', apps: 'Regulars ask to book by phone',
+      web: 'Old site, unreadable on a phone', systems: 'Bookings and stock in three notebooks', orders: 'WhatsApp orders, totals never match', crm: 'Colleague left, history went too', apps: 'Regulars ask to book by phone',
       ai: 'Same question, fifteen times a day', training: 'Staff want AI. Where to start?',
       aicode: 'Built with AI, afraid to launch', hosting: 'System is ready, nowhere to run it', speed: 'Six seconds to find one order', support: 'Website is down. Who do we call?',
     },
     new: 'Tell us what problem you want to solve. No specification needed.', use: 'Try it on one task first, see the result, then decide whether to go on.', care: 'Half finished by someone else, built with AI, or slower every month: hand it to us.',
-    how: { systems: 'by workflow', apps: 'by features', ai: 'trial first', training: 'people and hours', hosting: 'by scope', speed: 'measured first', support: 'monthly' },
+    how: { systems: 'by workflow', crm: 'by workflow', apps: 'by features', ai: 'trial first', training: 'people and hours', hosting: 'by scope', speed: 'measured first', support: 'monthly' },
     note: 'Where there is no starting price, we learn about your situation first and then send a written quotation that lists every item.', noteTo: 'What those prices include',
     noHeads: ['You are thinking of', 'Try this first', 'When that is enough'],
     no: { h: 'Sometimes you|do not need us', p: 'Anything custom costs money to build and to look after. In these cases what you have is enough.', rows: [

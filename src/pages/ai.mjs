@@ -34,8 +34,8 @@ export const copy = {
     form: { hint: '例如：每日有幾十個 WhatsApp 查詢問價錢和營業時間，想先自動回覆，複雜的再由同事跟進。' },
   },
   en: {
-    title: 'AI Customer Service and WhatsApp Auto-Reply Hong Kong | Byteraft',
-    description: 'AI customer service, WhatsApp auto-reply, receipt reading and document drafts for Hong Kong companies. A small trial on your real enquiries is quoted first.',
+    title: 'AI Solutions Hong Kong | Customer Service, WhatsApp | Byteraft',
+    description: 'AI solutions for Hong Kong companies: customer service, WhatsApp auto-reply, receipt reading and document drafts. We quote a small trial on your real enquiries first.',
     name: 'AI solutions', line: 'The questions asked all day|go to AI first',
     lede: 'AI suits work that is repetitive, slow and has a clear answer. We first run a small trial on your company’s real enquiries. You see the results, then decide whether it is worth using for real.',
     open: 'See a trial record', alt: 'On a phone, AI answers a customer. On a laptop, AI reads a supplier’s invoice for staff to check',

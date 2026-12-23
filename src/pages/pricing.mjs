@@ -31,6 +31,7 @@ export const copy = {
     },
     rest: { h: '其他服務，|這樣計算', p: '這些工作的差別太大，一個起步價只會令人誤會。首次諮詢之後，我們會按以下各點書面報價。', list: [
       ['systems', '系統開發', '按流程', '做多少個流程、有幾類用戶、要連接哪些軟件，以及舊資料有多少。'],
+      ['crm', '客戶管理系統', '按流程', '每位客戶要記多少項資料、跟進分幾步、誰可以看到甚麼，以及舊名單有多少。'],
       ['apps', 'App 開發', '按畫面', '畫面和功能的數量、是否需要管理後台，以及要連接哪些系統。'],
       ['ai', 'AI 方案', '先試行', '先為一項工作的試行報價，看過結果才決定是否繼續。AI 服務按用量收費，由你的帳戶直接支付。'],
       ['training', 'AI 培訓', '按人數', '參加人數、時數，以及是否需要預先設計個案練習。'],
@@ -66,6 +67,7 @@ export const copy = {
     },
     rest: { h: 'How we price|everything else', p: 'These jobs differ too much for one starting price to be of use. After the first consultation we quote in writing, based on the points below.', list: [
       ['systems', 'Custom systems', 'By process', 'How many processes it covers, how many kinds of user, which software it connects to and how much old data there is.'],
+      ['crm', 'Customer management', 'By process', 'How much you record for each customer, how many steps a follow-up has, who may see what, and how long the old list is.'],
       ['apps', 'App development', 'By screen', 'The number of screens and features, whether you need an admin panel, and which systems it connects to.'],
       ['ai', 'AI solutions', 'Pilot first', 'We quote a trial on one task. You see the result, then decide whether to go on. AI usage is billed to your own account.'],
       ['training', 'AI training', 'By headcount', 'How many people, how many hours, and whether you want exercises built around your own work.'],

@@ -21,7 +21,7 @@ export const copy = {
     old: { h: '同一件事，|兩種做法', p: '以下六件事，很多公司仍然用電話、紙張和 Excel 處理。', cols: ['現在', '用系統之後'], rows: [
       ['預約', '客人打電話留位，同事寫在簿上，經常撞時間。', '客人自己選服務和時間，系統發出確認和提醒。'],
       ['庫存', '月底逐箱點算，平日靠記憶。', '入貨、出貨即時加減，存貨不足時提示。'],
-      ['客戶', '報價留在同事的舊手機，人走了就找不到。', '每位客戶的查詢、報價和購買紀錄放在一起，換人跟進也接得上。'],
+      ['客戶', '報價留在同事的舊手機，人走了就找不到。', '每位客戶的查詢、報價和購買紀錄都在<a class="tx" href="{crm}">客戶管理系統</a>內，換人跟進也接得上。'],
       ['審批', '請假紙要逐個人簽，中途不見了也沒有人知道。', '請假、報銷和採購在手機上申請和批核，每一步都有紀錄。'],
       ['報表', '每個月由三個 Excel 抄到一份報表。', '各部門的數字放在同一個畫面，報表自動產生。'],
       ['會計', '同一張單在 Excel 和會計軟件各輸入一次。', '連接會計軟件、網店或 Google Sheets，不用重複輸入。']], more: '試用訂單系統示範' },
@@ -39,10 +39,10 @@ export const copy = {
     form: { hint: '例如：診所預約由兩位姑娘接電話寫在簿上，經常撞時間，想讓客人自己選。' },
   },
   en: {
-    title: 'Custom Software Hong Kong | Booking, Stock and CRM Systems | Byteraft',
-    description: 'Custom systems built around how your company works: booking, stock, customers, approvals and reports. Quoted in writing by workflow. The code is yours.',
+    title: 'System Development Hong Kong | Custom Software | Byteraft',
+    description: 'System development for Hong Kong companies: bookings, stock, customers, approvals and reports, built around how you work. Quoted in writing by workflow.',
     name: 'Custom systems', line: 'Start with the job|that takes longest',
-    lede: 'Ready-made software expects your company to work its way. A custom system follows the way you work now, so staff pick it up quickly and the data sits in one place.',
+    lede: 'Ready-made software expects your company to work its way. Our system development starts from the way you work now, so staff pick it up quickly and the data sits in one place.',
     facts: { price: { h: 'Price', how: 'Quoted by workflow', p: 'It depends on how many workflows are built, how many kinds of user there are, which software must be connected and how much old data there is. For reference: <a class="tx" href="{orders}">order management from HK${system}</a>.' }, rows: [
       ['You get', 'Screen designs you can try, a system accepted workflow by workflow, all the source code, a user guide and training for your staff.'],
       ['We need', 'One colleague who knows the workflow well, and samples of the forms, Excel files and paperwork you use now (customer details can be removed first).'],
@@ -51,7 +51,7 @@ export const copy = {
     old: { h: 'Same job,|two ways', p: 'Many companies still run these six jobs by phone, on paper and in Excel.', cols: ['Now', 'With a system'], rows: [
       ['Bookings', 'Customers ring, someone writes the time in a book, and slots clash.', 'Customers choose the service and the time themselves. The system sends the confirmation and a reminder.'],
       ['Stock', 'Boxes are counted at month-end. In between, people go by memory.', 'Goods in and goods out change the count at once, with a warning when stock runs low.'],
-      ['Customers', 'Quotes sit on a colleague’s old phone and leave when they do.', 'Each customer’s enquiries, quotes and purchases are kept together, so a colleague can take over without starting again.'],
+      ['Customers', 'Quotes sit on a colleague’s old phone and leave when they do.', 'Each customer’s enquiries, quotes and purchases are in one <a class="tx" href="{crm}">customer management system</a>, so a colleague can take over without starting again.'],
       ['Approvals', 'A leave form goes round for signatures, and nobody notices when it gets lost.', 'Leave, expenses and purchases are requested and approved on a phone, and every step is recorded.'],
       ['Reports', 'Every month, figures are copied from three Excel files into one report.', 'Every department’s figures on one screen, with the reports produced automatically.'],
       ['Accounts', 'The same bill is typed into Excel and again into the accounting software.', 'Linked to your accounting software, online shop or Google Sheets, so nothing is entered twice.']], more: 'Try the order demo' },
@@ -75,7 +75,7 @@ export function render(t, x) {
   const { k, c, F } = x; const g = t.page; const o = t.old; const p = t.facts.price.p.replace('{orders}', href(k, 'orders')).replace('{system}', money(PRICES.system));
   const body = `${top(x, { trail: under(c), name: t.name, line: t.line, lede: t.lede, acts: cta(c.ui.cta, '#enquiry') + cta(o.more, href(k, 'orders#demo'), 'g'), pic: 'systems', alt: t.alt })}
 <div class="wt">${facts(x, { ...t.facts, price: { ...t.facts.price, p } })}
-<section class="sc"><div class="w">${sh(o.h, o.p)}${table(['', ...o.cols], o.rows, { up: 2 })}</div></section></div>
+<section class="sc"><div class="w">${sh(o.h, o.p)}${table(['', ...o.cols], o.rows.map((r) => r.map((v) => v.replace('{crm}', href(k, 'crm')))), { up: 2 })}</div></section></div>
 <section class="sc" id="page"><div class="w">${sh(g.h, g.p)}<div class="doc flow"><header><h3><small class="r">${g.title}</small>${g.name}</h3><span class="tag">${c.ui.sample}</span></header>
 <div><h4>${g.now}</h4><p>${g.old}</p></div><div><h4>${g.then}</h4><ol>${g.steps.map((s) => `<li>${s}</li>`).join('')}</ol></div><div class="fin"><h4>${g.test}</h4><ul class="ck">${g.tests.map((s) => `<li>${s}</li>`).join('')}</ul></div>
 <dl>${[[g.who, g.users], [g.out, g.not], [g.sign, g.by]].map(([a, b]) => `<div><dt>${a}</dt><dd class="b">${b}</dd></div>`).join('')}</dl></div></div></section>

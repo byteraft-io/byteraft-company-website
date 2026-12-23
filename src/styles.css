@@ -112,6 +112,8 @@ pre u,pre ins{display:block;margin:0 -18px;padding:0 18px;text-decoration:none;b
 .mh p{color:var(--mu);font-size:16px;line-height:1.7}
 .mh .btn{padding:11px 22px}
 .m0,.m9{display:none}
+@media(min-width:1241px){:lang(en) .mw{grid-template-columns:1.16fr .9fr 1fr 280px}}
+@media(min-width:1000px) and (max-width:1240px){:lang(en) .mc li em{grid-area:3/1/4/3;margin-top:2px}}
 
 /* ---------- top of the home page, top of every other page ---------- */
 h1{font-size:76px;line-height:1.24}

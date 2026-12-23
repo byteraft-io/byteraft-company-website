@@ -1,0 +1,25 @@
+/* one customer's record: the trade and the role are radio buttons, everything else follows from them */
+.tabs{border:0;margin:0;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.tabs label{position:relative;cursor:pointer}.tabs input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
+.tabs span{display:block;border-radius:99px;padding:8px 20px;font-size:16px;background:#1e232d;color:var(--mu)}
+.tabs input:checked+span{background:#fff;color:#12151b}.tabs input:focus-visible+span{outline:3px solid #fff;outline-offset:3px}
+.one{display:none;grid-template-columns:5fr 6fr}
+.rec:has(.trade .c0:checked) .p0,.rec:has(.trade .c1:checked) .p1,.rec:has(.trade .c2:checked) .p2{display:grid}
+.who{grid-column:1/-1;padding:18px 30px;border-bottom:1px solid var(--ln);background:#0a0c10}.who legend{float:left;padding:0;margin-right:14px;color:var(--mu)}
+.who input:checked+span{background:var(--o);color:#140703}
+.me{padding:30px 30px 20px;border-right:1px solid var(--ln)}.me h3{font-size:36px}.me h3 small{font-size:18px;color:var(--mu);margin-left:8px}
+.me dl{margin-top:20px}.me .l{border-top:1px solid var(--ln);padding:15px 0;display:grid;grid-template-columns:128px 1fr;gap:16px;min-height:64px;align-items:center}.me dt{color:var(--mu)}.me .v{font-size:19px;line-height:1.5}
+.did{padding:30px 30px 14px}.did h4{font:400 17px/1.8 var(--fr);color:var(--mu)}
+.nx{background:var(--o);color:#160804;border-radius:14px;padding:18px 22px;margin:14px 0 10px;min-height:104px}.nx p:first-child{display:flex;justify-content:space-between;gap:16px;font-size:16px}.nx .v{font-size:24px;line-height:1.4;margin-top:2px}
+.did li{padding:16px 0 17px 24px;position:relative;border-left:2px solid var(--ln);margin-left:6px;min-height:86px}.did li::before{content:"";position:absolute;left:-7px;top:27px;width:12px;height:12px;border-radius:50%;background:var(--ok)}
+.did li:last-child{border-image:linear-gradient(var(--ln) 33px,#0000 33px) 1}.did li p:first-child{color:var(--mu);font-size:16px;display:flex;gap:16px}.did li .v{font-size:18px;line-height:1.55}
+.hid{display:none;align-items:center;gap:9px;color:var(--mu);font-size:17px}.hid svg{width:20px;height:20px;flex:none}.nx .hid{color:#160804;margin-top:6px;font-size:18px}
+.one:has(.c1:checked) .x1 .v,.one:has(.c2:checked) .x2 .v{display:none}.one:has(.c1:checked) .x1 .hid,.one:has(.c2:checked) .x2 .hid{display:flex}
+.one:has(.c2:checked) .nx.x2{background:#1e232d;color:var(--mu)}.one:has(.c2:checked) .nx.x2 .hid{color:var(--mu)}
+.one:has(.c1:checked) li.x1::before,.one:has(.c2:checked) li.x2::before{background:var(--l2)}
+/* a browser that cannot follow the buttons shows all three records in full */
+@supports not selector(:has(a)){.one{display:grid}.rec .tabs{display:none}}
+.need td{width:34%}.need td:nth-child(2){width:24%}.need .alt{font-size:21px;color:var(--ac)}.af{margin-top:26px}
+.st3{grid-template-columns:repeat(3,1fr);gap:44px}.st3 li{font-size:18px}.st3 h3{font-size:27px}
+@media(max-width:999px){.one,.st3{grid-template-columns:1fr}.me{border-right:0;padding:24px 20px 10px}.did{padding:20px 20px 10px}.who{padding:16px 20px}.need td,.need td:nth-child(2){width:auto}.me h3{font-size:30px}.st3{gap:22px}.nx{padding:16px 18px}.nx .v{font-size:21px}}
+@media(max-width:600px){.me .l{grid-template-columns:1fr;gap:0;min-height:0;padding:12px 0 13px}.who legend{width:100%;margin:0 0 6px}.trade+.tag{display:none}.rec .tabs span{padding:8px 15px}}

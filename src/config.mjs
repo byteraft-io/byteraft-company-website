@@ -44,6 +44,7 @@ export const ROUTES = {
   web: 'web-design/',
   systems: 'custom-systems/',
   orders: 'order-management-system/',
+  crm: 'customer-management-system/',
   apps: 'app-development/',
   ai: 'ai-solutions/',
   training: 'ai-training/',
@@ -72,7 +73,7 @@ export const abs = (key, route) => ORIGIN + href(key, route);
 
 // The services menu: what the visitor wants, the service, then the special case of that service.
 export const MENU = [
-  { id: 'new', items: [{ id: 'web', price: 'web' }, { id: 'systems', kids: [{ id: 'orders', price: 'system' }] }, { id: 'apps' }] },
+  { id: 'new', items: [{ id: 'web', price: 'web' }, { id: 'systems', kids: [{ id: 'orders', price: 'system' }, { id: 'crm' }] }, { id: 'apps' }] },
   { id: 'use', items: [{ id: 'ai' }, { id: 'training' }] },
   { id: 'care', items: [{ id: 'aicode', price: 'review', kids: [{ id: 'hosting', to: 'aicode#hosting' }, { id: 'speed' }] }, { id: 'support' }] },
 ];

@@ -7,7 +7,7 @@ export default {
     sites: { hk: '香港', tw: '台灣站' },
     nav: { services: '服務', pricing: '收費', work: '案例', about: '關於我們', faq: '常見問題', blog: 'Blog', contact: '聯絡我們', partners: '承辦商合作', all: '所有服務', alpha: 'Alpha AIR', privacy: '私隱政策', legal: '使用條款' },
     svc: {
-      web: ['網頁設計', '公司網站、中英文版本'], systems: ['系統開發', '預約、庫存、客戶管理'], orders: ['訂單管理系統', '落單、庫存、送貨單'], apps: ['App 開發', 'iOS 及 Android'],
+      web: ['網頁設計', '公司網站、中英文版本'], systems: ['系統開發', '預約、庫存、內部審批'], orders: ['訂單管理系統', '落單、庫存、送貨單'], crm: ['客戶管理系統', '查詢、報價、跟進紀錄'], apps: ['App 開發', 'iOS 及 Android'],
       ai: ['AI 方案', 'AI 客服、文件自動化'], training: ['AI 培訓', '教同事安全使用 AI'],
       aicode: ['AI 程式碼審查', '檢查用 AI 寫的系統'], hosting: ['寄存及登入管理', '審查後由我們代管'], speed: ['App 效能優化', '找出太慢的原因'], support: ['IT 支援及保養', '寄存、備份、更新'],
     },
@@ -23,7 +23,7 @@ export default {
     sites: { hk: 'Hong Kong', tw: 'Taiwan site' },
     nav: { services: 'Services', pricing: 'Pricing', work: 'Work', about: 'About', faq: 'FAQ', blog: 'Blog', contact: 'Contact', partners: 'For contractors', all: 'All services', alpha: 'Alpha AIR', privacy: 'Privacy', legal: 'Terms of use' },
     svc: {
-      web: ['Web design', 'Company sites in two languages'], systems: ['Custom systems', 'Bookings, stock, customers'], orders: ['Order management', 'Orders, stock, delivery notes'], apps: ['App development', 'iOS and Android'],
+      web: ['Web design', 'Company sites in two languages'], systems: ['Custom systems', 'Bookings, stock, approvals'], orders: ['Order management', 'Orders, stock, delivery notes'], crm: ['Customer management', 'Enquiries, quotes, follow-ups'], apps: ['App development', 'iOS and Android'],
       ai: ['AI solutions', 'AI helpdesk and paperwork'], training: ['AI training', 'Staff learn to use AI safely'],
       aicode: ['AI code review', 'Checks systems written by AI'], hosting: ['Hosting and login', 'We run it after the review'], speed: ['App speed tuning', 'We find out why it is slow'], support: ['IT support', 'Hosting, backups, updates'],
     },

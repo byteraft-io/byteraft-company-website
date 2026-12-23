@@ -8,7 +8,7 @@ export const TOPICS = ['cost', 'shop', 'talk', 'site', 'office', 'made', 'apps',
 export const POSTS = [
   { no: 1, n: 1, slug: 'website-system-cost-hong-kong', topic: 'cost', reader: 'owner', services: ['web', 'pricing'], more: [13, 2, 25] },
   { no: 2, n: 2, slug: 'odoo-zoho-custom-cost', topic: 'cost', reader: 'owner', services: ['orders', 'pricing'], more: [31, 7, 3] },
-  { no: 3, n: 3, slug: 'crm-or-custom-system', topic: 'cost', reader: 'owner', services: ['systems'], more: [9, 2, 11] },
+  { no: 3, n: 3, slug: 'crm-or-custom-system', topic: 'cost', reader: 'owner', services: ['crm'], more: [9, 2, 11] },
   { no: 4, n: 17, slug: 'software-subcontract-questions', topic: 'jobs', reader: 'tech', who: 'job', services: ['partners'], more: [19, 32, 20] },
   { no: 5, n: 7, slug: 'shopify-or-shopline', topic: 'shop', reader: 'owner', services: ['web', 'orders'], more: [6, 8, 13] },
   { no: 6, n: 18, slug: 'online-payment-reconciliation', topic: 'shop', reader: 'owner', services: ['orders'], more: [5, 30, 29] },

@@ -5,7 +5,7 @@ import { esc, strip, br } from './lib/html.mjs';
 const wa = () => `https://wa.me/${OWNER.whatsapp}`;
 
 function orgLd(t, L) {
-  const services = L.site === 'tw' ? TW_SERVICES : ['web', 'systems', 'orders', 'apps', 'ai', 'training', 'aicode', 'speed', 'support'];
+  const services = L.site === 'tw' ? TW_SERVICES : ['web', 'systems', 'orders', 'crm', 'apps', 'ai', 'training', 'aicode', 'speed', 'support'];
   return {
     '@type': ['Organization', 'ProfessionalService'], '@id': ORIGIN + '/#org', name: COMPANY,
     alternateName: L.site === 'tw' && COMPANY_ZH ? ['Byteraft', COMPANY_ZH] : 'Byteraft', url: ORIGIN + '/', logo: ORIGIN + '/assets/logo.png', image: ORIGIN + `/assets/share/home-${L.key.toLowerCase()}.jpg`, email: EMAIL,
