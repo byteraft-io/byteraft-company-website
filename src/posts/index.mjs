@@ -17,7 +17,7 @@ export const POSTS = [
   { no: 9, n: 10, slug: 'whatsapp-crm-comparison', topic: 'talk', reader: 'owner', services: ['systems', 'ai'], more: [10, 3, 12] },
   { no: 10, n: 15, slug: 'whatsapp-auto-reply-cost', topic: 'talk', reader: 'owner', services: ['ai'], more: [9, 12, 7] },
   { no: 11, n: 11, slug: 'booking-system-comparison', topic: 'talk', reader: 'owner', services: ['web', 'systems'], more: [13, 10, 26] },
-  { no: 12, slug: 'ai-chat-handover', topic: 'talk', reader: 'owner', services: ['ai'], more: [10, 17, 18] },
+  { no: 12, n: 20, slug: 'ai-chat-handover', topic: 'talk', reader: 'owner', services: ['ai'], more: [10, 17, 18] },
   { no: 13, n: 8, slug: 'wix-wordpress-or-custom-website', topic: 'site', reader: 'owner', services: ['web'], more: [1, 15, 14] },
   { no: 14, slug: 'website-maintenance-checklist', topic: 'site', reader: 'owner', services: ['support'], more: [15, 13, 1] },
   { no: 15, slug: 'domain-hosting-email-ownership', topic: 'site', reader: 'owner', services: ['support'], more: [14, 13, 27] },

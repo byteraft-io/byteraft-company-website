@@ -13,6 +13,7 @@ export const WORDS = {
   9: { 'zh-Hant': ['WhatsApp', '租用平台', '還是接駁？'], en: ['WhatsApp:', 'rent or', 'connect?'] },
   10: { 'zh-Hant': ['免費版', '夠用嗎？'], en: ['Is the', 'free app', 'enough?'] },
   11: { 'zh-Hant': ['同一部機', '訂給兩個人？'], en: ['One machine,', 'booked', 'twice?'] },
+  12: { 'zh-Hant': ['找不到', '真人客服？'], en: ['Is anyone', 'human', 'in there?'] },
   13: { 'zh-Hant': ['Wix', 'WordPress', '還是找人做？'], en: ['Wix', 'WordPress', 'or a studio?'] },
   17: { 'zh-Hant': ['香港公司', '正式用得到'], en: ['Open to', 'Hong Kong', 'companies'] },
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
