@@ -56,7 +56,7 @@ jq '.audits["largest-contentful-paint"].numericValue' \
 <p>You can try this without editing a page, by telling Lighthouse to block the file. Add one line to the command, after --only-categories.</p>
 <pre><code>    --blocked-url-patterns="*pricing-s.webp" \</code></pre>
 <p>Blocking the picture gave 0.75 seconds as well. If blocking a file changes neither LCP nor TBT, leave it alone. Put a supplier's domain in the pattern to see what its chat window or tracker costs.</p>
-<p>On the order system page, blocking cleared a suspect. The picture there grew from 17 KiB to 26, and the page now loads two fonts early instead of one. We blamed the fonts, blocked them all, and LCP stayed at 1.43 seconds. We haven't traced the rest.</p>
+<p>On the order system page, blocking cleared a suspect. The picture there grew from 17 KiB to 26, and the page now loads two fonts early instead of one. We blamed the fonts, blocked them all, and by the default method LCP stayed at 1.43 seconds. We haven't traced the rest.</p>
 <p>We kept both pictures. By either method those pages are done in under 1.7 seconds, and the next hour is better spent on a page that's still over 2.5.</p>
 
 <h2 id="causes">Where each cause shows up</h2>
