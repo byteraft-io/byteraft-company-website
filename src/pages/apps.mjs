@@ -25,10 +25,10 @@ export const copy = {
     which: { h: '要做 App，|還是手機網站？', cols: ['手機網站', 'App'], rows: [
       ['多久用一次', '偶爾查看、預約一次', '客人或同事每星期都用'],
       ['網絡', '要有網絡才可以使用', '沒有訊號也可以記錄，有網絡時自動同步'],
-      ['手機功能', '拍照、上載檔案', '背景定位、連接藍牙設備、隨時推送通知'],
+      ['手機功能', '拍照、上載檔案，放上主畫面後收得到通知', '關上屏幕後仍可定位，連接藍牙設備'],
       ['更新', '改好就即時生效', '每次更新都要經 Apple 和 Google 審核'],
       ['費用', '較低', '較高，另有兩個商店的帳戶費用']],
-      p: '以下有兩項或以上要靠 App 才做得到，才值得做。否則先做手機網站，日後仍然可以加上 App。', more: '看網頁設計' },
+      p: '每星期都用，而且有一步手機網站做不到，才值得做 App。否則先做手機網站，日後仍然可以加上 App。', more: '看網頁設計' },
     faqH: '做 App 之前，|客戶會問', faqMore: '全部常見問題',
     faq: [
       ['App Store 和 Google Play|的帳戶歸誰？', '建議以你公司名義開設。我們協助設定和上架，帳戶一直由你控制。'],
@@ -56,10 +56,10 @@ export const copy = {
     which: { h: 'An app, or a|mobile website?', cols: ['Mobile website', 'App'], rows: [
       ['How often', 'Looked up now and then, or one booking', 'Customers or staff use it every week'],
       ['Network', 'Needs a connection to work', 'Records without a signal and syncs when the connection is back'],
-      ['Phone features', 'Camera, file uploads', 'Background location, Bluetooth devices, push notifications at any time'],
+      ['Phone features', 'Camera and file uploads, and notifications once it is on the home screen', 'Location with the screen off, Bluetooth devices'],
       ['Updates', 'Live as soon as the change is made', 'Every update goes through Apple and Google review'],
       ['Cost', 'Lower', 'Higher, plus the fees for two store accounts']],
-      p: 'An app is worth building only if you need two or more of the things below that a mobile website cannot do. Otherwise start with the website. An app can still be added later.', more: 'See web design' },
+      p: 'An app is worth building only if people use it every week and it does something a mobile website cannot. Otherwise start with the website. An app can still be added later.', more: 'See web design' },
     faqH: 'Before we build,|clients ask', faqMore: 'All questions',
     faq: [
       ['Who owns the App Store and Google&nbsp;Play&nbsp;accounts?', 'We recommend opening them in your company’s name. We help with the setup and the listing, and the accounts stay under your control.'],
