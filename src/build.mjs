@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Builds the site into the repository root, which GitHub Pages serves.   node src/build.mjs
-//   node src/build.mjs home,posts      only these page modules ("posts" = all articles)
+//   node src/build.mjs home,posts      only these page modules ("posts" = all articles, "demo" = the sample website)
 // Optional tools: `uv` (cuts the web fonts) and `opencc` (makes Simplified Chinese). Without them the last results are used.
 // Share pictures are made by make-images.mjs.
 import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync } from 'node:fs';
@@ -12,6 +12,7 @@ import { head, header, footer, hreflangs } from './layout.mjs';
 import { newPage } from './lib/pen.mjs';
 import { fontBook } from './lib/fonts.mjs';
 import { article } from './article.mjs';
+import { buildDemo } from './demo/build.mjs';
 import form from './copy/form.mjs';
 
 const t0 = Date.now();
@@ -56,6 +57,9 @@ for (const L of LANGS) {
     const p = article(x, { t: words('blog', k), k, L, c, posts, cover, art: artOf(x.no, k), alternates }); page(L, c, p, p.url.slice(1), 'blog', ['article', ...(p.body.includes('data-calc') ? ['calc'] : [])], p.js);
   }
 }
+// The sample website of an invented company, shown on /web-design/. Its pages are noindex and stay out of the sitemap.
+if (!only || only.includes('demo')) count += buildDemo(ROOT).pages;
+
 /* ---------- sitemap ---------- */
 // lastmod is the day the words or drawings of a page last changed; src/lastmod.json remembers it between builds.
 if (!only) {

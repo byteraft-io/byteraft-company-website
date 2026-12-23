@@ -51,6 +51,8 @@ export function fontBook(root, dir = join(root, 'assets/fonts')) {
         css += face(role === 'p' ? 'Pen' : FAMILY[role][0] + 'P', FAMILY[role][1], f); if (role === 'd' || role === 'p') first.push(f);
       }
       if (t.m.size) css += face('Print', 700, 'print-700.woff2');
+      // Simplified Chinese writes “ ” as wide as a character: these two come from the Chinese font, not from the Latin one
+      if (key === 'zh-Hans') for (const [role, w] of [['d', 900], ['t', 600]]) if (t[role].has('“') || t[role].has('”')) css += face('Quo', w, job(role, SETS[key][role], new Set('“”'), {})).replace(/}$/, ';unicode-range:U+201C-201D}');
       return { css, preload: first };
     },
     /** Cut the files that do not exist yet and drop the ones no page uses any more. */

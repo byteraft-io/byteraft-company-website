@@ -38,6 +38,7 @@ used = set()
 for f in glob.glob(SRC + '/**/*', recursive=True):
     if f.endswith(('.mjs', '.json', '.md', '.txt', '.html')) and '/fonts/' not in f: used |= set(open(f, encoding='utf8').read())
 used = {c for c in used if ord(c) > 0x2E7F}
+WIDE = set('“”‘’')  # Simplified Chinese writes its quotation marks as wide as a character
 
 JOBS = [  # file, original, face in a collection, weight to fix, characters, new family name
     ('sung-900', 'ChironSungHK.ttf', None, 900, BIG5 | HK | PUNCT | used, None),
@@ -50,8 +51,8 @@ JOBS = [  # file, original, face in a collection, weight to fix, characters, new
     ('serif-tc-900', NOTO + 'NotoSerifCJK-Black.ttc', 'Noto Serif CJK TC', None, BIG5 | PUNCT | used, None),
     ('serif-tc-600', NOTO + 'NotoSerifCJK-SemiBold.ttc', 'Noto Serif CJK TC', None, BIG5 | PUNCT | used, None),
     ('sans-tc-700', NOTO + 'NotoSansCJK-Bold.ttc', 'Noto Sans CJK TC', None, BIG5 | PUNCT | LATIN | used, None),
-    ('serif-sc-900', NOTO + 'NotoSerifCJK-Black.ttc', 'Noto Serif CJK SC', None, GB | PUNCT | used, None),
-    ('serif-sc-600', NOTO + 'NotoSerifCJK-SemiBold.ttc', 'Noto Serif CJK SC', None, GB | PUNCT | used, None),
+    ('serif-sc-900', NOTO + 'NotoSerifCJK-Black.ttc', 'Noto Serif CJK SC', None, GB | PUNCT | WIDE | used, None),
+    ('serif-sc-600', NOTO + 'NotoSerifCJK-SemiBold.ttc', 'Noto Serif CJK SC', None, GB | PUNCT | WIDE | used, None),
     ('sans-sc-700', NOTO + 'NotoSansCJK-Bold.ttc', 'Noto Sans CJK SC', None, GB | PUNCT | LATIN | used, None),
 ]
 

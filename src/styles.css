@@ -13,7 +13,7 @@
 --cjk:"Songti TC","Noto Serif CJK HK","Noto Serif HK",PMingLiU;--sans:-apple-system,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",system-ui,sans-serif;
 --ming:OldStd,Ming9P,Ming9C,var(--cjk),serif;--ming6:OldStd,Ming6P,Ming6C,var(--cjk),serif;--text:OldText,Ming6P,Ming6C,var(--cjk),serif;--bold:OldText,Ming9P,Ming9C,var(--cjk),serif;
 --down:Ming9P,Ming9C,var(--cjk),serif;--hei:HeiP,HeiC,var(--sans)}
-:lang(zh-Hans){--cjk:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun;--sans:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+:lang(zh-Hans){--ming:Quo,OldStd,Ming9P,Ming9C,var(--cjk),serif;--ming6:Quo,OldStd,Ming6P,Ming6C,var(--cjk),serif;--text:Quo,OldText,Ming6P,Ming6C,var(--cjk),serif;--bold:Quo,OldText,Ming9P,Ming9C,var(--cjk),serif;--cjk:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun;--sans:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
 :lang(en){--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif}
 :lang(zh-Hant-TW){--cjk:"Songti TC","Noto Serif CJK TC","Noto Serif TC",PMingLiU;--sans:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}
 *,::before,::after{box-sizing:border-box;margin:0;padding:0}

@@ -23,7 +23,7 @@ export const copy = {
       ['瀏覽本網站', '<p>本網站是靜態網站，不載入其他公司的程式，不使用分析工具、廣告追蹤或 Cookie，也不會在你的瀏覽器儲存任何資料。</p><p>網站寄存於 GitHub Pages。GitHub 在營運其服務時，可能會記錄基本的伺服器請求資料（例如 IP 地址），這部分受 GitHub 的私隱政策規管。</p>'],
       ['示範和計算表', '訂單系統示範、示範網站、文章內的計算表和收費頁的預算尺，全部在你的瀏覽器內運行。你輸入的內容不會傳送給任何人，重新載入網頁之後便會消失。'],
       ['查詢表格', SENDS
-        ? '<p>按下「送出查詢」之後，你填寫的內容會經 Google 的服務傳送到我們的公司電郵，並記錄在一份只有我們可以開啟的查詢紀錄表。我們不會在表格收集 IP 地址或瀏覽紀錄。</p>'
+        ? '<p>按下「送出查詢」之後，你填寫的內容和所在頁面的地址，會經 Google 的服務傳送到我們的公司電郵，並記錄在一份只有我們可以開啟的查詢紀錄表。</p><p>表格也會送出你用了多少秒填寫，只用來分辨自動發出的垃圾訊息，不會記錄。我們不會在表格收集 IP 地址或瀏覽紀錄。</p>'
         : '<p>表格不會把資料傳送給我們。按下「預覽及寄出」之後，你會看到寫好的查詢，再選擇複製內容、用 Gmail、用 Outlook，或用電郵程式寄到 {email}。</p><p>選擇 Gmail 或 Outlook 時，內容會帶到你自己的電郵帳戶，受 Google 或 Microsoft 的私隱政策規管。在你寄出之前，我們不會收到任何資料。</p>'],
       ['你寄給我們的資料', '我們只會用你提供的資料（例如姓名、聯絡方法、公司和項目內容）回覆你的查詢，以及在合作時提供服務。我們不會出售或向第三方提供這些資料。'],
       ['收集和保留|個人資料', '<p>收集及使用這些資料的是 Byteraft Limited。我們按香港《個人資料（私隱）條例》處理個人資料：</p><ul><li><b>是否必須提供：</b>你可以自行決定提供甚麼資料，但沒有聯絡方法，我們便無法回覆。</li><li><b>存放地點：</b>我們的公司電郵使用 Google Workspace，資料可能存放在香港以外的伺服器。Google 只作為電郵服務供應商處理這些資料。</li><li><b>保留時間：</b>只保留至不再需要用於回覆查詢、履行合約或符合法律要求為止。</li><li><b>推廣：</b>未經你同意，我們不會使用你的資料作直接促銷。</li></ul>'],
@@ -44,7 +44,7 @@ export const copy = {
       ['Reading this website', '<p>This is a static website. It loads no code from other companies, uses no analytics, advertising trackers or cookies, and stores nothing in your browser.</p><p>It is hosted on GitHub Pages. GitHub may log basic request data (such as IP addresses) when operating its service; this is governed by GitHub’s own privacy policy.</p>'],
       ['Samples and calculators', 'The sample order system, the sample website, the calculators in our articles and the budget ruler on the pricing page all run inside your browser. What you type is sent to nobody and is gone once you reload the page.'],
       ['The enquiry form', SENDS
-        ? '<p>When you press “Send enquiry”, what you wrote goes through a Google service to our company mailbox and is noted in an enquiry log that only we can open. The form does not collect your IP address or browsing history.</p>'
+        ? '<p>When you press “Send enquiry”, what you wrote and the address of the page you wrote it on go through a Google service to our company mailbox, and are noted in an enquiry log that only we can open.</p><p>The form also sends how many seconds you took. That is used only to tell automatic spam from people and is not kept. The form does not collect your IP address or browsing history.</p>'
         : '<p>The form sends nothing to us. When you press “Preview and send” you see your finished enquiry and choose how to send it to {email}: copy the text, use Gmail, use Outlook, or use your own email app.</p><p>If you choose Gmail or Outlook, the text is taken to your own mailbox there, under the privacy policy of Google or Microsoft. We receive nothing until you send it.</p>'],
       ['What you send us', 'We use the details you provide (such as your name, contact details, company and project) only to reply and, if we work together, to deliver the project. We do not sell them or share them with third parties.'],
       ['Collecting and keeping personal data', '<p>Byteraft Limited collects and uses this information. We handle personal data under Hong Kong’s Personal Data (Privacy) Ordinance:</p><ul><li><b>What you must provide:</b> it is up to you, but we cannot reply without contact details.</li><li><b>Where it is kept:</b> our company email runs on Google Workspace, so data may be stored on servers outside Hong Kong. Google handles it only as our email provider.</li><li><b>How long we keep it:</b> only until it is no longer needed to answer you, carry out a contract or meet a legal requirement.</li><li><b>Marketing:</b> we do not use your data for direct marketing without your consent.</li></ul>'],
@@ -64,7 +64,7 @@ export const copy = {
     clauses: [
       ['瀏覽本網站', '<p>本網站是靜態網站，不載入任何第三方程式，不使用分析工具、廣告追蹤或 Cookie，也不會在你的瀏覽器儲存任何資料。</p><p>網站架設於 GitHub Pages。GitHub 在營運其服務時，可能會記錄基本的伺服器請求資料（例如 IP 位址），這部分受 GitHub 的隱私權政策規範。</p>'],
       ['洽詢表單', SENDS
-        ? '<p>按下「送出洽詢」之後，你填寫的內容會透過 Google 的服務傳送到我們的公司信箱，並記錄在一份只有我們可以開啟的洽詢紀錄表。表單不會蒐集 IP 位址或瀏覽紀錄。</p>'
+        ? '<p>按下「送出洽詢」之後，你填寫的內容和所在頁面的網址，會透過 Google 的服務傳送到我們的公司信箱，並記錄在一份只有我們可以開啟的洽詢紀錄表。</p><p>表單也會送出你用了多少秒填寫，只用來分辨自動發出的垃圾訊息，不會記錄。表單不會蒐集 IP 位址或瀏覽紀錄。</p>'
         : '<p>表單不會把資料傳送給我們。按下「預覽並寄出」之後，你會看到寫好的洽詢內容，再選擇複製內容、用 Gmail、用 Outlook，或用郵件程式寄到 {email}。</p><p>選擇 Gmail 或 Outlook 時，內容會帶到你自己的信箱，受 Google 或 Microsoft 的隱私權政策規範。在你寄出之前，我們不會收到任何資料。</p>'],
       ['你寄給我們的資料', '我們只會用你提供的資料（例如姓名、聯絡方式、公司和專案內容）回覆你的洽詢，以及在合作時提供服務。我們不會出售或向第三方提供這些資料。'],
       ['個人資料蒐集告知', `<p>依《個人資料保護法》第 8 條，當你來信或透過洽詢表單寫信給我們時，我們告知以下事項：</p><ul><li><b>蒐集者：</b>${twWho}及其${twBranch}。</li><li><b>目的：</b>回覆你的洽詢、提供報價，以及在合作時提供服務、開立發票。</li><li><b>個人資料類別：</b>你在信中提供的姓名、Email、電話或 LINE、公司或組織名稱，以及需求內容。</li><li><b>利用期間、地區、對象及方式：</b>在回覆洽詢及履行服務所需期間內保存，法令另有保存期間規定者依其規定；資料於台灣及香港處理，並儲存在我們使用的電子郵件服務；只由 Byteraft Limited 及其台灣分公司的團隊以電子方式使用，不會出售或提供給第三方。</li><li><b>你的權利：</b>你可以來信要求查詢、閱覽、製給複製本、補充或更正、停止蒐集處理或利用，以及刪除你的個人資料。</li><li><b>不提供的影響：</b>如果你不提供聯絡方式，我們將無法回覆你的洽詢。</li></ul>`],

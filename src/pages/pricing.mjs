@@ -81,6 +81,7 @@ export const copy = {
   },
   'zh-Hans': { note: '要写清楚' }, // the handwriting font has no 问
 };
+for (const k of ['zh-Hant', 'en']) copy[k].firms = FIRMS; // with the words, so that the Simplified page gets them in Simplified
 
 const RING = '<svg class="rg" viewBox="0 0 240 80" preserveAspectRatio="none" aria-hidden="true"><path class="bl" d="M176 9C120 -2 30 5 12 34C-2 60 62 77 134 74C206 71 236 52 224 30C212 9 150 1 84 7"/></svg>';
 
@@ -94,7 +95,7 @@ export function render(t, x) {
     const bar = `<span class="barx" aria-hidden="true"><i style="width:${+(lo / max * 100).toFixed(2)}%"></i>${hi ? `<i class="up" style="width:${+((hi - lo) / max * 100).toFixed(2)}%"></i>` : ''}<em${us ? '' : ' class="d"'}>${m.hi}</em></span>`;
     return us ? `<li class="us${over ? ' hi' : ''}" data-p="${lo}"><a class="sys" href="${href(k, g === 'web' ? 'web' : 'orders')}"><b class="nm">Byteraft</b><span class="pr">${price}</span>${bar}<small>${m.us[g]}</small></a></li>`
       : `<li class="${over ? 'hi' : ''}" data-p="${lo}"><p class="nm"><a class="tx d" rel="noopener" href="${by(url)}">${name}</a>${legal ? `<small>${by(legal)}</small>` : ''}</p><p class="pr d">${price}</p>${bar}<p class="nt">${by(note)}</p></li>`; };
-  const block = (g) => { const f = FIRMS[g]; const T = f.rows.length; const n = f.rows.filter((r) => r[2] <= f.start).length; const s = Object.fromEntries(['some', 'all', 'none'].map((a) => [a, m[a].replace('{t}', T)]));
+  const block = (g) => { const f = t.firms[g]; const T = f.rows.length; const n = f.rows.filter((r) => r[2] <= f.start).length; const s = Object.fromEntries(['some', 'all', 'none'].map((a) => [a, m[a].replace('{t}', T)]));
     return `<div class="bud" style="--at:${f.start / f.max}" data-budget='${JSON.stringify({ ...s, sep: m.sep })}'><h3>${m[g]}</h3><div class="ctl"><label for="b-${g}">${m.budget}</label><output class="amt" for="b-${g}">HK$${money(f.start)}</output><input id="b-${g}" type="range" min="0" max="${f.max}" step="${f.step}" value="${f.start}"><p data-say>${s.some.replace('{n}', n)}</p></div>
 <ul>${f.rows.map(firm(g, f.max, f.start)).join('')}</ul>${g === 'system' ? `<p class="fine">${m.sysNote}</p><div class="nocmp"><h3>${m.none2}</h3><p>${m.none2p}</p></div>` : ''}</div>`; };
   const body = `<section class="quo"><nav class="crumb" aria-label="${c.ui.crumbs}"><ol><li><a href="${href(k, 'home')}">${c.ui.home}</a></li><li aria-current="page">${t.name}</li></ol><p class="ttl" aria-hidden="true">${t.doc[0]}<em>${t.doc[1]}</em></p></nav>
