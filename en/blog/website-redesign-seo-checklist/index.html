@@ -47,7 +47,7 @@
 <div class="wt t0 ab"><div class="w ag"><nav class="toc" aria-labelledby="toc"><div><p class="b" id="toc">Contents</p><ol><li><a href="#hidden">What a 200 hides</a></li><li><a href="#list">One list, typed once</a></li><li><a href="#check">The launch-day check</a></li><li><a href="#traps"><span class="s">Apache went round in circles,</span> <span class="s">nginx refused to start</span></a></li><li><a href="#handover">The handover sheet</a></li><li><a href="#year">Keep redirects for at least a year</a></li></ol></div></nav>
 <div class="txt lead1">
 <p>The safest redesign leaves every page address as it is. If yours have to change, make a list that pairs each old address with its new page, and on launch day check where each old one really lands. Seeing a page open proves very little: in our test on an invented shop’s site, nine old addresses all ended in a 200 after the redesign, and seven still failed.</p>
-<p>Two more things go missing just as quietly: the title and description of each page, and the hreflang tags that connect the language versions. Copy all three from the old site before it’s switched off. No list can hold your position on Google, which says rankings may fluctuate for a while after a significant change. What a list can prove is that old links still open the right page.</p>
+<p>Two more things go missing just as quietly: the title and description of each page, and the hreflang tags that connect the language versions. Copy all three from the old site before it’s switched off. No list can hold your position on Google, which says rankings may fluctuate for a while after a significant change. What a list can prove is where each old link ends up. If your site runs on Wix, Shopify or WordPress, make the list, then go straight to <a href="#platforms">where to type it in</a>.</p>
 </div>
 <div class="txt">
 <h2 id="hidden">What a 200 hides</h2>
@@ -67,7 +67,8 @@ FAIL  301  1 200 /
 <p>The first lands on the right page but gets there by a 302. An nginx rewrite rule that ends in <code>redirect</code> sends a temporary redirect; it takes <code>permanent</code> to send a 301. Visitors can’t tell the difference, but Google’s results show the new address after a permanent redirect and keep showing the old one after a temporary one.</p>
 <p>The home page cases are harder to spot, because the access log shows a 301 and never a 404. Google’s guide to moving a site warns against sending many old addresses to one irrelevant page such as the home page. It may treat them as soft 404s, pages that report success without having the content. Where a page is gone and nothing replaces it, answer 404 or 410. Google treats them alike.</p>
 <h2 id="list">One list, typed once</h2>
-<p>The list has two columns and no header row: the old address, then the new one, or 410 if nothing replaces it. Keep whatever follows the question mark, because <code>?id=12</code> and <code>?id=15</code> are different products. A Chinese address copied from the browser arrives as a string of percent signs, like the sixth line here, which means “latest news”. Paste it in as it is.</p>
+<p>Collect the old addresses from three places: the old site’s <code>sitemap.xml</code>, the list of pages in Search Console’s Performance report, which you can export, and the server’s access log. Nothing below will notice an address that isn’t on the list.</p>
+<p>The list has two columns and no header row: the old address, then the new one, or 410 if nothing replaces it. Keep whatever follows the question mark, because <code>?id=12</code> and <code>?id=15</code> are different products. A Chinese address copied from the browser arrives as a string of percent signs, like the sixth line here, which means “latest news”. Paste it in as it is. If you make the list in Excel, save it as “CSV (Comma delimited)” and not as “CSV UTF-8”, which puts three invisible bytes in front of the first line. The first old address then answers 404.</p>
 <div class="print"><pre tabindex="0" role="region" aria-label="Code"><code>/about.html,/about/
 /contact,/contact/
 /products.php?id=12,/products/thermos/
@@ -97,7 +98,7 @@ if ($new) {
   return 301 https://www.shop.test$new;
 }</code></pre></div>
 <p>With these settings all nine passed. An old link without https or www used to take three redirects and now takes one, and an address that never existed gets a 404. The cost: utm parameters don’t reach the new address, and a product link that carries them lands on the product list.</p>
-<p>If a platform runs your site, you type the list into a form instead. A short one needs no supplier.</p>
+<p id="platforms">If a platform runs your site, you type the list into a form instead. A short one needs no supplier.</p>
 <ul>
 <li>Wix: URL Redirect Manager, under SEO &amp; GEO in the dashboard. Your own domain must be connected.</li>
 <li>Shopify: Content, then Menus, then URL redirects. It only redirects addresses that no longer open a page, and those with a question mark may not work as expected.</li>
@@ -105,16 +106,16 @@ if ($new) {
 <li>Hosting that only serves fixed files: leave a small page at the old address with a meta refresh of 0 seconds, which Google counts as a permanent redirect. We do that for <code>/privacy.html</code> on this site.</li>
 </ul>
 <h2 id="check">The launch-day check</h2>
-<p>This script asks for each old address twice, the second time following every redirect to the end. It prints ok only when the first answer is a 301, there’s exactly one redirect, the last answer is 200 and the landing address matches the list. Where the list says 410, the first answer must be 410.</p>
+<p>This script asks for each old address twice, the second time following every redirect to the end. It prints ok only when the first answer is a 301, there’s exactly one redirect, the last answer is 200 and the landing address matches the list. Where the list says 410, the first answer must be 410. The option <code>-g</code> is there for old addresses with square brackets, such as <code>/shop?f[0]=red</code>. Without it, curl doesn’t send the request.</p>
 <div class="print"><pre tabindex="0" role="region" aria-label="Code"><code>#!/bin/sh
 from=$2
 to=${3:-$2}
 tr -d '\r' &lt; "$1" |
 while IFS=, read -r old new ||
   [ -n "$old" ]; do
-  first=$(curl -so /dev/null \
+  first=$(curl -gso /dev/null \
     -w '%{http_code}' "$from$old")
-  last=$(curl -sLo /dev/null \
+  last=$(curl -gsLo /dev/null \
     --max-redirs 10 \
     -w '%{num_redirects} %{http_code} %{url_effective}' \
     "$from$old")
@@ -124,7 +125,7 @@ while IFS=, read -r old new ||
   [ "$first" = "$new" ] &amp;&amp; r=ok
   echo "$r  $first  $last  &lt;- $old"
 done</code></pre></div>
-<p>Save it as <code>check.sh</code> and run it on Linux:</p>
+<p>Save it as <code>check.sh</code> and run it in a terminal on Linux or a Mac. On Windows, use WSL:</p>
 <div class="print"><pre tabindex="0" role="region" aria-label="Code"><code>sh check.sh list.csv \
   https://www.shop.test</code></pre></div>
 <p>You want as many lines as the list has, and no FAIL. Old leaflets and name cards may print the address without https or www, so run it for the other three ways in too: put <code>http://shop.test</code> or the like second and the official address third. Google advises going straight to the final page, or ideally in no more than three redirects. Two on these extra runs will print FAIL, but that’s acceptable if the landing address is right.</p>
@@ -165,11 +166,12 @@ map_hash_bucket_size: 64</code></pre></div>
 <p>If the domain changes too, use the Change of Address tool in Search Console. It’s only for a move to another domain or subdomain: new paths, a switch to https and adding or dropping www don’t need it. Google also recommends paying for the old domain for at least a year, so that nobody else can misuse it. Check that it sits <a class="tx" href="/en/blog/domain-hosting-email-ownership/">in your company’s account</a>. Google expects some loss of traffic if you change the domain and rebuild the content in one go, so do them one after the other.</p>
 <p>When the year is up, check the server log before you delete anything. If visitors still arrive by an old address, leave its redirect in place.</p>
 </div>
-<footer class="asrc"><details open><summary><h2>Sources</h2><span class="r">12 in all</span></summary><ol><li><a class="tx" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">Google: Redirects and Google Search</a>: permanent and temporary redirects in search results, meta refresh of 0 seconds, read 23 December 2026</li>
+<footer class="asrc"><details open><summary><h2>Sources</h2><span class="r">13 in all</span></summary><ol><li><a class="tx" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/301-redirects">Google: Redirects and Google Search</a>: permanent and temporary redirects in search results, meta refresh of 0 seconds, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://developers.google.com/search/docs/crawling-indexing/site-move-with-url-changes">Google: Site moves with URL changes</a>: pairing old and new addresses, the home page warning, number of redirects, one year, ranking fluctuations, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes">Google: HTTP status codes</a>: how 404 and 410 are treated, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google: Localized versions of your pages</a>: hreflang tags must point to each other and to the page itself, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://support.google.com/webmasters/answer/9370220">Search Console Help: Change of Address tool</a>: when to use it, paying for the old domain, moving and rebuilding at once, read 23 December 2026</li>
+<li><a class="tx" rel="noopener" href="https://support.google.com/webmasters/answer/7576553">Search Console Help: Performance report</a>: grouping by page and exporting, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html">nginx: ngx_http_rewrite_module</a>: redirect sends a 302, permanent a 301, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://nginx.org/en/docs/http/ngx_http_map_module.html">nginx: ngx_http_map_module</a>: map and map_hash_bucket_size, read 23 December 2026</li>
 <li><a class="tx" rel="noopener" href="https://httpd.apache.org/docs/2.4/mod/mod_alias.html">Apache: mod_alias</a>: what Redirect matches and what it adds, read 23 December 2026</li>

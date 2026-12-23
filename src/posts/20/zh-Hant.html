@@ -24,7 +24,7 @@ checked: 2026-12-23
 <tr><th scope="row">Gemini API|（AI Studio）</th><td>不可以，名單沒有香港</td><td>不適用</td><td>不適用</td></tr>
 </tbody>
 </table>
-<p><small>名單、地點和價錢只取自 2026 年 12 月 23 日的官方頁面，由我們親自運行的只有 token 的計算和限制支出的程式。員工使用的聊天工具另有名單和月費，不計在內。一次指輸入 1,500 個 token、輸出 300 個。Qwen 用限定在香港運行的價錢，DeepSeek 用繁忙時段的價錢。港元以 US$1 兌 HK$7.8 計算。</small></p>
+<p><small>名單、地點和價錢只取自 2026 年 12 月 23 日的官方頁面，由我們親自運行的只有 token 的計算和限制支出的程式。員工使用的聊天工具另有名單和月費，不計在內。一次指輸入 1,500 個 token、輸出 300 個，思考模式的文字不計在內。Qwen 用限定在香港運行的價錢，DeepSeek 用繁忙時段的價錢。港元以 US$1 兌 HK$7.8 計算。</small></p>
 
 <h2 id="seller">同一個模型，|要看由誰出售</h2>
 <p>OpenAI 的模型，我們查過三個購買途徑。直接向 OpenAI 購買，在名單以外使用可能遭封鎖帳戶。經 AWS Bedrock 購買，賣家仍然是 OpenAI，條款第 14.13 條同樣不准在支援地區以外使用，只有部分公開權重的模型例外。Azure 上的由 Microsoft 出售，香港公司可以訂購 Azure，但模型的說明頁沒有交代客戶要在哪個地區。</p>
@@ -48,7 +48,7 @@ GPT-6 Luna        1.5 x 0.100 + 0.3 x 0.500 = 0.300</code></pre>
 <p>表內每家只列較新的小型模型，同一份價目表上還有較便宜的。同樣 1,000 次，AWS 較早推出的 Nova Lite 約 HK$1.5，可以只在東京運行；不限地區的 Qwen3.7 Flash 約 HK$0.6。用公司自己的查詢試過，答案合用，就不必付較高的價錢。可以等的工作，AWS 和 Google 的批次處理都是半價。</p>
 <p>舊型號會停用，價目頁卻未必反映。Google 的價目頁仍然列出 Gemini 2.5 Flash-Lite，但它的停用日期是 2026 年 10 月 20 日；Alibaba Cloud 的 Qwen3.5 Flash 則在 2027 年 3 月 1 日停用。寫入程式之前，要到官方的停用名單查一次。</p>
 <p>單價相同，中文的帳單也可以不同，因為各家把文字切成 token 的方法不一樣。我們用公開的 tokenizer 數過一段 68 個字、想改期送貨的查詢：Qwen3.8-27B 計 49 個 token，gpt-oss-20b 計 57 個，Mistral Small 4 計 71 個。譯成英文，三家都是 59 個；改用口語廣東話，比書面中文再多 7% 至 18%。估算費用之前，應該拿公司自己的中文文字數一次。</p>
-<p>思考模式會把輸出拉長，以上算式沒有計算在內。Qwen3.8 Flash 和 DeepSeek V4.1 Flash 都預設開啟，Alibaba Cloud 寫明思考的文字按輸出收費，在 Qwen3.7 Plus 佔輸出超過六成。摘要和抽取欄位這類工作，可以先關掉思考試一次，答案合用就不必付這筆錢。</p>
+<p>思考模式會把輸出拉長，思考的文字也按輸出收費，以上算式沒有計算在內。Qwen3.8 Flash、DeepSeek V4.1 Flash 和 GPT-6 Luna 都預設開啟，Gemini 3.5 Flash-Lite 預設用最低一級，Nova 2 Lite 預設關閉。Alibaba Cloud 指出，思考在 Qwen3.7 Plus 佔輸出超過六成。摘要和抽取欄位這類工作，應該先關掉思考試一次，答案合用就不必付這筆錢。</p>
 <p>DeepSeek 的繁忙時段是平日 9 時至 12 時和 14 時至 18 時，價錢是其他時間的兩倍，正好是香港的辦公時間。可以等的批次工作，留到放工之後才發出。</p>
 
 <h2 id="leaves">送出之前|先拿走的資料</h2>
@@ -165,6 +165,9 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <li><a href="https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0">Alibaba Cloud：Product Terms of Service</a>：第 4.48 條，資料處理的地點，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/privacy-notice">Alibaba Cloud：Security certifications and privacy</a>：不用來訓練、會儲存呼叫產生的資料，2026 年 12 月 23 日查閱</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/deep-thinking">Alibaba Cloud：Deep thinking</a>：預設開啟的模型、收費方法、thinking_budget，2026 年 12 月 23 日查閱</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning">Microsoft：Azure OpenAI reasoning models</a>：GPT-6 Luna 預設的思考程度，思考按輸出收費，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking">Google Cloud：Thinking</a>：各型號預設的思考程度，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html">AWS：Extended thinking</a>：Nova 2 預設關閉思考，2026 年 12 月 23 日查閱</li>
 <li><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek：Models &amp; Pricing</a>：單價、繁忙時段、思考模式的預設，2026 年 12 月 23 日查閱</li>
 <li><a href="https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html">DeepSeek：Open Platform Terms of Service</a>：第 1.4 和 6.1 條，2026 年 12 月 23 日查閱</li>
 <li><a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">DeepSeek：Privacy Policy</a>：儲存地點、用來訓練、拒絕的權利，2026 年 12 月 23 日查閱</li>

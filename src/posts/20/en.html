@@ -89,11 +89,11 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <tr><th scope="row">Gemini API in AI Studio</th><td>No, not on the list</td><td>n/a</td><td>n/a</td></tr>
 </tbody>
 </table>
-<p><small>Official pages read on 23 December 2026, standard pay-as-you-go prices, no accounts opened. A request is 1,500 tokens in and 300 out. For Qwen in Hong Kong that's 1.5 x US$0.15 + 0.3 x US$0.47 = US$0.366 per 1,000. US$1 = HK$7.8.</small></p>
+<p><small>Official pages read on 23 December 2026, standard pay-as-you-go prices, no accounts opened. A request is 1,500 tokens in and 300 out, without any thinking. For Qwen in Hong Kong that's 1.5 x US$0.15 + 0.3 x US$0.47 = US$0.366 per 1,000. US$1 = HK$7.8.</small></p>
 <p>The table has each maker's newer small model, and the same price lists carry cheaper ones. For 1,000 requests, Amazon's older Nova Lite costs about HK$1.5 and can stay within Tokyo; Qwen3.7 Flash costs about HK$0.6, but may run in any region. If your own enquiries come back with good answers, there's no need to pay more. For work that can wait, AWS and Google charge half price in batches.</p>
 <p>Check the maker's retirement list before you build on a cheap model, because price pages lag behind. Google's still shows Gemini 2.5 Flash-Lite, whose retirement date was 20 October 2026. Alibaba Cloud retires Qwen3.5 Flash on 1 March 2027.</p>
 <p>Chinese text doesn't cost the same everywhere, even at the same price per token. We counted one 68-character delivery enquiry: 49 tokens for Qwen3.8-27B, 57 for gpt-oss-20b, 71 for Mistral Small 4. In English it was 59 for all three. Colloquial Cantonese added 7% to 18%, so count your own text before you choose on price.</p>
-<p>The table leaves out thinking mode, which is on by default in Qwen3.8 Flash and DeepSeek V4.1 Flash. Alibaba Cloud bills it as output and says it's over 60% of the output of Qwen3.7 Plus. Try summaries and field extraction with it off first.</p>
+<p>The table leaves out thinking mode, which is billed as output. It's on by default in Qwen3.8 Flash, DeepSeek V4.1 Flash and GPT-6 Luna. Gemini 3.5 Flash-Lite starts at its lowest level, and Nova 2 Lite with it off. Alibaba Cloud says thinking is over 60% of the output of Qwen3.7 Plus. Try summaries and field extraction with it off first.</p>
 <p>DeepSeek's price is for weekdays, 09:00 to 12:00 and 14:00 to 18:00 Hong Kong time. It's half outside those hours, so leave batch work for the evening.</p>
 
 <h2 id="seller">The seller's terms decide who may buy</h2>
@@ -143,6 +143,9 @@ reserve_first    306      694    0.0991   0.0991</code></pre>
 <li><a href="https://www.alibabacloud.com/help/en/legal/latest/alibaba-cloud-international-website-product-terms-of-service-v-3-8-0">Alibaba Cloud: Product Terms of Service</a>: clause 4.48, places of processing, read 23 December 2026</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/privacy-notice">Alibaba Cloud: Security certifications and privacy</a>: no training, call data is stored, read 23 December 2026</li>
 <li><a href="https://www.alibabacloud.com/help/en/model-studio/deep-thinking">Alibaba Cloud: Deep thinking</a>: models with thinking on by default, how it's billed, read 23 December 2026</li>
+<li><a href="https://learn.microsoft.com/en-us/azure/foundry/openai/how-to/reasoning">Microsoft: Azure OpenAI reasoning models</a>: GPT-6 Luna's default level, thinking billed as output, read 23 December 2026</li>
+<li><a href="https://docs.cloud.google.com/gemini/platform/models/capabilities/thinking">Google Cloud: Thinking</a>: default levels by model, read 23 December 2026</li>
+<li><a href="https://docs.aws.amazon.com/nova/latest/nova2-userguide/extended-thinking.html">AWS: Extended thinking</a>: off by default in Nova 2, read 23 December 2026</li>
 <li><a href="https://api-docs.deepseek.com/quick_start/pricing/">DeepSeek: Models &amp; Pricing</a>: prices, peak hours, thinking by default, read 23 December 2026</li>
 <li><a href="https://cdn.deepseek.com/policies/en-US/deepseek-open-platform-terms-of-service.html">DeepSeek: Open Platform Terms of Service</a>: clauses 1.4 and 6.1, read 23 December 2026</li>
 <li><a href="https://cdn.deepseek.com/policies/en-US/deepseek-privacy-policy.html">DeepSeek: Privacy Policy</a>: place of storage, training, the right to opt out, read 23 December 2026</li>

@@ -9,7 +9,7 @@ published: 2026-12-23
 checked: 2026-12-23
 ---
 <p>九個舊網址在改版之後全部打得開，最後一律回應 200，其中七個卻不合格：有的跳到首頁，有的去了產品總表，有的到了正確的一頁，用的卻是臨時轉址（302）。這是我們用一間虛構小店的網站測試所得。上線當日只查網頁打不打得開，七個錯誤全部會過關，所以要拿着舊網址清單，逐個核對最後到達的是不是指定的一頁。</p>
-<p>容易遺失的還有兩樣：每頁的標題和描述，以及各語言版本之間互相指向的 hreflang 標記。三樣都要在舊網站關閉之前逐頁抄下。做齊這份 SEO 清單也保證不了排名，Google 說明網站有重大改動時，排名可能短暫波動；能夠逐個核實的，是舊連結仍然打開應有的一頁。</p>
+<p>容易遺失的還有兩樣：每頁的標題和描述，以及各語言版本之間互相指向的 hreflang 標記。三樣都要在舊網站關閉之前逐頁抄下。做齊這份 SEO 清單也保證不了排名，Google 說明網站有重大改動時，排名可能短暫波動；能夠逐個核實的，是每個舊連結最後去了哪一頁。網站用 Wix、Shopify 或 WordPress 做的話，抄好清單之後，可以直接看<a href="#platforms">輸入轉址的位置</a>。</p>
 {{fig:letterboxes}}
 <h2 id="only-200">200 只代表|有網頁回應</h2>
 <p>測試的舊網址包括 <code>/about.html</code> 和 <code>/products.php?id=12</code>，新版改用 <code>/about/</code>，每件產品也各有自己的網址。伺服器是 nginx 1.30.8，設定故意留下容易犯的錯：只寫兩條轉址規則，找不到的網址一律送回首頁。以下是核對程式印出的五個結果，依次是判斷、第一個狀態碼、轉址次數、最後的狀態碼和到達的網址，箭嘴之後是舊網址，主機名稱已刪去。</p>
@@ -26,7 +26,8 @@ FAIL  301  1 200 /
 <p>第一個到達的網頁沒有錯，錯在 302。nginx 的改寫規則以 <code>redirect</code> 結尾，送出的是臨時轉址，寫 <code>permanent</code> 才是 301。訪客看不出分別，Google 的處理卻不同：永久轉址之後，搜尋結果會顯示新網址，臨時轉址則繼續顯示舊的。</p>
 <p>跳到首頁的更難察覺，因為存取紀錄（access log）上只有 301，看不到 404。Google 的搬遷指引提醒，不要把大量舊網址送到首頁這類不相關的網頁，否則可能當作 soft 404，即狀態碼正常、內容卻等於找不到。已經刪去而沒有接替的內容，應該回應 404 或 410，Google 對兩者一視同仁。</p>
 <h2 id="one-list">清單只寫一次，|伺服器直接讀取</h2>
-<p>清單有兩欄，舊網址在前，新網址在後，不要標題列，沒有接替的填 410。問號後面的部分要照抄，因為 <code>?id=12</code> 和 <code>?id=15</code> 是兩件貨品。中文網址由瀏覽器複製出來會變成一串百分號，照樣貼上。以下節錄七行：</p>
+<p>舊網址要由三處抄齊：舊網站的 <code>sitemap.xml</code>、Search Console「成效」報表的「網頁」清單（可以匯出），以及伺服器的存取紀錄。清單漏了的網址，之後的核對也不會發現。</p>
+<p>清單有兩欄，舊網址在前，新網址在後，不要標題列，沒有接替的填 410。問號後面的部分要照抄，因為 <code>?id=12</code> 和 <code>?id=15</code> 是兩件貨品。中文網址由瀏覽器複製出來會變成一串百分號，照樣貼上。用 Excel 製作的話，存檔時選「CSV（逗號分隔）」，不要選「CSV UTF-8」。後者會在第一行前面多加三個看不見的位元組，第一個舊網址便會變成 404。以下節錄七行：</p>
 <pre><code>/about.html,/about/
 /contact,/contact/
 /products.php?id=12,/products/thermos/
@@ -57,16 +58,16 @@ if ($new) {
 }</code></pre>
 <p>換上這套設定，九個網址全部合格。經 http、沒有 www 的舊連結打開 <code>/about.html</code>，原先要轉三次，現在一次到達。從未存在過的網址也回應 404，不再跳到首頁。代價是 utm 參數不會帶到新網址，附有 utm 的單件產品連結亦只會到達產品總表。</p>
 <h2 id="check">上線當日的|核對程式</h2>
-<p>以下程式向每個舊網址發出兩次請求，第一次不跟隨轉址，第二次一直跟到最後。第一個回應是 301、只轉一次、最後回應 200，而且停下的網址與清單相同，才印出 ok。清單寫明 410 的，第一個回應就要是 410。</p>
+<p>以下程式向每個舊網址發出兩次請求，第一次不跟隨轉址，第二次一直跟到最後。第一個回應是 301、只轉一次、最後回應 200，而且停下的網址與清單相同，才印出 ok。清單寫明 410 的，第一個回應就要是 410。選項 <code>-g</code> 是為帶方括號的舊網址而加，例如 <code>/shop?f[0]=red</code>，沒有它，curl 不會發出請求。</p>
 <pre><code>#!/bin/sh
 from=$2
 to=${3:-$2}
 tr -d '\r' &lt; "$1" |
 while IFS=, read -r old new ||
   [ -n "$old" ]; do
-  first=$(curl -so /dev/null \
+  first=$(curl -gso /dev/null \
     -w '%{http_code}' "$from$old")
-  last=$(curl -sLo /dev/null \
+  last=$(curl -gsLo /dev/null \
     --max-redirs 10 \
     -w '%{num_redirects} %{http_code} %{url_effective}' \
     "$from$old")
@@ -76,7 +77,7 @@ while IFS=, read -r old new ||
   [ "$first" = "$new" ] &amp;&amp; r=ok
   echo "$r  $first  $last  &lt;- $old"
 done</code></pre>
-<p>存成 <code>check.sh</code>，在 Linux 這樣執行：</p>
+<p>存成 <code>check.sh</code>，在 Linux 或 Mac 的終端機這樣執行，Windows 可以用 WSL：</p>
 <pre><code>sh check.sh list.csv \
   https://www.shop.test</code></pre>
 <p>印出的行數要與清單相同，而且沒有一行 FAIL。舊單張和名片上的網址未必有 https 或 www，所以其餘三個門口也要各執行一次。這時第二個參數換成 <code>http://shop.test</code> 之類，第三個填正式網址。Google 建議直接轉到最終網址，做不到也最好不超過三次，因此這三個門口轉了兩次雖然會印出 FAIL，終點正確便可接受。</p>
@@ -133,6 +134,7 @@ map_hash_bucket_size: 64</code></pre>
 <li><a href="https://developers.google.com/crawling/docs/troubleshooting/http-status-codes">Google：HTTP status codes</a>：404 和 410 的處理，2026 年 12 月 23 日查閱</li>
 <li><a href="https://developers.google.com/search/docs/specialty/international/localized-versions">Google：Localized versions of your pages</a>：hreflang 要互相指向並包括自己，2026 年 12 月 23 日查閱</li>
 <li><a href="https://support.google.com/webmasters/answer/9370220?hl=zh-Hant">Search Console 說明：網址變更工具</a>：哪些情況適用，舊域名續費和重做內容的提醒，2026 年 12 月 23 日查閱</li>
+<li><a href="https://support.google.com/webmasters/answer/7576553?hl=zh-Hant">Search Console 說明：成效報表</a>：按網頁分組和匯出，2026 年 12 月 23 日查閱</li>
 <li><a href="https://nginx.org/en/docs/http/ngx_http_rewrite_module.html">nginx：ngx_http_rewrite_module</a>：redirect 是 302，permanent 是 301，2026 年 12 月 23 日查閱</li>
 <li><a href="https://nginx.org/en/docs/http/ngx_http_map_module.html">nginx：ngx_http_map_module</a>：map 和 map_hash_bucket_size，2026 年 12 月 23 日查閱</li>
 <li><a href="https://httpd.apache.org/docs/2.4/mod/mod_alias.html">Apache：mod_alias</a>：Redirect 比對網址開頭並接上餘下部分，2026 年 12 月 23 日查閱</li>

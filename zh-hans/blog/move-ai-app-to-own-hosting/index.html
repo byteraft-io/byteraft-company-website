@@ -79,7 +79,7 @@
 </ul>
 <p>Lovable 的内置数据库才要导出再还原。每 24 小时只能导出一次，试搬和正式搬迁不能排在同一天。支持的目的地只有 Supabase，由 Supabase 托管或公司自己部署都可以。开一个公司自己的 project 是最短的路，因为登录功能和 App 依赖的 role 本来就有。正式使用要选 Pro 计划：免费的 project 一星期没有使用便会暂停，数据库限 500 MB，也没有每日备份。</p>
 <h2 id="to-supabase"><span class="s">Lovable 的导出文件</span><span class="s">还原到 Supabase</span></h2>
-<p>在新的 project 按顺序执行 repository 内的 migration 文件，数据表和规则便建好了。Lovable 的导出文件载有整个数据库，新 project 本身已有的部分不能重复写入，所以只挑出 App 的数据和用户账户。<code>pg_restore</code> 要用 PostgreSQL 16 或以上的版本：</p>
+<p>在新的 project 按顺序执行 repository 内的 migration 文件，数据表和规则便建好了。Lovable 的导出文件载有整个数据库，新 project 本身已有的部分不能重复写入，所以只挑出 App 的数据和用户账户。<code>pg_restore</code> 要用 PostgreSQL 17 或以上的版本。Lovable 的说明写 16 版也可以，但由 17 版导出的文件，16 版读不到：</p>
 <div class="print"><pre tabindex="0" role="region" aria-label="代码"><code>pg_restore --list export.backup |
   grep -e 'TABLE DATA public ' \
     -e 'SEQUENCE SET public ' \
@@ -182,7 +182,7 @@ pg_restore --exit-on-error \
 psql "$TRIAL_DB_URL" -c \
   'select count(*) from bookings'</code></pre></div>
 <p><code>TRIAL_DB_URL</code> 是一个空的数据库，放在另一台服务器的话，要先创建同样的 role。还原的 exit code 是 0，每个数据表的行数又和正式数据库相同，才算合格。</p>
-<p>数据库在 Supabase 的，官方指南用 CLI 导出三个文件，电脑要先装有 Docker：</p>
+<p>数据库在 Supabase 的，官方指南用 CLI 导出三个文件，电脑要先装有 Docker。以下是第 3 版 CLI 的写法，较旧的版本要把 <code>--remote</code> 换成 <code>--db-url</code>：</p>
 <div class="print"><pre tabindex="0" role="region" aria-label="代码"><code>supabase db dump \
   --remote="$NEW_DB_URL" \
   -f roles.sql --role-only

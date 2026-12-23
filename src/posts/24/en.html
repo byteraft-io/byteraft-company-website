@@ -76,7 +76,7 @@ commit;</code></pre>
 <p>Lovable supports moves to Supabase only, hosted by Supabase or by you. A project in the company's name is the shortest route, since the login system and the roles come with it. For live use take the Pro plan: a free project is paused after a week without use, holds at most 500 MB and gets no daily backup. You get one export every 24 hours, so hold the trial on another day.</p>
 
 <h2 id="to-supabase">From Lovable's export to your own Supabase</h2>
-<p>In the new project, run the migration files from your repository in order. That creates the tables and rules. Lovable's export holds the whole database, including parts the project already has, so pick out only the app's data and the user accounts, using <code>pg_restore</code> from PostgreSQL 16 or newer:</p>
+<p>In the new project, run the migration files from your repository in order. That creates the tables and rules. Lovable's export holds the whole database, including parts the project already has, so pick out only the app's data and the user accounts. Use <code>pg_restore</code> from PostgreSQL 17 or newer. Lovable's page allows 16, but 16 can't read a file that version 17 has made:</p>
 <pre><code>pg_restore --list export.backup |
   grep -e 'TABLE DATA public ' \
     -e 'SEQUENCE SET public ' \
@@ -159,7 +159,7 @@ pg_restore --exit-on-error \
 
 psql "$TRIAL_DB_URL" -c \
   'select count(*) from bookings'</code></pre>
-<p>It passes if the exit code is 0 and every table has as many rows as the live database. On another server, create the same roles first. At Supabase, the official guide makes three files with its command line tool, which needs Docker:</p>
+<p>It passes if the exit code is 0 and every table has as many rows as the live database. On another server, create the same roles first. At Supabase, the official guide makes three files with its command line tool, which needs Docker. This is how version 3 of the tool writes it; older versions take <code>--db-url</code> in place of <code>--remote</code>:</p>
 <pre><code>supabase db dump \
   --remote="$NEW_DB_URL" \
   -f roles.sql --role-only
