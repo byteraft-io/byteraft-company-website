@@ -14,6 +14,8 @@
       var ok = i.checkValidity() && i.value.trim() !== ''; var err = document.getElementById(i.id + '-err');
       i.setAttribute('aria-invalid', String(!ok)); i.closest('.fd').classList.toggle('bad', !ok); err.hidden = ok; err.textContent = ok ? '' : say[i.name]; return ok;
     };
+    // to a field together with its label: Safari would leave the label behind the page header
+    var go = function (i) { i.focus({ preventScroll: true }); i.closest('.fd').scrollIntoView({ block: 'nearest', behavior: 'instant' }); };
     var must = Array.prototype.slice.call(form.querySelectorAll('[required]'));
     must.forEach(function (i) { i.addEventListener('blur', function () { if (i.value.trim()) check(i); }); i.addEventListener('input', function () { if (i.getAttribute('aria-invalid') === 'true') check(i); }); });
 
@@ -42,14 +44,16 @@
           mail: el('a', S.mail, { href: 'mailto:' + S.to + '?subject=' + enc(m.subject) + '&body=' + enc(m.text) })
         };
         var touch = window.matchMedia && matchMedia('(pointer:coarse)').matches; (touch ? ['mail', 'gmail', 'outlook'] : ['gmail', 'outlook', 'mail']).forEach(function (k) { ways.append(by[k]); }); ways.append(copy);
-        var back = el('button', S.edit, { type: 'button', class: 'back' }); back.addEventListener('click', function () { done.hidden = true; form.hidden = false; form.elements.name.focus(); });
+        var back = el('button', S.edit, { type: 'button', class: 'back' }); back.addEventListener('click', function () { done.hidden = true; form.hidden = false; go(form.elements.name); });
         done.append(ways, note, back);
       }
-      form.hidden = true; done.hidden = false; done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'nearest' });
+      form.hidden = true; done.hidden = false; done.focus({ preventScroll: true });
+      // the heading says whether it was sent, so it must stand below the page header, also on a small phone
+      var r = done.getBoundingClientRect(); if (r.top < document.querySelector('.hd').offsetHeight + 8 || r.bottom > innerHeight) done.scrollIntoView();
     };
 
     form.addEventListener('submit', function (e) {
-      e.preventDefault(); var bad = must.filter(function (i) { return !check(i); }); if (bad.length) { bad[0].focus(); return; }
+      e.preventDefault(); var bad = must.filter(function (i) { return !check(i); }); if (bad.length) { go(bad[0]); return; }
       var m = read(); if (!S.url) { result('ready', m); return; }
       var button = form.querySelector('[type=submit]'); var label = button.firstChild.data; if (button.getAttribute('aria-busy') === 'true') return;
       button.setAttribute('aria-busy', 'true'); button.firstChild.data = S.sending;

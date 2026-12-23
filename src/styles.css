@@ -262,6 +262,7 @@ h1{font-size:76px;line-height:1.24}
 .enq input,.enq select,.enq textarea{display:block;width:100%;font:400 17px/1.5 var(--fr);border:1.5px solid #5b6577;border-radius:10px;padding:12px 14px;background-color:var(--k);color:#fff}
 .enq select{appearance:none;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3acba' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px}
 .enq textarea{resize:vertical;min-height:132px}
+.enq :is(input,select,textarea){scroll-margin-top:40px}
 .enq ::placeholder{color:#8a94a3;opacity:1}
 .enq :is(input,select,textarea):focus{outline:3px solid #ff5a3666;outline-offset:0;border-color:var(--o)}
 .enq .bad :is(input,textarea){border-color:#ff8a80}
