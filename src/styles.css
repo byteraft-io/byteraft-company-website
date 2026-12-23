@@ -7,13 +7,22 @@
 /* running text: the same files, enlarged to match the height of the Chinese */
 @font-face{font-family:OldText;src:url(/assets/fonts/std-400.woff2) format("woff2");font-weight:400 500;size-adjust:109%;unicode-range:U+0-24F,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+20AC,U+2116,U+2122,U+2190,U+2192;font-display:swap}
 @font-face{font-family:OldText;src:url(/assets/fonts/std-700.woff2) format("woff2");font-weight:600 900;size-adjust:107%;unicode-range:U+0-24F,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+20AC,U+2116,U+2122,U+2190,U+2192;font-display:swap}
+/* until those files arrive: the system serif, set to the same width and height, so that lines break where they will stay (numbers: tools/wait-font.py) */
+@font-face{font-family:StdT;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");font-weight:400 500;size-adjust:107.8%;ascent-override:70.7%;descent-override:22.1%;line-gap-override:21.9%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:StdT;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");font-weight:600 900;size-adjust:104.2%;ascent-override:73.1%;descent-override:22.8%;line-gap-override:22.7%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:StdN;src:local("Noto Serif"),local("NotoSerif"),local("NotoSerif-Regular");font-weight:400 500;size-adjust:91.7%;ascent-override:83.1%;descent-override:26%;line-gap-override:25.7%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:StdN;src:local("Noto Serif Bold"),local("NotoSerif-Bold");font-weight:600 900;size-adjust:88.6%;ascent-override:86%;descent-override:26.9%;line-gap-override:26.6%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:TextT;src:local("Times New Roman"),local("TimesNewRomanPSMT"),local("Liberation Serif");font-weight:400 500;size-adjust:117.5%;ascent-override:70.7%;descent-override:22.1%;line-gap-override:21.9%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:TextT;src:local("Times New Roman Bold"),local("TimesNewRomanPS-BoldMT"),local("Liberation Serif Bold");font-weight:600 900;size-adjust:111.5%;ascent-override:73.1%;descent-override:22.8%;line-gap-override:22.7%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:TextN;src:local("Noto Serif"),local("NotoSerif"),local("NotoSerif-Regular");font-weight:400 500;size-adjust:99.9%;ascent-override:83.1%;descent-override:26%;line-gap-override:25.7%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
+@font-face{font-family:TextN;src:local("Noto Serif Bold"),local("NotoSerif-Bold");font-weight:600 900;size-adjust:94.8%;ascent-override:86%;descent-override:26.9%;line-gap-override:26.6%;unicode-range:U+0-24F,U+2018,U+2019,U+201C,U+201D}
 :root{--pink:#ffb0c2;--yellow:#ffe873;--white:#fff;--ink:#18131a;--pen:#1f2fb8;--red:#cf0a1e;--ghost:#645d6a;--bars:#ffd9e1;
 /* one printed unit: 1px on a 1440 screen, 1px on a 390 phone. Everything printed scales with it; reading text does not. */
 --u:clamp(.62px,calc(100vw/1440),1.15px);--m:calc(44*var(--u));--hair:1.5px;--rule:3px;--read:clamp(16.5px,calc(20*var(--u)),21px);--head:max(56px,calc(72*var(--u)));
 --cjk:"Songti TC","Noto Serif CJK HK","Noto Serif HK",PMingLiU;--sans:-apple-system,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",system-ui,sans-serif;
---ming:OldStd,Ming9P,Ming9C,var(--cjk),serif;--ming6:OldStd,Ming6P,Ming6C,var(--cjk),serif;--text:OldText,Ming6P,Ming6C,var(--cjk),serif;--bold:OldText,Ming9P,Ming9C,var(--cjk),serif;
+--ming:OldStd,StdT,StdN,Ming9P,Ming9C,var(--cjk),serif;--ming6:OldStd,StdT,StdN,Ming6P,Ming6C,var(--cjk),serif;--text:OldText,TextT,TextN,Ming6P,Ming6C,var(--cjk),serif;--bold:OldText,TextT,TextN,Ming9P,Ming9C,var(--cjk),serif;
 --down:Ming9P,Ming9C,var(--cjk),serif;--hei:HeiP,HeiC,var(--sans)}
-:lang(zh-Hans){--ming:Quo,OldStd,Ming9P,Ming9C,var(--cjk),serif;--ming6:Quo,OldStd,Ming6P,Ming6C,var(--cjk),serif;--text:Quo,OldText,Ming6P,Ming6C,var(--cjk),serif;--bold:Quo,OldText,Ming9P,Ming9C,var(--cjk),serif;--cjk:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun;--sans:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
+:lang(zh-Hans){--ming:Quo,OldStd,StdT,StdN,Ming9P,Ming9C,var(--cjk),serif;--ming6:Quo,OldStd,StdT,StdN,Ming6P,Ming6C,var(--cjk),serif;--text:Quo,OldText,TextT,TextN,Ming6P,Ming6C,var(--cjk),serif;--bold:Quo,OldText,TextT,TextN,Ming9P,Ming9C,var(--cjk),serif;--cjk:"Songti SC","Noto Serif CJK SC","Noto Serif SC",SimSun;--sans:-apple-system,"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",system-ui,sans-serif}
 :lang(en){--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue","Noto Sans",Arial,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",sans-serif}
 :lang(zh-Hant-TW){--cjk:"Songti TC","Noto Serif CJK TC","Noto Serif TC",PMingLiU;--sans:-apple-system,"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Microsoft JhengHei",system-ui,sans-serif}
 *,::before,::after{box-sizing:border-box;margin:0;padding:0}
@@ -85,6 +94,7 @@ a:hover>.box .tick,a:focus-visible>.box .tick,[aria-current]>.box .tick,.on>.box
 .stub .go,.stub .wa{border-left:var(--hair) solid var(--ink)}.stub .go{padding:0 var(--m) 0 calc(26*var(--u))}
 .stub .open{display:none}
 .stub:lang(en) nav>a,.stub:lang(en) nav>button{padding:0 calc(18*var(--u))}.stub:lang(en) .name{padding-right:calc(26*var(--u))}.stub:lang(en) .seg>a{padding:0 calc(8*var(--u))}
+@media(max-width:1100px){.stub:lang(en) .fill+.seg{border-left:0}}
 @media(max-width:1000px){.stub .blg{display:none}.stub:lang(en) .fill+.seg{display:none}}
 /* once the page's own button has gone, the one in the header turns into the button */
 .js .stub.past .go{background:var(--ink);color:#fff}.js .stub.past .go:hover{background:var(--pen)}.js .stub.past{background:var(--white)}
@@ -203,7 +213,11 @@ html:has(.psheet:popover-open){overflow:hidden}
 
 @media(max-width:1240px){.strip br{display:none}}
 @media(max-width:1000px){.foot{grid-template-columns:3.4fr 4.2fr 3fr 3fr}}
-@media(min-width:861px){.cta:lang(en){font-size:calc(25*var(--u))}}
+@media(min-width:861px){.cta:lang(en){font-size:calc(25*var(--u))}
+/* English names of the services are longer: two columns here, and no name on two lines */
+.foot:lang(en){grid-template-columns:3.6fr 4.7fr 3.5fr 2.5fr}.f2:lang(en)>div{display:block;columns:2;column-gap:16px}.f2:lang(en) ul{display:contents}.f2:lang(en) li{break-inside:avoid}
+.f3:lang(en) ul{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);justify-content:space-between;gap:0 14px}}
+@media(min-width:1001px){.f2:lang(en) li,.f3:lang(en) li{white-space:nowrap}}
 @media(max-width:860px){
 :root{--u:min(calc(100vw/390),1.7px);--m:calc(18*var(--u));--rule:2.5px;--hair:1.25px;--read:clamp(16px,calc(16.5*var(--u)),20px);--head:max(48px,calc(56*var(--u)))}
 html{scroll-padding-top:12px}

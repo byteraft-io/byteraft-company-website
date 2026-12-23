@@ -55,7 +55,7 @@ export const copy = {
     name: 'For contractors', size: [168, 47], line: 'Software and AI|development on subcontract', doc: ['Job sheet', '工作分配單'],
     jobs: { says: 'Sample job sheet: project management, hardware, cabling and user training are all taken. Nobody has the software box.', list: [['Management', 'ourselves'], ['Hardware', 'ordered'], ['Cabling', 'starts Monday'], ['Software', 'who?'], ['Training', 'ourselves']],
       out: ['Software and AI', 'Built by Byteraft, on subcontract', 'See a sample scope'] },
-    lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.', cta: 'Enquire about a project',
+    lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.', cta: 'Make an enquiry',
     facts: { price: { h: 'Price', how: 'A written quote, once we have seen the scope', p: 'The agreement sets out what each milestone delivers, how it is accepted and when it is paid.' }, rows: [
       ['Who for', 'IT contractors and system integrators, for work with a defined scope: a whole system or a single module.'],
       ['When', 'Before the bid or after the award. Before the bid we can supply the technical write-up, an effort estimate and a demo.'],
