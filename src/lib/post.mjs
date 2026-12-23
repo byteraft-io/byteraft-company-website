@@ -1,9 +1,12 @@
 // Reads one article file: front matter, text, sources. Then turns it into page parts: links in the page's language,
 // tables in their own scrolling frame, a contents list, drawings in place of {{fig:name}} and {{calc}}.
 import { readFileSync, existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { ROUTES, hasRoute, href } from '../config.mjs';
 import { br, strip } from './html.mjs';
+
+const ROOT = dirname(dirname(dirname(fileURLToPath(import.meta.url)))); // site.mjs reads this file, so it cannot be asked
 
 /** Printed quotation marks for the straight ones in English text; tags and code stay as they are. */
 const quotes = (html) => { let code = 0; return html.split(/(<[^>]+>)/).map((s) => { if (s[0] === '<') { if (/^<(pre|code)\b/.test(s)) code++; if (/^<\/(pre|code)>/.test(s)) code--; return s; }
@@ -19,7 +22,7 @@ export function readPost(dir, no, key) {
 }
 const byPath = Object.fromEntries(Object.entries(ROUTES).map(([r, p]) => ['/' + p, r]));
 /** /order-management-system/#demo -> the same page in this language. */
-export const localLinks = (html, key) => html.replace(/href="(?:\/en|\/zh-hans)?(\/[^"#]*)(#[^"]*)?"/g, (all, path, hash = '') => { const r = byPath[path]; if (!r) { if (path.startsWith('/blog/')) return `href="${href(key, 'blog')}${path.slice(6)}${hash}"`; throw new Error('article links to an unknown page: ' + path); } return hasRoute(key, r) ? `href="${href(key, r)}${hash}"` : all; });
+export const localLinks = (html, key) => html.replace(/href="(?:\/en|\/zh-hans)?(\/[^"#]*)(#[^"]*)?"/g, (all, path, hash = '') => { const r = byPath[path]; if (path.startsWith('/files/')) { if (!existsSync(join(ROOT, path))) throw new Error('article offers a file that is not there: ' + path); return `href="${path}" download`; } if (!r) { if (path.startsWith('/blog/')) return `href="${href(key, 'blog')}${path.slice(6)}${hash}"`; throw new Error('article links to an unknown page: ' + path); } return hasRoute(key, r) ? `href="${href(key, r)}${hash}"` : all; });
 
 export function postParts(p, key, art, label) {
   let body = localLinks(p.body, key).replace(/<a href="(https?:)/g, '<a class="tx" rel="noopener" href="$1').replace(/<a href="\//g, '<a class="tx" href="/');
