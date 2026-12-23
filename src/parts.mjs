@@ -38,7 +38,7 @@ export const rows = ({ k, posts }, nos, n = 4) => { const own = nos.map((no) => 
 
 /* ---------- the enquiry form ---------- */
 /** Puts the promised reply time (config.mjs, OWNER.reply) into a sentence that says we reply by email. */
-export const soon = (k, s) => { const r = OWNER.reply[k]; return r ? s.replace('以電郵回覆', `在${r}內以電郵回覆`).replace('以邮件回复', `在${r}内以邮件回复`).replace('reply by email', `reply by email within ${r}`) : s; };
+export const soon = (k, s) => { const r = OWNER.reply[k]; return r ? s.replace('以電郵回覆', `在${r}內以電郵回覆`).replace('以邮件回复', `在${r}内以邮件回复`).replace('reply by email', `reply by email within ${r}`).replace(/以 Email 回覆|以電子郵件回覆/, (m) => `在 ${r}內${m}`) : s; };
 /** Without a sending address the finished enquiry is shown with four ways to send it; see form.js. The form has no address of
     its own: method="dialog" outside a dialog does nothing, so nothing typed ever ends up in the page address, and a mailto:
     action would count as mixed content on https. Without scripts the email address stands there instead. */

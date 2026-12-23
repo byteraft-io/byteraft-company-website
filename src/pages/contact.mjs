@@ -24,14 +24,15 @@ export const copy = {
     title: '聯絡我們｜軟體外包與新創月費制開發洽詢｜Byteraft',
     description: '填寫線上洽詢表單或來信 hello@byteraft.io，簡單說明需求或產品想法。我們會以 Email 回覆，並安排線上會議討論細節。首次諮詢免費。',
     name: '聯絡我們', p: '用幾句話說明需求或產品想法就可以，首次諮詢免費。也可以直接來信。',
-    next: { h: '送出之後', copies: [['以 Email 回覆', '我們會閱讀你的洽詢，並提出需要了解的問題。'], ['免費諮詢', '以視訊會議了解你的業務或產品想法，建議適合的合作方式。如果現成的軟體已經夠用，也會告訴你。'], ['書面報價或方案', '如果合適，我們會提供軟體外包的書面報價，或新創專用外包的月費方案。']] },
+    next: { h: '送出之後', copies: [['以 Email 回覆', '我們會先閱讀你的洽詢，再以 Email 詢問幾個需要了解的問題。'], ['免費諮詢', '以視訊會議了解你的業務或產品想法，建議適合的合作方式。如果現成的軟體已經夠用，也會告訴你。'], ['書面報價或方案', '如果合適，我們會提供軟體外包的書面報價，或新創專用外包的月費方案。']] },
     tips: { h: '寫洽詢時，|留意三件事', rows: [['有現成網站，請寫上網址', '表單或畫面截圖也有幫助，可以另外寄 Email 給我們，寄出前請先遮蔽客戶個資。'], ['不要寫上密碼和金鑰', '需要登入你的系統時，我們會另外說明安全的方式。'], ['有期限，請一起寫明', '我們會先確認時間是否做得到，再談其他細節。']] },
   },
 };
 
 export function render(t, x) {
   const { k, c, F } = x; const r = OWNER.reply[k]; const description = soon(k, t.description);
-  const [first, ...later] = t.next.copies; const steps = [[r ? { 'zh-Hant': `${r}內回覆`, 'zh-Hans': `${r}内回复`, en: `A reply within ${r}` }[k] : first[0], first[1]], ...later];
+  // Taiwan writes "1 個工作天"; beside the step number 1 that would read as 11, so the heading spells it out.
+  const [first, ...later] = t.next.copies; const steps = [[r ? { 'zh-Hant': `${r}內回覆`, 'zh-Hans': `${r}内回复`, en: `A reply within ${r}`, 'zh-TW': `${r.replace('1 ', '一')}內回覆` }[k] : first[0], first[1]], ...later];
   const body = `${enquiry(k, { T: F.form, names: c.svc, ...(k === 'zh-TW' ? { services: TW_SERVICES } : {}), level: 'h1', text: { h: t.name, p: t.p, ...(t.form || {}) } })}
 <div class="wt"><section class="sc"><div class="w">${sh(t.next.h)}<ol class="st n3">${steps.map(([h, p]) => `<li><h3>${h}</h3>${p}</li>`).join('')}</ol></div></section></div>
 <section class="sc tips"><div class="w">${sh(t.tips.h)}${list(t.tips.rows, 'li')}</div></section>`;
