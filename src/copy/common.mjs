@@ -24,9 +24,9 @@ export default {
     sites: { hk: 'Hong Kong', tw: 'Taiwan site' },
     nav: { services: 'Services', pricing: 'Pricing', work: 'Work', about: 'About', faq: 'FAQ', blog: 'Blog', contact: 'Contact', partners: 'For contractors', all: 'All services', alpha: 'Alpha AIR', privacy: 'Privacy', legal: 'Terms of use' },
     svc: {
-      web: ['Web design', 'Company sites, two languages'], systems: ['Custom systems', 'Booking, stock, customers'], orders: ['Order management', 'Orders, delivery notes, payment'], apps: ['App development', 'iOS and Android'],
-      ai: ['AI solutions', 'AI helpdesk, paperwork'], training: ['AI training', 'Teach staff to use AI safely'],
-      aicode: ['AI code review', 'For systems written with AI'], hosting: ['Hosting and login', 'We run it after the review'], speed: ['App speed tuning', 'Find out why it is slow'], support: ['IT support', 'Hosting, backups, updates'],
+      web: ['Web design', 'Sites in two languages'], systems: ['Custom systems', 'Bookings and stock'], orders: ['Order management', 'From order to payment'], apps: ['App development', 'iOS and Android'],
+      ai: ['AI solutions', 'AI helpdesk, paperwork'], training: ['AI training', 'Staff learn to use AI'],
+      aicode: ['AI code review', 'For AI-written systems'], hosting: ['Hosting and login', 'Run by us after review'], speed: ['App speed tuning', 'Find out why it is slow'], support: ['IT support', 'Backups and updates'],
     },
     menu: {
       cols: ['You want to', 'Service', 'Covers', 'Starting price'], unsure: 'Not sure yet?',

@@ -32,7 +32,7 @@ const WORDS = [
 // Hong Kong uses one word for a customer's enquiry and for looking something up; the Mainland has two. A look-up is the
 // default, because articles about databases are full of them; what stands here is an enquiry.
 const ENQUIRY = [
-  [/如有查询/g, '如有疑问'], [/写查询时/g, '填写咨询时'], [/查询表格/g, '咨询表单'], [/查询(?=单(?!号)|已写好|内容|托管|由你|会发|发送到|页|吗？)/g, '咨询'],
+  [/如有查询/g, '如有疑问'], [/写查询时/g, '填写咨询时'], [/查询表格/g, '咨询表单'], [/查询分包合作/g, '咨询分包合作'], [/查询(?=单(?!号)|已写好|内容|托管|由你|会发|发送到|页|吗？)/g, '咨询'],
   [/(?<=送出|发出|提交|网站|这次|想|都可以|就可以|合作|常见|客户的|你的|客人|WhatsApp |Odoo |Zoho |Salesforce |分类|最近的|真实|公司|请在|写好的|更新及|是否|值得|银行|其他|用于回复|存货或回复|由)查询/g, '咨询'],
 ];
 // words that need a look at what stands beside them

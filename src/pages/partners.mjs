@@ -16,7 +16,7 @@ export const copy = {
     name: '承辦商合作', size: [190, 71], line: '軟件及 AI 開發分判', doc: ['工作分配單', 'JOB SHEET'],
     jobs: { says: '工作分配單樣本：項目管理、硬件供應、網絡安裝和用戶培訓都有人負責，軟件開發一格沒有人做。', list: [['項目管理', '自己做'], ['硬件供應', '已落單'], ['網絡安裝', '星期一開工'], ['軟件開發', '誰做?'], ['用戶培訓', '自己做']],
       out: ['軟件及 AI 開發', '由 Byteraft 按分判協議交付', '看範圍書樣本'] },
-    lede: '你負責客戶和主合約，我們按書面訂明的範圍，完成當中的軟件或 AI 開發。', cta: '說明項目範圍',
+    lede: '你負責客戶和主合約，我們按書面訂明的範圍，完成當中的軟件或 AI 開發。', cta: '查詢分判合作',
     facts: { price: { h: '價錢', how: '看過範圍，書面報價', p: '協議訂明每個里程碑的交付內容、驗收準則和付款日期。' }, rows: [
       ['合作對象', 'IT 承辦商和系統整合商。工作要有明確範圍，可以是整個系統或一個模組。'],
       ['參與階段', '投標前或中標後。投標前可以提供技術方案、工作量估算和示範。'],
@@ -55,7 +55,7 @@ export const copy = {
     name: 'For contractors', size: [168, 47], line: 'Software and AI|development on subcontract', doc: ['Job sheet', '工作分配單'],
     jobs: { says: 'Sample job sheet: project management, hardware, cabling and user training are all taken. Nobody has the software box.', list: [['Management', 'ourselves'], ['Hardware', 'ordered'], ['Cabling', 'starts Monday'], ['Software', 'who?'], ['Training', 'ourselves']],
       out: ['Software and AI', 'Built by Byteraft, on subcontract', 'See a sample scope'] },
-    lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.', cta: 'Tell us the scope',
+    lede: 'You hold the client and the main contract. We deliver the software or AI part, to a scope agreed in writing.', cta: 'Enquire about a project',
     facts: { price: { h: 'Price', how: 'A written quote, once we have seen the scope', p: 'The agreement sets out what each milestone delivers, how it is accepted and when it is paid.' }, rows: [
       ['Who for', 'IT contractors and system integrators, for work with a defined scope: a whole system or a single module.'],
       ['When', 'Before the bid or after the award. Before the bid we can supply the technical write-up, an effort estimate and a demo.'],

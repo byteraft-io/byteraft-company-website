@@ -40,7 +40,7 @@
 @media(max-width:860px){
 .pad1 h1:lang(en) small{font-size:calc(25*var(--u));margin:calc(7*var(--u)) 0 0 calc(3*var(--u))}.pad1 h1:lang(en) .ln{display:block}
 .pad1>ul li:lang(en){grid-template-columns:1fr 1fr}.pad1>ul li:lang(en)>.pen{font-size:calc(42*var(--u))}.pad1>ul li:lang(en)>.cnt1{gap:calc(10*var(--u))}.gt1{height:calc(32*var(--u))}
-.pad1>ul li:lang(en) b{font-size:calc(18*var(--u))}.pad1>ul li:lang(en)>span:last-child{flex-direction:column;align-items:flex-start;justify-content:center;padding-block:calc(6*var(--u)) calc(7*var(--u))}.hum:lang(en) .pen{font-size:calc(36*var(--u))}
+.pad1>ul li:lang(en) b{font-size:calc(18*var(--u))}.hum:lang(en) .pen{font-size:calc(36*var(--u))}
 .th1:lang(en) h2{font-size:calc(41*var(--u))}.rec1 td:lang(en) .pen{font-size:calc(36*var(--u))}
 .sl1:lang(en) h2{font-size:calc(38*var(--u))}.rd:lang(en) dd{font-size:calc(21*var(--u))}.dbt:lang(en) .pen{font-size:calc(40*var(--u))}
 .oth:lang(en) dl>div{display:block}.rd:lang(en) dl>div,.dbt:lang(en){grid-template-columns:calc(76*var(--u)) 1fr}.rec1 td:first-child:lang(en){font-family:var(--ming);font-size:1.1em;margin-bottom:calc(2*var(--u))}

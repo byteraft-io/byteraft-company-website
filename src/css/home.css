@@ -110,7 +110,7 @@
 .head h1:lang(en){font-size:calc(39*var(--u))}.head h1:lang(en)>span:first-child{white-space:nowrap}.head:lang(en) .no{font-size:calc(28*var(--u))}.head:lang(en) .ttl{letter-spacing:.08em}
 .th:lang(en),.tr:lang(en){grid-template-columns:calc(170*var(--u)) calc(104*var(--u)) 1fr}.tr:lang(en) .pen{font-size:calc(45*var(--u))}
 .rec:lang(en){grid-template-columns:calc(258*var(--u)) 1fr}.rec:lang(en) span:first-child b{font-size:calc(22*var(--u));line-height:1.5}
-.prices:lang(en) .amt{font-size:calc(62*var(--u))}.bar:lang(en) .main{font-size:calc(16.5*var(--u))}
+.prices:lang(en) .amt{font-size:calc(62*var(--u))}.bar:lang(en) .main{font-size:calc(16.5*var(--u));padding:5px 0;margin:-5px 0}
 .now:lang(en) h2{font-size:calc(40*var(--u))}.way:lang(en) h3{font-size:calc(28*var(--u))}
 .prices:lang(en) h2{font-size:calc(44*var(--u))}.prices:lang(en) h2 span{transform:none}.q+.way:lang(en) ul{max-width:none}.prices:lang(en) li h3{font-size:calc(23*var(--u))}
 .kids:lang(en){font-size:max(12px,calc(13.5*var(--u)))}.kids:lang(en) a{flex-wrap:nowrap}.kids:lang(en) a>span{margin-left:.4em}.is-systems .kids:lang(en) a{flex-wrap:wrap}.is-systems .kids:lang(en) a>span{margin-left:0}

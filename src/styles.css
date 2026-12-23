@@ -7,7 +7,7 @@
 /* running text: the same files, enlarged to match the height of the Chinese */
 @font-face{font-family:OldText;src:url(/assets/fonts/std-400.woff2) format("woff2");font-weight:400 500;size-adjust:109%;unicode-range:U+0-24F,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+20AC,U+2116,U+2122,U+2190,U+2192;font-display:swap}
 @font-face{font-family:OldText;src:url(/assets/fonts/std-700.woff2) format("woff2");font-weight:600 900;size-adjust:107%;unicode-range:U+0-24F,U+2013,U+2014,U+2018,U+2019,U+201C,U+201D,U+2022,U+20AC,U+2116,U+2122,U+2190,U+2192;font-display:swap}
-:root{--pink:#ffb0c2;--yellow:#ffe873;--white:#fff;--ink:#18131a;--pen:#1f2fb8;--red:#cf0a1e;--ghost:#6a6370;--bars:#ffd9e1;
+:root{--pink:#ffb0c2;--yellow:#ffe873;--white:#fff;--ink:#18131a;--pen:#1f2fb8;--red:#cf0a1e;--ghost:#645d6a;--bars:#ffd9e1;
 /* one printed unit: 1px on a 1440 screen, 1px on a 390 phone. Everything printed scales with it; reading text does not. */
 --u:clamp(.62px,calc(100vw/1440),1.15px);--m:calc(44*var(--u));--hair:1.5px;--rule:3px;--read:clamp(16.5px,calc(20*var(--u)),21px);--head:max(56px,calc(72*var(--u)));
 --cjk:"Songti TC","Noto Serif CJK HK","Noto Serif HK",PMingLiU;--sans:-apple-system,"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Microsoft JhengHei",system-ui,sans-serif;
@@ -29,7 +29,7 @@ img,svg{display:block}img{max-width:100%;height:auto}
 button,input,select,textarea{font:inherit;color:inherit;border-radius:0}button{background:none;border:0;cursor:pointer}
 .sys{font-family:var(--hei);font-weight:700}.sys b{font-family:inherit;font-weight:700}.sys small{font-family:var(--sans);font-weight:500}
 .n{font-family:var(--sans);font-weight:400}.n b,.n strong{font-weight:700}
-.tx{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em}.tx:hover{color:var(--pen);text-decoration-thickness:3px}
+.tx{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.22em;padding:.28em 0}.tx:hover{color:var(--pen);text-decoration-thickness:3px}
 /* before the fonts arrive a handwritten line can be wider than a phone: without this the phone zooms the whole page out for a moment */
 main{overflow-x:clip}
 /* keyboard: a pen-blue frame on paper, a yellow one on black */
@@ -109,7 +109,9 @@ a:hover>.box .tick,a:focus-visible>.box .tick,[aria-current]>.box .tick,.on>.box
 .grp .kid a>.box{left:calc(58*var(--u))}.grp .kid a>b{padding-left:calc(100*var(--u));font-size:calc(24*var(--u))}
 .grp li a:hover>b,.grp li a:hover>.nt{color:var(--pen)}
 .nt{font-size:max(13.5px,calc(18.5*var(--u)))}
-.pr{white-space:nowrap}.pr b{font-family:var(--ming);letter-spacing:0}.pr small{font-size:.56em}
+/* English words are longer: the two middle columns get more of the sheet */
+.slip:lang(en){--c0:calc(285*var(--u));--c3:calc(244*var(--u))}.slip:lang(en) .cols{grid-template-columns:var(--c0) minmax(0,1.32fr) minmax(0,1fr) var(--c3)}.slip:lang(en) .grp li a{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr) var(--c3)}.slip:lang(en) .grp h2{font-size:calc(32*var(--u))}.slip:lang(en) .nt{font-size:max(13.5px,calc(17.5*var(--u)))}
+.pr{white-space:nowrap}.pr b{font-family:var(--ming);letter-spacing:0}.pr small{font-size:max(12px,.56em)}
 .grp li a>.pr{justify-content:flex-end;gap:.18em;padding-right:calc(24*var(--u));font-size:calc(34*var(--u))}.grp .pr small{font-size:max(12px,.5em);align-self:center;padding-top:.35em}.grp li a>.pr.no{font-size:max(13px,calc(17*var(--u)));font-weight:600;color:var(--ink);font-family:var(--text)}
 .slip .side{grid-column:2;grid-row:1/5;border-left:var(--rule) solid;display:flex;flex-direction:column}
 .side h2{font-size:calc(34*var(--u));padding:calc(20*var(--u)) calc(28*var(--u)) calc(16*var(--u));border-bottom:var(--hair) solid}
