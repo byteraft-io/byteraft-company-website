@@ -24,7 +24,7 @@ const sum = (s) => createHash('sha256').update(s).digest('hex').slice(0, 12);
 /** Notes what a picture is made from; true when it has to be made (again). */
 const due = (name, from, files = [join(OUT, name)]) => { now[name] = sum(from); return ALL || was[name] !== now[name] || !files.every(existsSync); };
 const magick = (...a) => execFileSync('magick', a);
-const small = (file) => magick(file, '+dither', '-colors', '64', '-strip', '-define', 'png:compression-level=9', 'PNG8:' + file);
+const small = (file) => magick(file, '+dither', '-colors', '160', '-strip', '-define', 'png:compression-level=9', 'PNG8:' + file);
 
 /* ---------- one browser for everything, and only when there is something to do ---------- */
 let started; const TYPE = { '.html': 'text/html; charset=utf-8', '.css': 'text/css', '.js': 'text/javascript', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.webp': 'image/webp' };

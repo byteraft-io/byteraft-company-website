@@ -4,7 +4,7 @@ import { calcHtml } from '../../calc/build.mjs';
 import * as sums from './calc.mjs';
 
 const C = {
-  'zh-Hant': { title: '客戶資料卡', sample: '樣本', who: ['客戶', '陳太'], cols: ['日期', '同事', '報價'], rows: [['9/12', '阿明', '$3,800'], ['9/14', '阿芳', '$3,500']], ask: '哪個才對?', says: '一張客戶資料卡樣本。客戶是陳太，9 月 12 日阿明報價 3,800 元，9 月 14 日阿芳報價 3,500 元。兩個價錢用紅筆圈着，寫着：哪個才對' },
+  'zh-Hant': { title: '客戶資料卡', sample: '樣本', who: ['客戶', '陳太'], cols: ['日期', '同事', '報價'], rows: [['12/9', '阿明', '$3,800'], ['14/9', '阿芳', '$3,500']], ask: '哪個才對?', says: '一張客戶資料卡樣本。客戶是陳太，9 月 12 日阿明報價 3,800 元，9 月 14 日阿芳報價 3,500 元。兩個價錢用紅筆圈着，寫着：哪個才對' },
   en: { title: 'Customer card', sample: 'Sample', who: ['Customer', 'Mrs Chan'], cols: ['Date', 'Staff', 'Quoted'], rows: [['12/9', 'Ming', '$3,800'], ['14/9', 'Fong', '$3,500']], ask: 'which is right?', says: 'A sample customer card. The customer is Mrs Chan. On 12 September Ming quoted 3,800 dollars, and on 14 September Fong quoted 3,500. The two prices are ringed in red with the words: which is right' },
 };
 export const cover = (t, k) => { const en = k === 'en'; const X = [56, 356, 716];
