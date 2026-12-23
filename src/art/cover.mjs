@@ -20,6 +20,7 @@ export const WORDS = {
   16: { 'zh-Hant': ['訪客在香港，', '程式在美國？'], en: ['Visitors', 'here, code', 'in the US?'] },
   17: { 'zh-Hant': ['香港公司', '正式用得到'], en: ['Open to', 'Hong Kong', 'companies'] },
   18: { 'zh-Hant': ['報名前', '6 條問題'], en: ['6 questions', 'before you', 'sign up'] },
+  19: { 'zh-Hant': ['收到了，', '試過沒有？'], en: ['Received.', 'Tried it', 'yet?'] },
   22: { 'zh-Hant': ['資料庫', '在誰手上？'], en: ['Whose', 'database', 'is it?'] },
   25: { 'zh-Hant': ['App 報價', '相差一倍？'], en: ['Two app', 'quotations'] },
   28: { 'zh-Hant': ['94 分，', '還是慢？'], en: ['Score 94,', 'and still', 'slow?'] },

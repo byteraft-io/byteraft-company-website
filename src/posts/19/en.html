@@ -1,0 +1,70 @@
+---
+title: Software acceptance|checklist: try the code|and backup, then sign
+seo: Software acceptance checklist for outsourced systems | Byteraft
+description: Before you sign for a system somebody else built, start the code on another machine, restore the backup and change the keys. One sheet with 9 items.
+short: Six items to try before you sign, three that can follow
+ask: Ready to sign, but|no engineer to test it?
+askp: Tell us what the system is built with, which cloud it runs on, the day you plan to sign and which items nobody has tried yet. The first consultation is free.
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>Don't sign for a system somebody else built until your own people have tried the code, the backup, the administrator accounts and the keys, and hold the users' test record and a signed copyright document. Your signature releases the last payment, and after that every missing file is a favour you have to ask for.</p>
+<p>Code counts once it's been built and started on another machine from a fresh copy. A backup counts once it's been restored, and an account once your own colleague has logged in and cut back the supplier's rights. The user manual and two other items can follow later, if the sign-off sheet gives a date and a sum held back.</p>
+<h2 id="test-then-pay">Test first, pay, then transfer</h2>
+<p>The supplier worries about handing over the code and never seeing the last payment. You worry about paying and then finding a file missing. Both are reasonable, so separate the trial from the transfer. Start a new server in your own cloud account, have the supplier grant temporary read access to the repository, and let your engineer clone and start the system with both sides present. Delete the server afterwards.</p>
+<p>Copyright can wait for the money too. In Hong Kong an assignment has to be in writing and signed by the party giving the copyright up, and that document can be signed in advance to take effect on the day the last payment arrives. Data and cloud accounts shouldn't be part of the bargain: they belong in your company's name from the start.</p>
+<p>Our own terms follow the same order. Code changes hands once it's paid for, and in the sample scope on our <a href="/en/contractor-partners/">page for contractors</a> the last milestone is accepted when the contractor's engineer has deployed the system once, using only the guide. If you <a href="/en/blog/software-subcontract-questions/">wrote that step into your agreement</a>, acceptance day is when you do it.</p>
+<h2 id="sheet">The acceptance sheet</h2>
+<p>The sheet is our recommendation, not a legal requirement. Items 1 to 6 are the conditions for signing. Your engineer does the first four; the supplier can be in the room to answer questions but stays away from the keyboard.</p>
+<table>
+<thead><tr><th scope="col">Delivered</th><th scope="col">How to try it</th><th scope="col">Send it back if</th></tr></thead>
+<tbody>
+<tr><th scope="row">1 Source code</th><td>Take a fresh copy on another machine, then build and start it from the guide alone</td><td>It won't start without another file or setting from the supplier</td></tr>
+<tr><th scope="row">2 Backup</th><td>Restore it to an empty database, compare the record counts, open the last three orders and their attachments</td><td>The restore shows errors, or an attachment won't open</td></tr>
+<tr><th scope="row">3 Admin accounts</th><td>Log in to the cloud, database and domain accounts with a company email, then reduce the supplier to ordinary rights</td><td>You only got a list of passwords, or the system stops afterwards</td></tr>
+<tr><th scope="row">4 Keys</th><td>Change the database password and each API key, then try login, payment and email</td><td>Something stops and nobody can find where the key is set</td></tr>
+<tr><th scope="row">5 User test record</th><td>The department that will use the system tries each requirement and notes date, name, version and result</td><td>The only report is the supplier's own</td></tr>
+<tr><th scope="row">6 Copyright document</th><td>Find the clause or the signed assignment, and check who signed and when it takes effect</td><td>There's an invoice, but nothing says who owns the copyright</td></tr>
+<tr><th scope="row">7 User manual</th><td>A colleague who wasn't on the project follows it to add a user and correct an order</td><td>They have to ring the supplier to finish</td></tr>
+<tr><th scope="row">8 Paid services</th><td>Log in to each one (SMS, email, maps) to see who is billed and when it renews</td><td>The supplier's card is still paying</td></tr>
+<tr><th scope="row">9 Supplier's copies</th><td>Ask for written confirmation that real data and backups have been deleted</td><td>The letter gives no deletion date</td></tr>
+</tbody>
+</table>
+<p>The last three have deadlines: the manual before staff start using the system, paid services before the next renewal, and the supplier's copies on the last day of the warranty period. Hong Kong's Personal Data (Privacy) Ordinance requires you to stop a processor keeping personal data longer than the work needs. The deployment and restore steps can't be late: items 1 and 2 are tried by following them.</p>
+<p>Item 5 belongs to the people who'll use the system every day. The Hong Kong government's testing guideline (Digital Policy Office, G20, version 1.11, July 2024) defines acceptance testing as comparing the system with "its initial requirements and the current needs of its end users", and says an outside testing firm isn't suitable for the job. It puts the work at about 5% to 10% of the project effort where requirements are clear.</p>
+<p>G20 is a reference for government project teams, not a mandatory standard, and its checklist for this stage looks only at business functions. A system can pass all of it and still leave you without the code.</p>
+<p>Main contractors should have the client's staff do items 3 and 5. A company with its own engineers needs nobody else for any of this. Without one, ask whoever will maintain the system to do the first four. When our <a href="/en/it-support/">IT support</a> takes over a system we didn't build, checking the code, server and accounts comes first as well.</p>
+<h2 id="gaps">What a complete-looking delivery leaves out</h2>
+<p>A system may run on the supplier's laptop because of something that exists only on that laptop. Git's .gitignore lists files that are left out on purpose, and files with passwords and connection settings ought to be among them. So a repository can be complete and still not start anywhere else.</p>
+<p>Backups have gaps too. PostgreSQL's pg_dump exports one database and leaves out the roles that all databases share. MySQL 8.4's mysqldump includes stored procedures and scheduled events only if you add --routines and --events. By default psql carries on after an SQL error, so a restore can run to the end and still be incomplete. Attachments kept outside the database need a backup of their own.</p>
+<p>Keys sit in several places: the server, the deployment tool, GitHub's secrets. GitHub's API lists secrets by name and never shows the contents, so having the repository doesn't tell you which password the system uses. Changing each key once shows you where it's set and makes the old one useless. Leave out any key that encrypts stored data: change it carelessly and old records can't be read, so just check that you hold a copy.</p>
+<h2 id="still-listed">The supplier is still on the list</h2>
+<p>Paying the last instalment and moving the repository to your GitHub organisation doesn't remove the supplier. The original owner becomes a collaborator, and the other collaborators and the deploy keys stay. Go through the list the same day. Anyone who still has repairs to do gets ordinary rights with an end date, and the rest are removed.</p>
+{{fig:held-and-tried}}
+<p>Check cloud accounts earlier, before you sign. With AWS, ask whose email address the root user has: that login can use everything in the account. The domain and company email <a href="/en/blog/domain-hosting-email-ownership/">have a checklist of their own</a>.</p>
+<h2 id="faults">Faults on the day, and what to sign</h2>
+<p>G20 treats two to three rounds of testing as the normal minimum, so faults in the first round aren't a failure. For each one, write down the input, the expected and actual result, the time and the version; section 8.4 has a sample report. The department that uses the system sets the grade.</p>
+<table>
+<thead><tr><th scope="col">Grade</th><th scope="col">Example</th><th scope="col">Signature and payment</th></tr></thead>
+<tbody>
+<tr><th scope="row">Blocks the work</th><td>Orders can't be entered, totals are wrong, or one customer's data shows to another</td><td>Don't sign or pay. Test again after the repair</td></tr>
+<tr><th scope="row">Hinders the work</th><td>There's a way round it, but it costs time every time</td><td>You can sign with a repair date, holding back the amount for this item</td></tr>
+<tr><th scope="row">Can wait</th><td>Spelling, colours, and new requests that aren't in the contract</td><td>Sign and pay. New requests get their own quote</td></tr>
+</tbody>
+</table>
+<p>Hold back what another company would charge to finish the item, so the money is there if the supplier never returns. Price the manual and the paid services the same way, and agree a sum for the deletion, which nobody else can do. If the contract doesn't allow you to withhold money, get the supplier's written consent first, and see a lawyer if you can't agree.</p>
+<p>A sign-off sheet that only says "system completed" won't settle an argument about what was there on the day. You can copy this instead:</p>
+<p>"[Company] accepted [system], version commit [number], on [date]. Items 1 to 6 of the attached sheet have been tried. Outstanding: [item], due by [date], with HK$[amount] held back until then. The warranty period starts on [date]."</p>
+<p>The commit number has to match the user test record, the live system's deployment log and the copy your engineer started. If it doesn't, somebody changed the program after testing, and the affected parts need another test before you sign.</p>
+<p>Before launch, look in the contract for a clause that counts going live, or a few days without a reply, as acceptance. If it's there, finish the sheet while the system is still off.</p>
+<!-- sources -->
+<li><a href="https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/methodology/system_development/doc/g20_pub.pdf">Digital Policy Office: Guidelines for Application Software Testing (G20, version 1.11, July 2024)</a>: sections 2, 7.5 and 8.4 and appendices E and H, on what acceptance testing is, who does it, rounds, effort and the sample incident report, read 23 December 2026</li>
+<li><a href="https://git-scm.com/docs/gitignore">Git: gitignore</a>: files left out of version control on purpose, read 23 December 2026</li>
+<li><a href="https://www.postgresql.org/docs/current/app-pgdump.html">PostgreSQL: pg_dump</a>: one database per export, roles not included, read 23 December 2026</li>
+<li><a href="https://www.postgresql.org/docs/current/backup-dump.html">PostgreSQL: SQL Dump</a>: psql carries on after an error, read 23 December 2026</li>
+<li><a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/mysqldump.html">MySQL 8.4 Reference Manual: mysqldump</a>: the options --routines and --events, read 23 December 2026</li>
+<li><a href="https://docs.github.com/en/rest/actions/secrets">GitHub Docs: REST API endpoints for GitHub Actions Secrets</a>: secrets are listed without their contents, read 23 December 2026</li>
+<li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository">GitHub Docs: Transferring a repository</a>: collaborators and deploy keys that stay after a transfer, read 23 December 2026</li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html">AWS: AWS account root user</a>: what the root user can do and the email it signs in with, read 23 December 2026</li>
+<li><a href="https://www.elegislation.gov.hk/hk/cap528!en">Copyright Ordinance (Cap. 528)</a>: sections 15 and 101, commissioned works and assignment in writing, read 23 December 2026</li>
+<li><a href="https://www.elegislation.gov.hk/hk/cap486!en">Personal Data (Privacy) Ordinance (Cap. 486)</a>: Schedule 1, principle 2(3), how long a processor may keep data, read 23 December 2026</li>

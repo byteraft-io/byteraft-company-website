@@ -1,0 +1,69 @@
+---
+title: 系統外判|驗收清單：|程式碼和備份，|試過才簽收
+seo: 系統驗收清單：外判系統交收，簽收前要試的 9 項 | Byteraft
+description: 外判系統簽收之前，程式碼要在另一部電腦啟動過，備份要還原過，帳戶要由公司的同事登入過。附一頁 9 項驗收表、錯漏分級和扣起尾數的方法，以及可以照抄的簽收寫法。
+short: 六項不可以欠，三項可以遲交
+ask: 系統等着簽收，|未有工程師試過？
+askp: 寫下系統用甚麼寫成、放在哪個雲端、打算哪一日簽收，以及清單上哪幾項未試過。首次諮詢免費。
+published: 2026-12-23
+checked: 2026-12-23
+---
+<p>外判的系統交來，程式碼要在另一部電腦由全新副本啟動過，備份要還原過，帳戶要由公司的同事登入過，供應商的權限也降低了，才算收到。這三項加上更換過的密鑰、用戶測試紀錄和版權文件，欠一項都不應簽收，因為簽了名就要付尾數，之後補件只能靠對方合作。使用手冊等三項可以遲交，條件是寫明日期和扣起多少錢。</p>
+<p>用戶驗收測試（UAT）只佔六項之一。數字政策辦公室的《應用系統軟件測試指引》（G20，2024 年 7 月 1.11 版）把驗收測試定義為：將系統與最初的需求和用戶目前的需要互相比較。指引供政府的項目小組參考，並非強制標準，附錄的驗收清單查的是議定的業務功能有沒有做到。功能全部合格，公司仍然可能沒有程式碼，也登入不到伺服器。</p>
+<h2 id="sheet">簽收當日的一頁表</h2>
+<p>清單和後面的錯漏分級都是我們的建議，並非法例規定。第 1 至 6 項是簽名的條件，第 7 至 9 項可以遲交。首四項由公司的工程師動手，供應商可以在場答問，但不可以代為操作。</p>
+<p>第 5 項由日常使用系統的部門去做，政府指引說明不宜交給外面的測試公司代勞。需求清晰的項目，指引估計這部分佔推行工作量約 5% 至 10%，同事要暫時放下日常工作。承辦商代客戶收貨的話，第 3 和第 5 項由客戶的同事來試。</p>
+<table>
+<thead><tr><th scope="col">交付</th><th scope="col">試法</th><th scope="col">何時退回</th></tr></thead>
+<tbody>
+<tr><th scope="row">1　程式碼</th><td>在另一部電腦取一份全新副本，只照文件 build 和啟動</td><td>要向供應商補取檔案或設定才啟動得到</td></tr>
+<tr><th scope="row">2　備份</th><td>還原到空白的資料庫，核對紀錄數目，再打開最近三張單和附件</td><td>還原時出現錯誤，或者附件打不開</td></tr>
+<tr><th scope="row">3　最高|權限帳戶</th><td>同事用公司電郵登入雲端、資料庫和域名帳戶，再把供應商降為一般權限</td><td>只收到一張密碼清單，或者降權之後系統停頓</td></tr>
+<tr><th scope="row">4　密鑰</th><td>更換資料庫密碼和各項 API key，再試登入、付款和電郵</td><td>有功能停頓，又查不出密鑰在哪裏設定</td></tr>
+<tr><th scope="row">5　用戶|測試紀錄</th><td>使用部門按需求逐項試，寫下日期、姓名、版本和結果</td><td>只有供應商自己的測試報告</td></tr>
+<tr><th scope="row">6　版權文件</th><td>找出合約的版權條文或轉讓書，核對簽署人和生效日期</td><td>只有發票，沒有文件寫明版權歸誰</td></tr>
+<tr><th scope="row">7　使用手冊</th><td>請沒有參與項目的同事照着開一個新用戶、更正一張單</td><td>中途要致電供應商才做得完</td></tr>
+<tr><th scope="row">8　付費服務</th><td>短訊、電郵、地圖等逐項登入，看帳單開給誰、何時續期</td><td>仍然由供應商的信用卡付款</td></tr>
+<tr><th scope="row">9　資料副本</th><td>請供應商書面確認已刪除手上的真實資料和備份</td><td>確認書沒有寫明刪除日期</td></tr>
+</tbody>
+</table>
+<p>遲交也有期限。手冊要在同事正式使用之前交齊，付費服務要在下次續期之前轉到公司的信用卡。資料副本在免費修正期完結當日刪除，因為《私隱條例》要求公司防止代為處理資料的一方保存個人資料過久。部署和還原的步驟則不可以遲交，首兩項就是照着它來試。</p>
+<p>有工程師的公司可以自己試完九項，毋須另聘別人。沒有的話，請日後負責保養的一方來試，對方遲早也要接手。我們的 <a href="/it-support/">IT 支援及保養</a>接手其他公司開發的系統時，第一步同樣是檢查程式碼、伺服器和帳戶。</p>
+<h2 id="fresh-copy">全新副本|照得出的遺漏</h2>
+<p>系統在供應商的電腦運作正常，可能正因為那部電腦有些東西沒有交出來。Git 用 .gitignore 列明哪些檔案不納入版本管理，存放密碼和連線設定的檔案也應該列在裏面。因此 repository 即使齊全，搬到別處仍然可能啟動不了，欠了哪一項設定，換一部電腦便知道。</p>
+<p>備份也有缺口。PostgreSQL 的 pg_dump 每次只匯出一個資料庫，不包括各資料庫共用的 role。MySQL 8.4 的 mysqldump 要加上 --routines 和 --events，stored procedure 和定時工作才會一併匯出。用 psql 還原，預設遇到 SQL 錯誤仍然繼續，最後留下不完整的資料庫。附件如果不在資料庫內，要另外備份。</p>
+<p>密鑰分散在伺服器、部署工具和 GitHub 的 secrets。GitHub 的 API 只列出 secrets 的名稱，不會交出內容，有了 repository 也查不到系統用着哪一組密碼。逐個更換，才知道各在哪裏設定，舊密碼也同時失效。用來加密資料的 key 是例外，貿然更換會令舊資料讀不到，只需要核對公司另存了一份。</p>
+<h2 id="pay-then-transfer">先試後付，|付清才過戶</h2>
+<p>供應商怕交出程式碼後收不到尾數，公司怕付了尾數才發現欠檔案，兩邊都有理由，所以要把試和過戶分開。公司在自己的雲端帳戶新開一部主機，供應商給予暫時的讀取權限，雙方在場，由公司的工程師 clone 一份來啟動，試完便刪除主機。版權轉讓按《版權條例》要有轉讓人簽署的書面文件，也可以先簽好，寫明收到尾數當日生效。</p>
+<p>要等付款才轉手的只有程式碼和版權，資料和雲端帳戶本來就應該在公司名下。我們的條款也是付清款項後才移交程式碼，<a href="/contractor-partners/">承辦商合作</a>的範圍書樣本則寫明，最後一個里程碑要由承辦商的工程師按文件在新環境重新部署一次。簽約時已經訂明這一步的公司（寫法見<a href="/blog/software-subcontract-questions/">給分判商的 10 條問題</a>），當日照做便可。</p>
+<h2 id="still-listed">過戶之後，|供應商仍然在名單上</h2>
+<p>付清尾數，把 repository 過戶到公司的 GitHub organization，供應商的權限也不會自動取消。原來的擁有者會成為 collaborator，其他 collaborator 和 deploy key 都會保留。公司當日就要逐個核對名單，仍要負責修正的人改用一般權限並寫明到期日，其餘即時移除。</p>
+{{fig:held-and-tried}}
+<p>雲端帳戶在簽名之前就要核對。以 AWS 為例，要看 root user 的電郵屬於誰，因為 root user 可以使用帳戶內的所有服務和資源。域名、寄存和公司電郵，可以照<a href="/blog/domain-hosting-email-ownership/">另一張帳戶清單</a>核對。</p>
+<h2 id="faults">當日發現的錯漏</h2>
+<p>政府指引一般以兩至三輪測試為最低限度，第一輪有錯漏不算失敗。每個錯漏都要寫下輸入、預期結果、實際結果、時間和版本，指引第 8.4 節有報告樣本。級別由使用部門決定，供應商只可以提出意見。</p>
+<table>
+<thead><tr><th scope="col">級別</th><th scope="col">例子</th><th scope="col">簽名和|尾數</th></tr></thead>
+<tbody>
+<tr><th scope="row">阻礙工作</th><td>開不到單、金額計錯、看得到其他客戶的資料</td><td>不簽名，不付尾數，修正後再試</td></tr>
+<tr><th scope="row">妨礙工作</th><td>有方法繞過，但每次都要多花工夫</td><td>可以簽名，寫明修正日期，扣起這一項的金額</td></tr>
+<tr><th scope="row">可以等</th><td>錯字、顏色，以及合約沒有寫的新要求</td><td>照簽照付，新要求另外報價</td></tr>
+</tbody>
+</table>
+<p>扣起的金額，按另找一間公司補做的價錢計算，對方萬一不再回來，也足夠請別人完成。遲交的手冊和付費服務也照此計算，刪除資料無人可以代勞，金額由雙方議定。合約沒有寫明可以扣起款項的，要先取得對方書面同意，談不攏便先問律師。</p>
+<h2 id="sign-off">簽收表要寫明版本</h2>
+<p>簽名之前，先看合約怎樣界定驗收。條文如果寫明系統一上線，或者若干日內沒有回覆，便當作已經驗收，清單就要在上線之前試完。簽收表只寫「系統已完成」，日後爭論某個功能當日有沒有便無從查起，可以改用以下寫法。</p>
+<p>「[公司] 於 [日期] 驗收 [系統名稱]，版本為 commit [編號]。隨附清單第 1 至 6 項已試妥。尚欠 [項目]，供應商在 [日期] 前補交，期間扣起 HK$[金額]。免費修正期由 [日期] 起計。」</p>
+<p>commit 編號要與用戶測試紀錄、正式系統的部署紀錄和啟動過的副本一致。對不上，就是有人在測試之後改過程式，受影響的部分要在新版本重試一次，然後才簽名。</p>
+<!-- sources -->
+<li><a href="https://www.digitalpolicy.gov.hk/en/our_work/digital_infrastructure/methodology/system_development/doc/g20_pub.pdf">數字政策辦公室：Guidelines for Application Software Testing（G20，1.11 版，2024 年 7 月，英文）</a>：第 2、7.5 和 8.4 節及附錄 E 和 H，驗收測試的定義、由誰去做、輪數、工作量和錯漏報告樣本，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.digitalpolicy.gov.hk/tc/our_work/digital_infrastructure/methodology/system_development/application_software_testing.html">數字政策辦公室：應用系統軟件測試指引</a>：指引的中文名稱和簡介，2026 年 12 月 23 日查閱</li>
+<li><a href="https://git-scm.com/docs/gitignore">Git：gitignore</a>：列明不納入版本管理的檔案，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.postgresql.org/docs/current/app-pgdump.html">PostgreSQL：pg_dump</a>：每次只匯出一個資料庫，不包括 role，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.postgresql.org/docs/current/backup-dump.html">PostgreSQL：SQL Dump</a>：psql 還原時遇到錯誤仍然繼續，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/mysqldump.html">MySQL 8.4 Reference Manual：mysqldump</a>：--routines 和 --events 兩個選項，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.github.com/en/rest/actions/secrets">GitHub Docs：REST API endpoints for GitHub Actions Secrets</a>：只列出 secret 的名稱，不顯示內容，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/transferring-a-repository">GitHub Docs：Transferring a repository</a>：過戶後保留的 collaborator 和 deploy key，2026 年 12 月 23 日查閱</li>
+<li><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html">AWS：AWS account root user</a>：root user 的權限和登入電郵，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.elegislation.gov.hk/hk/cap528!zh-Hant-HK">《版權條例》（第 528 章）</a>：第 15 和 101 條，委託作品的版權和轉讓方式，2026 年 12 月 23 日查閱</li>
+<li><a href="https://www.elegislation.gov.hk/hk/cap486!zh-Hant-HK">《個人資料（私隱）條例》（第 486 章）</a>：附表 1 第 2(3) 原則，資料處理者保存資料的時間，2026 年 12 月 23 日查閱</li>

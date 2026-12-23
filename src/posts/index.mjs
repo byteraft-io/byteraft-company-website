@@ -24,7 +24,7 @@ export const POSTS = [
   { no: 16, n: 23, slug: 'hosting-vercel-cloudflare-aws', topic: 'site', reader: 'tech', services: ['support', 'aicode'], more: [24, 28, 32] },
   { no: 17, n: 9, slug: 'ai-tools-hong-kong-companies', topic: 'office', reader: 'owner', services: ['training'], more: [18, 12, 21] },
   { no: 18, n: 4, slug: 'choosing-ai-training', topic: 'office', reader: 'owner', services: ['training'], more: [17, 12, 21] },
-  { no: 19, slug: 'system-acceptance-checklist', topic: 'office', reader: 'tech', services: ['partners', 'support'], more: [4, 32, 16] },
+  { no: 19, n: 24, slug: 'system-acceptance-checklist', topic: 'cost', reader: 'tech', services: ['partners', 'support'], more: [4, 32, 16] },
   { no: 20, slug: 'ai-api-cost-hong-kong', topic: 'office', reader: 'tech', services: ['ai'], more: [17, 23, 16] },
   { no: 21, n: 5, slug: 'check-ai-built-app-before-launch', topic: 'made', reader: 'owner', services: ['aicode'], more: [17, 27, 14] },
   { no: 22, n: 14, slug: 'lovable-bolt-v0-comparison', topic: 'made', reader: 'tech', services: ['aicode'], more: [23, 24, 21] },
