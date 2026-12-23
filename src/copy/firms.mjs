@@ -1,6 +1,7 @@
 // Prices that other Hong Kong companies print on their own pages. This list appears on /pricing/ and nowhere else.
 // Every figure was read on the company's page on READ. Read them all again before changing that date.
 // [name, legal name, lowest price, highest price or 0, "from" or not, address, what it covers]
+// Apps: we publish no price, so we are not in that list; the page says how we quote instead.
 export const READ = '2026-12-23';
 export const FIRMS = {
   web: { max: 80000, step: 1000, start: 40000, rows: [
@@ -17,5 +18,12 @@ export const FIRMS = {
     ['So Marketing', '', 60000, 0, true, 'https://somarketing.com.hk/web-design-quote-calculator', { 'zh-Hant': '大型自訂系統的起步價，給有特殊業務流程的企業', en: 'Starting price for a large custom system, for companies with special workflows' }],
     ['us', '', 68000],
     ['Frasertec Limited', '', 80000, 150000, true, { 'zh-Hant': 'https://frasertec.com/zh/services/custom-software-development-hong-kong', en: 'https://frasertec.com/en/services/custom-software-development-hong-kong' }, { 'zh-Hant': '中小企系統的一般起步價，視乎複雜程度', en: 'Typical starting price for an SME system, depending on complexity' }],
+  ] },
+  app: { max: 300000, step: 10000, start: 100000, rows: [
+    ['iGears', { 'zh-Hant': '科擎科技有限公司', en: 'iGears Technology Limited' }, 40000, 100000, false, 'https://www.igears.com.hk/services/mobile-app-development/', { 'zh-Hant': '新 App 的一般價錢，視乎功能、平台及系統整合。保養每年 HK$9,600 起', en: 'Usual price of a new app, by features, platforms and links to other systems. Yearly care from HK$9,600' }],
+    ['ADWire', '', 50000, 0, true, 'https://adwire.com.hk/services/system/', { 'zh-Hant': '系統及 App 項目的一般起步價，按功能清單報價', en: 'General starting price for systems and apps, quoted by feature list' }],
+    ['Intellipro', { 'zh-Hant': 'Intellipro Solution Limited', en: 'Intellipro Solution Limited' }, 60000, 300000, false, 'https://www.intellipro.hk/mobile-app/', { 'zh-Hant': '手機 App 的一般費用，視乎項目的複雜程度', en: 'Usual cost of a mobile app, depending on complexity' }],
+    ['Tectom Limited', '', 100000, 200000, false, 'https://www.tectom.com.hk/about-us/', { 'zh-Hant': '該公司對香港市場的估算，基本 App。複雜的 App 估算為 HK$300,000 至 HK$800,000 以上', en: 'The company’s estimate of the Hong Kong market for a basic app. For complex apps it estimates HK$300,000 to over HK$800,000' }],
+    ['Digital Nova', { 'zh-Hant': 'NovaCore Digital Ltd', en: 'NovaCore Digital Ltd' }, 180000, 0, true, { 'zh-Hant': 'https://www.digitalnovacore.com/zh/services/mobile-app-development-in-hong-kong', en: 'https://www.digitalnovacore.com/services/mobile-app-development-in-hong-kong' }, { 'zh-Hant': 'iPhone 和 Android，最多 30 個畫面，連會員登入、推送通知及上架。加上收款、管理後台、中英文及接駁系統，HK$350,000 起', en: 'iPhone and Android, up to 30 screens, with accounts, notifications and store listing. With payments, an admin dashboard, two languages and links to your systems, from HK$350,000' }],
   ] },
 };

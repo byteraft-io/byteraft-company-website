@@ -30,7 +30,7 @@ export const POSTS = [
   { no: 22, slug: 'lovable-bolt-v0-comparison', topic: 'made', reader: 'tech', services: ['aicode'], more: [23, 24, 21] },
   { no: 23, n: 6, slug: 'supabase-rls-guide', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 24, 21, 16] },
   { no: 24, slug: 'move-ai-app-to-own-hosting', topic: 'made', reader: 'tech', services: ['aicode'], more: [22, 16, 23] },
-  { no: 25, slug: 'app-development-cost', topic: 'apps', reader: 'owner', services: ['apps'], more: [26, 27, 1] },
+  { no: 25, n: 12, slug: 'app-development-cost', topic: 'apps', reader: 'owner', services: ['apps'], more: [26, 27, 1] },
   { no: 26, slug: 'app-or-website', topic: 'apps', reader: 'owner', services: ['apps', 'web'], more: [25, 27, 11] },
   { no: 27, slug: 'app-store-publishing', topic: 'apps', reader: 'owner', services: ['apps'], more: [25, 26, 15] },
   { no: 28, slug: 'website-speed-before-after', topic: 'apps', reader: 'tech', services: ['speed'], more: [32, 16, 24] },

@@ -23,7 +23,9 @@ export const copy = {
       { id: 'orders', key: 'system', h: '訂單管理系統', eg: '例子：有一個倉庫的批發公司，由 Excel 轉用系統。', inc: ['輸入和查詢訂單', '庫存增減紀錄', '列印送貨單', '同事各自的登入帳戶'], exc: ['發票及收款', '連接會計軟件或網店', '整理和搬移大量舊資料', '寄存及每月保養'], to: 'orders#demo', see: '試用訂單示範' },
       { id: 'aicode', key: 'review', h: 'AI 程式碼審查', eg: '例子：用 AI 寫好的預約系統，有登入功能和一個資料庫。', inc: ['由工程師閱讀程式碼和設定', '按風險排列的書面報告', '每項問題的修正方法'], exc: ['代為修正', '寄存及登入管理', '滲透測試'], to: 'aicode#report', see: '閱讀報告樣本' },
     ],
-    cmp: { h: '其他香港公司|公開的價錢', p: '我們不是最便宜的一間。設計稿先由你確認才開發，完成後檔案和帳戶全部歸你，上線後可以由同一個團隊繼續保養。以下價錢取自各公司自己的網頁，於 {date}查閱，按公司名稱可以打開原來的網頁。每間包括的內容不同，請連同說明一起比較。', web: '公司網站', system: '內部系統', sysNote: '各公司的起步價並不是同一組功能，只能粗略比較。',
+    cmp: { app: 'App 開發', appSay: { some: '{t} 間之中，{n} 間的最低價不超過這個數。', all: '{t} 間的最低價全部不超過這個數。', none: '{t} 間的最低價全部高於這個數。' },
+      appUs: '我們沒有公開 App 的起步價。畫面和功能有多少、是否需要管理後台、要連接哪些系統，這三樣清楚了，我們才書面報價。', appMore: 'App 開發包括甚麼', appRead: 'App 報價單逐行拆解',
+      h: '其他香港公司|公開的價錢', p: '我們不是最便宜的一間。設計稿先由你確認才開發，完成後檔案和帳戶全部歸你，上線後可以由同一個團隊繼續保養。以下價錢取自各公司自己的網頁，於 {date}查閱，按公司名稱可以打開原來的網頁。每間包括的內容不同，請連同說明一起比較。', web: '公司網站', system: '內部系統', sysNote: '各公司的起步價並不是同一組功能，只能粗略比較。',
       budget: '你的預算', some: '{t} 間（連我們）之中，{n} 間不超過這個數。', all: '{t} 間（連我們）全部不超過這個數。', none: '{t} 間（連我們）全部高於這個數。', hi: '高於這個數', tab: '（另開視窗）', sep: '。', to: ' 至 ',
       us: { web: '5 頁，中文和英文，連手機版和查詢表格。域名及寄存另計', system: '一個倉庫的訂單、庫存和送貨單。收款、寄存及每月保養另計' },
     },
@@ -56,7 +58,9 @@ export const copy = {
       { id: 'orders', key: 'system', h: 'Order system', eg: 'Example: a wholesaler with one warehouse, moving off Excel.', inc: ['Entering and finding orders', 'Stock in and out', 'Printed delivery notes', 'A login for each colleague'], exc: ['Invoices and payments', 'Links to accounting software or an online shop', 'Cleaning and moving large amounts of old data', 'Hosting and monthly maintenance'], to: 'orders#demo', see: 'Try the order demo' },
       { id: 'aicode', key: 'review', h: 'AI code review', eg: 'Example: a booking system built with AI, with a login and one database.', inc: ['An engineer reads the code and settings', 'A written report, ordered by risk', 'How to fix each problem'], exc: ['Making the fixes', 'Hosting and login control', 'Penetration testing'], to: 'aicode#report', see: 'Read the sample report' },
     ],
-    cmp: { h: 'What other|Hong Kong firms charge', p: 'We are not the cheapest. You approve the design before we build, the files and accounts are yours at the end, and the same team can look after it once it is live. These prices are printed on each company’s own page and were read on {date}. Each name opens that page. What you get differs from one to the next, so read the description with the figure.', web: 'Company website', system: 'Internal system', sysNote: 'These starting prices do not buy the same set of features, so treat them as a rough guide.',
+    cmp: { app: 'App development', appSay: { some: '{n} of {t} start at or below this.', all: 'All {t} start at or below this.', none: 'All {t} start above this.' },
+      appUs: 'We don’t publish a starting price for apps. We quote in writing once we know how many screens and features it has, whether you need an admin panel and which systems it connects to.', appMore: 'What app development includes', appRead: 'An app quotation, line by line',
+      h: 'What other|Hong Kong firms charge', p: 'We are not the cheapest. You approve the design before we build, the files and accounts are yours at the end, and the same team can look after it once it is live. These prices are printed on each company’s own page and were read on {date}. Each name opens that page. What you get differs from one to the next, so read the description with the figure.', web: 'Company website', system: 'Internal system', sysNote: 'These starting prices do not buy the same set of features, so treat them as a rough guide.',
       budget: 'Your budget', some: '{n} of {t} (us included) start at or below this.', all: 'All {t} (us included) start at or below this.', none: 'All {t} (us included) start above this.', hi: 'Above this', tab: '(opens in a new tab)', sep: '. ', to: ' to ',
       us: { web: 'Five pages in Chinese and English, mobile layout, enquiry form. Domain and hosting extra', system: 'Orders, stock and delivery notes for one warehouse. Payments, hosting and monthly maintenance extra' },
     },
@@ -87,20 +91,20 @@ export function render(t, x) {
   const row = (r) => `<li id="${r.id}"><div class="px1"><h2>${r.h}</h2>${amount(PRICES[r.key])}<p>${r.eg}</p>${more(r.see, href(k, r.to))}</div>
 <div><h3>${t.cols[0]}</h3><ul class="ck">${r.inc.map((s) => `<li>${s}</li>`).join('')}</ul></div><div class="add"><h3>${t.cols[1]}</h3><ul class="ck">${r.exc.map((s) => `<li>${s}</li>`).join('')}</ul></div></li>`;
   const firm = (g, max, at) => ([name, legal, lo, hi, isFrom, url, note]) => { const us = name === 'us'; const over = lo > at;
-    const price = us ? from(c, k, lo) : hi ? (en ? `${c.ui.from} HK$${money(lo)}${m.to}${money(hi)}` : `HK$${money(lo)}${m.to}${money(hi)} ${c.ui.from}`) : isFrom ? from(c, k, lo) : `HK$${money(lo)}`;
+    const price = us ? from(c, k, lo) : hi ? (!isFrom ? `HK$${money(lo)}${m.to}${money(hi)}` : en ? `${c.ui.from} HK$${money(lo)}${m.to}${money(hi)}` : `HK$${money(lo)}${m.to}${money(hi)} ${c.ui.from}`) : isFrom ? from(c, k, lo) : `HK$${money(lo)}`;
     const bar = `<span class="bar" aria-hidden="true"><i style="width:${+(lo / max * 100).toFixed(2)}%"></i>${hi ? `<i class="up" style="width:${+((hi - lo) / max * 100).toFixed(2)}%"></i>` : ''}</span>`;
     return `<li class="${us ? 'us ' : ''}${over ? 'ov' : ''}" data-p="${lo}"><b><a class="${us ? '' : 'tx'}" ${us ? `href="${href(k, g === 'web' ? 'web' : 'orders')}"` : `target="_blank" rel="noopener nofollow" href="${by(url)}"`}>${us ? 'Byteraft' : `${name}<span class="sr"> ${m.tab}</span>`}</a>${legal ? ` <small class="r">${by(legal)}</small>` : ''}</b><b class="fp">${price}</b>${bar}<p>${us ? m.us[g] : by(note)}</p><em>${m.hi}</em></li>`; };
-  const block = (g) => { const f = t.firms[g]; const T = f.rows.length; const n = f.rows.filter((r) => r[2] <= f.start).length; const s = Object.fromEntries(['some', 'all', 'none'].map((a) => [a, m[a].replace('{t}', T)]));
-    return `<div class="bud" style="--at:${f.start / f.max}" data-budget='${JSON.stringify({ ...s, sep: m.sep })}'><h3>${m[g]}</h3><div class="ctl"><label for="b-${g}">${m.budget}</label><output class="b" for="b-${g}">HK$${money(f.start)}</output><input id="b-${g}" type="range" min="0" max="${f.max}" step="${f.step}" value="${f.start}"><p data-say>${s.some.replace('{n}', n)}</p></div>
+  const block = (g) => { const f = t.firms[g]; const T = f.rows.length; const n = f.rows.filter((r) => r[2] <= f.start).length; const app = g === 'app'; const s = Object.fromEntries(['some', 'all', 'none'].map((a) => [a, (app ? m.appSay : m)[a].replace('{t}', T)]));
+    return `<div class="bud${app ? ' wide' : ''}" style="--at:${f.start / f.max}" data-budget='${JSON.stringify({ ...s, sep: m.sep })}'><h3>${m[g]}</h3><div class="ctl"><label for="b-${g}">${m.budget}</label><output class="b" for="b-${g}">HK$${money(f.start)}</output><input id="b-${g}" type="range" min="0" max="${f.max}" step="${f.step}" value="${f.start}"><p data-say>${s.some.replace('{n}', n)}</p></div>${app ? `<div class="bus1"><p>${m.appUs}</p><p>${more(m.appMore, href(k, 'apps'))}</p>${x.posts.some((p) => p.no === 25) ? `<p>${more(m.appRead, href(k, 'blog') + x.posts.find((p) => p.no === 25).slug + '/')}</p>` : ''}</div>` : ''}
 <ul>${f.rows.map(firm(g, f.max, f.start)).join('')}</ul>${g === 'system' ? `<p class="fine">${m.sysNote}</p>` : ''}</div>`; };
   const body = `${top(x, { name: t.name, line: t.line, lede: t.lede, acts: cta(c.ui.cta, '#enquiry') + cta(t.see, '#compare', 'g'), pic: 'pricing', alt: '', note: t.pile })}
 <div class="wt"><section class="sc"><ul class="w px">${t.rows.map(row).join('\n')}</ul></section></div>
-<section class="sc" id="compare"><div class="w">${sh(m.h, m.p.replace('{date}', day(READ, k)))}<div class="buds">${block('web')}${block('system')}</div></div></section>
+<section class="sc" id="compare"><div class="w">${sh(m.h, m.p.replace('{date}', day(READ, k)))}<div class="buds">${block('web')}${block('system')}${block('app')}</div></div></section>
 <div class="wt"><section class="sc"><div class="w">${sh(t.rest.h, t.rest.p)}<ul class="ro">${t.rest.list.map(([id, h, big, p]) => `<li><h3><a class="tx" href="${href(k, id === 'hosting' ? 'aicode#hosting' : id)}">${h}</a></h3><b>${big}</b><p>${p}</p></li>`).join('')}</ul></div></section></div>
 ${faq(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
-${reading(x, t.read, [1, 2, 13, 3])}
+${reading(x, t.read, [1, 25, 2, 13, 3])}
 ${enquiry(k, { T: F.form, names: c.svc, text: { h: t.end.h, p: t.end.p } })}`;
-  const digits = '<b>HK$0123456789,</b><p>' + [m.some, m.all, m.none].join('') + '0123456789</p>';
+  const digits = '<b>HK$0123456789,</b><p>' + [m.some, m.all, m.none, ...Object.values(m.appSay)].join('') + '0123456789</p>';
   return { title: t.title, description: t.description, form: true, body, fonts: digits, crumbs: crumbs(x, [], t.name),
     ld: [{ '@type': 'OfferCatalog', name: nobr(t.name), url: 'https://www.byteraft.io' + href(k, 'pricing'), itemListElement: t.rows.map((r) => ({ '@type': 'Offer', name: r.h, description: r.eg, priceCurrency: 'HKD', url: 'https://www.byteraft.io' + href(k, r.id), priceSpecification: { '@type': 'PriceSpecification', minPrice: PRICES[r.key], priceCurrency: 'HKD' } })) }, faqLd(t.faq)] };
 }
