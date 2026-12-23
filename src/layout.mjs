@@ -119,7 +119,7 @@ export function header(t, L, route, p) {
 <header class="stub" id="top">
 <a class="name" href="${href(k, 'home')}">Byteraft</a>
 <nav class="bar" aria-label="${t.ui.main}">${services}<a class="d" href="${href(k, 'work')}"${cur('work', 'alpha')}>${t.nav.work}</a>${L.site === 'hk' ? `<a class="d blg" href="${href(k, 'blog')}"${route === 'blog' ? ` aria-current="${p.article ? 'true' : 'page'}"` : ''}>${t.nav.blog}</a>` : ''}<a class="d" href="${href(k, 'about')}"${cur('about')}>${t.nav.about}</a></nav>
-<span class="sp"></span>${region}${language}
+<span class="fill"></span>${region}${language}
 ${OWNER.whatsapp && L.site === 'hk' ? `<a class="wa" href="${wa()}">WhatsApp</a>` : ''}<a class="go d" href="${href(k, 'contact')}">${t.ui.cta}</a>
 <button type="button" class="open d" popovertarget="menu-phone" aria-controls="menu-phone" aria-expanded="false">${t.ui.menu}</button>
 </header>

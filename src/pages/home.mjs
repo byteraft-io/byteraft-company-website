@@ -66,11 +66,11 @@ export const copy = {
       rows: [['Noodles', '10 box', '82', '820—'], ['Lemon tea', '6 box', '78', '468—'], ['Rice', '5 bag', '120', '600—']],
       sys: [['Lemon tea, 6 boxes', '250 ml packs　Order #1043'], ['HK$468', 'Stock 24 → 18']],
       aria: 'Sample delivery note with three handwritten lines of goods, quantity and amount: noodles, 10 boxes; lemon tea, 6 boxes; rice, 5 bags.',
-      link: 'The same line of lemon tea, set out in an order system with its quantity, amount and stock. See order management',
+      link: 'The same line of lemon tea, set out in an order system with its quantity, amount and stock. Try the order demo',
     },
     now: {
       h: 'Your situation now', how: ['Please put a ', 'tick', ' in the box that applies'], items: [
-        { to: '#services', h: 'Build something new', p: 'A website, an order or booking system, a mobile app, or AI in the company. Tell us the problem you want solved. You do not need a specification.', links: ['web', 'systems', 'apps', 'ai'] },
+        { to: '#services', h: 'Build something new', p: 'A website, an order or booking system, a mobile app, or AI in the company. Tell us the problem; no specification needed.', links: ['web', 'systems', 'apps', 'ai'] },
         { to: '#care', h: 'Fix or take over', p: 'Another company left it half done, it was written with AI and you dare not make it public, it gets slower with use, or nobody looks after it. We check it first, then say what can be kept.', links: ['aicode', 'speed', 'support'] },
       ],
     },
@@ -82,32 +82,32 @@ export const copy = {
       ],
     },
     alpha: {
-      h: 'Next-stop announcements|for UK&nbsp;buses, built&nbsp;for&nbsp;IT9', p: 'We built Alpha AIR for IT9, a UK company. The software on the vehicle, the driver’s screen and the company back office all come from one team. Your website, orders and stock can be joined into one system in the same way.',
+      h: 'Next-stop announcements|for UK&nbsp;buses, built&nbsp;for&nbsp;IT9', p: 'We built Alpha AIR for IT9 in the UK: the software on the vehicle, the driver’s screen and the back office. Your website, orders and stock can be joined up in the same way.',
       cta: 'See Alpha AIR', alt: 'A display inside a coach showing the next stop, Coventry, and the two stops after it',
     },
     svc: {
-      h: 'Our|services', p: 'Take one service alone, or leave everything to one team, from the website and the systems to the upkeep afterwards.', sample: 'All papers shown are samples',
+      h: 'Our|services', p: 'Take one service, or leave everything from the website to the upkeep with one team.', sample: 'All papers shown are samples',
       more: { web: 'Phone version, enquiry form', apps: 'Admin panel, store listing', ai: 'A small trial first', training: 'SMEs, social enterprises, NGOs', support: 'Can take over existing systems' },
     },
     own: {
       title: 'Handover list', titleEn: '交接清單', h: 'Once finished,|it is all yours', p: 'All four items below are handed to you. You can move to another company at any time.',
-      items: [['Code', 'All the source code. It is yours once the fees are paid in full.'], ['Data', 'Customer and business data belong to you and can be exported at any time.'], ['Accounts', 'The domain, App Store, Google Play and cloud accounts are all opened in your company’s name.'], ['Documents', 'A user guide and system documents, so that later maintenance is easier.']],
+      items: [['Code', 'All the source code. It is yours once the fees are paid in full.'], ['Data', 'Customer and business data are yours to export at any time.'], ['Accounts', 'The domain, App Store, Google Play and cloud accounts are all opened in your company’s name.'], ['Documents', 'A user guide and system documents for later maintenance.']],
       sign: 'Received by', date: 'Date', day: '23/12', sample: 'Sample',
     },
     faqH: 'Before we start,|clients&nbsp;ask', faqMore: 'All questions',
     faq: [
-      ['We know nothing about technology. Can we work with&nbsp;you?', 'Yes. You only need to tell us how the work is done and where the time goes. We explain the technical side in everyday words.'],
+      ['We know nothing about technology. Can we work with&nbsp;you?', 'Yes. Tell us how the work is done and where the time goes. We explain the technical side in everyday words.'],
       ['Will the price go up after the&nbsp;quote?', 'Work inside the quoted scope is charged as quoted. If you want to add a function or change the scope, we send a written quote first and go ahead only after you confirm.'],
-      ['What if something goes wrong after&nbsp;launch?', 'We offer maintenance and support, which covers hosting, backups, security updates and fixing problems. The exact scope is written in the maintenance agreement.'],
+      ['What if something goes wrong after&nbsp;launch?', 'We offer maintenance and support: hosting, backups, security updates and fixes. The maintenance agreement sets out the exact scope.'],
       ['Where are you? Can we&nbsp;meet?', 'We are in Hong Kong. Day to day we work by video call and email, and we can arrange to meet in person when needed.'],
     ],
   },
   // Simplified: the handwriting font has no 柠, so the picked-up line is another drink in all four places
   'zh-Hans': {
     note: {
-      rows: { 1: { 0: '菊花茶' } }, sys: { 0: { 0: '菊花茶 6 箱' } },
-      aria: '样本送货单，三行手写的货品、数量和金额：即食面 10 箱、菊花茶 6 箱、白米 5 包。',
-      link: '同一行菊花茶，在订单系统里清楚列出数量、金额和库存。看订单管理系统',
+      rows: { 0: { 0: '方便面' }, 1: { 0: '菊花茶' }, 2: { 0: '大米' } }, sys: { 0: { 0: '菊花茶 6 箱' } },
+      aria: '样本送货单，三行手写的货品、数量和金额：方便面 10 箱、菊花茶 6 箱、大米 5 包。',
+      link: '同一行菊花茶，在订单系统里清楚列出数量、金额和库存。试用订单示范',
     },
     alpha: { h: '英国公交车报站系统，|为 IT9 开发' },
     svc: { more: { training: '中小企业、社企及非营利机构' } },
@@ -124,7 +124,7 @@ const note = (t, k) => {
 <div class="tr">${a.map(cell).join('')}<i class="v d">${n.side[0]}</i></div>
 <div class="tr on">${b.map(cell).join('')}</div>
 <div class="tr">${c.map(cell).join('')}<i class="v d">${n.side[1]}</i></div></div>
-<a class="rec sys" href="${href(k, 'orders')}">${n.sys.map(([x, y]) => `<span><b>${x}</b><small>${y}</small></span>`).join('')}<span class="sr">${n.link}</span></a></div>`;
+<a class="rec sys" href="${href(k, 'orders#demo')}">${n.sys.map(([x, y]) => `<span><b>${x}</b><small>${y}</small></span>`).join('')}<span class="sr">${n.link}</span></a></div>`;
 };
 
 const tile = (t, c, k, it) => {

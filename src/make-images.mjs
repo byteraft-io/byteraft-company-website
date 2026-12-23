@@ -70,13 +70,14 @@ if (due('icons', mark, [...icons.map(([f]) => join(ROOT, f)), join(ROOT, 'assets
   await shoot(mark.replace(/<path d="M4 24h24"[^>]*>/, name), 600, join(ROOT, 'assets/logo.png')); await page.close(); console.log('icons drawn');
 }
 
-/* ---------- the sample website: its five pages on a desktop and the home page on a phone, in both languages ---------- */
+/* ---------- the sample website: its five pages on a desktop and on a phone, in both languages ---------- */
 { const PAGES = ['home', 'services', 'prices', 'about', 'contact']; const at = (l, p) => `/demo/${l === 'en' ? 'en/' : ''}${p === 'home' ? '' : p + '/'}`; const out = (l, n) => join(ROOT, `assets/work/demo-${l}-${n}.webp`);
   const from = ['en', 'zh'].flatMap((l) => PAGES.map((p) => at(l, p) + 'index.html')).concat('demo/assets/site.css').map((f) => join(ROOT, f));
-  if (from.every(existsSync) && due('demo', from.map((f) => readFileSync(f)).join(''), ['zh', 'en'].flatMap((l) => [...PAGES, 'phone'].map((n) => out(l, n))))) {
-    for (const l of ['zh', 'en']) for (const [name, path, w, h, zoom, width] of [...PAGES.map((p) => [p, at(l, p), 1440, 936, 1, p === 'home' ? 1200 : 720]), ['phone', at(l, 'home'), 390, 780, 2, 520]]) {
-      const page = await open(w, h, zoom); await page.goto('http://site.local' + path); await settle(page); const png = join(TMP, `demo-${l}-${name}.png`); await page.screenshot({ path: png });
-      magick(png, '-resize', `${width}x`, '-quality', '86', '-define', 'webp:method=6', '-define', 'webp:use-sharp-yuv=1', out(l, name)); await page.close(); }
+  if (from.every(existsSync) && due('demo', from.map((f) => readFileSync(f)).join(''), ['zh', 'en'].flatMap((l) => [...PAGES, ...PAGES.map((p) => 'm-' + p)].map((n) => out(l, n))))) {
+    for (const l of ['zh', 'en']) for (const [name, path, w, h, zoom, width] of [...PAGES.map((p) => [p, at(l, p), 1440, 936, 1, p === 'home' ? 1200 : 720]), ...PAGES.map((p) => ['m-' + p, at(l, p), 390, 677, 2, 500])]) {
+      // on a phone the button at the foot of the screen stays below the part that is cut out
+      const page = await open(w, w < 500 ? h + 110 : h, zoom); await page.goto('http://site.local' + path); await settle(page); const png = join(TMP, `demo-${l}-${name}.png`); await page.screenshot({ path: png, clip: { x: 0, y: 0, width: w, height: h } });
+      magick(png, '-resize', `${width}x`, '-quality', width > 500 ? '86' : '74', '-define', 'webp:method=6', '-define', 'webp:use-sharp-yuv=1', out(l, name)); await page.close(); }
     console.log('sample website photographed'); } }
 if (started) await (await started).close();
 writeFileSync(MEMO, JSON.stringify(now, null, 0).replace(/,"/g, ',\n"') + '\n');

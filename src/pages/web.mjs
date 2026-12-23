@@ -1,8 +1,8 @@
 // Web design. The form: a page of an appointment book, with a booking crossed out and two people in one slot.
 // The sample is a whole website for an invented company, at /demo/.
 import { href, abs } from '../config.mjs';
-import { br, kp } from '../lib/html.mjs';
-import { penSvg as p } from '../lib/pen.mjs';
+import { br, kp, lines } from '../lib/html.mjs';
+import { pen, penSvg as p } from '../lib/pen.mjs';
 import { ask, faqLd, enquiry, cta } from '../parts.mjs';
 import { top, facts, reading, crumbs, serviceLd } from '../service.mjs';
 
@@ -20,6 +20,9 @@ export const copy = {
       ['你會收到', '設計稿、五頁中英文網站、全部檔案，以及以你公司名義登記的域名。'],
       ['我們需要', '你的服務、價錢和聯絡方法。有現成網站、單張或相片的話，一併傳來就可以。'],
       ['時間取決於', '頁數，以及內容和相片是否已經準備好。書面報價會附上時間表。']] },
+    demo: { h: '客人的五個問題，|五頁寫清楚', p: '廿四度冷氣是虛構的公司，網站由我們製作，範圍與上面的例子相同：五頁、中英文、手機版和查詢表格。每一頁都可以打開。', sr: '（示範網站）', items: [
+      ['做甚麼？', '主頁', '示範網站的主頁：冷氣清洗、維修、安裝，下面是一個很大的 24 度'], ['怎樣洗？', '服務', '示範網站的服務頁：清洗每部 500 元起，下面說明做法'], ['多少錢？', '收費', '示範網站的收費頁：窗口機、掛牆分體機、天花機和座地機的價錢並排列出'],
+      ['誰上門？', '關於', '示範網站的關於頁：只做冷氣，不做其他電器'], ['怎樣約？', '查詢', '示範網站的查詢頁：姓名、電話、機種和地區四項']] },
     faqH: '做網站之前，|客戶會問', faqMore: '全部常見問題',
     faq: [
       ['我們沒有文案和相片，|可以幫忙嗎？', '可以。我們按你提供的資料撰寫內容，並列出需要拍攝的相片。這部分按篇幅另外報價。'],
@@ -40,6 +43,9 @@ export const copy = {
       ['You get', 'The design, a five-page site in Chinese and English, every file, and a domain registered in your company’s name.'],
       ['We need', 'Your services, prices and contact details. If you have an old site, leaflets or photos, send them along.'],
       ['Time', 'Depends on the number of pages, and on whether the text and photos are ready. The written quote comes with a timetable.']] },
+    demo: { h: 'Five customer questions,|five pages', p: 'Twenty-Four Degrees is an invented company. We built its website to the same scope as the example above: five pages in Chinese and English, a phone layout and an enquiry form. Every page opens.', sr: ' (sample website)', items: [
+      ['What do you do?', 'Home', 'Home page of the sample website: air conditioner cleaning, repair and installation above a very large 24 degrees'], ['How is it done?', 'Services', 'Services page of the sample website: cleaning from 500 dollars a unit, with the method below'], ['How much?', 'Prices', 'Prices page of the sample website: four types of air conditioner with their prices side by side'],
+      ['Who comes?', 'About', 'About page of the sample website: air conditioners only, no other appliances'], ['How do I book?', 'Contact', 'Contact page of the sample website: name, phone, type of unit and district']] },
     faqH: 'Before we start,|clients ask', faqMore: 'All questions',
     faq: [
       ['We have no text or photos. Can&nbsp;you&nbsp;help?', 'Yes. We write the text from the information you give us and list the photos that need to be taken. This part is quoted separately, by length.'],
@@ -51,7 +57,8 @@ export const copy = {
     form: { hint: 'For example: we are a repair company with only a Facebook page, and we want a site in Chinese and English so that customers can enquire.' },
   },
   // the handwriting font has no 陈, 张 or 发
-  'zh-Hans': { book: { rows: { 0: { 1: '王太 洗剪' }, 2: { 2: '何生' } }, out: { 1: { 1: '何生' } }, aria: '样本预约簿。十点王太洗剪；十点半黄生的预约划掉，改到两点；十一点写了李小姐和何生两个人。' } },
+  'zh-Hans': { book: { rows: { 0: { 1: '王太 洗剪' }, 2: { 2: '何生' } }, out: { 1: { 1: '何生' } }, aria: '样本预约簿。十点王太洗剪；十点半黄生的预约划掉，改到两点；十一点写了李小姐和何生两个人。' },
+    demo: { items: { 0: { 0: '做什么？' }, 1: { 0: '怎么洗？' }, 2: { 0: '收多少？' }, 3: { 0: '哪位来？' }, 4: { 0: '几点来？' } } } },
 };
 
 const D = (x, y, size, s, o = '') => `<text class="d" x="${x}" y="${y}" font-size="${size}"${o}>${s}</text>`;
@@ -72,11 +79,18 @@ ${p(110, 270, g.p[5], c[1])}${p(g.p[6], 270, g.p[7], c[2])}<path class="rl" d="M
   return `<div class="book"><div role="img" aria-label="${t.aria}">${wide}${phone}</div><a class="conf sys" href="#demo">${t.out.map(([h, n]) => `<b>${h}<i>${n}</i></b>`).join('')}<small>${kp(t.small)}</small><span class="sr">${t.link}</span></a></div>`;
 };
 
+// The sample website: five questions in a customer's hand, and under each one the page that answers it.
+const PAGES = ['home', 'services', 'prices', 'about', 'contact'];
+const five = (t, k) => { const L = k === 'en' ? 'en' : 'zh'; const at = (i) => `/demo/${k === 'en' ? 'en/' : ''}${i ? PAGES[i] + '/' : ''}`;
+  return `<section class="five" id="demo"><div class="fv1"><h2>${lines(t.h)}</h2><p>${t.p}</p></div>
+<ol>${t.items.map(([q, name, alt], i) => `<li><p class="fq">${pen(q)}</p><img src="/assets/work/demo-${L}-m-${PAGES[i]}.webp" width="500" height="868" alt="${alt}" loading="lazy" decoding="async"><a class="sys" href="${at(i)}"><b>${name}</b><span class="sr">${t.sr}</span><i aria-hidden="true">→</i></a></li>`).join('')}</ol></section>`; };
+
 export function render(t, x) {
   const { k, c, F } = x; const f = F.form;
   const body = `<div class="wtop"><div class="wl">${top(x, { trail: [], name: t.name, line: t.line, size: t.size })}
 <div class="strip"><p>${t.lede}</p>${cta(c.ui.cta, '#enquiry', 'first')}</div></div>${book(t.book, k)}</div>
 ${facts(x, t.facts)}
+${five(t.demo, k)}
 ${ask(t.faqH, t.faq, t.faqMore, href(k, 'faq'))}
 ${reading(x, t.read, [1, 13, 32])}
 ${enquiry(k, { T: f, title: f.slip[0], titleEn: f.slip[1], names: c.svc, text: t.form, on: ['web'] })}`;

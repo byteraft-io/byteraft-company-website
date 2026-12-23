@@ -76,14 +76,14 @@ a:hover>.box .tick,a:focus-visible>.box .tick,[aria-current]>.box .tick,.on>.box
 .stub .bar>:hover,.stub .go:hover,.stub .wa:hover{background:var(--ink);color:#fff}
 .stub .bar>[aria-expanded=true]{background:var(--ink);color:#fff}.stub .bar>[aria-expanded=true] svg{transform:scaleY(-1)}
 .stub .bar>[aria-current]{box-shadow:inset 0 -6px 0 var(--ink)}
-.sp{flex:1}
+.fill{flex:1}
 .seg{display:flex;align-items:center}.stub .seg{border-left:var(--hair) solid;padding:0 calc(12*var(--u))}
 .seg a{padding:.75em .42em;position:relative}.stub .seg>a{padding:0 calc(8*var(--u));height:100%}
 .seg a[aria-current]::after,.seg a:hover::after{content:"";position:absolute;left:calc(8*var(--u));right:calc(8*var(--u));top:calc(50% + .72em);height:3px;background:currentColor}
 .stub .go,.stub .wa{border-left:var(--hair) solid var(--ink)}.stub .go{padding:0 var(--m) 0 calc(26*var(--u))}
 .stub .open{display:none}
 .stub:lang(en) nav>a,.stub:lang(en) nav>button{padding:0 calc(18*var(--u))}.stub:lang(en) .name{padding-right:calc(26*var(--u))}.stub:lang(en) .seg>a{padding:0 calc(8*var(--u))}
-@media(max-width:1000px){.stub .blg{display:none}.stub:lang(en) .sp+.seg{display:none}}
+@media(max-width:1000px){.stub .blg{display:none}.stub:lang(en) .fill+.seg{display:none}}
 /* once the page's own button has gone, the one in the header turns into the button */
 .js .stub.past .go{background:var(--ink);color:#fff}.js .stub.past .go:hover{background:var(--pen)}.js .stub.past{background:var(--white)}
 
@@ -203,7 +203,7 @@ html:has(.psheet:popover-open){overflow:hidden}
 @media(max-width:860px){
 :root{--u:min(calc(100vw/390),1.7px);--m:calc(18*var(--u));--rule:2.5px;--hair:1.25px;--read:clamp(16px,calc(16.5*var(--u)),20px);--head:max(48px,calc(56*var(--u)))}
 html{scroll-padding-top:12px}
-.stub{position:relative}.stub>a,.stub .bar,.stub .seg{display:none}.stub .name{display:flex;font-size:calc(29*var(--u));border:0;padding-right:0}.stub .sp{display:block}.stub .open{display:flex;border-left:var(--hair) solid var(--ink);padding:0 var(--m);font-size:calc(18*var(--u))}
+.stub{position:relative}.stub>a,.stub .bar,.stub .seg{display:none}.stub .name{display:flex;font-size:calc(29*var(--u));border:0;padding-right:0}.stub .fill{display:block}.stub .open{display:flex;border-left:var(--hair) solid var(--ink);padding:0 var(--m);font-size:calc(18*var(--u))}
 .sheet{display:none!important}
 .ttl{font-size:calc(17*var(--u))}
 .strip{display:block;min-height:0}.strip p{line-height:1.6;text-wrap:pretty;padding:calc(11*var(--u)) var(--m) calc(13*var(--u))}
