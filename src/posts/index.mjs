@@ -13,7 +13,7 @@ export const POSTS = [
   { no: 5, n: 7, slug: 'shopify-or-shopline', topic: 'shop', reader: 'owner', services: ['web', 'orders'], more: [6, 8, 13] },
   { no: 6, n: 18, slug: 'online-payment-reconciliation', topic: 'shop', reader: 'owner', services: ['orders'], more: [5, 30, 29] },
   { no: 7, n: 13, slug: 'whatsapp-excel-orders', topic: 'shop', reader: 'owner', services: ['orders'], more: [8, 2, 30] },
-  { no: 8, slug: 'shop-online-stock-mismatch', topic: 'shop', reader: 'owner', services: ['orders'], more: [7, 5, 6] },
+  { no: 8, n: 19, slug: 'shop-online-stock-mismatch', topic: 'shop', reader: 'owner', services: ['orders'], more: [7, 5, 6] },
   { no: 9, n: 10, slug: 'whatsapp-crm-comparison', topic: 'talk', reader: 'owner', services: ['systems', 'ai'], more: [10, 3, 12] },
   { no: 10, n: 15, slug: 'whatsapp-auto-reply-cost', topic: 'talk', reader: 'owner', services: ['ai'], more: [9, 12, 7] },
   { no: 11, n: 11, slug: 'booking-system-comparison', topic: 'talk', reader: 'owner', services: ['web', 'systems'], more: [13, 10, 26] },
