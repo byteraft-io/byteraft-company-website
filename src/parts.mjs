@@ -47,7 +47,7 @@ export function enquiry(k, { T, text = {}, names, services = MENU.flatMap(flat).
   const opt = `<small class="r">${f.optional}</small>`;
   const field = (id, label, control) => `<div class="fd"><label class="b" for="f-${id}">${label}</label>${control}<p class="err" id="f-${id}-err" hidden></p></div>`;
   const input = (id, type, extra) => `<input id="f-${id}" name="${id}" type="${type}" aria-describedby="f-${id}-err" ${extra}>`;
-  const data = { url: OWNER.formUrl, to: EMAIL, lang: k, ...Object.fromEntries(['subject', 'sending', 'sent', 'sentP', 'failed', 'failedP', 'ready', 'readyP', 'copy', 'copied', 'gmail', 'outlook', 'mail', 'edit', 'errName', 'errEmail', 'errMessage', 'lName', 'lOrg', 'lEmail', 'lPhone', 'lNeed', 'none'].map((x) => [x, f[x]])) };
+  const data = { url: OWNER.formUrl, fields: OWNER.formFields, to: EMAIL, lang: k, ...Object.fromEntries(['subject', 'sending', 'sent', 'sentP', 'failed', 'failedP', 'ready', 'readyP', 'copy', 'copied', 'gmail', 'outlook', 'mail', 'edit', 'errName', 'errEmail', 'errMessage', 'lName', 'lOrg', 'lEmail', 'lPhone', 'lNeed', 'none'].map((x) => [x, f[x]])) };
   return `<section class="con" id="enquiry"><div class="w"><div><${level}>${br(f.h)}</${level}><p class="ld">${f.p}</p><a class="ml" href="mailto:${EMAIL}">${EMAIL}</a>${after}</div>
 <div><noscript><p class="ld">${f.noScript.replace('{email}', `<a class="tx" href="mailto:${EMAIL}">${EMAIL}</a>`)}</p></noscript>
 <form class="enq" method="dialog" novalidate data-enquiry='${JSON.stringify(data).replace(/'/g, '&#39;').replace(/</g, '\\u003c')}'>

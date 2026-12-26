@@ -6,7 +6,8 @@ export const COMPANY = 'Byteraft Limited';
 /* Fill these in when you have them, then run the build. An empty field stays off the site and leaves no gap. */
 export const OWNER = {
   whatsapp: '', // digits with the country code, e.g. '85291234567': adds the button to the header, contact area and phone bar
-  formUrl: 'https://script.google.com/macros/s/AKfycbx3a1yYSuhHvHHvQvjLRrsNk5zORqz2j4UkFiJKK7xGUxbteSPMjQZa7PhidYOR3JOYSQ/exec', // where the enquiry form sends: the script Code.gs in the company's Google Workspace. Empty: the visitor sends the finished enquiry from their own email
+  formUrl: 'https://docs.google.com/forms/d/e/1FAIpQLScPHRqQqHtrP6vbDsDFCPj69uNRB9m8x53FAbUtlVjZDpcuQw/formResponse', // where the enquiry form sends: the Google Form 網站查詢 in the company's Google Workspace, in the way it9.uk uses. Empty: the visitor sends the finished enquiry from their own email
+  formFields: { name: 'entry.1704124884', org: 'entry.1488138880', email: 'entry.1522379138', phone: 'entry.553043312', need: 'entry.743869629', message: 'entry.1463897155', page: 'entry.1828374182' }, // the boxes of that form: 姓名, 公司或機構, 電郵, 電話或 WhatsApp, 想了解的服務, 內容, 由哪一頁送出
   reply: { 'zh-Hant': '一個工作天', 'zh-Hans': '一个工作日', en: 'one working day', 'zh-TW': '1 個工作天' }, // how fast we promise to answer (the owner's answer of 24 December 2026): the enquiry forms and the contact page say so. Empty: they only say that we reply
   phone: '', // e.g. '+852 2123 4567'
   brNumber: '', // business registration number
